@@ -16,6 +16,11 @@ on:
       - arena/f8c70c00-kiyahub
     paths:
       - .github/workflows/kiyahub-release.yml
+      - package.json
+      - packages/contracts/src/app-logo-color.ts
+      - src/main/account-service-access.ts
+      - src/main/central-auth-manager.ts
+      - src/main/application-services.ts
       - scripts/verify-remote-desktop-runtime.ts
       - scripts/verify-windows-package.ts
       - scripts/verify-macos-package.ts
@@ -197,17 +202,19 @@ jobs:
           ### دانلود و نصب (Download & Install)
           - **Windows (64-bit):** فایل \`KiyaHub-${version}-x64.exe\` را دانلود و اجرا کنید.
             - _نکته:_ چون این نسخه بدون امضای دیجیتال (unsigned) ساخته شده، ممکن است Windows SmartScreen هشدار دهد؛ روی **More info ← Run anyway** کلیک کنید.
-          - **Linux (x64):** فایل \`KiyaHub-${version}-x64.AppImage\` را دانلود کنید، با \`chmod +x\` مجوز اجرا بدهید و اجرا کنید.
+          - **Linux (x86_64):** فایل \`KiyaHub-${version}-x86_64.AppImage\` را دانلود کنید، با \`chmod +x\` مجوز اجرا بدهید و اجرا کنید.
 
           ### ویژگی‌های این نسخه
+          - اجرای مستقیم در **حالت محلی (Local Standalone)** بدون نیاز به سرور حساب ابری — رفع خطای \`auth/timeout\`
+          - لوگوی پیش‌فرض **سبز زمردی (Emerald \`#10b981\`)** هماهنگ با پالت **Midnight Emerald** و فونت متغیر **Vazirmatn**
           - رابط کاربری فارسی (\`fa\`) پیش‌فرض و راست‌به‌چپ (RTL) با ترجمه کامل **۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید (۱۰۰٪)**
-          - پالت رنگی **Midnight Emerald** و فونت متغیر **Vazirmatn**
-          - ریبرند کامل **KiyaHub** روی دسکتاپ، وب و موبایل
+          - برای اتصال به سرور حساب خودمیزبان، متغیر محیطی \`KIYAHUB_AUTH_API_URL\` را تنظیم کنید.
 
           ---
 
           - **Windows (x64):** Download and run \`KiyaHub-${version}-x64.exe\` (unsigned build; choose **More info → Run anyway** if SmartScreen prompts).
-          - **Linux (x64):** Download \`KiyaHub-${version}-x64.AppImage\`, run \`chmod +x\`, and launch.
+          - **Linux (x86_64):** Download \`KiyaHub-${version}-x86_64.AppImage\`, run \`chmod +x\`, and launch.
+          - Runs in local standalone mode by default (no external auth server required); set \`KIYAHUB_AUTH_API_URL\` to use a self-hosted account server.
           - Checksums are available in \`SHA256SUMS.txt\`.
           EOF
 
