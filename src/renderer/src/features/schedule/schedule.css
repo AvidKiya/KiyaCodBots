@@ -1,0 +1,7 @@
+.schedule-pane {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--kiyahub-bg-canvas);
+  padding: var(--kiyahub-space-4) var(--kiyahub-space-6) var(--kiyahub-space-6);
+}

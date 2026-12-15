@@ -1,0 +1,7 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile kiyahub "/{home/*/{Applications,Desktop,Downloads,.local/bin},opt/KiyaHub}/KiyaHub*.AppImage" flags=(unconfined) {
+  userns,
+  include if exists <local/kiyahub>
+}

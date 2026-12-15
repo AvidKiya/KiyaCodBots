@@ -1,0 +1,177 @@
+.google-apps-usage {
+  display: grid;
+  gap: var(--kiyahub-space-6);
+}
+
+.google-apps-usage-loading {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--kiyahub-space-6);
+}
+
+.google-apps-app-bar {
+  max-width: 280px;
+  margin-block-start: var(--kiyahub-space-1-5);
+}
+
+.google-apps-app-calls {
+  color: var(--kiyahub-text-secondary);
+  font-size: var(--kiyahub-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.google-apps-bar {
+  --google-apps-bar-free: var(--kiyahub-text-secondary);
+  --google-apps-bar-credits: var(--kiyahub-chart-1);
+  --google-apps-bar-over: var(--kiyahub-warning);
+  display: grid;
+  gap: var(--kiyahub-space-3);
+  width: 100%;
+  margin-block: var(--kiyahub-space-2) var(--kiyahub-space-1);
+}
+
+.google-apps-bar [data-part="free"] {
+  --google-apps-part: var(--google-apps-bar-free);
+}
+
+.google-apps-bar [data-part="credits"] {
+  --google-apps-part: var(--google-apps-bar-credits);
+}
+
+.google-apps-bar [data-part="expected"] {
+  --google-apps-part: color-mix(in srgb, var(--google-apps-bar-credits) 35%, var(--kiyahub-transparent));
+}
+
+.google-apps-bar [data-part="over"] {
+  --google-apps-part: color-mix(in srgb, var(--google-apps-bar-over) 60%, var(--kiyahub-transparent));
+}
+
+.google-apps-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kiyahub-space-3);
+}
+
+.google-apps-bar-value {
+  color: var(--kiyahub-text-primary);
+  font-size: var(--kiyahub-text-lg);
+  font-weight: var(--kiyahub-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.google-apps-bar-pace {
+  color: var(--kiyahub-text-muted);
+  font-size: var(--kiyahub-text-sm);
+  font-weight: var(--kiyahub-weight-regular);
+}
+
+.google-apps-bar-need {
+  color: var(--kiyahub-text-primary);
+  font-size: var(--kiyahub-text-sm);
+  font-weight: var(--kiyahub-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.google-apps-bar-plot {
+  position: relative;
+  padding-block-end: var(--kiyahub-space-4);
+}
+
+.google-apps-bar-track {
+  display: flex;
+  height: 10px;
+  gap: var(--kiyahub-space-0-5);
+}
+
+.google-apps-bar-segment {
+  min-width: 4px;
+  flex-basis: 0;
+  border-radius: var(--kiyahub-radius-xs);
+  background: var(--google-apps-part);
+  transition: opacity var(--kiyahub-duration-fast) ease;
+}
+
+.google-apps-bar-segment[data-part="room"] {
+  background: var(--kiyahub-chart-grid);
+}
+
+.google-apps-bar-marker {
+  position: absolute;
+  inset-block: -3px 0;
+  width: 0;
+  border-inline-start: 1px solid var(--kiyahub-text-secondary);
+}
+
+.google-apps-bar-marker-label {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: var(--kiyahub-space-1);
+  color: var(--kiyahub-text-muted);
+  font-size: var(--kiyahub-text-xs);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.google-apps-bar[data-hovering="true"]
+  :is(.google-apps-bar-segment, .google-apps-bar-legend-row):not([data-active], [data-part="room"]) {
+  opacity: 0.35;
+}
+
+.google-apps-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kiyahub-space-1) var(--kiyahub-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.google-apps-bar-legend-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--kiyahub-space-2);
+  font-size: var(--kiyahub-text-sm);
+  transition: opacity var(--kiyahub-duration-fast) ease;
+}
+
+.google-apps-bar-swatch {
+  width: var(--kiyahub-space-2);
+  height: var(--kiyahub-space-2);
+  align-self: center;
+  border-radius: var(--kiyahub-radius-pill);
+  background: var(--google-apps-part);
+}
+
+.google-apps-bar-legend-label {
+  color: var(--kiyahub-text-secondary);
+}
+
+.google-apps-bar-legend-value {
+  color: var(--kiyahub-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.google-apps-bar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiyahub-space-3);
+  min-height: var(--kiyahub-space-8);
+}
+
+.google-apps-balance {
+  gap: var(--kiyahub-space-3);
+}
+
+.google-apps-balance-value {
+  color: var(--kiyahub-text-primary);
+  font-size: var(--kiyahub-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.google-apps-balance-value[data-tone="low"] {
+  color: var(--kiyahub-warning);
+}

@@ -1,0 +1,14 @@
+services:
+  kiyahub:
+    image: ghcr.io/AvidKiya/kiyahub:latest
+    restart: unless-stopped
+    security_opt:
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    volumes:
+      - kiyahub-data:/data
+
+volumes:
+  kiyahub-data:

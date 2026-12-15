@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>KiyaHub</title>
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132c26"/>
+      <stop offset="55%" stop-color="#0b1a16"/>
+      <stop offset="100%" stop-color="#060f0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#0d9488" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#060f0d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hexStroke" x1="256" y1="196" x2="768" y2="828" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="markFill" x1="340" y1="280" x2="710" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="48%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect x="48" y="48" width="928" height="928" rx="216" fill="url(#bg)"/>
+  <rect x="48" y="48" width="928" height="928" rx="216" fill="url(#glow)"/>
+  <rect x="50" y="50" width="924" height="924" rx="214" fill="none" stroke="#34d399" stroke-opacity="0.24" stroke-width="4"/>
+  <path d="M512 186 L794 349 L794 675 L512 838 L230 675 L230 349 Z" fill="#0d221d" fill-opacity="0.72" stroke="url(#hexStroke)" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M512 246 L742 379 L742 645 L512 778 L282 645 L282 379 Z" fill="none" stroke="#6ee7b7" stroke-opacity="0.16" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 326 L402 698" stroke="url(#markFill)" stroke-width="68" stroke-linecap="round"/>
+  <path d="M642 332 L434 512 L648 692" fill="none" stroke="url(#markFill)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="402" cy="326" r="24" fill="#d1fae5"/>
+  <circle cx="642" cy="332" r="30" fill="#6ee7b7"/>
+  <circle cx="648" cy="692" r="30" fill="#2dd4bf"/>
+  <circle cx="434" cy="512" r="18" fill="#06281e"/>
+</svg>

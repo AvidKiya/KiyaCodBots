@@ -1,0 +1,26 @@
+{
+  "name": "@kiyahub/obsidian-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "scripts": {
+    "build": "bun build.ts",
+    "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@kiyahub/brand": "workspace:*",
+    "@kiyahub/contracts": "workspace:*",
+    "@kiyahub/i18n": "workspace:*",
+    "@kiyahub/logging": "workspace:*",
+    "@kiyahub/team-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "emoji-test-regex-pattern": "2.6.0",
+    "esbuild": "0.28.2",
+    "fflate": "catalog:",
+    "obsidian": "1.14.4",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Firewall of the KiyaHub Docker instances
+After=ufw.service
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/kiyahub-docker/instances/kiyahub-firewall
+
+[Install]
+WantedBy=multi-user.target docker.service
