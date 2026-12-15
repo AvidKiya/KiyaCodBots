@@ -1,0 +1,92 @@
+@import "../styles.css";
+@source "../";
+
+.kiyahub-playground-root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--kiyahub-bg-canvas);
+}
+
+.kiyahub-playground-loading {
+  width: 100%;
+  height: 100%;
+  background: var(--kiyahub-bg-canvas);
+}
+
+.kiyahub-playground-root .unread-messages-banner {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .kiyahub-playground-root .app-frame,
+  .kiyahub-playground-root .app-frame-with-server-rail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 68px minmax(0, 1fr);
+  }
+
+  .kiyahub-playground-root .server-rail,
+  .kiyahub-playground-root .left-panel-resizer,
+  .kiyahub-playground-root .sidebar-topbar,
+  .kiyahub-playground-root .sidebar-search-wrap,
+  .kiyahub-playground-root .sidebar-list-context-trigger,
+  .kiyahub-playground-root .sidebar-chat-group > header {
+    display: none;
+  }
+
+  .kiyahub-playground-root .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--kiyahub-border);
+  }
+
+  .kiyahub-playground-root .agent-list,
+  .kiyahub-playground-root .sidebar-compact .agent-list {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kiyahub-space-1-5);
+    padding: var(--kiyahub-space-2) var(--kiyahub-space-3);
+  }
+
+  .kiyahub-playground-root .agent-list-content,
+  .kiyahub-playground-root .sidebar-chat-group,
+  .kiyahub-playground-root .sidebar-section-collapse,
+  .kiyahub-playground-root .sidebar-section-body {
+    display: flex;
+    align-items: center;
+    gap: var(--kiyahub-space-1-5);
+    margin: 0;
+  }
+
+  .kiyahub-playground-root .agent-row,
+  .kiyahub-playground-root .sidebar-compact .agent-row {
+    --agent-row-avatar-size: 36px;
+    --sidebar-pinned-avatar-size: 36px;
+
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    margin: 0;
+    padding: 6px;
+  }
+
+  .kiyahub-playground-root .sidebar-compact .agent-row-avatar {
+    transform: none;
+  }
+
+  .kiyahub-playground-root .agent-row-copy {
+    display: none;
+  }
+
+  .kiyahub-playground-root .app-frame-panes,
+  .kiyahub-playground-root .conversation-panel,
+  .kiyahub-playground-root .app-frame-with-server-rail .conversation-panel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}

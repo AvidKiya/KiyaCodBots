@@ -1,0 +1,85 @@
+.reference-chip,
+.composer-mention-token {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--kiyahub-space-6);
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--kiyahub-space-1);
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--kiyahub-radius-sm);
+  background: var(--kiyahub-border);
+  padding-block: var(--kiyahub-space-1);
+  padding-inline: var(--kiyahub-space-1) var(--kiyahub-space-1-5);
+  color: var(--kiyahub-text-primary);
+  font-size: var(--kiyahub-text-sm);
+  font-weight: 500;
+  line-height: var(--kiyahub-space-4);
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.reference-chip[data-kind="dashboard"],
+.reference-chip[data-kind="mcp"],
+.reference-chip[data-kind="plugin"],
+.reference-chip[data-kind="skill"] {
+  background: var(--kiyahub-accent-soft);
+  color: var(--kiyahub-accent-text);
+}
+
+.reference-chip:is([data-kind="tab"], [data-kind="thread"], [data-kind="dashboard"]) {
+  max-width: min(260px, 100%);
+}
+
+button.reference-chip[data-kind="dashboard"]:hover {
+  background: color-mix(in srgb, var(--kiyahub-accent-text) 22%, transparent);
+}
+
+.reference-chip[data-kind="quote"] {
+  max-width: min(240px, 100%);
+  font-weight: 450;
+}
+
+.reference-chip[data-kind="agent"]:hover,
+button.reference-chip:is([data-kind="quote"], [data-kind="tab"], [data-kind="thread"]):hover {
+  background: var(--kiyahub-border-strong);
+  color: var(--kiyahub-text-primary);
+}
+
+.reference-chip .reference-chip-icon {
+  display: inline-grid;
+  width: var(--kiyahub-space-4);
+  height: var(--kiyahub-space-4);
+  flex: 0 0 var(--kiyahub-space-4);
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--kiyahub-radius-xs);
+  color: inherit;
+}
+
+.reference-chip .reference-chip-icon:has(> svg.kiyahub-icon) {
+  overflow: visible;
+}
+
+.reference-chip-icon > img,
+.reference-chip-icon > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:is(.message-reference-chip, .composer-mention-token) .reference-chip-icon > svg.kiyahub-icon {
+  width: var(--kiyahub-icon-xs);
+  height: var(--kiyahub-icon-xs);
+}
+
+.reference-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

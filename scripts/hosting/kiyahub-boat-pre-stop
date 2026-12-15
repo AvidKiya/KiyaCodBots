@@ -1,0 +1,18 @@
+#!/bin/bash
+# kiyahub-boat-pre-stop: installed by kiyahub-hosted-update. Changes to this file are replaced.
+set -u
+
+sudo -n touch /run/kiyahub-pre-stop || exit 1
+sudo -n systemctl stop kiyahub-pre-stop-restart.timer 2>/dev/null
+sudo -n systemd-run --quiet --collect --unit=kiyahub-pre-stop-restart --on-active=15min /bin/sh -c \
+  'if find /run/kiyahub-pre-stop -mmin +5 2>/dev/null | grep -q .; then rm -f /run/kiyahub-pre-stop && systemctl start --no-block kiyahub.service; fi' ||
+  echo "The start after a cancelled stop is not set." >&2
+if sudo -n timeout 40 systemctl stop kiyahub.service; then exit 0; fi
+sudo -n systemctl kill --signal=SIGKILL kiyahub.service
+for _ in $(seq 1 10); do
+  case $(systemctl show --property=ActiveState --value kiyahub.service) in
+    inactive | failed) exit 0 ;;
+  esac
+  sleep 0.5
+done
+exit 1

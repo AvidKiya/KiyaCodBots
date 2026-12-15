@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for an KiyaHub update request
+
+[Path]
+PathExists=/run/kiyahub/update-stage
+PathExists=/run/kiyahub/update-install
+
+[Install]
+WantedBy=paths.target

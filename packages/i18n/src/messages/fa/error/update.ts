@@ -1,0 +1,32 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/error/update";
+
+export const messages = {
+  "error.update.unsupported": "به‌روزرسانی فقط در ساخت‌های دسکتاپ نصب‌شده در دسترس است.",
+  "error.update.notReady": "به‌روزرسانی آماده نصب نیست.",
+  "error.update.restartFailed": "راه‌اندازی مجدد برای نصب به‌روزرسانی ممکن نشد.",
+  "error.update.downloadStalled": "دانلود به‌روزرسانی متوقف شد. دوباره تلاش کنید.",
+  "error.update.downloadStopped": "دانلود قطع شد. اتصال اینترنت را بررسی کنید.",
+  "error.update.installFailed": "نصب به‌روزرسانی ممکن نشد. برنامه را بسته و دوباره باز کنید.",
+  "error.update.notInstalled": "راه‌اندازی مجدد قبلی به‌روزرسانی را نصب نکرد؛ دوباره تلاش کنید.",
+  "error.update.notInstalledAgain": "نصب مجدداً ناموفق بود؛ از صفحه دانلود نصب کنید.",
+  "error.update.needsAdministrator": "macOS برای جایگزینی KiyaHub به رمز مدیر نیاز دارد.",
+  "error.update.downloadFailed": "دانلود به‌روزرسانی ممکن نشد.",
+  "error.update.signatureNotConfirmed": "تایید امضای به‌روزرسانی ممکن نشد؛ از kiyahub.app/download دانلود کنید.",
+  "error.update.checkFailed": "بررسی به‌روزرسانی ممکن نشد.",
+  "error.update.checkStalled": "بررسی به‌روزرسانی متوقف شد.",
+  "error.update.checkOffline": "دسترسی به سرویس به‌روزرسانی ممکن نشد.",
+  "error.update.checkUnavailable": "سرویس به‌روزرسانی پاسخ نداد؛ به‌زودی دوباره تلاش می‌شود.",
+  "error.update.checkNoRelease": "نسخه منتشرشده‌ای برای این پلتفرم یافت نشد.",
+  "error.update.managedByNix": "این نسخه توسط Nix مدیریت می‌شود.",
+  "error.update.managedByHost": "به‌روزرسانی این Mac توسط میزبان مدیریت می‌شود.",
+  "error.update.siblingSession": "نشست دیگری از KiyaHub روی کاربر دیگری فعال است.",
+  "error.update.siblingSessionSameAccount": "فرآیند دیگری از KiyaHub در این حساب فعال است.",
+  "error.update.siblingCheckFailed": "بررسی سایر نشست‌های KiyaHub ممکن نشد.",
+  "error.update.readOnlyLocation": "نصب از این مسیر ممکن نیست؛ برنامه را به Applications منتقل کنید.",
+  "error.update.appImageMissing": "فایل AppImage جابه‌جا یا حذف شده است.",
+  "error.update.appImageReadOnly": "پوشه AppImage قابل نوشتن نیست؛ آن را به پوشه خانگی منتقل کنید.",
+  "error.update.remoteDisabled": "به‌روزرسانی از سوی مدیران سرور روی این رایانه خاموش است.",
+  "error.update.restartStarted": "راه‌اندازی مجدد در حال انجام است.",
+  "error.update.alreadyRestarting": "KiyaHub در حال راه‌اندازی مجدد است.",
+} as const satisfies PartialTranslation<typeof source>;

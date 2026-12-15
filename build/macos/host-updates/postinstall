@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+ROOT='/Library/Application Support/KiyaHub/HostManager'
+"$ROOT/kiyahub-host" --verify-installation
+if [ -f "$ROOT/config.json" ] && [ ! -L "$ROOT/config.json" ]; then
+  launchctl bootstrap system /Library/LaunchDaemons/app.kiyahub.host-manager.plist
+fi
+echo 'KiyaHub Host installed. Run sudo kiyahub-host setup, then sudo kiyahub-host verify.'

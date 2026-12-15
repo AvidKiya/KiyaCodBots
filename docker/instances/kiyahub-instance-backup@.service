@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up KiyaHub instance %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/kiyahub-docker/instances/kiyahub-instance backup %i --verify
+TimeoutStartSec=6h

@@ -1,0 +1,43 @@
+.kiyahub-chart-candlestick {
+  --chart-candle-up: var(--chart-3);
+  --chart-candle-down: var(--chart-8);
+  --chart-candle-volume-opacity: 0.35;
+  --chart-candle-fade: var(--kiyahub-duration-normal);
+  --chart-candle-grow: 800ms;
+}
+
+.kiyahub-chart-candle {
+  transition: opacity var(--chart-candle-fade) var(--kiyahub-ease-in-out);
+}
+
+.kiyahub-chart-candle.is-dimmed {
+  opacity: var(--chart-dim-opacity);
+}
+
+.kiyahub-chart-candle-body {
+  stroke-width: 1;
+}
+
+.kiyahub-chart-candle-volume {
+  opacity: var(--chart-candle-volume-opacity);
+}
+
+.kiyahub-chart-candle-enter {
+  animation: kiyahub-chart-fade-in var(--kiyahub-duration-normal) var(--kiyahub-ease-out) var(--chart-candle-delay) both;
+}
+
+.kiyahub-chart-candle-enter > rect {
+  transform-box: view-box;
+  animation: kiyahub-chart-grow-y var(--chart-candle-grow) var(--kiyahub-ease-out) var(--chart-candle-delay) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiyahub-chart-candlestick .kiyahub-chart-candle-enter,
+  .kiyahub-chart-candlestick .kiyahub-chart-candle-enter > rect {
+    animation: none;
+  }
+
+  .kiyahub-chart-candlestick .kiyahub-chart-candle {
+    transition: none;
+  }
+}

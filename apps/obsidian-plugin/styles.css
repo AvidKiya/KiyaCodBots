@@ -1,0 +1,271 @@
+.kiyahub-panel.view-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  overflow: hidden;
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.kiyahub-panel [hidden],
+.kiyahub-panel .kiyahub-status:empty,
+.kiyahub-panel .kiyahub-error:empty,
+.kiyahub-panel .kiyahub-muted:empty {
+  display: none;
+}
+
+.kiyahub-panel .kiyahub-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  min-width: 0;
+}
+
+.kiyahub-panel .kiyahub-row > :first-child:not(button) {
+  flex: 1;
+  min-width: 0;
+}
+
+.kiyahub-panel select,
+.kiyahub-panel input,
+.kiyahub-panel textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+.kiyahub-panel .kiyahub-sign-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  max-width: 24rem;
+  margin: auto;
+  padding: var(--size-4-3);
+  overflow: auto;
+}
+
+.kiyahub-panel .kiyahub-sign-in strong {
+  font-size: var(--font-ui-large);
+}
+
+.kiyahub-panel .kiyahub-mark {
+  color: var(--text-accent);
+  --icon-size: 32px;
+}
+
+.kiyahub-panel summary {
+  cursor: pointer;
+  font-weight: var(--font-medium);
+}
+
+.kiyahub-panel .kiyahub-sign-in details input {
+  margin-block: var(--size-4-2);
+}
+
+.kiyahub-panel .kiyahub-muted,
+.kiyahub-panel .kiyahub-status,
+.kiyahub-panel .kiyahub-empty {
+  color: var(--text-muted);
+  line-height: var(--line-height-normal);
+}
+
+.kiyahub-panel .kiyahub-error {
+  color: var(--text-error);
+}
+
+.kiyahub-panel .kiyahub-status button,
+.kiyahub-panel .kiyahub-muted button {
+  margin-inline-start: var(--size-4-2);
+}
+
+.kiyahub-panel .kiyahub-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: var(--size-4-2);
+}
+
+.kiyahub-panel .kiyahub-history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.kiyahub-panel .kiyahub-empty {
+  text-align: center;
+  margin-block: var(--size-4-6);
+}
+
+.kiyahub-panel .kiyahub-message {
+  padding: var(--size-4-2) var(--size-4-3);
+  margin-block: var(--size-4-2);
+  border-radius: var(--radius-m);
+}
+
+.kiyahub-panel .kiyahub-user {
+  background: var(--background-modifier-hover);
+}
+
+.kiyahub-panel .kiyahub-message .kiyahub-row {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  margin-bottom: var(--size-4-1);
+}
+
+.kiyahub-panel .kiyahub-text {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  line-height: var(--line-height-normal);
+}
+
+.kiyahub-panel .kiyahub-composer fieldset {
+  margin: 0;
+  min-inline-size: 0;
+  padding: var(--size-4-2);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+}
+
+.kiyahub-panel .kiyahub-composer fieldset:focus-within {
+  border-color: var(--interactive-accent);
+}
+
+.kiyahub-panel .kiyahub-composer textarea {
+  display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  resize: vertical;
+  min-height: 3em;
+  max-height: 26vh;
+  font: inherit;
+  line-height: var(--line-height-normal);
+  unicode-bidi: plaintext;
+}
+
+.kiyahub-panel .kiyahub-composer .mod-cta {
+  margin-inline-start: auto;
+}
+
+.kiyahub-panel .kiyahub-context {
+  align-items: flex-start;
+  border-radius: var(--radius-s);
+  padding: var(--size-4-1) var(--size-4-2);
+  background: var(--background-secondary);
+}
+
+.kiyahub-panel .kiyahub-context summary {
+  line-height: var(--input-height);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kiyahub-panel .kiyahub-context .kiyahub-text {
+  max-height: 20vh;
+  overflow-y: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+body:not(.is-mobile) .kiyahub-panel.view-content {
+  padding-bottom: calc(var(--size-4-3) + var(--input-height));
+}
+
+.kiyahub-panel .kiyahub-attach {
+  font-size: var(--font-ui-smaller);
+  white-space: normal;
+  height: auto;
+  min-height: var(--input-height);
+  min-width: 0;
+  padding-inline: var(--size-4-1);
+  line-height: var(--line-height-tight);
+}
+
+.kiyahub-panel .kiyahub-composer .mod-cta {
+  display: flex;
+  padding: 0;
+  width: var(--input-height);
+  flex-shrink: 0;
+}
+
+.kiyahub-panel .kiyahub-composer .mod-cta svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.kiyahub-panel .kiyahub-empty .kiyahub-mark {
+  margin-bottom: var(--size-4-3);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.kiyahub-still-icons) .kiyahub-ribbon:hover > svg,
+  .kiyahub-panel:not(.kiyahub-still-icons) button:enabled:hover > svg {
+    overflow: visible;
+    animation: kiyahub-icon-pop 540ms ease-in-out 40ms;
+  }
+
+  body:not(.kiyahub-still-icons) .kiyahub-ribbon:hover > svg [data-icon-motion],
+  .kiyahub-panel:not(.kiyahub-still-icons) button:enabled:hover > svg [data-icon-motion] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kiyahub-icon-action 540ms ease-in-out 40ms;
+  }
+
+  .kiyahub-panel [data-icon-motion="turn"] {
+    --kiyahub-icon-action: rotate(188deg);
+    --kiyahub-icon-rest: rotate(180deg);
+  }
+
+  .kiyahub-panel [data-icon-motion="up"] {
+    --kiyahub-icon-action: translateY(-3.75px);
+  }
+
+  .kiyahub-panel [data-icon-motion="right"] {
+    --kiyahub-icon-action: translateX(3.25px);
+  }
+
+  :is(.kiyahub-panel, .kiyahub-ribbon) [data-icon-motion="fan"] {
+    --kiyahub-icon-action: translate(-1px, -1px) rotate(-8deg);
+  }
+
+  :is(.kiyahub-panel, .kiyahub-ribbon) [data-icon-motion="copy"] {
+    --kiyahub-icon-action: translate(1px, 1px) rotate(8deg);
+  }
+
+  .kiyahub-panel [data-icon-motion="shrink"] {
+    --kiyahub-icon-action: rotate(20deg) scale(0.75);
+  }
+
+  .kiyahub-panel [data-icon-motion="shrink"] + [data-icon-motion="shrink"] {
+    --kiyahub-icon-action: rotate(-20deg) scale(0.75);
+  }
+}
+
+@keyframes kiyahub-icon-action {
+  55% {
+    transform: var(--kiyahub-icon-action, none);
+  }
+  100% {
+    transform: var(--kiyahub-icon-rest, none);
+  }
+}
+
+@keyframes kiyahub-icon-pop {
+  15% {
+    transform: scale(0.96);
+  }
+  42% {
+    transform: scale(1.16);
+  }
+  72% {
+    transform: scale(0.98);
+  }
+}

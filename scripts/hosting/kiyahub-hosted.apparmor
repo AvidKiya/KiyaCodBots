@@ -1,0 +1,7 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile kiyahub-hosted /opt/KiyaHub/app/kiyahub flags=(unconfined) {
+  userns,
+  network,
+}

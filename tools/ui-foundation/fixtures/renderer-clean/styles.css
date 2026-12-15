@@ -1,0 +1,11 @@
+/* A stylesheet in the widened scan's reach that spends none of the budget. */
+.panel {
+  color: var(--kiyahub-text);
+  font-size: var(--kiyahub-text-sm);
+  border-radius: 0;
+  transition: none;
+}
+
+.panel .kiyahub-icon-clean-glyph > * {
+  fill: none;
+}

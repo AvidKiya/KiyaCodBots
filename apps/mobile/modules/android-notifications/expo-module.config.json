@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["app.kiyahub.mobile.notifications.PushKeysModule", "app.kiyahub.mobile.notifications.LiveUpdatesModule"]
+  }
+}
