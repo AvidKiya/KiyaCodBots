@@ -21,7 +21,7 @@ electronFuses:
 publish:
   provider: github
   owner: AvidKiya
-  repo: kiyahub
+  repo: KiyaHub
 files:
   - out/**/*
   - package.json

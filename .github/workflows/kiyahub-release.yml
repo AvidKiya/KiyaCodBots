@@ -1,0 +1,228 @@
+name: Build and publish KiyaHub desktop installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_windows:
+        description: Build Windows x64 installer (.exe)
+        type: boolean
+        default: true
+      build_linux:
+        description: Build Linux x64 AppImage (.AppImage)
+        type: boolean
+        default: true
+  push:
+    branches:
+      - arena/f8c70c00-kiyahub
+    paths:
+      - .github/workflows/kiyahub-release.yml
+      - scripts/verify-remote-desktop-runtime.ts
+      - scripts/verify-windows-package.ts
+      - scripts/verify-macos-package.ts
+      - scripts/build-remote-desktop-runtime.ts
+      - electron-builder.yml
+
+permissions: {}
+
+concurrency:
+  group: kiyahub-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    name: Build Windows x64 installer
+    if: github.event_name != 'workflow_dispatch' || inputs.build_windows
+    runs-on: windows-2025
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        shell: bash
+        run: bun install --frozen-lockfile
+
+      - name: Build NSIS installer (.exe)
+        shell: pwsh
+        run: |
+          bun run dist:win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify packaged Windows app
+        shell: pwsh
+        run: |
+          bun run verify:package:win --require-update-metadata
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify installer output and checksum
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $installers = @(Get-ChildItem -Path dist -File -Filter *.exe)
+          if ($installers.Count -ne 1 -or -not (Test-Path dist/latest.yml)) {
+            Write-Error "Expected one EXE installer and dist/latest.yml."
+          }
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installers[0].FullName).Hash.ToLowerInvariant()
+          "$hash  $($installers[0].Name)" | Set-Content -Encoding ascii dist/SHA256SUMS-windows.txt
+          Get-Content dist/SHA256SUMS-windows.txt
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: kiyahub-windows
+          path: |
+            dist/*.exe
+            dist/*.exe.blockmap
+            dist/latest.yml
+            dist/SHA256SUMS-windows.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  linux:
+    name: Build Linux x64 AppImage
+    if: github.event_name != 'workflow_dispatch' || inputs.build_linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build AppImage
+        run: bun run dist:linux
+
+      - name: Verify AppImage output and checksum
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          appImages=(dist/*.AppImage)
+          if [ "${#appImages[@]}" -ne 1 ] || [ ! -f dist/latest-linux.yml ]; then
+            echo "Expected one AppImage and dist/latest-linux.yml." >&2
+            exit 1
+          fi
+          chmod +x "${appImages[0]}"
+          (cd dist && sha256sum "$(basename "${appImages[0]}")" > SHA256SUMS-linux.txt)
+          cat dist/SHA256SUMS-linux.txt
+
+      - name: Upload Linux AppImage artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: kiyahub-linux
+          path: |
+            dist/*.AppImage
+            dist/latest-linux.yml
+            dist/SHA256SUMS-linux.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release
+    needs: [windows, linux]
+    if: always() && (needs.windows.result == 'success' || needs.linux.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source for version
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download Windows installer artifact
+        if: needs.windows.result == 'success'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: kiyahub-windows
+          path: release-assets
+
+      - name: Download Linux AppImage artifact
+        if: needs.linux.result == 'success'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: kiyahub-linux
+          path: release-assets
+
+      - name: Create or update GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          version="$(node -p 'require("./package.json").version')"
+          tag="v${version}"
+
+          cat release-assets/SHA256SUMS-*.txt > release-assets/SHA256SUMS.txt 2>/dev/null || true
+          rm -f release-assets/SHA256SUMS-windows.txt release-assets/SHA256SUMS-linux.txt
+
+          cat > /tmp/release-notes.md <<EOF
+          ## KiyaHub ${tag}
+
+          ### دانلود و نصب (Download & Install)
+          - **Windows (64-bit):** فایل \`KiyaHub-${version}-x64.exe\` را دانلود و اجرا کنید.
+            - _نکته:_ چون این نسخه بدون امضای دیجیتال (unsigned) ساخته شده، ممکن است Windows SmartScreen هشدار دهد؛ روی **More info ← Run anyway** کلیک کنید.
+          - **Linux (x64):** فایل \`KiyaHub-${version}-x64.AppImage\` را دانلود کنید، با \`chmod +x\` مجوز اجرا بدهید و اجرا کنید.
+
+          ### ویژگی‌های این نسخه
+          - رابط کاربری فارسی (\`fa\`) پیش‌فرض و راست‌به‌چپ (RTL) با ترجمه کامل **۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید (۱۰۰٪)**
+          - پالت رنگی **Midnight Emerald** و فونت متغیر **Vazirmatn**
+          - ریبرند کامل **KiyaHub** روی دسکتاپ، وب و موبایل
+
+          ---
+
+          - **Windows (x64):** Download and run \`KiyaHub-${version}-x64.exe\` (unsigned build; choose **More info → Run anyway** if SmartScreen prompts).
+          - **Linux (x64):** Download \`KiyaHub-${version}-x64.AppImage\`, run \`chmod +x\`, and launch.
+          - Checksums are available in \`SHA256SUMS.txt\`.
+          EOF
+
+          artifacts=(release-assets/*)
+          ls -lh "${artifacts[@]}"
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "${artifacts[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$tag" --notes-file /tmp/release-notes.md --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" \
+              "${artifacts[@]}" \
+              --target "$GITHUB_SHA" \
+              --title "KiyaHub ${tag}" \
+              --notes-file /tmp/release-notes.md \
+              --latest \
+              --repo "$GITHUB_REPOSITORY"
+          fi

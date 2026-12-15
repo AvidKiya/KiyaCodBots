@@ -34,7 +34,7 @@ const names = lock.remoteDesktop.targets[target];
 const sunshinePatch = basename(lock.remoteDesktop.sunshine.patch.path);
 const moonlightPatch = basename(lock.remoteDesktop.moonlightWeb.patch.path);
 const vendoredSources = (lock.remoteDesktop.moonlightWeb.vendoredSources ?? []).flatMap((vendored) => [
-  `sources/${vendored.name}-${vendored.commit}-kiyahub-source.tar.gz`,
+  `sources/${vendored.name}-${vendored.commit}-openbot-source.tar.gz`,
   `sources/${basename(vendored.patch.path)}`,
 ]);
 await Promise.all([
@@ -49,7 +49,7 @@ await Promise.all([
   access(resolve("build/remote-desktop-runtime/sources", sunshinePatch)),
   access(
     resolve(
-      `build/remote-desktop-runtime/sources/moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-kiyahub-source.tar.gz`,
+      `build/remote-desktop-runtime/sources/moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-openbot-source.tar.gz`,
     ),
   ),
   access(resolve("build/remote-desktop-runtime/sources", moonlightPatch)),
