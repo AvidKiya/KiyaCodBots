@@ -10,7 +10,7 @@ Entwickelt von **AvidKiya** · **Obsidian Orbital Glass** Design · Läuft lokal
 
 <p>
   <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=050a09" /></a>
@@ -57,7 +57,7 @@ Die neuesten Releases findest du auf der [Releases-Seite](https://github.com/Avi
 
 - **Windows (64-bit):** `KiyaHub-*-x64.exe` (unsigniert; bei SmartScreen *More info → Run anyway* wählen)
 - **Linux (x86_64):** `KiyaHub-*-x86_64.AppImage` (`chmod +x` ausführen und starten)
-- **Android (arm64-v8a):** `KiyaHub-Mobile-*-arm64-v8a.apk` (in `kiyahub-release.yml` konfiguriert)
+- **Android / iOS:** *In Entwicklung (demnächst)*
 
 ---
 

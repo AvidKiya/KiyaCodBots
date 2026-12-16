@@ -1,4 +1,4 @@
-name: Build and publish KiyaHub desktop & mobile releases
+name: Build and publish KiyaHub desktop installers
 
 on:
   workflow_dispatch:
@@ -11,13 +11,10 @@ on:
         description: Build Linux x64 AppImage (.AppImage)
         type: boolean
         default: true
-      build_android:
-        description: Build Android APK (.apk)
-        type: boolean
-        default: true
   push:
     branches:
-      - arena/f8c70c00-kiyahub
+      - main
+      - arena/61a04968-kiyahub
     paths:
       - .github/workflows/kiyahub-release.yml
       - package.json
@@ -31,9 +28,6 @@ on:
       - src/renderer/src/styles.css
       - src/renderer/src/styles/**
       - build/**
-      - apps/mobile/app.json
-      - apps/mobile/package.json
-      - apps/mobile/assets/**
       - scripts/verify-remote-desktop-runtime.ts
       - scripts/verify-windows-package.ts
       - scripts/verify-macos-package.ts
@@ -168,117 +162,10 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  android:
-    name: Build Android APK (arm64-v8a)
-    if: github.event_name != 'workflow_dispatch' || inputs.build_android
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    env:
-      CI: "1"
-      EXPO_PUBLIC_APP_ENV: "production"
-      ORG_GRADLE_PROJECT_reactNativeArchitectures: "arm64-v8a"
-    steps:
-      - name: Free runner disk
-        shell: bash
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
-          df -h "$GITHUB_WORKSPACE"
-
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: 1.4.5
-
-      - name: Set up Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Set up Java
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c6c376e2e6 # v6.0.1
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Give Gradle more memory and swap
-        shell: bash
-        run: |
-          mkdir -p ~/.gradle
-          echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=2g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
-          echo 'org.gradle.workers.max=2' >> ~/.gradle/gradle.properties
-          sudo fallocate -l 8G /swapfile-build
-          sudo chmod 600 /swapfile-build
-          sudo mkswap /swapfile-build
-          sudo swapon /swapfile-build
-          free -h
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile --ignore-scripts
-
-      - name: Generate mobile codegen artifacts
-        run: bun run --cwd apps/mobile codegen
-
-      - name: Expo prebuild (Android)
-        working-directory: apps/mobile
-        run: |
-          bunx expo prebuild --platform android --no-install --non-interactive
-          ls -la android android/app
-
-      - name: Ensure release APK is installable (signed) and build
-        working-directory: apps/mobile/android
-        run: |
-          set -euo pipefail
-          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
-
-      - name: Package APK and verify signature & checksum
-        shell: bash
-        run: |
-          set -euo pipefail
-          mobile_version="$(node -p 'require("./apps/mobile/app.json").expo.version')"
-          apk_src="$(find apps/mobile/android/app/build/outputs/apk/release -name '*.apk' | head -n 1)"
-          if [ -z "$apk_src" ]; then
-            echo "No release APK produced." >&2
-            exit 1
-          fi
-          mkdir -p android-dist
-          apk_name="KiyaHub-Mobile-${mobile_version}-arm64-v8a.apk"
-          cp "$apk_src" "android-dist/${apk_name}"
-          # If unsigned, sign with a debug keystore so Android permits direct installation.
-          apksigner_bin="$(find "${ANDROID_HOME}/build-tools" -name apksigner | sort -V | tail -n 1)"
-          if ! "$apksigner_bin" verify "android-dist/${apk_name}" >/dev/null 2>&1; then
-            keytool -genkeypair -v -keystore /tmp/kiyahub-sideload.keystore \
-              -alias kiyahub -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass kiyahub -keypass kiyahub -dname "CN=KiyaHub,O=AvidKiya,C=US"
-            "$apksigner_bin" sign --ks /tmp/kiyahub-sideload.keystore \
-              --ks-key-alias kiyahub --ks-pass pass:kiyahub --key-pass pass:kiyahub \
-              "android-dist/${apk_name}"
-          fi
-          "$apksigner_bin" verify --print-certs "android-dist/${apk_name}" | head -n 6
-          (cd android-dist && sha256sum "${apk_name}" > SHA256SUMS-android.txt)
-          cat android-dist/SHA256SUMS-android.txt
-          ls -lh android-dist/
-
-      - name: Upload Android APK artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: kiyahub-android
-          path: |
-            android-dist/*.apk
-            android-dist/SHA256SUMS-android.txt
-          if-no-files-found: error
-          retention-days: 7
-
   publish:
     name: Publish GitHub Release
-    needs: [windows, linux, android]
-    if: always() && (needs.windows.result == 'success' || needs.linux.result == 'success' || needs.android.result == 'success')
+    needs: [windows, linux]
+    if: always() && (needs.windows.result == 'success' || needs.linux.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -298,16 +185,9 @@ jobs:
 
       - name: Download Linux AppImage artifact
         if: needs.linux.result == 'success'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@3e5f45b2cfb9172054b40e8e0b5a5461e7c # v8.0.1
         with:
           name: kiyahub-linux
-          path: release-assets
-
-      - name: Download Android APK artifact
-        if: needs.android.result == 'success'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: kiyahub-android
           path: release-assets
 
       - name: Create or update GitHub Release
@@ -318,41 +198,40 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           version="$(node -p 'require("./package.json").version')"
-          mobile_version="$(node -p 'require("./apps/mobile/app.json").expo.version')"
           tag="v${version}"
 
           cat release-assets/SHA256SUMS-*.txt > release-assets/SHA256SUMS.txt 2>/dev/null || true
-          rm -f release-assets/SHA256SUMS-windows.txt release-assets/SHA256SUMS-linux.txt release-assets/SHA256SUMS-android.txt
-
-          android_line_fa=""
-          android_line_en=""
-          if [ -f "release-assets/KiyaHub-Mobile-${mobile_version}-arm64-v8a.apk" ]; then
-            android_line_fa="- **Android (arm64-v8a):** فایل \`KiyaHub-Mobile-${mobile_version}-arm64-v8a.apk\` را روی گوشی اندروید دانلود و نصب کنید."
-            android_line_en="- **Android (arm64-v8a):** Download and sideload \`KiyaHub-Mobile-${mobile_version}-arm64-v8a.apk\`."
-          fi
+          rm -f release-assets/SHA256SUMS-windows.txt release-assets/SHA256SUMS-linux.txt
 
           cat > /tmp/release-notes.md <<EOF
+          <div dir="rtl">
+
           ## KiyaHub ${tag}
 
-          ### دانلود و نصب (Download & Install)
-          - **Windows (64-bit):** فایل \`KiyaHub-${version}-x64.exe\` را دانلود و اجرا کنید.
-            - _نکته:_ چون این نسخه بدون امضای دیجیتال (unsigned) ساخته شده، ممکن است Windows SmartScreen هشدار دهد؛ روی **More info ← Run anyway** کلیک کنید.
-          - **Linux (x86_64):** فایل \`KiyaHub-${version}-x86_64.AppImage\` را دانلود کنید، با \`chmod +x\` مجوز اجرا بدهید و اجرا کنید.
-          ${android_line_fa}
+          ### دانلود و نصب
+          - **Windows (64-bit):** فایل <code dir="ltr">KiyaHub-${version}-x64.exe</code> را دانلود و اجرا کنید.
+            - *نکته:* چون این نسخه بدون امضای دیجیتال (unsigned) ساخته شده، ممکن است Windows SmartScreen هشدار دهد؛ روی **More info ← Run anyway** کلیک کنید.
+          - **Linux (x86_64):** فایل <code dir="ltr">KiyaHub-${version}-x86_64.AppImage</code> را دانلود کنید، با <code dir="ltr">chmod +x</code> مجوز اجرا بدهید و اجرا کنید.
+          - **Android / iOS (موبایل):** در حال توسعه *(به‌زودی)*
 
           ### ویژگی‌های این نسخه
-          - **لوگوی جدید Neon Orbital Robot** جایگزین‌شده در دسکتاپ، نوار وظیفه، وب، افزونه مرورگر و موبایل
-          - **طراحی و چینش جدید Obsidian Orbital Glass**: پنل‌های شیشه‌ای شناور (floating glass islands)، پس‌زمینه‌ی ابسیدین با هاله‌ی زمردی-فیروزه‌ای، نوار پیام شناور و دکمه‌های گرادیان زمردی
-          - اجرای مستقیم در **حالت محلی (Local Standalone)** بدون نیاز به سرور حساب ابری — رفع خطای \`auth/timeout\`
-          - رابط کاربری فارسی (\`fa\`) پیش‌فرض و راست‌به‌چپ (RTL) با ترجمه کامل **۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید (۱۰۰٪)**
-          - برای اتصال به سرور حساب خودمیزبان، متغیر محیطی \`KIYAHUB_AUTH_API_URL\` را تنظیم کنید.
+          - **لوگوی جدید Neon Orbital Robot** جایگزین‌شده در دسکتاپ، نوار وظیفه، وب و افزونه مرورگر
+          - **طراحی و چینش جدید Obsidian Orbital Glass**: پنل‌های شیشه‌ای شناور، پس‌زمینه‌ی ابسیدین با هاله‌ی زمردی-فیروزه‌ای، نوار پیام شیشه‌ای و دکمه‌های گرادیان زمردی
+          - اجرای مستقیم در **حالت محلی (Local Standalone)** بدون نیاز به سرور حساب ابری — رفع خطای <code dir="ltr">auth/timeout</code>
+          - رابط کاربری فارسی (<code dir="ltr">fa</code>) پیش‌فرض و راست‌به‌چپ (RTL) با ترجمه کامل **۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید (۱۰۰٪)**
+          - برای اتصال به سرور حساب خودمیزبان، متغیر محیطی <code dir="ltr">KIYAHUB_AUTH_API_URL</code> را تنظیم کنید.
+
+          </div>
 
           ---
 
+          ### Download & Install
           - **Windows (x64):** Download and run \`KiyaHub-${version}-x64.exe\` (unsigned build; choose **More info → Run anyway** if SmartScreen prompts).
           - **Linux (x86_64):** Download \`KiyaHub-${version}-x86_64.AppImage\`, run \`chmod +x\`, and launch.
-          ${android_line_en}
-          - New **Neon Orbital Robot** logo across desktop, web, extension, and mobile.
+          - **Mobile (Android / iOS):** In development *(coming soon)*.
+
+          ### Highlights
+          - New **Neon Orbital Robot** logo across desktop, web, and browser extension.
           - Redesigned **Obsidian Orbital Glass** layout with floating glass panels, luminous emerald-cyan accents, and floating glass composer dock.
           - Runs in local standalone mode by default (no external auth server required); set \`KIYAHUB_AUTH_API_URL\` to use a self-hosted account server.
           - Checksums are available in \`SHA256SUMS.txt\`.
