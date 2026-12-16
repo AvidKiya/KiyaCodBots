@@ -14,7 +14,7 @@ on:
   push:
     branches:
       - main
-      - arena/61a04968-kiyahub
+      - arena/baea4b13-kiyahub
     paths:
       - .github/workflows/kiyahub-release.yml
       - package.json
