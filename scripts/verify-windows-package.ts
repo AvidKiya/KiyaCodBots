@@ -25,7 +25,9 @@ const requireUpdateMetadata = process.argv.includes("--require-update-metadata")
 const requireSignature = process.argv.includes("--require-signature");
 const appPathArgument = process.argv.slice(2).find((argument) => !argument.startsWith("--"));
 const appPath = resolve(appPathArgument ?? "dist/win-unpacked");
-const executablePath = resolve(appPath, "KiyaHub.exe");
+const executablePath = existsSync(resolve(appPath, "KiyaBot.exe"))
+  ? resolve(appPath, "KiyaBot.exe")
+  : resolve(appPath, "KiyaHub.exe");
 const resourcesPath = resolve(appPath, "resources");
 const voiceRuntimePath = resolve(resourcesPath, "voice/runtime");
 const voiceRuntimeFiles = [
@@ -144,8 +146,8 @@ const versionInfo = JSON.parse(
   ),
 );
 if (!isDynamicRecord(versionInfo)) throw new Error("Windows version metadata is invalid.");
-expectEqual(versionInfo.ProductName, "KiyaHub", "product name");
-expectEqual(versionInfo.FileDescription, "KiyaHub", "file description");
+expectEqual(versionInfo.ProductName, "KiyaBot", "product name");
+expectEqual(versionInfo.FileDescription, "KiyaBot", "file description");
 if (!String(versionInfo.ProductVersion).startsWith(packageJson.version)) {
   throw new Error(
     `Unexpected product version: ${String(versionInfo.ProductVersion)} (expected ${packageJson.version})`,
