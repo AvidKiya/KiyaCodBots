@@ -1,84 +1,168 @@
 <div align="center" dir="rtl">
 
-<img src="build/icon-production.png" alt="KiyaHub Logo" width="128" height="128" />
+<img src="build/icon-production.png" alt="لوگوی KiyaHub" width="136" height="136" />
 
 # KiyaHub
 
-**فضای کاری هوشمند چندعاملی (Multi-Agent) محلی‌محور — با پشتیبانی کامل زبان فارسی (RTL) و طراحی زمردی نیمه‌شب**
+### مرکز فرماندهی هوشمند شما برای ایجنت‌های خودمختار — سریع، خصوصی و محلی‌محور
 
-*A local-first multi-agent desktop, web, and mobile workspace — completely rebranded to KiyaHub, redesigned in Midnight Emerald, with Persian (`fa`) RTL & Vazirmatn as the default language.*
+ساخته شده توسط **AvidKiya** · طراحی **Obsidian Orbital Glass** · اجرای مستقیم روی سیستم شما بدون وابستگی اجباری به ابر
+
+<p>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
+  <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
+  <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=050a09" /></a>
+</p>
+
+<p dir="ltr">
+  <strong>فارسی</strong> ·
+  <a href="docs/readme/README.en.md">English</a> ·
+  <a href="docs/readme/README.ar.md">العربية</a> ·
+  <a href="docs/readme/README.tr.md">Türkçe</a> ·
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/readme/README.ru.md">Русский</a> ·
+  <a href="docs/readme/README.es.md">Español</a> ·
+  <a href="docs/readme/README.fr.md">Français</a> ·
+  <a href="docs/readme/README.de.md">Deutsch</a> ·
+  <a href="docs/readme/README.ja.md">日本語</a>
+</p>
 
 </div>
 
 ---
 
-## ویژگی‌های کلیدی KiyaHub
+<div dir="rtl">
 
-- **ریبرندینگ کامل (Deep Rebrand)**: تمام بخش‌های پروژه شامل دسکتاپ Electron، کلاینت وب، اپلیکیشن موبایل، افزونه مرورگر، افزونه Obsidian، بات‌های Discord/Slack/Telegram، تنظیمات Docker/Remote، اسکوپ پکیج‌ها (`@kiyahub/*`)، متغیرهای CSS (`--kiyahub-*`)، شناسه‌های اپلیکیشن (`app.kiyahub.*`) و پروتکل `kiyahub://` به نام **KiyaHub** تغییر یافته‌اند.
-- **پشتیبانی کامل زبان فارسی (RTL پیش‌فرض)**:
-  - اضافه شدن لوکیل `fa` (فارسی) به `packages/contracts`, `packages/i18n`, دسکتاپ، وب و موبایل.
-  - تنظیم زبان پیش‌فرض روی `fa` با چیدمان راست‌به‌چپ (`dir="rtl"`) و قوانین تایپوگرافی استاندارد فارسی (`letter-spacing: 0` و ایزوله‌سازی `LTR` برای کدها).
-  - افزودن فونت متغیر **Vazirmatn** (`@fontsource-variable/vazirmatn`) در دسکتاپ، وب، افزونه مرورگر، صفحه وضعیت و وب‌سایت.
-  - ترجمه کامل و روان فارسی برای ۲۷ ماژول اصلی رابط کاربری (`common`, `format`, `window`, `dialog`, `attachment`, `notification`, `preview`, `queue`, `menu`, `memory`, `startup`, `island`, `skill`, `update`, `usage`, `prompt`, `onboarding`, `agent`, `app`, `sidebar`, `composer`, `account`, `channel`, `files`, `language`, `conversation`, `agentSettings`) و یادداشت‌های انتشار `whats-new/fa.json`.
-- **طراحی جدید زمردی نیمه‌شب (Midnight Emerald)**:
-  - بازطراحی کامل پالت رنگی تیره و روشن در `packages/brand/src/tokens.css`, `tokens-light.css`, `tokens-native.css` با پس‌زمینه ذغالی-زمردی عمیق (`#0b1210` / `#0e1715`) و رنگ تاکیدی زمردی (`#10b981` / `#34d399`).
-  - طراحی لوگوی اختصاصی شش‌ضلعی **K** با سه نسخه: **Production** (زمردی)، **Dev** (کهربایی) و **Preview** (آبی فیروزه‌ای)، هم در قالب SVG/SolidJS (`AppLogo.tsx`) و هم PNG/ICO/Tray.
-  - گوشه‌های نرم‌تر، سایه‌های عمیق‌تر و گرادینت ظریف زمردی در پس‌زمینه اصلی برنامه.
+## KiyaHub چیست؟
+
+**KiyaHub** یک فضای کاری نسل جدید و شبیه یک **ربات دستیار همه‌فن‌حریف (AI Command Bot)** است که همه‌ی مدل‌های پیشرو، ابزارهای کدنویسی، مرورگر داخلی، اتوماسیون‌ها و پیام‌رسان‌ها را در یک محیط واحد، زیبا و کاملاً تحت کنترل شما جمع می‌کند.
+
+به جای جابه‌جایی بین ده‌ها تب و ابزار پراکنده، یک تیم از ایجنت‌های هوشمند دارید که **در کنار هم و هم‌زمان روی سیستم خودتان** کار می‌کنند؛ فایل می‌خوانند، کد می‌نویسند، دستور اجرا می‌کنند، وب را می‌گردند، تسک‌های زمان‌بندی‌شده را پیش می‌برند و از طریق دسکتاپ، وب یا موبایل همیشه در دسترس‌اند.
+
+> **اصل بنیادین KiyaHub:** ابزار هوش مصنوعی باید سریع، مینیمال، زیبا و **کاملاً متعلق به شما** باشد — داده‌ها روی سیستم خودتان می‌مانند و بدون نیاز به ساخت اکانت ابری فوراً اجرا می‌شود.
 
 ---
 
-## English Overview
+## قابلیت‌های کلیدی
 
-**KiyaHub** is a customized, deeply rebranded fork based on [openbot-hub/openbot](https://github.com/openbot-hub/openbot), redesigned with the **Midnight Emerald** visual system and localized with **Persian (`fa`) RTL** + **Vazirmatn** as the default language.
-
-### What Changed
-
-| Area | Summary |
-| --- | --- |
-| **Brand & Identity** | Full deep rebrand across 8,200+ files (`OpenBot` → `KiyaHub`, `@openbot/*` → `@kiyahub/*`, `--openbot-*` → `--kiyahub-*`, `data-openbot-*` → `data-kiyahub-*`, `KIYAHUB_*`, `app.kiyahub.*`, `kiyahub://`, `AvidKiya/KiyaHub`) + 200+ renamed files/directories (including Android Java packages). |
-| **Visual Design** | New **Midnight Emerald** dark & light token system (`packages/brand/src/tokens*.css`), softer modern radii, subtle emerald ambient radial wash, and **Vazirmatn** variable font. |
-| **Logos & Icons** | New geometric hexagonal-K emblem in `build/icon.svg`, `packages/brand/src/AppLogo.tsx`, `app-logo-shape.ts`, `logo.css`, felt-card mark, tray templates, and rendered PNG/ICO icons (`production`, `dev`, `preview`, macOS safe-area, and mobile app icon). |
-| **Persian (`fa`) & RTL** | Registered `fa` in `APP_LANGUAGES`, `TRANSLATED_LOCALES`, `RIGHT_TO_LEFT_LOCALES`, `LanguageWheel`, plural rules, all lazy/native/mobile/source catalog loaders, and set `DEFAULT_APP_LANGUAGE = "fa"`. Authored fluent Persian translations for all 27 core UI areas + `whats-new/fa.json`. Remaining specialized/less-common keys automatically fall back to English via `PartialTranslation`. |
+| ویژگی | توضیح |
+| :--- | :--- |
+| **یک هاب، همه‌ی مدل‌ها** | پشتیبانی یکپارچه از **Grok**، **Claude**، **Codex**، **OpenCode**، **Copilot**، **Cursor**، **Kimi**، **Mistral**، **Devin**، **Antigravity**، پروتکل **ACP** و ارائه‌دهندگان سفارشی. |
+| **محلی‌محور واقعی (Local-First)** | اجرای مستقیم در حالت **Local Standalone** بدون نیاز به سرور احراز هویت ابری، بدون تله‌متری اجباری و با ذخیره‌سازی امن روی دستگاه خودتان. |
+| **چندعاملی و کانال‌های مشترک** | اجرای موازی چندین ایجنت در کانال‌های گفت‌وگو، واگذاری وظایف، حافظه‌ی مشترک، رشته‌های گفت‌وگو و گزارش دقیق فعالیت هر ایجنت. |
+| **اتوماسیون و روتین‌ها** | ساخت **Workflowهای تصویری**، اجرای خودکار تسک‌ها بر اساس زمان‌بندی (**Routines**)، وب‌هوک‌ها و کنترل مستقیم مرورگر و دسکتاپ. |
+| **طراحی Obsidian Orbital Glass** | رابط شیشه‌ای تیره و روشن با هویت **Neon Orbital Robot**، پنل‌های شناور، نوار پیام شیشه‌ای، تایپوگرافی **Vazirmatn** و پشتیبانی کامل **RTL / LTR** در ۱۸ زبان. |
+| **اکوسیستم کامل** | اپلیکیشن دسکتاپ، کلاینت وب، نسخه‌ی موبایل (**Expo / React Native**)، افزونه‌ی مرورگر، پلاگین **Obsidian** و پل‌های **Discord / Slack / Telegram / WhatsApp**. |
+| **حریم خصوصی و امنیت** | گاوصندوق رمزگذاری‌شده برای کلیدها (**Vault**)، مدیریت مجوزها و امکان خودمیزبانی کامل با **Docker** و اتصال از طریق `KIYAHUB_AUTH_API_URL`. |
 
 ---
 
-## پیش‌نیازها و اجرا (Quick Start)
+## دانلود و نصب
 
-- **Bun**: `1.4.2` (مطابق `packageManager` در `package.json`)
-- **Node.js**: `>= 24.0.0`
+آخرین نسخه‌های منتشرشده همیشه از [صفحه‌ی Releases](https://github.com/AvidKiya/KiyaHub/releases/latest) قابل دریافت هستند:
+
+| پلتفرم | فایل نصب | توضیحات |
+| :--- | :--- | :--- |
+| **Windows (64-bit)** | `KiyaHub-*-x64.exe` | نصب‌کننده‌ی مستقیم ویندوز (در صورت نمایش SmartScreen، گزینه‌ی *More info → Run anyway* را انتخاب کنید). |
+| **Linux (x86_64)** | `KiyaHub-*-x86_64.AppImage` | فایل قابل‌اجرا؛ پس از دانلود دستور `chmod +x` را اجرا کنید. |
+| **Android (arm64-v8a)** | `KiyaHub-Mobile-*-arm64-v8a.apk` | تعریف‌شده در پایپ‌لاین انتشار (`kiyahub-release.yml`) برای نصب مستقیم روی گوشی اندروید. |
+| **Web / Self-Hosted** | از سورس / Docker | راهنمای اجرا در [`docs/self-hosting.md`](docs/self-hosting.md) و [`docs/docker.md`](docs/docker.md). |
+
+---
+
+## شروع سریع برای توسعه‌دهندگان
+
+**پیش‌نیازها:**
+- **Bun** `1.4.2` یا جدیدتر
+- **Node.js** `>= 24.0.0`
+
+</div>
 
 ```bash
+git clone https://github.com/AvidKiya/KiyaHub.git
+cd KiyaHub
 bun install
 bun run dev
 ```
 
-بررسی‌ها و بیلد:
+<div dir="rtl">
+
+**تست و ساخت:**
+
+</div>
 
 ```bash
 bun run check:ui
+bun run check:assets
 bun run i18n:check
 bun run build
 ```
 
----
+<div dir="rtl">
 
-## ساختار مخزن (Repository Structure)
+برای اتصال اختیاری به سرور حساب خودمیزبان، متغیر محیطی زیر را تنظیم کنید:
 
-- `src/` — برنامه دسکتاپ Electron (فرایند اصلی، پیش‌بارگذاری، بک‌اند و رندر SolidJS)
-- `apps/web/` — کلاینت وب
-- `apps/mobile/` — اپلیکیشن موبایل (Expo / React Native)
-- `apps/auth-api/` — سرویس احراز هویت و وب‌سایت
-- `apps/browser-extension/` — افزونه مرورگر
-- `apps/obsidian-plugin/` — افزونه Obsidian
-- `apps/discord-app/`, `apps/slack-app/`, `apps/telegram-app/` — اتصال‌های پیام‌رسان
-- `apps/status/` — صفحه وضعیت سرویس‌ها
-- `packages/brand/` — توکن‌های طراحی زمردی نیمه‌شب، لوگو و تم روشن/تیره
-- `packages/i18n/` — کاتالوگ‌های ترجمه (شامل `messages/fa/`)
-- `packages/ui/` — کامپوننت‌های مشترک رابط کاربری
-- `docker/`, `remote/`, `scripts/`, `docs/` — استقرار، خودمیزبانی و مستندات
+</div>
+
+```bash
+KIYAHUB_AUTH_API_URL=https://your-server.example.com
+```
+
+<div dir="rtl">
 
 ---
 
-## مجوز و اعلان‌های حقوقی (License & Notices)
+## ساختار پروژه
 
-این پروژه بر پایه کدهای منبع‌باز **OpenBot** ساخته شده و تحت مجوز **PolyForm Noncommercial License 1.0.0** منتشر می‌شود. تمام اعلان‌های کپی‌رایت و شرایط اجباری (`Required Notice:`) در فایل‌های [`LICENSE`](LICENSE) و [`NOTICE`](NOTICE) مطابق مفاد مجوز بدون تغییر حفظ شده‌اند.
+</div>
+
+```text
+KiyaHub/
+├── src/                    # هسته‌ی دسکتاپ Electron (main, preload, backend, renderer)
+├── apps/
+│   ├── web/                # کلاینت وب
+│   ├── mobile/             # اپلیکیشن موبایل (Expo / React Native)
+│   ├── browser-extension/  # افزونه‌ی مرورگر
+│   ├── obsidian-plugin/    # پلاگین Obsidian
+│   ├── auth-api/           # سرویس اختیاری حساب و همگام‌سازی خودمیزبان
+│   ├── discord-app/        # اتصال Discord
+│   ├── slack-app/          # اتصال Slack
+│   ├── telegram-app/       # اتصال Telegram
+│   └── status/             # صفحه‌ی وضعیت سرویس‌ها
+├── packages/
+│   ├── brand/              # هویت بصری، لوگو و توکن‌های Obsidian Orbital Glass
+│   ├── ui/                 # کتابخانه‌ی کامپوننت‌های مشترک
+│   ├── i18n/               # پشتیبانی ۱۸ زبان (از جمله فارسی ۱۰۰٪ کامل)
+│   ├── contracts/          # قراردادها و تایپ‌های مشترک
+│   └── ...                 # لاگ، تله‌متری، مدیریت خطا، نمودار و ارتباط تیمی
+├── docker/                 # تنظیمات استقرار با Docker
+└── docs/                   # مستندات فنی و راهنمای خودمیزبانی
+```
+
+<div dir="rtl">
+
+---
+
+## حریم خصوصی و فلسفه‌ی طراحی
+
+- **بدون قفل ابری:** KiyaHub به‌صورت پیش‌فرض کاملاً محلی اجرا می‌شود؛ برای شروع کار هیچ ثبت‌نامی لازم نیست.
+- **کنترل کامل داده‌ها:** گفتگوها، حافظه‌ی ایجنت‌ها، کلیدها و فایل‌ها روی دستگاه خودتان نگهداری می‌شوند.
+- **آماده برای سرور شخصی:** هر زمان خواستید از راه دور یا روی چند دستگاه کار کنید، سرور خودتان را متصل کنید.
+
+---
+
+## مجوز
+
+این پروژه تحت مجوز **PolyForm Noncommercial License 1.0.0** منتشر می‌شود. جزئیات کامل حقوقی و اعلان‌ها در فایل‌های [`LICENSE`](LICENSE) و [`NOTICE`](NOTICE) قرار دارد.
+
+<br />
+
+<div align="center">
+
+ساخته‌شده با دقت و وسواس توسط **AvidKiya**
+
+</div>
+
+</div>
