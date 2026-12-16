@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=050a09" /></a>
@@ -67,7 +67,7 @@
 | :--- | :--- | :--- |
 | **Windows (64-bit)** | `KiyaHub-*-x64.exe` | نصب‌کننده‌ی مستقیم ویندوز (در صورت نمایش SmartScreen، گزینه‌ی *More info → Run anyway* را انتخاب کنید). |
 | **Linux (x86_64)** | `KiyaHub-*-x86_64.AppImage` | فایل قابل‌اجرا؛ پس از دانلود دستور `chmod +x` را اجرا کنید. |
-| **Android (arm64-v8a)** | `KiyaHub-Mobile-*-arm64-v8a.apk` | تعریف‌شده در پایپ‌لاین انتشار (`kiyahub-release.yml`) برای نصب مستقیم روی گوشی اندروید. |
+| **Android / iOS** | *در حال توسعه* | نسخه‌ی موبایل در حال توسعه است و به‌زودی منتشر می‌شود. |
 | **Web / Self-Hosted** | از سورس / Docker | راهنمای اجرا در [`docs/self-hosting.md`](docs/self-hosting.md) و [`docs/docker.md`](docs/docker.md). |
 
 ---
