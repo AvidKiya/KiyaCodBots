@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="KiyaHub Logo" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### Otonom Yapay Zeka Ajanları İçin Yerel Öncelikli Komuta Merkeziniz
 
-**AvidKiya** tarafından geliştirildi · **Obsidian Orbital Glass** tasarımı · Bulut zorunluluğu olmadan doğrudan bilgisayarınızda çalışır
+**AvidKiya** tarafından geliştirildi · **Aurora Obsidian Glass v2** tasarımı · Bulut zorunluluğu olmadan doğrudan bilgisayarınızda çalışır
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -45,7 +45,7 @@
 - **Gerçek Yerel Öncelikli Mod:** Harici hesap sunucusu veya telemetri olmadan doğrudan **Local Standalone** modunda açılır.
 - **Paralel Çoklu Ajan Kanalları:** Ortak bellek, konu dizileri, görev takibi ve canlı adım izleme.
 - **Görsel İş Akışları ve Rutinler:** Node tabanlı otomasyon, zamanlanmış görevler, webhook ve tarayıcı/bilgisayar kontrolü.
-- **Obsidian Orbital Glass Arayüzü:** **Neon Orbital Robot** kimliği, yüzen cam paneller ve 18 dilde (RTL dahil) tam yerelleştirme.
+- **Aurora Obsidian Glass v2 Arayüzü:** **Neon Orbital Robot** kimliği, yüzen cam paneller ve 18 dilde (RTL dahil) tam yerelleştirme.
 - **Tam Ekosistem:** Masaüstü, Web, Mobil (**Expo / React Native**), Tarayıcı eklentisi, **Obsidian** eklentisi ve **Discord / Slack / Telegram / WhatsApp** entegrasyonları.
 - **Gizlilik ve Kendi Sunucunda Barındırma:** Şifreli **Vault**, isteğe bağlı **Docker** kurulumu ve `KIYAHUB_AUTH_API_URL` desteği.
 

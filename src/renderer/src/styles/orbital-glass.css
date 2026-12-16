@@ -1,15 +1,15 @@
 /* ==========================================================================
-   KiyaHub — Obsidian Orbital Glass Layout & Design Refresh
-   Harmonized with the Neon Orbital Robot emblem (obsidian glass + glowing
-   cyan-emerald orbital accents). All colors and radii reference palette tokens
-   in @kiyahub/brand.
+   KiyaBot by KiyaHub — Aurora Obsidian Glass v2 Design System
+   Redesigned visual identity aligned with the Neon Orbital Robot emblem and
+   the 6 KiyaBot 3D Orbital Robot characters (Kiya, Nova, Sayeh, Artin, Radar,
+   Soroush). Strict token-only CSS (zero raw color literals or untokenized radii).
    ========================================================================== */
 
 body {
   background: var(--kiyahub-orbital-backdrop), var(--kiyahub-bg-frame);
 }
 
-/* ---------- 1. Floating Glass Workspace Shell ---------- */
+/* ---------- 1. Aurora Floating Glass Workspace Shell ---------- */
 
 @media (min-width: 721px) {
   .app-frame {
@@ -26,16 +26,16 @@ body {
   .app-frame > .sidebar,
   .app-frame > .app-frame-panes,
   .app-frame > .window-page {
-    border-radius: var(--kiyahub-radius-lg);
+    border-radius: var(--kiyahub-radius-xl);
     border: 1px solid var(--kiyahub-orbital-rim);
     background:
       linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 18%),
       var(--kiyahub-bg-chrome-glass);
     box-shadow:
       inset 0 1px 0 var(--kiyahub-orbital-highlight-soft),
-      0 10px 30px var(--kiyahub-orbital-shadow);
-    backdrop-filter: blur(18px) saturate(1.25);
-    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+      0 14px 36px var(--kiyahub-orbital-shadow);
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
     overflow: hidden;
   }
 
@@ -43,7 +43,7 @@ body {
   .app-frame > .window-page {
     background:
       var(--kiyahub-orbital-aura),
-      linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 24%),
+      linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 28%),
       var(--kiyahub-bg-canvas);
   }
 
@@ -60,7 +60,94 @@ body {
   }
 }
 
-/* ---------- 2. Refined Headers & Sidebar Active Pills ---------- */
+/* ---------- 2. KiyaBot 3D Orbital Character Avatars ---------- */
+
+.kiyabot-orb-avatar.kiyabot-orb-character {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--kiyahub-radius-pill);
+  background: var(--kiyahub-bg-frame);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px var(--kiyahub-orbital-rim),
+    0 4px 14px var(--kiyahub-orbital-shadow);
+  transition:
+    transform var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
+    box-shadow var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+}
+
+.kiyabot-orb-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--kiyahub-radius-pill);
+  transform: scale(1.06);
+}
+
+.kiyabot-orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--kiyahub-radius-pill);
+  border: 1.5px solid var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow));
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+}
+
+.kiyabot-orb-character[data-mood="working"],
+.kiyabot-orb-character[data-mood="connecting"] {
+  box-shadow:
+    0 0 0 1px var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow)),
+    0 0 18px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring));
+}
+
+.kiyabot-orb-character[data-mood="working"] .kiyabot-orb-ring,
+.kiyabot-orb-character[data-mood="connecting"] .kiyabot-orb-ring {
+  opacity: 0.95;
+  animation: kiyabot-orb-pulse 1.8s var(--kiyahub-ease-in-out) infinite;
+}
+
+.kiyabot-orb-character[data-mood="waiting"] .kiyabot-orb-ring {
+  border-color: var(--kiyahub-warning);
+  opacity: 0.85;
+}
+
+.kiyabot-orb-character[data-mood="failed"] .kiyabot-orb-ring {
+  border-color: var(--kiyahub-danger);
+  opacity: 0.9;
+}
+
+.kiyabot-orb-character[data-mood="responded"] .kiyabot-orb-ring {
+  border-color: var(--kiyahub-success);
+  opacity: 0.8;
+}
+
+.kiyabot-orb-character[data-mood="asleep"] {
+  opacity: 0.72;
+}
+
+.agent-avatar-motion-hover:hover.kiyabot-orb-character {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 1px var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow)),
+    0 0 16px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring));
+}
+
+@keyframes kiyabot-orb-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- 3. Headers, Sidebar Active Pills & Navigation ---------- */
 
 .sidebar-topbar,
 .conversation-header,
@@ -96,7 +183,7 @@ body {
   color: var(--kiyahub-accent-text);
 }
 
-/* ---------- 3. Floating Orbital Glass Composer Dock ---------- */
+/* ---------- 4. Floating Aurora Command Dock Composer ---------- */
 
 .composer-wrap {
   padding: 0 var(--kiyahub-space-3) var(--kiyahub-space-3);
@@ -111,9 +198,9 @@ body {
     var(--kiyahub-orbital-composer-bg);
   box-shadow:
     inset 0 1px 0 var(--kiyahub-orbital-highlight-soft),
-    0 12px 32px var(--kiyahub-orbital-shadow);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    0 14px 36px var(--kiyahub-orbital-shadow);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
   transition:
     border-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
     box-shadow var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
@@ -127,10 +214,10 @@ body {
   box-shadow:
     inset 0 1px 0 var(--kiyahub-orbital-highlight),
     0 0 0 3px var(--kiyahub-orbital-focus-ring),
-    0 16px 38px var(--kiyahub-orbital-shadow-deep);
+    0 18px 42px var(--kiyahub-orbital-shadow-deep);
 }
 
-/* ---------- 4. Elevated Orbital Glass Dialogs, Cards & CTAs ---------- */
+/* ---------- 5. Elevated Dialogs, Cards & Aurora CTAs ---------- */
 
 .global-search-dialog,
 .server-connection-toast {
@@ -139,9 +226,9 @@ body {
   background: var(--kiyahub-orbital-dialog-bg);
   box-shadow:
     inset 0 1px 0 var(--kiyahub-orbital-highlight),
-    0 24px 60px var(--kiyahub-orbital-shadow-deep);
-  backdrop-filter: blur(22px) saturate(1.25);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+    0 24px 64px var(--kiyahub-orbital-shadow-deep);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
 }
 
 .account-login-primary,
@@ -153,7 +240,7 @@ body {
   font-weight: var(--kiyahub-weight-bold);
   box-shadow:
     inset 0 1px 0 var(--kiyahub-orbital-cta-highlight),
-    0 8px 24px var(--kiyahub-orbital-cta-glow);
+    0 10px 28px var(--kiyahub-orbital-cta-glow);
 }
 
 .account-login-primary:hover:not(:disabled, [aria-disabled="true"]),
@@ -162,10 +249,10 @@ body {
   color: var(--kiyahub-text-on-accent);
   box-shadow:
     inset 0 1px 0 var(--kiyahub-orbital-cta-highlight),
-    0 12px 30px var(--kiyahub-orbital-cta-glow-hover);
+    0 14px 34px var(--kiyahub-orbital-cta-glow-hover);
 }
 
-/* ---------- 5. Orbital Hero Screens (Auth, Onboarding, Loading, Empty) ---------- */
+/* ---------- 6. Orbital Hero Screens ---------- */
 
 .account-login-screen,
 .initial-setup-screen,
@@ -184,9 +271,9 @@ body {
     var(--kiyahub-orbital-surface-glass);
   box-shadow:
     inset 0 1px 0 var(--kiyahub-orbital-highlight),
-    0 24px 64px var(--kiyahub-orbital-shadow-deep);
-  backdrop-filter: blur(22px) saturate(1.25);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+    0 24px 68px var(--kiyahub-orbital-shadow-deep);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
 }
 
 .workspace-server-start {
@@ -200,8 +287,8 @@ body {
 }
 
 .account-login-logo {
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   border-radius: var(--kiyahub-radius-logo);
 }
 
@@ -223,5 +310,173 @@ body {
 .setup-route-button:focus-visible {
   border-color: var(--kiyahub-orbital-rim-strong);
   background: var(--kiyahub-orbital-route-hover);
-  box-shadow: 0 10px 28px var(--kiyahub-orbital-shadow);
+  box-shadow: 0 12px 32px var(--kiyahub-orbital-shadow);
+}
+
+/* ---------- 7. KiyaBot Hub (Iranian Providers + Unsloth/HF Local Models) ---------- */
+
+.kiyabot-hub {
+  margin-top: var(--kiyahub-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiyahub-space-4);
+}
+
+.kiyabot-hub-card {
+  padding: var(--kiyahub-space-4);
+  border: 1px solid var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-card);
+  background:
+    linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 40%),
+    var(--kiyahub-orbital-surface-glass);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-highlight-soft),
+    0 12px 28px var(--kiyahub-orbital-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiyahub-space-3);
+}
+
+.kiyabot-hub-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiyahub-space-2);
+  flex-wrap: wrap;
+}
+
+.kiyabot-hub-title {
+  margin: 0;
+  font-size: var(--kiyahub-text-lg);
+  font-weight: var(--kiyahub-weight-bold);
+  color: var(--kiyahub-text-primary);
+}
+
+.kiyabot-hub-subtitle {
+  margin: 0;
+  font-size: var(--kiyahub-text-xs);
+  color: var(--kiyahub-text-muted);
+}
+
+.kiyabot-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--kiyahub-space-2);
+}
+
+.kiyabot-hub-item {
+  padding: var(--kiyahub-space-3);
+  border: 1px solid var(--kiyahub-orbital-divider);
+  border-radius: var(--kiyahub-radius-md);
+  background: var(--kiyahub-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiyahub-space-2);
+  transition:
+    border-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
+    background-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+}
+
+.kiyabot-hub-item:hover {
+  border-color: var(--kiyahub-orbital-rim-strong);
+  background: var(--kiyahub-bg-surface-raised);
+}
+
+.kiyabot-hub-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiyahub-space-2);
+}
+
+.kiyabot-hub-name {
+  font-size: var(--kiyahub-text-sm);
+  font-weight: var(--kiyahub-weight-semibold);
+  color: var(--kiyahub-text-primary);
+}
+
+.kiyabot-hub-badge {
+  padding: var(--kiyahub-space-0-5) var(--kiyahub-space-2);
+  border-radius: var(--kiyahub-radius-pill);
+  border: 1px solid var(--kiyahub-orbital-rim);
+  background: var(--kiyahub-accent-soft);
+  color: var(--kiyahub-accent-text);
+  font-size: var(--kiyahub-text-xs);
+  font-weight: var(--kiyahub-weight-medium);
+  white-space: nowrap;
+}
+
+.kiyabot-hub-badge-warn {
+  background: var(--kiyahub-warning-soft);
+  color: var(--kiyahub-warning-text);
+  border-color: var(--kiyahub-warning-soft);
+}
+
+.kiyabot-hub-badge-muted {
+  background: var(--kiyahub-bg-control);
+  color: var(--kiyahub-text-muted);
+  border-color: var(--kiyahub-border-strong);
+}
+
+.kiyabot-hub-desc {
+  margin: 0;
+  font-size: var(--kiyahub-text-xs);
+  color: var(--kiyahub-text-muted);
+  line-height: 1.6;
+}
+
+.kiyabot-hub-code {
+  padding: var(--kiyahub-space-1-5) var(--kiyahub-space-2);
+  border-radius: var(--kiyahub-radius-sm);
+  border: 1px solid var(--kiyahub-border);
+  background: var(--kiyahub-bg-frame);
+  color: var(--kiyahub-accent-text);
+  font-family: var(--kiyahub-font-mono);
+  font-size: var(--kiyahub-text-xs);
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.kiyabot-hub-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--kiyahub-space-2);
+  flex-wrap: wrap;
+}
+
+.kiyabot-hub-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--kiyahub-space-3);
+  flex-wrap: wrap;
+}
+
+.kiyabot-hub-chars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--kiyahub-space-2);
+}
+
+.kiyabot-hub-char-card {
+  padding: var(--kiyahub-space-3);
+  border: 1px solid var(--kiyahub-orbital-divider);
+  border-radius: var(--kiyahub-radius-md);
+  background: var(--kiyahub-bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--kiyahub-space-1-5);
+}
+
+.kiyabot-hub-char-img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--kiyahub-radius-pill);
+  object-fit: cover;
+  border: 1.5px solid var(--kiyahub-orbital-rim-strong);
 }

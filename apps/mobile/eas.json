@@ -23,6 +23,19 @@
         "EXPO_PUBLIC_APP_ENV": "preview"
       }
     },
+    "apk": {
+      "bun": "1.4.2",
+      "distribution": "internal",
+      "channel": "production",
+      "environment": "production",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "EXPO_PUBLIC_STANDALONE_DEFAULT": "1"
+      }
+    },
     "production": {
       "bun": "1.4.2",
       "autoIncrement": true,

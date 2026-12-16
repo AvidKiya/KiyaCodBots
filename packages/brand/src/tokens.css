@@ -11,71 +11,69 @@
   --kiyahub-bg-chrome-glass: rgba(7, 17, 15, 0.78);
   --kiyahub-border-chrome-glass: rgba(94, 234, 212, 0.16);
 
-  --kiyahub-bg-canvas: #050a09;
-  --kiyahub-bg-frame: #020505;
-  --kiyahub-bg-sheet-inset: #040908;
-  --kiyahub-bg-canvas-clear: rgba(5, 10, 9, 0);
-  --kiyahub-bg-sidebar: #07100e;
-  --kiyahub-marketplace-detail-bg: #050b09;
-  --kiyahub-bg-surface: #0b1714;
-  --kiyahub-bg-surface-raised: #10211d;
-  --kiyahub-bg-control: #0c1916;
-  --kiyahub-bg-control-hover: #132823;
-  --kiyahub-bg-control-active: #1a352e;
-  --kiyahub-tabs-bar-bg: #081210;
-  --kiyahub-tabs-pill-bg: #152b26;
-  --kiyahub-bg-overlay: rgba(5, 10, 9, 0.88);
-  --kiyahub-dialog-overlay: rgba(1, 6, 5, 0.52);
-  --kiyahub-dialog-ring: rgba(45, 212, 191, 0.22);
-  --kiyahub-bg-glass: rgba(8, 19, 16, 0.72);
+  --kiyahub-bg-canvas: #030707;
+  --kiyahub-bg-frame: #010404;
+  --kiyahub-bg-sheet-inset: #030706;
+  --kiyahub-bg-canvas-clear: rgba(3, 7, 7, 0);
+  --kiyahub-bg-sidebar: #060e0d;
+  --kiyahub-marketplace-detail-bg: #040a09;
+  --kiyahub-bg-surface: #091412;
+  --kiyahub-bg-surface-raised: #0e1e1b;
+  --kiyahub-bg-control: #0a1614;
+  --kiyahub-bg-control-hover: #112421;
+  --kiyahub-bg-control-active: #16302c;
+  --kiyahub-tabs-bar-bg: #060f0e;
+  --kiyahub-tabs-pill-bg: #112521;
+  --kiyahub-bg-overlay: rgba(3, 7, 7, 0.9);
+  --kiyahub-dialog-overlay: rgba(1, 5, 5, 0.56);
+  --kiyahub-dialog-ring: rgba(20, 241, 198, 0.28);
+  --kiyahub-bg-glass: rgba(6, 15, 14, 0.78);
 
-  --kiyahub-glass-surface: rgba(45, 212, 191, 0.06);
-  --kiyahub-glass-surface-hover: rgba(45, 212, 191, 0.12);
-  --kiyahub-glass-border: rgba(94, 234, 212, 0.18);
-  --kiyahub-glass-highlight: rgba(167, 243, 208, 0.14);
-  --kiyahub-glass-shadow: rgba(0, 8, 6, 0.48);
-  --kiyahub-hero-grid-line: rgba(45, 212, 191, 0.1);
-  --kiyahub-orbital-glow: #00f5c4;
-  --kiyahub-orbital-rim: rgba(94, 234, 212, 0.18);
-  --kiyahub-orbital-rim-strong: rgba(45, 212, 191, 0.48);
-  --kiyahub-orbital-sheen: rgba(94, 234, 212, 0.045);
-  --kiyahub-orbital-highlight: rgba(167, 243, 208, 0.12);
-  --kiyahub-orbital-highlight-soft: rgba(167, 243, 208, 0.08);
-  --kiyahub-orbital-shadow: rgba(0, 8, 6, 0.46);
-  --kiyahub-orbital-shadow-deep: rgba(0, 8, 6, 0.62);
-  --kiyahub-orbital-focus-ring: rgba(45, 212, 191, 0.14);
-  --kiyahub-orbital-surface-glass: rgba(9, 19, 16, 0.8);
-  --kiyahub-orbital-composer-bg: rgba(10, 22, 19, 0.86);
-  --kiyahub-orbital-composer-focus: rgba(12, 26, 22, 0.94);
-  --kiyahub-orbital-dialog-bg: rgba(9, 20, 17, 0.9);
-  --kiyahub-orbital-choice-bg: rgba(6, 14, 12, 0.62);
-  --kiyahub-orbital-route-bg: rgba(11, 23, 20, 0.72);
-  --kiyahub-orbital-route-hover: rgba(16, 34, 29, 0.86);
-  --kiyahub-orbital-selected-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(45, 212, 191, 0.1) 100%);
-  --kiyahub-orbital-rail-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(8, 19, 16, 0.9));
-  --kiyahub-orbital-cta-bg: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
-  --kiyahub-orbital-cta-hover: linear-gradient(135deg, #34d399 0%, #2dd4bf 100%);
-  --kiyahub-orbital-cta-border: rgba(94, 234, 212, 0.35);
-  --kiyahub-orbital-cta-highlight: rgba(236, 253, 245, 0.42);
-  --kiyahub-orbital-cta-glow: rgba(16, 185, 129, 0.26);
-  --kiyahub-orbital-cta-glow-hover: rgba(45, 212, 191, 0.36);
-  --kiyahub-orbital-divider: rgba(94, 234, 212, 0.12);
-  --kiyahub-orbital-logo-shadow: 0 6px 18px rgba(0, 245, 196, 0.22);
+  --kiyahub-glass-surface: rgba(20, 241, 198, 0.06);
+  --kiyahub-glass-surface-hover: rgba(0, 212, 255, 0.12);
+  --kiyahub-glass-border: rgba(20, 241, 198, 0.2);
+  --kiyahub-glass-highlight: rgba(167, 243, 208, 0.16);
+  --kiyahub-glass-shadow: rgba(0, 6, 6, 0.54);
+  --kiyahub-hero-grid-line: rgba(20, 241, 198, 0.11);
+  --kiyahub-orbital-glow: #14f1c6;
+  --kiyahub-orbital-rim: rgba(20, 241, 198, 0.22);
+  --kiyahub-orbital-rim-strong: rgba(0, 212, 255, 0.52);
+  --kiyahub-orbital-sheen: rgba(0, 212, 255, 0.055);
+  --kiyahub-orbital-highlight: rgba(190, 255, 240, 0.16);
+  --kiyahub-orbital-highlight-soft: rgba(190, 255, 240, 0.1);
+  --kiyahub-orbital-shadow: rgba(0, 6, 6, 0.52);
+  --kiyahub-orbital-shadow-deep: rgba(0, 5, 6, 0.68);
+  --kiyahub-orbital-focus-ring: rgba(20, 241, 198, 0.2);
+  --kiyahub-orbital-surface-glass: rgba(7, 16, 15, 0.84);
+  --kiyahub-orbital-composer-bg: rgba(8, 19, 17, 0.88);
+  --kiyahub-orbital-composer-focus: rgba(10, 24, 22, 0.96);
+  --kiyahub-orbital-dialog-bg: rgba(7, 17, 16, 0.92);
+  --kiyahub-orbital-choice-bg: rgba(5, 12, 11, 0.68);
+  --kiyahub-orbital-route-bg: rgba(9, 20, 18, 0.78);
+  --kiyahub-orbital-route-hover: rgba(14, 31, 28, 0.92);
+  --kiyahub-orbital-selected-bg: linear-gradient(90deg, rgba(20, 241, 198, 0.22) 0%, rgba(0, 212, 255, 0.12) 100%);
+  --kiyahub-orbital-rail-bg: linear-gradient(145deg, rgba(20, 241, 198, 0.16), rgba(6, 15, 14, 0.92));
+  --kiyahub-orbital-cta-bg: linear-gradient(135deg, #14f1c6 0%, #00d4ff 100%);
+  --kiyahub-orbital-cta-hover: linear-gradient(135deg, #5efce0 0%, #38e2ff 100%);
+  --kiyahub-orbital-cta-border: rgba(167, 243, 208, 0.45);
+  --kiyahub-orbital-cta-highlight: rgba(240, 255, 252, 0.5);
+  --kiyahub-orbital-cta-glow: rgba(20, 241, 198, 0.34);
+  --kiyahub-orbital-cta-glow-hover: rgba(0, 212, 255, 0.42);
+  --kiyahub-orbital-divider: rgba(20, 241, 198, 0.14);
+  --kiyahub-orbital-logo-shadow: 0 6px 22px rgba(20, 241, 198, 0.3);
   --kiyahub-orbital-logo-shadow-dev: 0 6px 18px rgba(245, 158, 11, 0.22);
-  --kiyahub-orbital-logo-shadow-preview: 0 6px 18px rgba(56, 189, 248, 0.22);
+  --kiyahub-orbital-logo-shadow-preview: 0 6px 18px rgba(0, 212, 255, 0.26);
   --kiyahub-orbital-backdrop:
-    radial-gradient(ellipse at 10% -6%, rgba(0, 245, 196, 0.085), transparent 36%),
-    radial-gradient(ellipse at 92% 106%, rgba(16, 185, 129, 0.07), transparent 38%);
+    radial-gradient(ellipse at 12% -6%, rgba(20, 241, 198, 0.11), transparent 36%),
+    radial-gradient(ellipse at 88% 8%, rgba(139, 92, 246, 0.085), transparent 34%),
+    radial-gradient(ellipse at 92% 106%, rgba(0, 212, 255, 0.09), transparent 38%);
   --kiyahub-orbital-hero-bg:
-    radial-gradient(ellipse 68% 48% at 50% 8%, rgba(0, 245, 196, 0.14), rgba(16, 185, 129, 0.04) 44%, transparent 72%),
-    radial-gradient(circle at 18% 82%, rgba(20, 184, 166, 0.09), transparent 36%),
-    radial-gradient(circle at 84% 78%, rgba(16, 185, 129, 0.08), transparent 38%);
-  --kiyahub-orbital-aura: radial-gradient(
-    ellipse at 50% -12%,
-    rgba(0, 245, 196, 0.14),
-    rgba(16, 185, 129, 0.05) 38%,
-    transparent 68%
-  );
+    radial-gradient(ellipse 68% 48% at 50% 6%, rgba(20, 241, 198, 0.18), rgba(0, 212, 255, 0.06) 44%, transparent 74%),
+    radial-gradient(circle at 16% 80%, rgba(139, 92, 246, 0.11), transparent 38%),
+    radial-gradient(circle at 86% 76%, rgba(0, 212, 255, 0.11), transparent 38%);
+  --kiyahub-orbital-aura:
+    radial-gradient(ellipse at 50% -14%, rgba(20, 241, 198, 0.16), rgba(0, 212, 255, 0.06) 38%, transparent 68%),
+    radial-gradient(circle at 86% 10%, rgba(139, 92, 246, 0.065), transparent 34%);
 
   --kiyahub-price-metal-high: #4c4c4c;
   --kiyahub-price-metal-core: #1f1f1f;

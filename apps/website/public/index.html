@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KiyaBot — کیابات | محصول هوشمند کیاهاب (KiyaHub)</title>
+    <meta
+      name="description"
+      content="کیابات (KiyaBot) زیرمجموعه‌ی کیاهاب (KiyaHub): تیم ایجنت‌های هوش مصنوعی روی سیستم و گوشی خودت با پشتیبانی از Unsloth، Hugging Face و ارائه‌دهندگان ایرانی."
+    />
+    <meta name="theme-color" content="#030707" />
+    <meta property="og:title" content="KiyaBot by KiyaHub — کیابات" />
+    <meta
+      property="og:description"
+      content="Run a persistent team of AI agents locally with Unsloth, Hugging Face, Iranian AI gateways, and frontier models."
+    />
+    <meta property="og:image" content="./logo.png" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-orb orb-mint"></div>
+      <div class="aurora-orb orb-cyan"></div>
+      <div class="aurora-orb orb-violet"></div>
+      <div class="orbital-grid"></div>
+    </div>
+
+    <header class="nav-shell">
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <a class="brand" href="#top">
+          <img src="./logo.webp" alt="KiyaBot Logo" class="brand-logo" width="38" height="38" />
+          <div class="brand-text">
+            <span class="brand-name">KiyaBot</span>
+            <span class="brand-sub" data-i18n="brandSub">از کیاهاب · KiyaHub</span>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#preview" data-i18n="navPreview">پیش‌نمایش</a>
+          <a href="#characters" data-i18n="navChars">شخصیت‌ها</a>
+          <a href="#unsloth" data-i18n="navUnsloth">مدل‌های محلی</a>
+          <a href="#iran" data-i18n="navIran">ارائه‌دهندگان ایرانی</a>
+          <a href="#download" data-i18n="navDownload">دانلود</a>
+          <a href="#faq" data-i18n="navFaq">پرسش‌ها</a>
+        </div>
+        <div class="nav-actions">
+          <button id="langToggle" class="btn btn-ghost btn-sm" type="button">EN</button>
+          <a
+            href="https://github.com/AvidKiya/KiyaHub"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline btn-sm"
+          >
+            GitHub
+          </a>
+          <a href="#download" class="btn btn-primary btn-sm" data-i18n="navCta">دانلود</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero container">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">نسخه‌ی ۰.۹۱.۰ · رایگان برای استفاده‌ی شخصی · بدون نیاز به ابر اجباری</span>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
+          <img src="./logo.webp" alt="KiyaBot Orbital Robot" class="hero-emblem" width="148" height="148" />
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">
+          تیم هوش مصنوعی خودت،<br />
+          <span class="text-aurora">روی سیستم و گوشی خودت.</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          <strong>کیابات (KiyaBot)</strong> محصول پرچم‌دار <strong>کیاهاب (KiyaHub)</strong> است:
+          یک اتاق فرمان هوشمند با ۶ شخصیت ایجنت سه‌بعدی، اجرای کاملاً محلی مدل‌ها با
+          <strong>Hugging Face و Unsloth</strong>، اتصال یک‌کلیکی به <strong>ارائه‌دهندگان ایرانی</strong>
+          و حالت مستقل اندروید.
+        </p>
+
+        <div class="hero-ctas">
+          <a
+            href="https://github.com/AvidKiya/KiyaHub/releases/latest"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-lg"
+          >
+            <span data-i18n="heroWin">دانلود نسخه دسکتاپ (v0.91.0)</span>
+          </a>
+          <a href="#unsloth" class="btn btn-glass btn-lg" data-i18n="heroUnsloth">انتخاب مدل محلی Unsloth</a>
+          <a href="#download" class="btn btn-outline btn-lg" data-i18n="heroAndroid">موبایل مستقل اندروید</a>
+        </div>
+
+        <div class="hero-meta">
+          <span data-i18n="meta1">ویندوز · لینوکس · macOS · اندروید · وب</span>
+          <span class="dot-sep">•</span>
+          <span data-i18n="meta2">فارسی RTL پیش‌فرض</span>
+          <span class="dot-sep">•</span>
+          <span data-i18n="meta3">حریم خصوصی Local-First</span>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DESKTOP PREVIEW -->
+      <section id="preview" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="previewEyebrow">پیش‌نمایش تعاملی</span>
+          <h2 class="section-title" data-i18n="previewTitle">اتاق فرمان Aurora Obsidian Glass</h2>
+          <p class="section-desc" data-i18n="previewDesc">
+            بین تب‌ها جابه‌جا شوید تا تجربه‌ی واقعی کار با تیم ایجنت‌های کیابات را ببینید.
+          </p>
+        </div>
+
+        <div class="mock-window glass-card">
+          <div class="mock-topbar">
+            <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="mock-tabs" role="tablist">
+              <button class="mock-tab active" data-tab="team" type="button" data-i18n="tabTeam">چت تیمی</button>
+              <button class="mock-tab" data-tab="unsloth" type="button" data-i18n="tabUnsloth">مدل محلی Unsloth</button>
+              <button class="mock-tab" data-tab="iran" type="button" data-i18n="tabIran">درگاه‌های ایرانی</button>
+            </div>
+            <div class="mock-status"><span class="pulse-dot"></span><span>Local Standalone</span></div>
+          </div>
+
+          <div class="mock-body">
+            <aside class="mock-sidebar">
+              <div class="mock-agent active" data-char="kiya">
+                <img src="./characters/kiya-orchestrator.webp" alt="Kiya" />
+                <div><strong>کیا</strong><span>فرمانده‌ی مداری</span></div>
+              </div>
+              <div class="mock-agent" data-char="nova">
+                <img src="./characters/nova-coder.webp" alt="Nova" />
+                <div><strong>نووا</strong><span>معمار کد</span></div>
+              </div>
+              <div class="mock-agent" data-char="sayeh">
+                <img src="./characters/sayeh-research.webp" alt="Sayeh" />
+                <div><strong>سایه</strong><span>تحلیلگر عمیق</span></div>
+              </div>
+              <div class="mock-agent" data-char="artin">
+                <img src="./characters/artin-creative.webp" alt="Artin" />
+                <div><strong>آرتین</strong><span>طراح و نویسنده</span></div>
+              </div>
+              <div class="mock-agent" data-char="radar">
+                <img src="./characters/radar-security.webp" alt="Radar" />
+                <div><strong>رادار</strong><span>امنیت و QA</span></div>
+              </div>
+              <div class="mock-agent" data-char="soroush">
+                <img src="./characters/soroush-automation.webp" alt="Soroush" />
+                <div><strong>سروش</strong><span>خودکارسازی</span></div>
+              </div>
+            </aside>
+
+            <div class="mock-chat" id="mockChatContent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 CHARACTERS -->
+      <section id="characters" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="charsEyebrow">شخصیت‌های اختصاصی</span>
+          <h2 class="section-title" data-i18n="charsTitle">۶ ایجنت مداری با هویت کاملاً جدید</h2>
+          <p class="section-desc" data-i18n="charsDesc">
+            هر شخصیت در کیابات تخصص، رنگ مداری و دستورالعمل حرفه‌ای خودش را دارد — روی هر کارت کلیک کنید تا پرامپت سیستم آن را کپی کنید.
+          </p>
+        </div>
+        <div id="charactersGrid" class="characters-grid"></div>
+      </section>
+
+      <!-- CORE FEATURES (openbot.run style, upgraded) -->
+      <section class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="featEyebrow">قابلیت‌ها</span>
+          <h2 class="section-title" data-i18n="featTitle">همه‌چیز برای کار جدی با هوش مصنوعی</h2>
+        </div>
+        <div class="features-grid">
+          <article class="glass-card feature-card">
+            <div class="feat-icon">⚡</div>
+            <h3 data-i18n="f1Title">کار تیمی ایجنت‌ها</h3>
+            <p data-i18n="f1Desc">هر ایجنت فضای کاری و حافظه‌ی مستقل دارد، با بقیه‌ی ایجنت‌ها گفتگو می‌کند و کار را تحویل می‌دهد.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feat-icon">🧠</div>
+            <h3 data-i18n="f2Title">مدل محلی با Unsloth و HF</h3>
+            <p data-i18n="f2Desc">سخت‌افزار سیستم شما بررسی می‌شود و بهترین مدل‌های Dynamic 2.0 GGUF روی سیستم یا گوشی پیشنهاد می‌شوند.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feat-icon">🇮🇷</div>
+            <h3 data-i18n="f3Title">آماده برای کاربران ایرانی</h3>
+            <p data-i18n="f3Desc">پشتیبانی از AvalAI، گپ‌جی‌پی‌تی، لیارا، متیس ای‌آی و آروان‌کلود با پرداخت ریالی و رابط تمام‌فارسی RTL.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feat-icon">🔒</div>
+            <h3 data-i18n="f4Title">کاملاً Local-First</h3>
+            <p data-i18n="f4Desc">گفتگوها، کلیدهای API، فایل‌ها و حافظه روی دستگاه خودتان ذخیره می‌شوند — بدون وابستگی اجباری به ابر.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feat-icon">📱</div>
+            <h3 data-i18n="f5Title">موبایل واقعی (نه فقط ریموت)</h3>
+            <p data-i18n="f5Desc">اپ مستقل اندروید شبیه Atomic Chat: چت مستقیم با API، انتخاب ۶ شخصیت و مدیریت دانلود مدل‌های GGUF.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feat-icon">🔄</div>
+            <h3 data-i18n="f6Title">تعویض آنی مدل و Fallback</h3>
+            <p data-i18n="f6Desc">با یک کلید بین مدل‌های Claude، Codex، Gemini، Grok، درگاه‌های ایرانی و مدل محلی جابه‌جا شوید بدون از دست رفتن زمینه.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE UNSLOTH + HUGGING FACE RECOMMENDER -->
+      <section id="unsloth" class="section container">
+        <div class="section-head">
+          <span class="eyebrow">Hugging Face × Unsloth</span>
+          <h2 class="section-title" data-i18n="unslothTitle">انتخاب هوشمند مدل محلی متناسب با سیستم شما</h2>
+          <p class="section-desc" data-i18n="unslothDesc">
+            مقدار رم و حافظه‌ی گرافیک (VRAM) خود را انتخاب کنید تا دقیق‌ترین مدل‌های Dynamic GGUF از Unsloth و دستور اجرای یک‌کلیکی آن‌ها نمایش داده شود.
+          </p>
+        </div>
+
+        <div class="glass-card recommender-shell">
+          <div class="rec-controls">
+            <div class="rec-group">
+              <span class="rec-label" data-i18n="ramLabel">رم سیستم (RAM)</span>
+              <div class="chip-row" id="ramChips"></div>
+            </div>
+            <div class="rec-group">
+              <span class="rec-label" data-i18n="vramLabel">کارت گرافیک (VRAM)</span>
+              <div class="chip-row" id="vramChips"></div>
+            </div>
+          </div>
+          <div id="modelsGrid" class="models-grid"></div>
+        </div>
+      </section>
+
+      <!-- IRANIAN PROVIDERS -->
+      <section id="iran" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="iranEyebrow">ارائه‌دهندگان ایرانی و بین‌المللی</span>
+          <h2 class="section-title" data-i18n="iranTitle">بدون دردسر و آماده با پرداخت ریالی</h2>
+          <p class="section-desc" data-i18n="iranDesc">
+            آدرس Base URL رسمی همه‌ی سرویس‌های سازگار با OpenAI را با یک کلیک کپی کنید و داخل کیابات (دسکتاپ یا موبایل) استفاده کنید.
+          </p>
+        </div>
+        <div id="providersGrid" class="providers-grid"></div>
+      </section>
+
+      <!-- DOWNLOADS -->
+      <section id="download" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="dlEyebrow">دریافت کیابات</span>
+          <h2 class="section-title" data-i18n="dlTitle">همه‌ی پلتفرم‌ها · رایگان برای استفاده‌ی شخصی</h2>
+          <p class="section-desc" data-i18n="dlDesc">
+            بدون اشتراک ماهانه‌ی اضافه؛ فقط از کلید API، اشتراک موجود یا مدل محلی خودتان استفاده کنید.
+          </p>
+        </div>
+        <div class="downloads-grid">
+          <div class="glass-card dl-card">
+            <span class="dl-badge ok" data-i18n="badgeReady">آماده دانلود</span>
+            <h3>Windows</h3>
+            <p>Windows 10 / 11 · x64 (NSIS .exe)</p>
+            <a
+              href="https://github.com/AvidKiya/KiyaHub/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary btn-block"
+              data-i18n="dlWinBtn"
+              >دانلود نسخه ویندوز</a
+            >
+          </div>
+          <div class="glass-card dl-card">
+            <span class="dl-badge ok" data-i18n="badgeReady">آماده دانلود</span>
+            <h3>Linux</h3>
+            <p>x86_64 · AppImage</p>
+            <a
+              href="https://github.com/AvidKiya/KiyaHub/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-glass btn-block"
+              data-i18n="dlLinuxBtn"
+              >دانلود AppImage لینوکس</a
+            >
+          </div>
+          <div class="glass-card dl-card">
+            <span class="dl-badge dev" data-i18n="badgeSource">سورس آماده کامپایل</span>
+            <h3>Android (Standalone)</h3>
+            <p data-i18n="dlAndroidDesc">اپ مستقل موبایل + GGUF + درگاه‌های ایرانی</p>
+            <a
+              href="https://github.com/AvidKiya/KiyaHub/tree/main/apps/mobile"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline btn-block"
+              data-i18n="dlAndroidBtn"
+              >راهنمای کامپایل اندروید</a
+            >
+          </div>
+          <div class="glass-card dl-card">
+            <span class="dl-badge muted" data-i18n="badgeCloud">Cloudflare Ready</span>
+            <h3>Web & Source</h3>
+            <p data-i18n="dlWebDesc">مخزن کامل + مستندات + استقرار کلادفلر</p>
+            <a
+              href="https://github.com/AvidKiya/KiyaHub"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline btn-block"
+              data-i18n="dlWebBtn"
+              >مشاهده در GitHub</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faqEyebrow">پرسش‌های پرتکرار</span>
+          <h2 class="section-title" data-i18n="faqTitle">پاسخ‌های کوتاه و شفاف</h2>
+        </div>
+        <div class="faq-list">
+          <details class="glass-card faq-item" open>
+            <summary data-i18n="q1">آیا کیابات رایگان است؟</summary>
+            <p data-i18n="a1">بله، برای استفاده‌ی شخصی و غیرتجاری کاملاً رایگان است (مجوز PolyForm Noncommercial 1.0.0). هیچ ویژگی قفل‌شده‌ای وجود ندارد.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary data-i18n="q2">نسبت KiyaBot و KiyaHub چیست؟</summary>
+            <p data-i18n="a2">KiyaHub برند اصلی محصول و اکوسیستم AvidKiya است و KiyaBot (کیابات) محصول هوشمند چت، ایجنت‌ها و مدل‌های محلی زیرمجموعه‌ی آن است.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary data-i18n="q3">چطور مدل محلی Unsloth را بدون VPN و با سرعت بالا اجرا کنم؟</summary>
+            <p data-i18n="a3">کافی است در بخش مدل‌های محلی بالا رم و VRAM سیستم خود را انتخاب کنید، دستور Ollama یا llama-server را کپی کنید و در کیابات به آدرس محلی متصل شوید.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary data-i18n="q4">آیا نسخه‌ی موبایل فقط ریموت کنترل کامپیوتر است؟</summary>
+            <p data-i18n="a4">خیر! نسخه‌ی جدید KiyaBot Mobile دارای حالت مستقل (Standalone) کامل است؛ می‌توانید مستقیماً روی گوشی با AvalAI، گپ‌جی‌پی‌تی، لیارا، متیس ای‌آی، OpenRouter، Hugging Face یا مدل محلی چت کنید.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary data-i18n="q5">اطلاعات و کلیدهای API من کجا ذخیره می‌شوند؟</summary>
+            <p data-i18n="a5">تمام گفتگوها و تنظیمات به‌صورت محلی روی دستگاه خودتان ذخیره می‌شوند و در موبایل کلیدهای API داخل حافظه‌ی امن (SecureStore) نگهداری می‌شوند.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="footer-brand">
+        <img src="./logo.webp" alt="KiyaBot" width="32" height="32" class="brand-logo" />
+        <div>
+          <strong>KiyaBot</strong> · <span data-i18n="footerSub">زیرمجموعه‌ی کیاهاب (KiyaHub) — ساخته‌ی AvidKiya</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/AvidKiya/KiyaHub" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/AvidKiya/KiyaHub/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/AvidKiya/KiyaHub/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+        <a href="https://github.com/AvidKiya/KiyaHub/blob/main/NOTICE" target="_blank" rel="noopener">Notice</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

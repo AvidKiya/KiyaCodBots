@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="../../build/icon-production.png" alt="KiyaHub Logo" width="136" height="136" />
+<img src="../../build/icon-production.png" alt="KiyaBot Logo" width="144" height="144" />
 
-# KiyaHub
+# KiyaBot
 
-### Your Private, Local-First AI Command Center for Autonomous Agents
+### Flagship AI Agent Workspace by **KiyaHub** — Local-First, Multi-Agent, Built for Desktop & Mobile
 
-Built by **AvidKiya** · **Obsidian Orbital Glass** Design · Runs straight on your machine with zero cloud lock-in
+Built by **AvidKiya** · **Aurora Obsidian Glass v2** Design · **Hugging Face + Unsloth** Local Models · **Iranian AI Gateways**
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
-  <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
-  <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/KiyaBot-v0.91.0-14f1c6?style=flat-square&labelColor=030707" /></a>
+  <img alt="Parent Brand" src="https://img.shields.io/badge/brand-KiyaHub-00d4ff?style=flat-square&labelColor=030707" />
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20Web-14f1c6?style=flat-square&labelColor=030707" />
+  <img alt="Unsloth" src="https://img.shields.io/badge/local-Unsloth%20%2B%20HF%20GGUF-8b5cf6?style=flat-square&labelColor=030707" />
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=030707" /></a>
 </p>
 
 <p>
@@ -33,48 +33,34 @@ Built by **AvidKiya** · **Obsidian Orbital Glass** Design · Runs straight on y
 
 ---
 
-## What Is KiyaHub?
+## What Is KiyaBot?
 
-**KiyaHub** is a next-generation multi-agent workspace designed like a sharp, always-ready **AI Command Bot** — uniting frontier reasoning models, coding agents, a built-in browser, visual automations, and messaging bridges inside one sleek desktop, web, and mobile app.
-
-Instead of juggling disconnected browser tabs and terminals, you orchestrate a team of autonomous agents directly on your own machine: reading files, writing and verifying code, running commands, browsing the web, executing scheduled routines, and staying reachable wherever you work.
-
-> **Core philosophy:** Great AI software should feel instant, focused, unmistakable, and **entirely yours** — local-first by default, no mandatory cloud account, zero telemetry in local mode.
+**KiyaBot** is the flagship multi-agent AI product under **KiyaHub**, created by **AvidKiya**. It combines 6 bespoke 3D orbital robot agents, hardware-aware **Hugging Face + Unsloth Dynamic 2.0 GGUF** local model management, built-in **Iranian AI providers**, a **Cloudflare-ready marketing website**, and a **standalone Android client** — all wrapped in the **Aurora Obsidian Glass v2** design system.
 
 ---
 
-## Highlights
+## Meet the 6 KiyaBot Orbital Personas
 
-| Capability | Details |
-| :--- | :--- |
-| **One Hub, Every Model** | Seamless support for **Grok**, **Claude**, **Codex**, **OpenCode**, **Copilot**, **Cursor**, **Kimi**, **Mistral**, **Devin**, **Antigravity**, **ACP**, and custom providers. |
-| **True Local-First Mode** | Launches directly into **Local Standalone** mode — no external auth server required, no tracking, and local data stays on your device. |
-| **Multi-Agent Channels** | Run multiple agents in parallel across shared channels, threaded conversations, shared memory, task boards, and live step traces. |
-| **Visual Workflows & Routines** | Build node-based workflows, automate recurring tasks (**Routines**), connect webhooks, and enable built-in browser & computer-use tools. |
-| **Obsidian Orbital Glass UI** | Custom **Neon Orbital Robot** identity, floating translucent glass islands, emerald-cyan luminous focus accents, and native **RTL / LTR** support across 18 languages. |
-| **Full Ecosystem** | Desktop app, Web client, Mobile app (**Expo / React Native**), Browser extension, **Obsidian** plugin, and **Discord / Slack / Telegram / WhatsApp** bridges. |
-| **Privacy & Self-Hosting** | Encrypted **Vault** for secrets, granular approvals, and optional self-hosted sync via **Docker** and `KIYAHUB_AUTH_API_URL`. |
-
----
-
-## Downloads
-
-Get the latest desktop builds from the [Releases page](https://github.com/AvidKiya/KiyaHub/releases/latest):
-
-| Platform | Package | Notes |
-| :--- | :--- | :--- |
-| **Windows (64-bit)** | `KiyaHub-*-x64.exe` | Unsigned installer — choose **More info → Run anyway** if SmartScreen prompts. |
-| **Linux (x86_64)** | `KiyaHub-*-x86_64.AppImage` | Run `chmod +x` and launch directly. |
-| **Android / iOS** | *In Development* | Mobile builds are currently in development and coming soon. |
-| **Web / Self-Hosted** | Source / Docker | See [`docs/self-hosting.md`](../self-hosting.md) and [`docs/docker.md`](../docker.md). |
+| Persona | Role | Accent | Avatar |
+| :--- | :--- | :---: | :---: |
+| **Kiya** | Chief Orchestrator | `#14f1c6` | <img src="../../src/renderer/src/assets/characters/kiya-orchestrator.webp" width="56" alt="Kiya" /> |
+| **Nova** | Principal Engineer | `#00d4ff` | <img src="../../src/renderer/src/assets/characters/nova-coder.webp" width="56" alt="Nova" /> |
+| **Sayeh** | Deep Research Analyst | `#a78bfa` | <img src="../../src/renderer/src/assets/characters/sayeh-research.webp" width="56" alt="Sayeh" /> |
+| **Artin** | Creative Director | `#f472b6` | <img src="../../src/renderer/src/assets/characters/artin-creative.webp" width="56" alt="Artin" /> |
+| **Radar** | Security & QA Sentinel | `#fbbf24` | <img src="../../src/renderer/src/assets/characters/radar-security.webp" width="56" alt="Radar" /> |
+| **Soroush** | Automation & Local AI Ops | `#34d399` | <img src="../../src/renderer/src/assets/characters/soroush-automation.webp" width="56" alt="Soroush" /> |
 
 ---
+
+## Documentation
+
+- [Hugging Face + Unsloth Local Models](../local-models-unsloth.md)
+- [Iranian AI Providers & OpenAI-Compatible Gateways](../iranian-providers.md)
+- [Deploy the Flagship Website on Cloudflare](../website-cloudflare.md)
+- [Standalone Android App Architecture](../mobile-standalone.md)
+- [Android APK Build Guide](../../apps/mobile/ANDROID_BUILD.md)
 
 ## Quick Start
-
-**Requirements:**
-- **Bun** `1.4.2+`
-- **Node.js** `>= 24.0.0`
 
 ```bash
 git clone https://github.com/AvidKiya/KiyaHub.git
@@ -83,66 +69,6 @@ bun install
 bun run dev
 ```
 
-Verify and build:
-
-```bash
-bun run check:ui
-bun run check:assets
-bun run i18n:check
-bun run build
-```
-
-Optional self-hosted account server:
-
-```bash
-KIYAHUB_AUTH_API_URL=https://your-server.example.com
-```
-
----
-
-## Repository Layout
-
-```text
-KiyaHub/
-├── src/                    # Electron desktop app (main, preload, backend, SolidJS renderer)
-├── apps/
-│   ├── web/                # Web client
-│   ├── mobile/             # Mobile app (Expo / React Native)
-│   ├── browser-extension/  # Browser extension
-│   ├── obsidian-plugin/    # Obsidian plugin
-│   ├── auth-api/           # Optional self-hosted auth & sync service
-│   ├── discord-app/        # Discord bridge
-│   ├── slack-app/          # Slack bridge
-│   ├── telegram-app/       # Telegram bridge
-│   └── status/             # Status dashboard
-├── packages/
-│   ├── brand/              # Emblem & Obsidian Orbital Glass design tokens
-│   ├── ui/                 # Shared UI component library
-│   ├── i18n/               # 18 locales including full Persian (RTL)
-│   ├── contracts/          # Shared IPC & protocol contracts
-│   └── ...                 # Logging, telemetry, error handling, charts, team client
-├── docker/                 # Container deployment configs
-└── docs/                   # Architecture & self-hosting guides
-```
-
----
-
-## Privacy
-
-- **Zero mandatory sign-in:** Works offline/locally straight after installation.
-- **Your machine, your data:** Conversations, agent memory, encrypted credentials, and workspaces live locally.
-- **Optional remote sync:** Connect your own server anytime without giving up control.
-
----
-
 ## License
 
-Licensed under the **PolyForm Noncommercial License 1.0.0**. See [`LICENSE`](../../LICENSE) and [`NOTICE`](../../NOTICE) for complete terms and notices.
-
-<br />
-
-<div align="center">
-
-Crafted with precision by **AvidKiya**
-
-</div>
+Licensed under [PolyForm Noncommercial 1.0.0](../../LICENSE). Attribution notices are preserved in [NOTICE](../../NOTICE).

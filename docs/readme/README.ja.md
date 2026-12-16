@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="KiyaHub ロゴ" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### 自律型 AI エージェントのためのプライベート＆ローカルファースト司令塔
 
-**AvidKiya** 製 · **Obsidian Orbital Glass** デザイン · クラウド必須なし、あなたのマシンで即起動
+**AvidKiya** 製 · **Aurora Obsidian Glass v2** デザイン · クラウド必須なし、あなたのマシンで即起動
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -45,7 +45,7 @@
 - **完全ローカルファースト:** 外部アカウントサーバーやテレメトリなしで **Local Standalone** モードとして即起動。
 - **マルチエージェントチャンネル:** 並列実行、共有メモリ、スレッド、リアルタイムのステップ追跡。
 - **ビジュアルワークフロー & ルーティン:** ノードベースの自動化、定期実行（**Routines**）、Webhook、ブラウザ／PC 操作。
-- **Obsidian Orbital Glass UI:** **Neon Orbital Robot** アイコン、フローティングガラスパネル、エメラルドシアン発光アクセント、RTL を含む 18 言語対応。
+- **Aurora Obsidian Glass v2 UI:** **Neon Orbital Robot** アイコン、フローティングガラスパネル、エメラルドシアン発光アクセント、RTL を含む 18 言語対応。
 - **充実のエコシステム:** デスクトップ、Web、モバイル（**Expo / React Native**）、ブラウザ拡張機能、**Obsidian** プラグイン、**Discord / Slack / Telegram / WhatsApp** 連携。
 - **プライバシー & セルフホスト:** 暗号化 **Vault**、**Docker** と `KIYAHUB_AUTH_API_URL` による独自サーバー連携に対応。
 

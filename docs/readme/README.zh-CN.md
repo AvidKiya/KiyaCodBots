@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="KiyaHub Logo" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### 面向自主 AI 智能体的私密、本地优先指挥中心
 
-由 **AvidKiya** 打造 · **Obsidian Orbital Glass** 视觉设计 · 无需强制云端账号，开箱即运行
+由 **AvidKiya** 打造 · **Aurora Obsidian Glass v2** 视觉设计 · 无需强制云端账号，开箱即运行
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -47,7 +47,7 @@
 - **真正本地优先：** 默认以 **Local Standalone** 模式运行，无需外部账号服务器，无强制遥测。
 - **多智能体协作频道：** 支持并行对话、线程管理、共享记忆、任务面板和实时步骤追踪。
 - **可视化工作流与定时任务：** 节点式 **Workflows**、定期执行的 **Routines**、Webhook、内置浏览器与电脑操作能力。
-- **Obsidian Orbital Glass 设计：** 全新 **Neon Orbital Robot** 图标、悬浮毛玻璃面板、翡翠青发光焦点，以及包含 RTL 在内的 18 种语言支持。
+- **Aurora Obsidian Glass v2 设计：** 全新 **Neon Orbital Robot** 图标、悬浮毛玻璃面板、翡翠青发光焦点，以及包含 RTL 在内的 18 种语言支持。
 - **完整生态：** 桌面应用、Web 客户端、移动应用（**Expo / React Native**）、浏览器扩展、**Obsidian** 插件，以及 **Discord / Slack / Telegram / WhatsApp** 桥接。
 - **隐私与自托管：** 加密凭据库（**Vault**），支持通过 **Docker** 和 `KIYAHUB_AUTH_API_URL` 连接自有服务器。
 

@@ -2,7 +2,7 @@
   "name": "kiyahub",
   "productName": "KiyaHub",
   "desktopName": "kiyahub.desktop",
-  "version": "0.90.2",
+  "version": "0.91.0",
   "description": "KiyaHub — A local-first, bilingual (Persian/English) multi-agent desktop & web workspace for Codex, Claude, and Grok.",
   "author": {
     "name": "AvidKiya (KiyaHub)",

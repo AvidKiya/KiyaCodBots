@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="Логотип KiyaHub" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### Ваш личный, локально-ориентированный командный центр для автономных ИИ-агентов
 
-Создано **AvidKiya** · Дизайн **Obsidian Orbital Glass** · Работает прямо на вашем устройстве без обязательного облака
+Создано **AvidKiya** · Дизайн **Aurora Obsidian Glass v2** · Работает прямо на вашем устройстве без обязательного облака
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -47,7 +47,7 @@
 - **Локально-ориентированный режим:** Запускается сразу в **Local Standalone** без обязательного облачного аккаунта и без телеметрии.
 - **Каналы с несколькими агентами:** Параллельные задачи, общая память, треды и прозрачный журнал шагов.
 - **Визуальные сценарии и рутины:** Конструктор **Workflows**, регулярные **Routines**, вебхуки и управление браузером/компьютером.
-- **Дизайн Obsidian Orbital Glass:** Логотип **Neon Orbital Robot**, парящие стеклянные панели, изумрудно-бирюзовые акценты и 18 языков (включая RTL).
+- **Дизайн Aurora Obsidian Glass v2:** Логотип **Neon Orbital Robot**, парящие стеклянные панели, изумрудно-бирюзовые акценты и 18 языков (включая RTL).
 - **Полная экосистема:** Десктоп, Web, мобильное приложение (**Expo / React Native**), расширение браузера, плагин **Obsidian** и мосты **Discord / Slack / Telegram / WhatsApp**.
 - **Приватность и self-hosting:** Зашифрованный **Vault** и подключение собственного сервера через **Docker** и `KIYAHUB_AUTH_API_URL`.
 

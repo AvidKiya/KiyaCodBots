@@ -69,6 +69,7 @@ import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";
 import type { ProviderConnectionApi } from "../../components/provider-connection-api";
 import { useLayout } from "../../layout";
 import { createCustomProviderHostState } from "../custom-providers/custom-provider-host-state";
+import { KiyaBotLocalHubPanel } from "./KiyaBotLocalHubPanel";
 import { createProviderClaudeUserSetup, type ProviderClaudeUserSetupSource } from "./provider-claude-user-setup";
 import {
   createProviderContextCompactionSizes,
@@ -336,6 +337,15 @@ function ProviderSettingsSection(props: ProviderSettingsSectionProps) {
               )}
             </Show>
             <Show when={props.customAgents}>{(api) => <CustomAgentSettings api={api()} />}</Show>
+            <KiyaBotLocalHubPanel
+              onQuickConnectPreset={
+                props.onAddCustomProvider
+                  ? () => {
+                      openAddCustomProvider();
+                    }
+                  : undefined
+              }
+            />
             {props.detectionSettings}
           </>
         }

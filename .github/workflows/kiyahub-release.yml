@@ -1,4 +1,4 @@
-name: Build and publish KiyaHub desktop installers
+name: Build and publish KiyaBot desktop installers
 
 on:
   workflow_dispatch:
@@ -14,12 +14,13 @@ on:
   push:
     branches:
       - main
-      - arena/baea4b13-kiyahub
     paths:
       - .github/workflows/kiyahub-release.yml
       - package.json
       - packages/brand/**
-      - packages/contracts/src/app-logo-color.ts
+      - packages/contracts/**
+      - packages/ui/src/features/agents/**
+      - src/renderer/src/features/settings/**
       - src/main/account-service-access.ts
       - src/main/central-auth-manager.ts
       - src/main/application-services.ts
@@ -206,34 +207,40 @@ jobs:
           cat > /tmp/release-notes.md <<EOF
           <div dir="rtl">
 
-          ## KiyaHub ${tag}
+          ## KiyaBot ${tag} (محصول پرچم‌دار KiyaHub)
 
           ### دانلود و نصب
-          - **Windows (64-bit):** فایل <code dir="ltr">KiyaHub-${version}-x64.exe</code> را دانلود و اجرا کنید.
+          - **Windows (64-bit):** فایل <code dir="ltr">KiyaBot-${version}-x64.exe</code> را دانلود و اجرا کنید.
             - *نکته:* چون این نسخه بدون امضای دیجیتال (unsigned) ساخته شده، ممکن است Windows SmartScreen هشدار دهد؛ روی **More info ← Run anyway** کلیک کنید.
-          - **Linux (x86_64):** فایل <code dir="ltr">KiyaHub-${version}-x86_64.AppImage</code> را دانلود کنید، با <code dir="ltr">chmod +x</code> مجوز اجرا بدهید و اجرا کنید.
-          - **Android / iOS (موبایل):** در حال توسعه *(به‌زودی)*
+          - **Linux (x86_64):** فایل <code dir="ltr">KiyaBot-${version}-x86_64.AppImage</code> را دانلود کنید، با <code dir="ltr">chmod +x</code> مجوز اجرا بدهید و اجرا کنید.
+          - **Android (مستقل — Standalone v2.0.0):** سورس کامل اپ مستقل موبایل با درگاه‌های ایرانی، ۶ شخصیت آفلاین و دانلودر مدل‌های GGUF آماده کامپایل است ← <code dir="ltr">apps/mobile/ANDROID_BUILD.md</code>.
 
-          ### ویژگی‌های این نسخه
-          - **لوگوی جدید Neon Orbital Robot** جایگزین‌شده در دسکتاپ، نوار وظیفه، وب و افزونه مرورگر
-          - **طراحی و چینش جدید Obsidian Orbital Glass**: پنل‌های شیشه‌ای شناور، پس‌زمینه‌ی ابسیدین با هاله‌ی زمردی-فیروزه‌ای، نوار پیام شیشه‌ای و دکمه‌های گرادیان زمردی
-          - اجرای مستقیم در **حالت محلی (Local Standalone)** بدون نیاز به سرور حساب ابری — رفع خطای <code dir="ltr">auth/timeout</code>
-          - رابط کاربری فارسی (<code dir="ltr">fa</code>) پیش‌فرض و راست‌به‌چپ (RTL) با ترجمه کامل **۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید (۱۰۰٪)**
-          - برای اتصال به سرور حساب خودمیزبان، متغیر محیطی <code dir="ltr">KIYAHUB_AUTH_API_URL</code> را تنظیم کنید.
+          ### ویژگی‌های بزرگ نسخه ${tag}
+          - **هویت جدید KiyaBot (کیابات) زیرمجموعه‌ی برند KiyaHub (کیاهاب)** ساخته‌ی **AvidKiya**
+          - **۶ شخصیت سه‌بعدی جدید (Orbital Robot Personas):** کیا، نووا، سایه، آرتین، رادار و سروش با هاله‌ی نورانی پویا متناسب با وضعیت ایجنت
+          - **بازطراحی کامل Aurora Obsidian Glass v2:** پس‌زمینه‌ی ابسیدین عمیق با طیف نعنایی-فیروزه‌ای-بنفش و پنل‌های شیشه‌ای بازطراحی‌شده
+          - **هاب مدل‌های محلی Hugging Face + Unsloth:** پیشنهاد هوشمند مدل‌های Dynamic 2.0 GGUF بر اساس رم و VRAM سیستم شما + تولید یک‌کلیکی دستورات Ollama / llama.cpp / Python Unsloth + جستجوی زنده در Hugging Face
+          - **ارائه‌دهندگان ایرانی هوش مصنوعی:** AvalAI، گپ‌جی‌پی‌تی (داخلی + CDN خارجی)، لیارا (Liara AI)، متیس ای‌آی (Metis AI) و آروان‌کلود (ArvanCloud AI)
+          - **وب‌سایت مستقل کلادفلر (<code dir="ltr">apps/website/</code>)** با طراحی تعاملی RTL/LTR و ابزار پیشنهاددهنده مدل محلی
+          - **اپ اندروید مستقل (<code dir="ltr">apps/mobile/src/features/standalone/</code>)** با ذخیره‌سازی امن کلیدهای API و مدیریت فایل‌های GGUF
 
           </div>
 
           ---
 
           ### Download & Install
-          - **Windows (x64):** Download and run \`KiyaHub-${version}-x64.exe\` (unsigned build; choose **More info → Run anyway** if SmartScreen prompts).
-          - **Linux (x86_64):** Download \`KiyaHub-${version}-x86_64.AppImage\`, run \`chmod +x\`, and launch.
-          - **Mobile (Android / iOS):** In development *(coming soon)*.
+          - **Windows (x64):** Download and run \`KiyaBot-${version}-x64.exe\` (unsigned build; choose **More info → Run anyway** if SmartScreen prompts).
+          - **Linux (x86_64):** Download \`KiyaBot-${version}-x86_64.AppImage\`, run \`chmod +x\`, and launch.
+          - **Android Standalone (v2.0.0):** Complete standalone mobile app source ready to compile — see \`apps/mobile/ANDROID_BUILD.md\`.
 
-          ### Highlights
-          - New **Neon Orbital Robot** logo across desktop, web, and browser extension.
-          - Redesigned **Obsidian Orbital Glass** layout with floating glass panels, luminous emerald-cyan accents, and floating glass composer dock.
-          - Runs in local standalone mode by default (no external auth server required); set \`KIYAHUB_AUTH_API_URL\` to use a self-hosted account server.
+          ### Highlights (${tag})
+          - Rebranded product identity: **KiyaBot** by **KiyaHub** (**AvidKiya**).
+          - **6 brand-new 3D Orbital Robot agent characters** (Kiya, Nova, Sayeh, Artin, Radar, Soroush) with mood-reactive glow rings.
+          - **Aurora Obsidian Glass v2** visual overhaul across desktop, website, and mobile.
+          - **Hugging Face + Unsloth Local Model Hub** with RAM/VRAM-aware Dynamic 2.0 GGUF recommendations, live Hugging Face search, and one-click Ollama / llama.cpp / Python Unsloth commands.
+          - **Iranian AI Provider presets**: AvalAI, GapGPT (Iran + Global CDN), Liara AI, Metis AI, and ArvanCloud AI.
+          - Standalone Cloudflare-ready marketing website in \`apps/website/\`.
+          - Standalone Android client mode in \`apps/mobile/src/features/standalone/\` with SecureStore keys and GGUF download manager.
           - Checksums are available in \`SHA256SUMS.txt\`.
           EOF
 
@@ -247,7 +254,7 @@ jobs:
             gh release create "$tag" \
               "${artifacts[@]}" \
               --target "$GITHUB_SHA" \
-              --title "KiyaHub ${tag}" \
+              --title "KiyaBot ${tag} (KiyaHub)" \
               --notes-file /tmp/release-notes.md \
               --latest \
               --repo "$GITHUB_REPOSITORY"

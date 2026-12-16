@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="KiyaHub Logo" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### Deine private, Local-First-Kommandozentrale für autonome KI-Agenten
 
-Entwickelt von **AvidKiya** · **Obsidian Orbital Glass** Design · Läuft lokal auf deinem System ohne Cloud-Zwang
+Entwickelt von **AvidKiya** · **Aurora Obsidian Glass v2** Design · Läuft lokal auf deinem System ohne Cloud-Zwang
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -45,7 +45,7 @@ Entwickelt von **AvidKiya** · **Obsidian Orbital Glass** Design · Läuft lokal
 - **Echtes Local-First:** Startet direkt im **Local Standalone**-Modus ohne Pflichtkonto und ohne Telemetrie.
 - **Multi-Agenten-Kanäle:** Parallele Ausführung, geteilter Speicher, Threads und Live-Ablaufprotokolle.
 - **Visuelle Workflows & Routinen:** Node-basierte Automatisierungen, geplante **Routines**, Webhooks sowie Browser- und Desktop-Steuerung.
-- **Obsidian Orbital Glass UI:** **Neon Orbital Robot**-Logo, schwebende Glaspaneele, Smaragd-Cyan-Akzente und 18 Sprachen (inkl. RTL).
+- **Aurora Obsidian Glass v2 UI:** **Neon Orbital Robot**-Logo, schwebende Glaspaneele, Smaragd-Cyan-Akzente und 18 Sprachen (inkl. RTL).
 - **Komplettes Ökosystem:** Desktop, Web, Mobile (**Expo / React Native**), Browser-Erweiterung, **Obsidian**-Plugin sowie **Discord / Slack / Telegram / WhatsApp**.
 - **Datenschutz & Self-Hosting:** Verschlüsselter **Vault** und optionale Anbindung an deinen eigenen Server über **Docker** und `KIYAHUB_AUTH_API_URL`.
 
