@@ -173,7 +173,7 @@
     },
     "apps/mobile": {
       "name": "@kiyahub/mobile",
-      "version": "1.4.17",
+      "version": "2.0.0",
       "dependencies": {
         "@bacons/apple-targets": "5.0.0",
         "@config-plugins/react-native-webrtc": "15.0.2",
@@ -333,6 +333,10 @@
         "typescript": "catalog:",
         "vite": "catalog:",
       },
+    },
+    "apps/website": {
+      "name": "@kiyahub/website",
+      "version": "1.0.0",
     },
     "packages/brand": {
       "name": "@kiyahub/brand",
@@ -1243,6 +1247,8 @@
     "@kiyahub/ui": ["@kiyahub/ui@workspace:packages/ui"],
 
     "@kiyahub/user-errors": ["@kiyahub/user-errors@workspace:packages/user-errors"],
+
+    "@kiyahub/website": ["@kiyahub/website@workspace:apps/website"],
 
     "@kiyahub/whatsapp": ["@kiyahub/whatsapp@workspace:packages/whatsapp"],
 
