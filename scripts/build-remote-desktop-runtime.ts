@@ -153,7 +153,7 @@ async function packageCorrespondingSource(
     tarExecutable,
     [
       "-czf",
-      join(sourceOutput, `moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-kiyahub-source.tar.gz`),
+      join(sourceOutput, `moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-openbot-source.tar.gz`),
       ...exclusions,
       "-C",
       moonlightSource,
@@ -174,7 +174,7 @@ async function packageCorrespondingSource(
       tarExecutable,
       [
         "-czf",
-        join(sourceOutput, `${vendored.name}-${vendored.commit}-kiyahub-source.tar.gz`),
+        join(sourceOutput, `${vendored.name}-${vendored.commit}-openbot-source.tar.gz`),
         ...exclusions,
         "-C",
         join(dirname(moonlightSource), vendored.name),

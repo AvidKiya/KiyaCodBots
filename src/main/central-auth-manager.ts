@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { userInfo } from "node:os";
 import { dirname } from "node:path";
 import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@kiyahub/contracts/account-deletion";
 import { ACCOUNT_LIVE_PATH } from "@kiyahub/contracts/account-live";
@@ -142,6 +143,7 @@ interface CentralAuthManagerOptions {
   emailCodeRequestTimeoutMs?: number;
   companySignInBrowser?: CompanySignInBrowser | null;
   confirmSessionAtStart?: boolean;
+  localMode?: boolean;
 }
 
 interface StoredMobileConnectLink {
@@ -258,6 +260,23 @@ function liveHostListing(value: unknown): ReturnType<typeof hostListing> | null 
   }
 }
 
+function localStandaloneUser(): CentralAuthUser {
+  let username = "KiyaHub";
+  try {
+    const value = userInfo().username.trim();
+    if (value) username = value;
+  } catch {
+    // Fall back to the product name when OS user info is unavailable.
+  }
+  return {
+    id: "local-owner",
+    email: "local@kiyahub.local",
+    name: username,
+    avatarUrl: null,
+    analyticsEnabled: false,
+  };
+}
+
 export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
   readonly #options: Required<CentralAuthManagerOptions>;
   readonly #transport: Layer.Layer<CentralAuthTransport>;
@@ -306,6 +325,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       emailCodeRequestTimeoutMs: options.emailCodeRequestTimeoutMs ?? EMAIL_CODE_REQUEST_TIMEOUT_MS,
       companySignInBrowser: options.companySignInBrowser ?? null,
       confirmSessionAtStart: options.confirmSessionAtStart ?? false,
+      localMode: options.localMode ?? false,
     };
   }
 
@@ -625,6 +645,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
 
   readonly listAccountSessions = Effect.fn("CentralAuth.listAccountSessions")(
     function* (this: CentralAuthManager) {
+      if (this.#options.localMode) return [];
       const result = yield* this.#authorizedRequestEffect(
         "/v1/mobile-auth/devices?includeDesktop=true",
         { method: "GET" },
@@ -1294,6 +1315,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
     function* (
       this: CentralAuthManager,
     ): Effect.fn.Return<RemoteHostSummary[], CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localMode) return [];
       return yield* this.#listHostsEffect();
     },
     (operation) => this.#owned(operation),
@@ -1320,6 +1342,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
   });
 
   listsOwnerTransfers(): boolean {
+    if (this.#options.localMode) return false;
     return this.#listedTransfersToken === this.#sessionToken && this.#listedTransfers.listsTransfers();
   }
 
@@ -2004,6 +2027,9 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
   readonly #initialize = Effect.fn("CentralAuth.initialize")(function* (
     this: CentralAuthManager,
   ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+    if (this.#options.localMode) {
+      return this.#setState({ status: "signed_in", user: localStandaloneUser() });
+    }
     this.#setState({ status: "loading" });
     let keyringChanged = false;
     if (this.#options.canPersist()) {
@@ -2580,6 +2606,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
     function* (
       this: CentralAuthManager,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localMode) return this.getState();
       this.#emailCodeRequest = null;
       this.#endCompanySignIn();
       this.#endCompanySignInTest();
@@ -2639,6 +2666,9 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this: CentralAuthManager,
       name: string,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localMode && this.#state.status === "signed_in") {
+        return this.#setState({ status: "signed_in", user: { ...this.#state.user, name } });
+      }
       const sessionToken = this.#sessionToken;
       if (!sessionToken)
         return yield* new CentralAuthOperationError({
@@ -2668,6 +2698,9 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       enabled: boolean,
       ageMs: number,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localMode && this.#state.status === "signed_in") {
+        return this.#setState({ status: "signed_in", user: { ...this.#state.user, analyticsEnabled: enabled } });
+      }
       const sessionToken = this.#sessionToken;
       if (!sessionToken)
         return yield* new CentralAuthOperationError({
@@ -2696,6 +2729,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this: CentralAuthManager,
       recordRegion: boolean,
     ): Effect.fn.Return<AccountAnalyticsSetting, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localMode) return { enabled: false, regionDefault: false };
       return yield* this.#authorizedRequestEffect(
         "/v1/me/analytics",
         recordRegion
@@ -2716,6 +2750,9 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this: CentralAuthManager,
       chatColor: AvatarColor | null,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localMode && this.#state.status === "signed_in") {
+        return this.#setState({ status: "signed_in", user: { ...this.#state.user, chatColor } });
+      }
       const sessionToken = this.#sessionToken;
       if (!sessionToken)
         return yield* new CentralAuthOperationError({

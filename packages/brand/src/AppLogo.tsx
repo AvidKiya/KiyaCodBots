@@ -1,13 +1,6 @@
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
-import {
-  APP_LOGO_CORNER,
-  APP_LOGO_SIZE,
-  KIYAHUB_HEX_INNER,
-  KIYAHUB_HEX_OUTER,
-  KIYAHUB_K_ARMS,
-  KIYAHUB_K_STEM,
-  KIYAHUB_NODES,
-} from "./app-logo-shape";
+import { APP_LOGO_IMAGE_URI } from "./app-logo-image";
+import { APP_LOGO_CORNER, APP_LOGO_SIZE } from "./app-logo-shape";
 
 export type AppLogoAnimation = "none" | "blink" | "look-around" | "surprised";
 export type AppLogoVariant = "production" | "dev" | "preview";
@@ -177,30 +170,21 @@ export function AppLogo(props: AppLogoProps) {
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
     >
-      <rect
-        class="app-logo-background"
-        width={APP_LOGO_SIZE}
-        height={APP_LOGO_SIZE}
-        rx={APP_LOGO_CORNER}
-        ry={APP_LOGO_CORNER}
-      />
-      <rect
-        class="app-logo-rim"
-        x={2}
-        y={2}
-        width={APP_LOGO_SIZE - 4}
-        height={APP_LOGO_SIZE - 4}
-        rx={APP_LOGO_CORNER - 2}
-        ry={APP_LOGO_CORNER - 2}
-      />
-      <g class="app-logo-eye-motion">
-        <path class="app-logo-hex" d={KIYAHUB_HEX_OUTER} />
-        <path class="app-logo-hex-inner" d={KIYAHUB_HEX_INNER} />
-        <path class="app-logo-eye app-logo-eye-left" d={KIYAHUB_K_STEM} />
-        <path class="app-logo-eye app-logo-eye-right" d={KIYAHUB_K_ARMS} />
-        {KIYAHUB_NODES.map((node) => (
-          <circle class="app-logo-node" cx={node.cx} cy={node.cy} r={node.r} />
-        ))}
+      <defs>
+        <clipPath id="kiyahub-orbital-clip">
+          <rect width={APP_LOGO_SIZE} height={APP_LOGO_SIZE} rx={APP_LOGO_CORNER} ry={APP_LOGO_CORNER} />
+        </clipPath>
+      </defs>
+      <g class="app-logo-eye-motion" clip-path="url(#kiyahub-orbital-clip)">
+        <image
+          class="app-logo-orbital-image"
+          href={APP_LOGO_IMAGE_URI}
+          x={-4}
+          y={-4}
+          width={APP_LOGO_SIZE + 8}
+          height={APP_LOGO_SIZE + 8}
+          preserveAspectRatio="xMidYMid slice"
+        />
       </g>
     </svg>
   );

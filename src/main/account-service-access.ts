@@ -28,6 +28,10 @@ export function safeStorageCipher(
   return secretStorage().cipher(() => sourceText(unavailableKey));
 }
 
+export function isLocalAccountMode(): boolean {
+  return !process.env.KIYAHUB_AUTH_API_URL?.trim();
+}
+
 export function centralAuthApiUrl(): string {
   return readCentralAuthApiUrl(
     process.env.KIYAHUB_AUTH_API_URL,
@@ -49,5 +53,6 @@ export function createCentralAuthManager(options: {
     keyringChanged: () => secretStorage().madeKeyFile(),
     ...(options.companySignInBrowser ? { companySignInBrowser: options.companySignInBrowser } : {}),
     confirmSessionAtStart: options.confirmSessionAtStart,
+    localMode: isLocalAccountMode(),
   });
 }

@@ -3,7 +3,7 @@
     "name": "KiyaHub",
     "slug": "kiyahub",
     "platforms": ["ios", "android"],
-    "version": "1.4.17",
+    "version": "1.4.18",
     "orientation": "portrait",
     "icon": "./assets/icons/app-icon.png",
     "scheme": "kiyahub",
@@ -64,12 +64,12 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#CDADEC",
+          "backgroundColor": "#050a09",
           "image": "./assets/splash/eyes.png",
           "imageWidth": 240,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#756183",
+            "backgroundColor": "#050a09",
             "image": "./assets/splash/eyes.png"
           },
           "android": {
@@ -106,7 +106,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icons/notification-icon.png",
-          "color": "#6960F1"
+          "color": "#10b981"
         }
       ],
       [

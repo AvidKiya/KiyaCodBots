@@ -71,28 +71,28 @@
 
   @variant dark {
     /* biome-ignore lint/suspicious/noDuplicateCustomProperties: Theme variants intentionally share semantic token names. */
-    --kiyahub-bg-canvas: #0b1210;
-    --kiyahub-bg-native-canvas: #0b1210;
-    --kiyahub-bg-native-sidebar: #0e1715;
-    --kiyahub-bg-sidebar: #0e1715;
-    --kiyahub-bg-surface: #121e1b;
-    --kiyahub-bg-surface-raised: #172622;
-    --kiyahub-bg-control: #14211e;
-    --kiyahub-bg-control-active: #223833;
-    --kiyahub-bg-overlay: rgba(11, 18, 16, 0.92);
-    --kiyahub-border: rgba(110, 231, 183, 0.08);
-    --kiyahub-border-strong: rgba(110, 231, 183, 0.14);
-    --kiyahub-text-primary: #edf7f4;
-    --kiyahub-text-secondary: #c5dcd6;
-    --kiyahub-text-muted: #87a89f;
-    --kiyahub-text-dim: #5a7a71;
-    --kiyahub-text-on-accent: #042117;
+    --kiyahub-bg-canvas: #050a09;
+    --kiyahub-bg-native-canvas: #050a09;
+    --kiyahub-bg-native-sidebar: #07100e;
+    --kiyahub-bg-sidebar: #07100e;
+    --kiyahub-bg-surface: #0b1714;
+    --kiyahub-bg-surface-raised: #10211d;
+    --kiyahub-bg-control: #0c1916;
+    --kiyahub-bg-control-active: #1a352e;
+    --kiyahub-bg-overlay: rgba(5, 10, 9, 0.9);
+    --kiyahub-border: rgba(94, 234, 212, 0.1);
+    --kiyahub-border-strong: rgba(94, 234, 212, 0.18);
+    --kiyahub-text-primary: #eefaf7;
+    --kiyahub-text-secondary: #c2dfd8;
+    --kiyahub-text-muted: #84aba1;
+    --kiyahub-text-dim: #547a70;
+    --kiyahub-text-on-accent: #031510;
     --kiyahub-text-on-light: #0c1d18;
-    --kiyahub-text-on-status: #041911;
+    --kiyahub-text-on-status: #031510;
     --kiyahub-action: #10b981;
-    --kiyahub-action-foreground: #042117;
+    --kiyahub-action-foreground: #031510;
     --kiyahub-accent: #10b981;
-    --kiyahub-accent-text: #34d399;
+    --kiyahub-accent-text: #5eead4;
     --kiyahub-logo-production: #10b981;
     --kiyahub-logo-eye: #042117;
     --kiyahub-credit-star-fill: #d0afed;

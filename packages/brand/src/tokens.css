@@ -1,40 +1,81 @@
 :root {
   --kiyahub-provider-current: currentcolor;
 
-  --kiyahub-bg-native-canvas: #0b1210;
-  --kiyahub-bg-native-sidebar: #0e1715;
-  --kiyahub-bg-sheet: #0b1210;
-  --kiyahub-bg-grouped: #121e1b;
-  --kiyahub-text-grouped-secondary: #87a89f;
-  --kiyahub-border-grouped: #213631;
-  --kiyahub-radius-grouped: 18px;
-  --kiyahub-bg-chrome-glass: rgba(16, 28, 25, 0.92);
-  --kiyahub-border-chrome-glass: rgba(110, 231, 183, 0.12);
+  --kiyahub-bg-native-canvas: #050a09;
+  --kiyahub-bg-native-sidebar: #07100e;
+  --kiyahub-bg-sheet: #060d0b;
+  --kiyahub-bg-grouped: #0b1714;
+  --kiyahub-text-grouped-secondary: #89afa5;
+  --kiyahub-border-grouped: rgba(94, 234, 212, 0.14);
+  --kiyahub-radius-grouped: 20px;
+  --kiyahub-bg-chrome-glass: rgba(7, 17, 15, 0.78);
+  --kiyahub-border-chrome-glass: rgba(94, 234, 212, 0.16);
 
-  --kiyahub-bg-canvas: #0b1210;
-  --kiyahub-bg-frame: #060b0a;
-  --kiyahub-bg-sheet-inset: #080f0d;
-  --kiyahub-bg-canvas-clear: rgba(11, 18, 16, 0);
-  --kiyahub-bg-sidebar: #0e1715;
-  --kiyahub-marketplace-detail-bg: #08100e;
-  --kiyahub-bg-surface: #121e1b;
-  --kiyahub-bg-surface-raised: #172622;
-  --kiyahub-bg-control: #14211e;
-  --kiyahub-bg-control-hover: #1b2d29;
-  --kiyahub-bg-control-active: #223833;
-  --kiyahub-tabs-bar-bg: #111d1a;
-  --kiyahub-tabs-pill-bg: #1e332e;
-  --kiyahub-bg-overlay: rgba(11, 18, 16, 0.92);
-  --kiyahub-dialog-overlay: rgba(2, 10, 8, 0.36);
-  --kiyahub-dialog-ring: rgba(52, 211, 153, 0.16);
-  --kiyahub-bg-glass: rgba(16, 28, 25, 0.78);
+  --kiyahub-bg-canvas: #050a09;
+  --kiyahub-bg-frame: #020505;
+  --kiyahub-bg-sheet-inset: #040908;
+  --kiyahub-bg-canvas-clear: rgba(5, 10, 9, 0);
+  --kiyahub-bg-sidebar: #07100e;
+  --kiyahub-marketplace-detail-bg: #050b09;
+  --kiyahub-bg-surface: #0b1714;
+  --kiyahub-bg-surface-raised: #10211d;
+  --kiyahub-bg-control: #0c1916;
+  --kiyahub-bg-control-hover: #132823;
+  --kiyahub-bg-control-active: #1a352e;
+  --kiyahub-tabs-bar-bg: #081210;
+  --kiyahub-tabs-pill-bg: #152b26;
+  --kiyahub-bg-overlay: rgba(5, 10, 9, 0.88);
+  --kiyahub-dialog-overlay: rgba(1, 6, 5, 0.52);
+  --kiyahub-dialog-ring: rgba(45, 212, 191, 0.22);
+  --kiyahub-bg-glass: rgba(8, 19, 16, 0.72);
 
-  --kiyahub-glass-surface: rgba(52, 211, 153, 0.06);
-  --kiyahub-glass-surface-hover: rgba(52, 211, 153, 0.11);
-  --kiyahub-glass-border: rgba(110, 231, 183, 0.18);
-  --kiyahub-glass-highlight: rgba(167, 243, 208, 0.12);
-  --kiyahub-glass-shadow: rgba(0, 12, 9, 0.38);
-  --kiyahub-hero-grid-line: rgba(52, 211, 153, 0.1);
+  --kiyahub-glass-surface: rgba(45, 212, 191, 0.06);
+  --kiyahub-glass-surface-hover: rgba(45, 212, 191, 0.12);
+  --kiyahub-glass-border: rgba(94, 234, 212, 0.18);
+  --kiyahub-glass-highlight: rgba(167, 243, 208, 0.14);
+  --kiyahub-glass-shadow: rgba(0, 8, 6, 0.48);
+  --kiyahub-hero-grid-line: rgba(45, 212, 191, 0.1);
+  --kiyahub-orbital-glow: #00f5c4;
+  --kiyahub-orbital-rim: rgba(94, 234, 212, 0.18);
+  --kiyahub-orbital-rim-strong: rgba(45, 212, 191, 0.48);
+  --kiyahub-orbital-sheen: rgba(94, 234, 212, 0.045);
+  --kiyahub-orbital-highlight: rgba(167, 243, 208, 0.12);
+  --kiyahub-orbital-highlight-soft: rgba(167, 243, 208, 0.08);
+  --kiyahub-orbital-shadow: rgba(0, 8, 6, 0.46);
+  --kiyahub-orbital-shadow-deep: rgba(0, 8, 6, 0.62);
+  --kiyahub-orbital-focus-ring: rgba(45, 212, 191, 0.14);
+  --kiyahub-orbital-surface-glass: rgba(9, 19, 16, 0.8);
+  --kiyahub-orbital-composer-bg: rgba(10, 22, 19, 0.86);
+  --kiyahub-orbital-composer-focus: rgba(12, 26, 22, 0.94);
+  --kiyahub-orbital-dialog-bg: rgba(9, 20, 17, 0.9);
+  --kiyahub-orbital-choice-bg: rgba(6, 14, 12, 0.62);
+  --kiyahub-orbital-route-bg: rgba(11, 23, 20, 0.72);
+  --kiyahub-orbital-route-hover: rgba(16, 34, 29, 0.86);
+  --kiyahub-orbital-selected-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(45, 212, 191, 0.1) 100%);
+  --kiyahub-orbital-rail-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(8, 19, 16, 0.9));
+  --kiyahub-orbital-cta-bg: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  --kiyahub-orbital-cta-hover: linear-gradient(135deg, #34d399 0%, #2dd4bf 100%);
+  --kiyahub-orbital-cta-border: rgba(94, 234, 212, 0.35);
+  --kiyahub-orbital-cta-highlight: rgba(236, 253, 245, 0.42);
+  --kiyahub-orbital-cta-glow: rgba(16, 185, 129, 0.26);
+  --kiyahub-orbital-cta-glow-hover: rgba(45, 212, 191, 0.36);
+  --kiyahub-orbital-divider: rgba(94, 234, 212, 0.12);
+  --kiyahub-orbital-logo-shadow: 0 6px 18px rgba(0, 245, 196, 0.22);
+  --kiyahub-orbital-logo-shadow-dev: 0 6px 18px rgba(245, 158, 11, 0.22);
+  --kiyahub-orbital-logo-shadow-preview: 0 6px 18px rgba(56, 189, 248, 0.22);
+  --kiyahub-orbital-backdrop:
+    radial-gradient(ellipse at 10% -6%, rgba(0, 245, 196, 0.085), transparent 36%),
+    radial-gradient(ellipse at 92% 106%, rgba(16, 185, 129, 0.07), transparent 38%);
+  --kiyahub-orbital-hero-bg:
+    radial-gradient(ellipse 68% 48% at 50% 8%, rgba(0, 245, 196, 0.14), rgba(16, 185, 129, 0.04) 44%, transparent 72%),
+    radial-gradient(circle at 18% 82%, rgba(20, 184, 166, 0.09), transparent 36%),
+    radial-gradient(circle at 84% 78%, rgba(16, 185, 129, 0.08), transparent 38%);
+  --kiyahub-orbital-aura: radial-gradient(
+    ellipse at 50% -12%,
+    rgba(0, 245, 196, 0.14),
+    rgba(16, 185, 129, 0.05) 38%,
+    transparent 68%
+  );
 
   --kiyahub-price-metal-high: #4c4c4c;
   --kiyahub-price-metal-core: #1f1f1f;
@@ -135,9 +176,9 @@
   --kiyahub-text-on-status: #041911;
 
   --kiyahub-accent: #10b981;
-  --kiyahub-accent-hover: #34d399;
-  --kiyahub-accent-text: #34d399;
-  --kiyahub-accent-soft: rgba(16, 185, 129, 0.16);
+  --kiyahub-accent-hover: #2dd4bf;
+  --kiyahub-accent-text: #5eead4;
+  --kiyahub-accent-soft: rgba(45, 212, 191, 0.14);
   --kiyahub-accent-strong: rgba(16, 185, 129, 0.34);
   --kiyahub-settings-text-muted: rgba(237, 247, 244, 0.64);
   --kiyahub-provider-codex: var(--kiyahub-text-primary);
@@ -317,15 +358,15 @@
   --kiyahub-radius-xs: 5px;
   --kiyahub-radius-sm: 8px;
   --kiyahub-radius-md: 10px;
-  --kiyahub-radius-lg: 14px;
-  --kiyahub-radius-card: 16px;
-  --kiyahub-radius-xl: 22px;
-  --kiyahub-radius-bubble: 20px;
+  --kiyahub-radius-lg: 16px;
+  --kiyahub-radius-card: 18px;
+  --kiyahub-radius-xl: 24px;
+  --kiyahub-radius-bubble: 22px;
   --kiyahub-radius-bubble-inset: calc(var(--kiyahub-radius-bubble) - var(--kiyahub-space-3) - 1px);
-  --kiyahub-radius-modal: 30px;
+  --kiyahub-radius-modal: 28px;
   --kiyahub-radius-media-preview: calc(var(--kiyahub-radius-lg) - 1px);
   --kiyahub-radius-pill: 999px;
-  --kiyahub-radius-logo: 20%;
+  --kiyahub-radius-logo: 24%;
   --kiyahub-control-xs: 24px;
   --kiyahub-control-sm: 28px;
   --kiyahub-control-md: 32px;
