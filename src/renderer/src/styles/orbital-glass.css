@@ -1,0 +1,227 @@
+/* ==========================================================================
+   KiyaHub — Obsidian Orbital Glass Layout & Design Refresh
+   Harmonized with the Neon Orbital Robot emblem (obsidian glass + glowing
+   cyan-emerald orbital accents). All colors and radii reference palette tokens
+   in @kiyahub/brand.
+   ========================================================================== */
+
+body {
+  background: var(--kiyahub-orbital-backdrop), var(--kiyahub-bg-frame);
+}
+
+/* ---------- 1. Floating Glass Workspace Shell ---------- */
+
+@media (min-width: 721px) {
+  .app-frame {
+    padding: var(--kiyahub-space-2);
+    column-gap: var(--kiyahub-space-2);
+    background: var(--kiyahub-orbital-backdrop), var(--kiyahub-bg-frame);
+  }
+
+  .app-frame.app-frame-sidebar-closed {
+    column-gap: 0;
+  }
+
+  .app-frame > .server-rail,
+  .app-frame > .sidebar,
+  .app-frame > .app-frame-panes,
+  .app-frame > .window-page {
+    border-radius: var(--kiyahub-radius-lg);
+    border: 1px solid var(--kiyahub-orbital-rim);
+    background:
+      linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 18%),
+      var(--kiyahub-bg-chrome-glass);
+    box-shadow:
+      inset 0 1px 0 var(--kiyahub-orbital-highlight-soft),
+      0 10px 30px var(--kiyahub-orbital-shadow);
+    backdrop-filter: blur(18px) saturate(1.25);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    overflow: hidden;
+  }
+
+  .app-frame > .app-frame-panes,
+  .app-frame > .window-page {
+    background:
+      var(--kiyahub-orbital-aura),
+      linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 24%),
+      var(--kiyahub-bg-canvas);
+  }
+
+  .app-frame-edge-layout > .server-rail::after,
+  .app-frame-edge-layout > .sidebar::before,
+  .app-frame-edge-layout > .settings-panel::before,
+  .app-frame-edge-layout > .browser-panel::before {
+    opacity: 0;
+  }
+
+  .app-frame-sidebar-closed > .sidebar {
+    border-width: 0;
+    box-shadow: none;
+  }
+}
+
+/* ---------- 2. Refined Headers & Sidebar Active Pills ---------- */
+
+.sidebar-topbar,
+.conversation-header,
+.direct-conversation-header,
+.settings-panel-header,
+.file-preview-header {
+  border-bottom-color: var(--kiyahub-orbital-divider);
+}
+
+.sidebar {
+  --sidebar-row-selected: var(--kiyahub-orbital-selected-bg);
+}
+
+.server-rail-monogram,
+.server-rail-action .server-rail-monogram {
+  border-radius: var(--kiyahub-radius-lg);
+  border-color: var(--kiyahub-orbital-rim);
+  background: var(--kiyahub-orbital-rail-bg);
+  color: var(--kiyahub-accent-text);
+  box-shadow: inset 0 1px 0 var(--kiyahub-orbital-highlight);
+}
+
+.sidebar-icon-button,
+.header-panel-toggle,
+.composer-button {
+  border-radius: var(--kiyahub-radius-md);
+}
+
+.sidebar-icon-button:hover,
+.header-panel-toggle:hover,
+.composer-button:hover {
+  background: var(--kiyahub-accent-soft);
+  color: var(--kiyahub-accent-text);
+}
+
+/* ---------- 3. Floating Orbital Glass Composer Dock ---------- */
+
+.composer-wrap {
+  padding: 0 var(--kiyahub-space-3) var(--kiyahub-space-3);
+}
+
+.composer,
+.direct-composer {
+  border: 1px solid var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-grouped);
+  background:
+    linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 45%),
+    var(--kiyahub-orbital-composer-bg);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-highlight-soft),
+    0 12px 32px var(--kiyahub-orbital-shadow);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  transition:
+    border-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
+    box-shadow var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
+    background-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+}
+
+.composer:focus-within,
+.direct-composer:focus-within {
+  border-color: var(--kiyahub-orbital-rim-strong);
+  background: var(--kiyahub-orbital-composer-focus);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-highlight),
+    0 0 0 3px var(--kiyahub-orbital-focus-ring),
+    0 16px 38px var(--kiyahub-orbital-shadow-deep);
+}
+
+/* ---------- 4. Elevated Orbital Glass Dialogs, Cards & CTAs ---------- */
+
+.global-search-dialog,
+.server-connection-toast {
+  border: 1px solid var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-grouped);
+  background: var(--kiyahub-orbital-dialog-bg);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-highlight),
+    0 24px 60px var(--kiyahub-orbital-shadow-deep);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+}
+
+.account-login-primary,
+.initial-setup-save {
+  border: 1px solid var(--kiyahub-orbital-cta-border);
+  border-radius: var(--kiyahub-radius-lg);
+  background: var(--kiyahub-orbital-cta-bg);
+  color: var(--kiyahub-text-on-accent);
+  font-weight: var(--kiyahub-weight-bold);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-cta-highlight),
+    0 8px 24px var(--kiyahub-orbital-cta-glow);
+}
+
+.account-login-primary:hover:not(:disabled, [aria-disabled="true"]),
+.initial-setup-save:hover:not(:disabled) {
+  background: var(--kiyahub-orbital-cta-hover);
+  color: var(--kiyahub-text-on-accent);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-cta-highlight),
+    0 12px 30px var(--kiyahub-orbital-cta-glow-hover);
+}
+
+/* ---------- 5. Orbital Hero Screens (Auth, Onboarding, Loading, Empty) ---------- */
+
+.account-login-screen,
+.initial-setup-screen,
+.app-loading,
+.workspace-no-servers {
+  background: var(--kiyahub-orbital-hero-bg), var(--kiyahub-bg-canvas);
+}
+
+.account-login-shell,
+.workspace-server-start {
+  padding: var(--kiyahub-space-6);
+  border: 1px solid var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-xl);
+  background:
+    linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 32%),
+    var(--kiyahub-orbital-surface-glass);
+  box-shadow:
+    inset 0 1px 0 var(--kiyahub-orbital-highlight),
+    0 24px 64px var(--kiyahub-orbital-shadow-deep);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+}
+
+.workspace-server-start {
+  width: min(100%, 420px);
+}
+
+.account-login-brand-lockup {
+  position: relative;
+  gap: var(--kiyahub-space-4);
+  margin-bottom: var(--kiyahub-space-8);
+}
+
+.account-login-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--kiyahub-radius-logo);
+}
+
+.workspace-server-choices {
+  border-color: var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-grouped);
+  background: var(--kiyahub-orbital-choice-bg);
+}
+
+.setup-route-button {
+  border-color: var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-card);
+  background: var(--kiyahub-orbital-route-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.setup-route-button:hover,
+.setup-route-button:focus-visible {
+  border-color: var(--kiyahub-orbital-rim-strong);
+  background: var(--kiyahub-orbital-route-hover);
+  box-shadow: 0 10px 28px var(--kiyahub-orbital-shadow);
+}

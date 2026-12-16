@@ -130,6 +130,7 @@
 @import "@kiyahub/ui/skill-preview.css";
 @import "./styles/window-glass.css";
 @import "./styles/chat-background.css";
+@import "./styles/orbital-glass.css";
 
 @source "../../../packages/ui/src";
 
