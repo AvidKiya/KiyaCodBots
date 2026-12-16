@@ -16,6 +16,7 @@ on:
       - main
     paths:
       - .github/workflows/kiyahub-release.yml
+      - bun.lock
       - package.json
       - packages/brand/**
       - packages/contracts/**
