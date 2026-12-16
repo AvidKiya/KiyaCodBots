@@ -1,9 +1,10 @@
-appId: app.kiyahub.desktop
-productName: KiyaHub
+appId: app.kiyahub.kiyabot
+productName: KiyaBot
 copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
 protocols:
-  - name: KiyaHub invitations
+  - name: KiyaBot & KiyaHub invitations
     schemes:
+      - kiyabot
       - kiyahub
 asar: true
 artifactName: ${productName}-${version}-${arch}.${ext}

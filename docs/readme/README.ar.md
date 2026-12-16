@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="شعار KiyaHub" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### مركز القيادة الذكي الخاص بك للوكلاء المستقلين — سريع، خاص ويعمل محلياً أولاً
 
-من تطوير **AvidKiya** · تصميم **Obsidian Orbital Glass** · يعمل مباشرةً على جهازك دون الحاجة الإلزامية إلى السحابة
+من تطوير **AvidKiya** · تصميم **Aurora Obsidian Glass v2** · يعمل مباشرةً على جهازك دون الحاجة الإلزامية إلى السحابة
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -51,7 +51,7 @@
 | **عمل محلي حقيقي (Local-First)** | يفتح مباشرةً في وضع **Local Standalone** دون خادم حساب إلزامي ودون تتبع. |
 | **قنوات متعددة الوكلاء** | تشغيل عدة وكلاء بالتوازي مع ذاكرة مشتركة وسلاسل محادثة ومتابعة فورية للخطوات. |
 | **أتمتة ومهام مجدولة** | منشئ تدفقات مرئي (**Workflows**)، مهام دورية (**Routines**)، webhooks وأدوات تصفح وتحكم بالكمبيوتر. |
-| **واجهة Obsidian Orbital Glass** | تصميم زجاجي داكن وفاتح مع شعار **Neon Orbital Robot** ودعم كامل للاتجاهين **RTL / LTR** عبر 18 لغة. |
+| **واجهة Aurora Obsidian Glass v2** | تصميم زجاجي داكن وفاتح مع شعار **Neon Orbital Robot** ودعم كامل للاتجاهين **RTL / LTR** عبر 18 لغة. |
 | **منظومة شاملة** | سطح المكتب، الويب، الهاتف (**Expo / React Native**)، إضافة المتصفح، إضافة **Obsidian** وجسور **Discord / Slack / Telegram / WhatsApp**. |
 | **خصوصية واستضافة ذاتية** | خزنة مشفرة للأسرار (**Vault**) وخيار ربط خادمك الخاص عبر **Docker** والمتغير `KIYAHUB_AUTH_API_URL`. |
 

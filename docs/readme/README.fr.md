@@ -2,14 +2,14 @@
 
 <img src="../../build/icon-production.png" alt="Logo KiyaHub" width="136" height="136" />
 
-# KiyaHub
+# KiyaBot (by KiyaHub)
 
 ### Votre centre de commande privé et local-first pour agents IA autonomes
 
-Conçu par **AvidKiya** · Design **Obsidian Orbital Glass** · Fonctionne sur votre machine sans cloud obligatoire
+Conçu par **AvidKiya** · Design **Aurora Obsidian Glass v2** · Fonctionne sur votre machine sans cloud obligatoire
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -45,7 +45,7 @@ Conçu par **AvidKiya** · Design **Obsidian Orbital Glass** · Fonctionne sur v
 - **Vrai mode Local-First :** Démarre directement en **Local Standalone**, sans compte cloud ni télémétrie.
 - **Canaux multi-agents :** Exécution en parallèle, mémoire partagée, fils de discussion et suivi en temps réel.
 - **Workflows visuels & routines :** Automatisations par nœuds, tâches planifiées (**Routines**), webhooks et contrôle navigateur/ordinateur.
-- **Interface Obsidian Orbital Glass :** Emblème **Neon Orbital Robot**, panneaux flottants translucides, reflets émeraude-cyan et 18 langues (RTL inclus).
+- **Interface Aurora Obsidian Glass v2 :** Emblème **Neon Orbital Robot**, panneaux flottants translucides, reflets émeraude-cyan et 18 langues (RTL inclus).
 - **Écosystème complet :** Desktop, Web, Mobile (**Expo / React Native**), extension navigateur, plugin **Obsidian** et passerelles **Discord / Slack / Telegram / WhatsApp**.
 - **Confidentialité & auto-hébergement :** **Vault** chiffré et synchronisation optionnelle via **Docker** et `KIYAHUB_AUTH_API_URL`.
 

@@ -1,19 +1,20 @@
 <div align="center" dir="rtl">
 
-<img src="build/icon-production.png" alt="لوگوی KiyaHub" width="136" height="136" />
+<img src="build/icon-production.png" alt="لوگوی کیابات (KiyaBot)" width="144" height="144" />
 
-# KiyaHub
+# KiyaBot · کیابات
 
-### مرکز فرماندهی هوشمند شما برای ایجنت‌های خودمختار — سریع، خصوصی و محلی‌محور
+### محصول هوشمند پرچم‌دار **KiyaHub (کیاهاب)** — تیم ایجنت‌های هوش مصنوعی روی سیستم و گوشی خودت
 
-ساخته شده توسط **AvidKiya** · طراحی **Obsidian Orbital Glass** · اجرای مستقیم روی سیستم شما بدون وابستگی اجباری به ابر
+ساخته شده توسط **AvidKiya** · طراحی **Aurora Obsidian Glass v2** · اجرای محلی با **Unsloth & Hugging Face** · آماده برای کاربران ایرانی
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.90.2-10b981?style=flat-square&labelColor=050a09" /></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
-  <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
-  <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/KiyaBot-v0.91.0-14f1c6?style=flat-square&labelColor=030707" /></a>
+  <img alt="Parent Brand" src="https://img.shields.io/badge/brand-KiyaHub-00d4ff?style=flat-square&labelColor=030707" />
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20Web-14f1c6?style=flat-square&labelColor=030707" />
+  <img alt="Unsloth" src="https://img.shields.io/badge/local-Unsloth%20%2B%20HF%20GGUF-8b5cf6?style=flat-square&labelColor=030707" />
+  <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=030707" />
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=030707" /></a>
 </p>
 
 <p dir="ltr">
@@ -35,50 +36,47 @@
 
 <div dir="rtl">
 
-## KiyaHub چیست؟
+## کیابات (KiyaBot) چیست؟
 
-**KiyaHub** یک فضای کاری نسل جدید و شبیه یک **ربات دستیار همه‌فن‌حریف (AI Command Bot)** است که همه‌ی مدل‌های پیشرو، ابزارهای کدنویسی، مرورگر داخلی، اتوماسیون‌ها و پیام‌رسان‌ها را در یک محیط واحد، زیبا و کاملاً تحت کنترل شما جمع می‌کند.
-
-به جای جابه‌جایی بین ده‌ها تب و ابزار پراکنده، یک تیم از ایجنت‌های هوشمند دارید که **در کنار هم و هم‌زمان روی سیستم خودتان** کار می‌کنند؛ فایل می‌خوانند، کد می‌نویسند، دستور اجرا می‌کنند، وب را می‌گردند، تسک‌های زمان‌بندی‌شده را پیش می‌برند و از طریق دسکتاپ، وب یا موبایل همیشه در دسترس‌اند.
-
-> **اصل بنیادین KiyaHub:** ابزار هوش مصنوعی باید سریع، مینیمال، زیبا و **کاملاً متعلق به شما** باشد — داده‌ها روی سیستم خودتان می‌مانند و بدون نیاز به ساخت اکانت ابری فوراً اجرا می‌شود.
+**کیابات (KiyaBot)** محصول هوشمند چت و اتاق فرمان چندایجنتی زیرمجموعه‌ی برند **کیاهاب (KiyaHub)** است که توسط **AvidKiya** توسعه داده می‌شود. همه‌ی مدل‌های پیشرو، اجرای **کاملاً محلی مدل‌ها با Hugging Face و Unsloth**، درگاه‌های **هوش مصنوعی ایرانی با پرداخت ریالی** و **اپلیکیشن مستقل اندروید** در یک طراحی چشم‌نواز **Aurora Obsidian Glass** کنار هم قرار گرفته‌اند.
 
 ---
 
-## قابلیت‌های کلیدی
+## ۶ شخصیت مداری جدید (KiyaBot Orbital Personas)
 
-| ویژگی | توضیح |
-| :--- | :--- |
-| **یک هاب، همه‌ی مدل‌ها** | پشتیبانی یکپارچه از **Grok**، **Claude**، **Codex**، **OpenCode**، **Copilot**، **Cursor**، **Kimi**، **Mistral**، **Devin**، **Antigravity**، پروتکل **ACP** و ارائه‌دهندگان سفارشی. |
-| **محلی‌محور واقعی (Local-First)** | اجرای مستقیم در حالت **Local Standalone** بدون نیاز به سرور احراز هویت ابری، بدون تله‌متری اجباری و با ذخیره‌سازی امن روی دستگاه خودتان. |
-| **چندعاملی و کانال‌های مشترک** | اجرای موازی چندین ایجنت در کانال‌های گفت‌وگو، واگذاری وظایف، حافظه‌ی مشترک، رشته‌های گفت‌وگو و گزارش دقیق فعالیت هر ایجنت. |
-| **اتوماسیون و روتین‌ها** | ساخت **Workflowهای تصویری**، اجرای خودکار تسک‌ها بر اساس زمان‌بندی (**Routines**)، وب‌هوک‌ها و کنترل مستقیم مرورگر و دسکتاپ. |
-| **طراحی Obsidian Orbital Glass** | رابط شیشه‌ای تیره و روشن با هویت **Neon Orbital Robot**، پنل‌های شناور، نوار پیام شیشه‌ای، تایپوگرافی **Vazirmatn** و پشتیبانی کامل **RTL / LTR** در ۱۸ زبان. |
-| **اکوسیستم کامل** | اپلیکیشن دسکتاپ، کلاینت وب، نسخه‌ی موبایل (**Expo / React Native**)، افزونه‌ی مرورگر، پلاگین **Obsidian** و پل‌های **Discord / Slack / Telegram / WhatsApp**. |
-| **حریم خصوصی و امنیت** | گاوصندوق رمزگذاری‌شده برای کلیدها (**Vault**)، مدیریت مجوزها و امکان خودمیزبانی کامل با **Docker** و اتصال از طریق `KIYAHUB_AUTH_API_URL`. |
-
----
-
-## دانلود و نصب
-
-آخرین نسخه‌های منتشرشده همیشه از [صفحه‌ی Releases](https://github.com/AvidKiya/KiyaHub/releases/latest) قابل دریافت هستند:
-
-| پلتفرم | فایل نصب | توضیحات |
-| :--- | :--- | :--- |
-| **Windows (64-bit)** | `KiyaHub-*-x64.exe` | نصب‌کننده‌ی مستقیم ویندوز (در صورت نمایش SmartScreen، گزینه‌ی *More info → Run anyway* را انتخاب کنید). |
-| **Linux (x86_64)** | `KiyaHub-*-x86_64.AppImage` | فایل قابل‌اجرا؛ پس از دانلود دستور `chmod +x` را اجرا کنید. |
-| **Android / iOS** | *در حال توسعه* | نسخه‌ی موبایل در حال توسعه است و به‌زودی منتشر می‌شود. |
-| **Web / Self-Hosted** | از سورس / Docker | راهنمای اجرا در [`docs/self-hosting.md`](docs/self-hosting.md) و [`docs/docker.md`](docs/docker.md). |
+| شخصیت | نقش | رنگ مداری | آواتار |
+| :--- | :--- | :---: | :---: |
+| **کیا (Kiya)** | فرمانده‌ی مداری و هماهنگ‌کننده‌ی تیم | `#14f1c6` | <img src="src/renderer/src/assets/characters/kiya-orchestrator.webp" width="56" alt="Kiya" /> |
+| **نووا (Nova)** | معمار کد و مهندس اصلی | `#00d4ff` | <img src="src/renderer/src/assets/characters/nova-coder.webp" width="56" alt="Nova" /> |
+| **سایه (Sayeh)** | پژوهشگر و تحلیلگر عمیق | `#a78bfa` | <img src="src/renderer/src/assets/characters/sayeh-research.webp" width="56" alt="Sayeh" /> |
+| **آرتین (Artin)** | کارگردان خلاق، طراح و نویسنده | `#f472b6` | <img src="src/renderer/src/assets/characters/artin-creative.webp" width="56" alt="Artin" /> |
+| **رادار (Radar)** | نگهبان امنیت و کنترل کیفیت | `#fbbf24` | <img src="src/renderer/src/assets/characters/radar-security.webp" width="56" alt="Radar" /> |
+| **سروش (Soroush)** | معمار خودکارسازی، DevOps و مدل‌های محلی | `#34d399` | <img src="src/renderer/src/assets/characters/soroush-automation.webp" width="56" alt="Soroush" /> |
 
 ---
 
-## شروع سریع برای توسعه‌دهندگان
+## دانلود و استفاده
 
-**پیش‌نیازها:**
-- **Bun** `1.4.2` یا جدیدتر
-- **Node.js** `>= 24.0.0`
+| پلتفرم | وضعیت | دریافت / راهنما |
+| :--- | :---: | :--- |
+| **Windows (x64)** | آماده | [دانلود `KiyaBot-0.91.0-x64.exe`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
+| **Linux (x86_64)** | آماده | [دانلود `KiyaBot-0.91.0-x86_64.AppImage`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
+| **Android (Standalone v2.0.0)** | سورس آماده کامپایل | [راهنمای کامپایل APK (`apps/mobile/ANDROID_BUILD.md`)](apps/mobile/ANDROID_BUILD.md) |
+| **وب‌سایت مستقل (Cloudflare)** | آماده استقرار | [مستندات استقرار روی کلادفلر (`docs/website-cloudflare.md`)](docs/website-cloudflare.md) |
 
-</div>
+---
+
+## امکانات کلیدی
+
+- **مدل‌های محلی Hugging Face + Unsloth Dynamic 2.0:** تشخیص هوشمند مدل مناسب برای RAM و VRAM سیستم شما + تولید یک‌کلیکی دستورات `ollama run`، `llama-server` و `unsloth python` + جستجوی زنده در هاگینگ‌فیس. ← [راهنمای کامل](docs/local-models-unsloth.md)
+- **ارائه‌دهندگان ایرانی هوش مصنوعی:** پیش‌تنظیم آماده برای **AvalAI**، **GapGPT** (داخلی و CDN خارجی)، **Liara AI**، **Metis AI** و **ArvanCloud AI** به‌همراه **OpenRouter** و **Hugging Face Router**. ← [راهنمای اتصال](docs/iranian-providers.md)
+- **اپ اندروید مستقل (Standalone):** نه صرفاً ریموت کنترل کامپیوتر! چت مستقیم با کلیدهای API رمزنگاری‌شده در `SecureStore`، ۶ شخصیت آفلاین و دانلودر فایل‌های GGUF. ← [مستندات موبایل](docs/mobile-standalone.md)
+- **وب‌سایت پرچم‌دار کلادفلر:** طراحی تمام‌شیشه‌ای RTL/LTR در مسیر `apps/website/` با پیشنهاددهنده‌ی تعاملی مدل محلی. ← [راهنمای کلادفلر](docs/website-cloudflare.md)
+- **حریم خصوصی Local-First و فارسی RTL کامل:** ۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید فارسی ترجمه‌شده با فونت **Vazirmatn**.
+
+---
+
+## اجرا از سورس (توسعه)
 
 ```bash
 git clone https://github.com/AvidKiya/KiyaHub.git
@@ -87,82 +85,10 @@ bun install
 bun run dev
 ```
 
-<div dir="rtl">
-
-**تست و ساخت:**
-
 </div>
-
-```bash
-bun run check:ui
-bun run check:assets
-bun run i18n:check
-bun run build
-```
-
-<div dir="rtl">
-
-برای اتصال اختیاری به سرور حساب خودمیزبان، متغیر محیطی زیر را تنظیم کنید:
-
-</div>
-
-```bash
-KIYAHUB_AUTH_API_URL=https://your-server.example.com
-```
-
-<div dir="rtl">
 
 ---
 
-## ساختار پروژه
+## License
 
-</div>
-
-```text
-KiyaHub/
-├── src/                    # هسته‌ی دسکتاپ Electron (main, preload, backend, renderer)
-├── apps/
-│   ├── web/                # کلاینت وب
-│   ├── mobile/             # اپلیکیشن موبایل (Expo / React Native)
-│   ├── browser-extension/  # افزونه‌ی مرورگر
-│   ├── obsidian-plugin/    # پلاگین Obsidian
-│   ├── auth-api/           # سرویس اختیاری حساب و همگام‌سازی خودمیزبان
-│   ├── discord-app/        # اتصال Discord
-│   ├── slack-app/          # اتصال Slack
-│   ├── telegram-app/       # اتصال Telegram
-│   └── status/             # صفحه‌ی وضعیت سرویس‌ها
-├── packages/
-│   ├── brand/              # هویت بصری، لوگو و توکن‌های Obsidian Orbital Glass
-│   ├── ui/                 # کتابخانه‌ی کامپوننت‌های مشترک
-│   ├── i18n/               # پشتیبانی ۱۸ زبان (از جمله فارسی ۱۰۰٪ کامل)
-│   ├── contracts/          # قراردادها و تایپ‌های مشترک
-│   └── ...                 # لاگ، تله‌متری، مدیریت خطا، نمودار و ارتباط تیمی
-├── docker/                 # تنظیمات استقرار با Docker
-└── docs/                   # مستندات فنی و راهنمای خودمیزبانی
-```
-
-<div dir="rtl">
-
----
-
-## حریم خصوصی و فلسفه‌ی طراحی
-
-- **بدون قفل ابری:** KiyaHub به‌صورت پیش‌فرض کاملاً محلی اجرا می‌شود؛ برای شروع کار هیچ ثبت‌نامی لازم نیست.
-- **کنترل کامل داده‌ها:** گفتگوها، حافظه‌ی ایجنت‌ها، کلیدها و فایل‌ها روی دستگاه خودتان نگهداری می‌شوند.
-- **آماده برای سرور شخصی:** هر زمان خواستید از راه دور یا روی چند دستگاه کار کنید، سرور خودتان را متصل کنید.
-
----
-
-## مجوز
-
-این پروژه تحت مجوز **PolyForm Noncommercial License 1.0.0** منتشر می‌شود. جزئیات کامل حقوقی و اعلان‌ها در فایل‌های [`LICENSE`](LICENSE) و [`NOTICE`](NOTICE) قرار دارد.
-
-<br />
-
-<div align="center">
-
-ساخته‌شده با دقت و وسواس توسط **AvidKiya**
-
-</div>
-
-</div>
+Licensed under [PolyForm Noncommercial 1.0.0](LICENSE). Attribution notices are preserved in [NOTICE](NOTICE).

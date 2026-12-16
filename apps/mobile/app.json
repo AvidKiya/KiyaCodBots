@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "KiyaHub",
-    "slug": "kiyahub",
+    "name": "KiyaBot",
+    "slug": "kiyabot",
     "platforms": ["ios", "android"],
-    "version": "1.4.18",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icons/app-icon.png",
-    "scheme": "kiyahub",
+    "scheme": "kiyabot",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "app.kiyahub.mobile",
@@ -106,7 +106,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icons/notification-icon.png",
-          "color": "#10b981"
+          "color": "#14f1c6"
         }
       ],
       [
