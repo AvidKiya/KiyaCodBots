@@ -1,3 +1,4 @@
+import type { AvatarMood } from "@kiyahub/brand/bloub-avatar-motion";
 import { KIYABOT_CHARACTERS } from "@kiyahub/brand/kiyabot-characters";
 import {
   buildUnslothCommands,
@@ -8,7 +9,17 @@ import {
   searchHuggingFaceUnslothModels,
 } from "@kiyahub/contracts/kiyahub-catalog";
 import { Button, Input } from "@kiyahub/ui";
+import { AgentAvatar } from "@kiyahub/ui/features/agents/AgentAvatar";
 import { createMemo, createSignal, For, Show } from "solid-js";
+
+const PREVIEW_MOODS: ReadonlyArray<{ id: AvatarMood; label: string }> = [
+  { id: "idle", label: "عادی" },
+  { id: "working", label: "در حال فکر" },
+  { id: "responded", label: "خوشحال" },
+  { id: "waiting", label: "منتظر" },
+  { id: "connecting", label: "اتصال" },
+  { id: "asleep", label: "خواب‌آلود" },
+];
 
 interface KiyaBotLocalHubPanelProps {
   readonly onQuickConnectPreset?: ((preset: KiyaHubProviderPreset) => void) | undefined;
@@ -25,6 +36,7 @@ function detectDefaultRamGb(): number {
 export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
   const [ramGb, setRamGb] = createSignal(detectDefaultRamGb());
   const [vramGb, setVramGb] = createSignal(0);
+  const [previewMood, setPreviewMood] = createSignal<AvatarMood>("idle");
   const [copiedId, setCopiedId] = createSignal<string | null>(null);
   const [hfQuery, setHfQuery] = createSignal("");
   const [hfLoading, setHfLoading] = createSignal(false);
@@ -67,19 +79,41 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
       <div class="kiyabot-hub-card">
         <div class="kiyabot-hub-heading">
           <div>
-            <h3 class="kiyabot-hub-title">شخصیت‌های مداری کیابات (KiyaBot Personas)</h3>
+            <h3 class="kiyabot-hub-title">شخصیت‌های زنده‌ی سه‌بعدی کیابات (Live 3D Orbital Plush)</h3>
             <p class="kiyabot-hub-subtitle">
-              ۶ شخصیت جدید سه‌بعدی با هاله‌ی نورانی پویا؛ برای هر ایجنت از شناسه نام (مثلاً kiya، nova، sayeh، artin،
-              radar، soroush) استفاده کنید.
+              موس را حرکت دهید! همه‌ی ۶ شخصیت با چشمان سه‌بعدی زنده شما را دنبال می‌کنند، پلک می‌زنند، روی هاور چشمک
+              می‌زنند و با هاله‌ی مداری اختصاصی کیابات واکنش نشان می‌دهند.
             </p>
           </div>
-          <span class="kiyabot-hub-badge">KiyaBot by KiyaHub</span>
+          <span class="kiyabot-hub-badge">Live 3D · KiyaBot</span>
+        </div>
+        <div class="kiyabot-hub-controls">
+          <For each={PREVIEW_MOODS}>
+            {(m) => (
+              <Button
+                variant={previewMood() === m.id ? "default" : "secondary"}
+                size="sm"
+                onClick={() => setPreviewMood(m.id)}
+              >
+                {m.label}
+              </Button>
+            )}
+          </For>
         </div>
         <div class="kiyabot-hub-chars">
           <For each={KIYABOT_CHARACTERS}>
             {(char) => (
               <div class="kiyabot-hub-char-card">
-                <img src={char.avatarDataUri} alt={char.nameFa} class="kiyabot-hub-char-img" />
+                <div class="kiyabot-hub-char-stage">
+                  <AgentAvatar
+                    seed={char.id}
+                    mood={previewMood()}
+                    motion="always"
+                    followPointer
+                    workingFaces
+                    class="kiyabot-hub-char-live"
+                  />
+                </div>
                 <span class="kiyabot-hub-name">
                   {char.nameFa} ({char.name})
                 </span>
