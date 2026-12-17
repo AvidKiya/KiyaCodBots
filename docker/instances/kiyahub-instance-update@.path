@@ -1,9 +1,0 @@
-[Unit]
-Description=Update requests of KiyaHub instance %i
-
-[Path]
-PathExists=/srv/kiyahub/%i/update-requests/update-stage
-PathExists=/srv/kiyahub/%i/update-requests/update-install
-
-[Install]
-WantedBy=paths.target
