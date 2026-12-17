@@ -148,7 +148,7 @@ interface EncodedSchema {
 interface EncodedRelease {
   tag: string;
   newInstall: EncodedSchema;
-  upgraded?: EncodedSchema;
+  upgraded?: EncodedSchema | undefined;
 }
 
 const encodedChanges = <T extends z.ZodTypeAny>(item: T) => z.array(z.union([item, z.tuple([z.number(), z.number()])]));
