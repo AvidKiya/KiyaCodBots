@@ -1,7 +1,13 @@
 import {
   DEFAULT_KIYABOT_CHARACTER,
+  isValidHexColor,
   KIYABOT_CHARACTERS,
+  KIYABOT_COLOR_PRESETS,
+  KIYABOT_ORBIT_STYLES,
+  KIYABOT_SHAPES,
   type KiyaBotCharacterId,
+  type KiyaBotCharacterOverride,
+  resolveKiyaBotCharacter,
 } from "@kiyahub/brand/kiyabot-characters";
 import { KIYAHUB_PROVIDER_PRESETS, type KiyaHubProviderPreset } from "@kiyahub/contracts/kiyahub-catalog";
 import * as Clipboard from "expo-clipboard";
@@ -35,9 +41,11 @@ import {
   DEFAULT_STANDALONE_CONFIG,
   loadChatHistory,
   loadProviderApiKey,
+  loadRelayToken,
   loadStandaloneConfig,
   saveChatHistory,
   saveProviderApiKey,
+  saveRelayToken,
   saveStandaloneConfig,
 } from "./storage";
 import type { DownloadedGgufModel, StandaloneConfig, StandaloneMessage, StandaloneTab } from "./types";
@@ -81,12 +89,16 @@ export function StandaloneScreen() {
   const [downloaded, setDownloaded] = useState<DownloadedGgufModel[]>([]);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [downloadPct, setDownloadPct] = useState(0);
+  const [relayToken, setRelayToken] = useState("");
+  const [relayStatus, setRelayStatus] = useState<string | null>(null);
+  const [primaryHexDraft, setPrimaryHexDraft] = useState("#14f1c6");
+  const [secondaryHexDraft, setSecondaryHexDraft] = useState("#00d4ff");
   const scrollRef = useRef<ScrollViewInstance>(null);
 
-  const activeCharacter = useMemo(
-    () => KIYABOT_CHARACTERS.find((c) => c.id === config.activeCharacterId) ?? DEFAULT_KIYABOT_CHARACTER,
-    [config.activeCharacterId],
-  );
+  const activeCharacter = useMemo(() => {
+    const base = KIYABOT_CHARACTERS.find((c) => c.id === config.activeCharacterId) ?? DEFAULT_KIYABOT_CHARACTER;
+    return resolveKiyaBotCharacter(base, config.characterOverrides[base.id]);
+  }, [config.activeCharacterId, config.characterOverrides]);
   const activeProvider = useMemo(
     () =>
       KIYAHUB_PROVIDER_PRESETS.find((p) => p.id === config.activeProviderId) ??
@@ -109,16 +121,22 @@ export function StandaloneScreen() {
 
   useEffect(() => {
     void (async () => {
-      const [loadedCfg, loadedHistory, files] = await Promise.all([
+      const [loadedCfg, loadedHistory, files, savedRelayToken] = await Promise.all([
         loadStandaloneConfig(),
         loadChatHistory(),
         listDownloadedGgufModels(),
+        loadRelayToken(),
       ]);
       setConfig(loadedCfg);
       setMessages(loadedHistory);
       setDownloaded(files);
+      setRelayToken(savedRelayToken);
       const savedKey = await loadProviderApiKey(loadedCfg.activeProviderId);
       setApiKey(savedKey);
+      const base = KIYABOT_CHARACTERS.find((c) => c.id === loadedCfg.activeCharacterId) ?? DEFAULT_KIYABOT_CHARACTER;
+      const resolved = resolveKiyaBotCharacter(base, loadedCfg.characterOverrides[base.id]);
+      setPrimaryHexDraft(resolved.plushColor);
+      setSecondaryHexDraft(resolved.orbitSecondary);
     })();
   }, []);
 
@@ -137,9 +155,61 @@ export function StandaloneScreen() {
   async function selectCharacter(id: KiyaBotCharacterId) {
     await Haptics.selectionAsync().catch(() => {});
     await updateConfig({ ...config, activeCharacterId: id });
-    const chosen = KIYABOT_CHARACTERS.find((c) => c.id === id);
-    if (chosen) notify(`شخصیت فعال: ${chosen.nameFa} (${chosen.roleFa})`);
-    setTab("chat");
+    const base = KIYABOT_CHARACTERS.find((c) => c.id === id);
+    if (base) {
+      const resolved = resolveKiyaBotCharacter(base, config.characterOverrides[id]);
+      setPrimaryHexDraft(resolved.plushColor);
+      setSecondaryHexDraft(resolved.orbitSecondary);
+      notify(`شخصیت فعال: ${base.nameFa} (${base.roleFa})`);
+    }
+  }
+
+  async function applyCharacterOverride(patch: KiyaBotCharacterOverride) {
+    const id = config.activeCharacterId;
+    const nextOverrides = {
+      ...config.characterOverrides,
+      [id]: {
+        ...config.characterOverrides[id],
+        ...patch,
+      },
+    };
+    await updateConfig({ ...config, characterOverrides: nextOverrides });
+    if (patch.plushColor) setPrimaryHexDraft(patch.plushColor);
+    if (patch.orbitSecondary) setSecondaryHexDraft(patch.orbitSecondary);
+  }
+
+  async function resetActiveCharacterStyle() {
+    const id = config.activeCharacterId;
+    const nextOverrides = { ...config.characterOverrides };
+    delete nextOverrides[id];
+    await updateConfig({ ...config, characterOverrides: nextOverrides });
+    const base = KIYABOT_CHARACTERS.find((c) => c.id === id) ?? DEFAULT_KIYABOT_CHARACTER;
+    setPrimaryHexDraft(base.plushColor);
+    setSecondaryHexDraft(base.orbitSecondary);
+    notify("رنگ شخصیت به حالت پیش‌فرض برگشت");
+  }
+
+  async function handleTestRelay() {
+    const base = config.relayServerUrl.trim().replace(/\/+$/, "");
+    if (!base.startsWith("http")) {
+      setRelayStatus("آدرس سرور باید با https:// شروع شود.");
+      return;
+    }
+    setRelayStatus("در حال بررسی...");
+    try {
+      const res = await fetch(`${base}/health`);
+      const data = (await res.json()) as { ok?: boolean; version?: string };
+      setRelayStatus(data.ok ? `سرور کلادفلر آنلاین است ✓ (v${data.version ?? "1.0.0"})` : "پاسخ نامعتبر از سرور");
+    } catch {
+      setRelayStatus("خطا در اتصال به سرور رله.");
+    }
+  }
+
+  async function handleSaveRelay() {
+    await saveRelayToken(relayToken);
+    await saveStandaloneConfig(config);
+    await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    notify("تنظیمات سرور کلادفلر ذخیره شد ✓");
   }
 
   async function selectProvider(preset: KiyaHubProviderPreset) {
@@ -351,10 +421,14 @@ export function StandaloneScreen() {
 
         {tab === "personas" ? (
           <ScrollView contentContainerStyle={styles.scrollPad}>
-            <Text style={styles.sectionTitle}>شخصیت‌های مداری کیابات</Text>
-            <Text style={styles.sectionSub}>برای تغییر لحن، تخصص و پرامپت سیستم روی هر ایجنت بزنید.</Text>
+            <Text style={styles.sectionTitle}>شخصیت‌های زنده‌ی مداری + رنگ‌بندی شخصی</Text>
+            <Text style={styles.sectionSub}>
+              روی هر ایجنت بزنید تا فعال شود و سپس در باکس زیر هر رنگ، فرم سه‌بعدی یا نوع حلقه‌ای را دوست دارید برای آن
+              تنظیم کنید.
+            </Text>
             <View style={styles.personaGrid}>
               {KIYABOT_CHARACTERS.map((char) => {
+                const resolved = resolveKiyaBotCharacter(char, config.characterOverrides[char.id]);
                 const selected = char.id === config.activeCharacterId;
                 return (
                   <Pressable
@@ -362,22 +436,131 @@ export function StandaloneScreen() {
                     onPress={() => void selectCharacter(char.id)}
                     style={[
                       styles.personaCard,
-                      selected && { borderColor: char.accent, backgroundColor: "#0e2420" },
+                      selected && { borderColor: resolved.accent, backgroundColor: "#0e2420" },
                     ]}
                   >
                     <KiyaOrb3D
-                      character={char}
+                      character={resolved}
                       size={78}
                       mood={selected ? "happy" : "idle"}
                     />
                     <Text style={styles.personaName}>
-                      {char.nameFa} ({char.name})
+                      {char.nameFa} ({resolved.name})
                     </Text>
-                    <Text style={[styles.personaRole, { color: char.accent }]}>{char.roleFa}</Text>
+                    <Text style={[styles.personaRole, { color: resolved.accent }]}>{char.roleFa}</Text>
                     <Text style={styles.cardDesc}>{char.taglineFa}</Text>
                   </Pressable>
                 );
               })}
+            </View>
+
+            <View style={styles.card}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.cardTitle}>شخصی‌سازی کامل «{activeCharacter.nameFa}»</Text>
+                <Pressable style={styles.ghostBtnSm} onPress={() => void resetActiveCharacterStyle()}>
+                  <Text style={styles.ghostBtnText}>پیش‌فرض</Text>
+                </Pressable>
+              </View>
+              <View style={{ alignItems: "center", paddingVertical: 8 }}>
+                <KiyaOrb3D character={activeCharacter} size={110} mood="happy" />
+              </View>
+              <Text style={styles.fieldLabel}>پالت‌های آماده (۱۸ تم رنگی)</Text>
+              <View style={styles.swatchGrid}>
+                {KIYABOT_COLOR_PRESETS.map((preset) => (
+                  <Pressable
+                    key={preset.id}
+                    onPress={() =>
+                      void applyCharacterOverride({
+                        plushColor: preset.primary,
+                        orbitSecondary: preset.secondary,
+                      })
+                    }
+                    style={[
+                      styles.swatchDot,
+                      {
+                        backgroundColor: preset.primary,
+                        borderColor: preset.secondary,
+                      },
+                    ]}
+                  />
+                ))}
+              </View>
+              <Text style={styles.fieldLabel}>کد رنگ دلخواه بدنه (Hex)</Text>
+              <View style={styles.actionRow}>
+                <TextInput
+                  value={primaryHexDraft}
+                  onChangeText={setPrimaryHexDraft}
+                  placeholder="#14f1c6"
+                  placeholderTextColor={COLORS.dim}
+                  autoCapitalize="none"
+                  style={[styles.ltrInput, styles.flex]}
+                />
+                <Pressable
+                  style={styles.primaryBtnSm}
+                  onPress={() => {
+                    if (isValidHexColor(primaryHexDraft)) {
+                      void applyCharacterOverride({ plushColor: primaryHexDraft });
+                    } else {
+                      notify("کد رنگ باید مثل #14f1c6 باشد.");
+                    }
+                  }}
+                >
+                  <Text style={styles.primaryBtnText}>اعمال</Text>
+                </Pressable>
+              </View>
+              <Text style={styles.fieldLabel}>کد رنگ دلخواه حلقه‌ی مداری (Hex)</Text>
+              <View style={styles.actionRow}>
+                <TextInput
+                  value={secondaryHexDraft}
+                  onChangeText={setSecondaryHexDraft}
+                  placeholder="#00d4ff"
+                  placeholderTextColor={COLORS.dim}
+                  autoCapitalize="none"
+                  style={[styles.ltrInput, styles.flex]}
+                />
+                <Pressable
+                  style={styles.primaryBtnSm}
+                  onPress={() => {
+                    if (isValidHexColor(secondaryHexDraft)) {
+                      void applyCharacterOverride({ orbitSecondary: secondaryHexDraft });
+                    } else {
+                      notify("کد رنگ باید مثل #00d4ff باشد.");
+                    }
+                  }}
+                >
+                  <Text style={styles.primaryBtnText}>اعمال</Text>
+                </Pressable>
+              </View>
+              <Text style={styles.fieldLabel}>فرم بدنه</Text>
+              <View style={styles.chipWrap}>
+                {KIYABOT_SHAPES.slice(0, 6).map((shape) => {
+                  const active = activeCharacter.plushShape === shape.id;
+                  return (
+                    <Pressable
+                      key={shape.id}
+                      onPress={() => void applyCharacterOverride({ plushShape: shape.id })}
+                      style={[styles.miniChip, active && styles.miniChipActive]}
+                    >
+                      <Text style={[styles.miniChipText, active && styles.miniChipTextActive]}>{shape.labelFa}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <Text style={styles.fieldLabel}>نوع حلقه‌ی مداری</Text>
+              <View style={styles.chipWrap}>
+                {KIYABOT_ORBIT_STYLES.slice(0, 5).map((orbit) => {
+                  const active = activeCharacter.orbitStyle === orbit.id;
+                  return (
+                    <Pressable
+                      key={orbit.id}
+                      onPress={() => void applyCharacterOverride({ orbitStyle: orbit.id })}
+                      style={[styles.miniChip, active && styles.miniChipActive]}
+                    >
+                      <Text style={[styles.miniChipText, active && styles.miniChipTextActive]}>{orbit.labelFa}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
             </View>
           </ScrollView>
         ) : null}
@@ -421,6 +604,51 @@ export function StandaloneScreen() {
               <Pressable style={styles.primaryBtn} onPress={() => void handleSaveKey()}>
                 <Text style={styles.primaryBtnText}>ذخیره امن تنظیمات و کلید</Text>
               </Pressable>
+            </View>
+
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>سرور ریموت کلادفلر (اتصال به دسکتاپ)</Text>
+              <Text style={styles.cardDesc}>
+                سرور اختصاصی خود را با apps/relay-server روی Cloudflare Workers بسازید و اینجا آدرس و کد جفت‌سازی را
+                وارد کنید.
+              </Text>
+              <Text style={styles.fieldLabel}>آدرس سرور رله (HTTPS)</Text>
+              <TextInput
+                value={config.relayServerUrl}
+                onChangeText={(v) => setConfig({ ...config, relayServerUrl: v })}
+                placeholder="https://kiyabot-relay.your-subdomain.workers.dev"
+                placeholderTextColor={COLORS.dim}
+                autoCapitalize="none"
+                style={styles.ltrInput}
+              />
+              <Text style={styles.fieldLabel}>شناسه اتاق (Room ID)</Text>
+              <TextInput
+                value={config.relayRoomId}
+                onChangeText={(v) => setConfig({ ...config, relayRoomId: v })}
+                placeholder="kb_xxxxxxxxxxxx"
+                placeholderTextColor={COLORS.dim}
+                autoCapitalize="none"
+                style={styles.ltrInput}
+              />
+              <Text style={styles.fieldLabel}>توکن جفت‌سازی (در SecureStore)</Text>
+              <TextInput
+                value={relayToken}
+                onChangeText={setRelayToken}
+                placeholder="Token..."
+                placeholderTextColor={COLORS.dim}
+                secureTextEntry
+                autoCapitalize="none"
+                style={styles.ltrInput}
+              />
+              {relayStatus ? <Text style={styles.installedText}>{relayStatus}</Text> : null}
+              <View style={styles.actionRow}>
+                <Pressable style={styles.ghostBtnSm} onPress={() => void handleTestRelay()}>
+                  <Text style={styles.ghostBtnText}>تست /health</Text>
+                </Pressable>
+                <Pressable style={styles.primaryBtnSm} onPress={() => void handleSaveRelay()}>
+                  <Text style={styles.primaryBtnText}>ذخیره ریموت کلادفلر</Text>
+                </Pressable>
+              </View>
             </View>
 
             <View style={styles.listGap}>
@@ -735,4 +963,18 @@ const styles = StyleSheet.create({
   tabBtnActive: { backgroundColor: "rgba(20, 241, 198, 0.14)", borderWidth: 1, borderColor: COLORS.rim },
   tabLabel: { color: COLORS.muted, fontSize: 12, fontWeight: "700" },
   tabLabelActive: { color: COLORS.mint },
+  swatchGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "flex-end" },
+  swatchDot: { width: 28, height: 28, borderRadius: 14, borderWidth: 2 },
+  chipWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6, justifyContent: "flex-end" },
+  miniChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: COLORS.rim,
+    backgroundColor: COLORS.bg,
+  },
+  miniChipActive: { borderColor: COLORS.mint, backgroundColor: "rgba(20, 241, 198, 0.16)" },
+  miniChipText: { color: COLORS.muted, fontSize: 11.5, fontWeight: "700" },
+  miniChipTextActive: { color: COLORS.mint },
 });

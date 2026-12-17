@@ -1,20 +1,20 @@
 <div align="center" dir="rtl">
 
-<img src="build/icon-production.png" alt="لوگوی کیابات (KiyaBot)" width="144" height="144" />
+<img src="build/icon-production.png" alt="لوگوی کیابات (KiyaBot)" width="136" height="136" />
 
 # KiyaBot · کیابات
 
-### محصول هوشمند پرچم‌دار **KiyaHub (کیاهاب)** — تیم ایجنت‌های هوش مصنوعی روی سیستم و گوشی خودت
+### تیم ایجنت‌های هوش مصنوعی زنده‌ی سه‌بعدی — محصول **KiyaHub (کیاهاب)**
 
-ساخته شده توسط **AvidKiya** · طراحی **Aurora Obsidian Glass v2** · اجرای محلی با **Unsloth & Hugging Face** · آماده برای کاربران ایرانی
+ساخته شده توسط **AvidKiya** · پوسته‌ی **Obsidian Nova Glass** · رنگ‌بندی کاملاً آزاد برای هر شخصیت · سرور ریموت اختصاصی **Cloudflare** · مدل‌های محلی **Unsloth × Hugging Face**
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/KiyaBot-v0.91.0-14f1c6?style=flat-square&labelColor=030707" /></a>
-  <img alt="Parent Brand" src="https://img.shields.io/badge/brand-KiyaHub-00d4ff?style=flat-square&labelColor=030707" />
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20Web-14f1c6?style=flat-square&labelColor=030707" />
-  <img alt="Unsloth" src="https://img.shields.io/badge/local-Unsloth%20%2B%20HF%20GGUF-8b5cf6?style=flat-square&labelColor=030707" />
-  <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=030707" />
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=030707" /></a>
+  <a href="https://kiyabot-website.avidkiya.workers.dev"><img alt="Live Site" src="https://img.shields.io/badge/Website-Live%203D-14f1c6?style=flat-square&labelColor=020608" /></a>
+  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/Release-v0.93.0-00d4ff?style=flat-square&labelColor=020608" /></a>
+  <img alt="Android" src="https://img.shields.io/badge/Android-v2.2.0-8b5cf6?style=flat-square&labelColor=020608" />
+  <img alt="Relay" src="https://img.shields.io/badge/Cloudflare%20Relay-v1.0.0-f472b6?style=flat-square&labelColor=020608" />
+  <img alt="Unsloth" src="https://img.shields.io/badge/Local-Unsloth%20GGUF-34d399?style=flat-square&labelColor=020608" />
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=020608" /></a>
 </p>
 
 <p dir="ltr">
@@ -30,6 +30,8 @@
   <a href="docs/readme/README.ja.md">日本語</a>
 </p>
 
+**[وب‌سایت زنده](https://kiyabot-website.avidkiya.workers.dev)** · **[دانلود آخرین نسخه](https://github.com/AvidKiya/KiyaHub/releases/latest)** · **[سرور ریموت کلادفلر](docs/cloudflare-remote-server.md)** · **[استودیو رنگ شخصیت‌ها](docs/custom-characters.md)**
+
 </div>
 
 ---
@@ -38,51 +40,79 @@
 
 ## کیابات (KiyaBot) چیست؟
 
-**کیابات (KiyaBot)** محصول هوشمند چت و اتاق فرمان چندایجنتی زیرمجموعه‌ی برند **کیاهاب (KiyaHub)** است که توسط **AvidKiya** توسعه داده می‌شود. همه‌ی مدل‌های پیشرو، اجرای **کاملاً محلی مدل‌ها با Hugging Face و Unsloth**، درگاه‌های **هوش مصنوعی ایرانی با پرداخت ریالی** و **اپلیکیشن مستقل اندروید** در یک طراحی چشم‌نواز **Aurora Obsidian Glass** کنار هم قرار گرفته‌اند.
+**کیابات (KiyaBot)** یک فضای کاری چندایجنتی **Local-First** است که روی کامپیوتر، گوشی اندروید و مرورگر اجرا می‌شود. هر ایجنت یک **شخصیت سه‌بعدی زنده** است که نفس می‌کشد، پلک می‌زند، نشانگر موس را دنبال می‌کند و می‌توانید **رنگ بدنه، رنگ حلقه‌ی مداری، فرم سه‌بعدی و نوع مدار** آن را بدون هیچ محدودیتی شخصی‌سازی کنید.
+
+### قابلیت‌های کلیدی
+
+- **شخصیت‌های زنده‌ی سه‌بعدی با رنگ‌بندی نامحدود:** پالت آزاد (Color Wheel)، اسلایدر **HSL**، کد **Hex**، ۱۸ تم جواهری آماده، ۱۰ فرم سه‌بعدی و ۶ نوع حلقه‌ی مداری روی دسکتاپ، وب و موبایل. ← [راهنمای کامل](docs/custom-characters.md)
+- **سرور ریموت شخصی روی Cloudflare (`apps/relay-server`):** با یک دستور `npx wrangler deploy` سرور WebSocket اختصاصی خودتان را روی **Cloudflare Workers + Durable Objects** بسازید تا گوشی و دسکتاپ بدون ذخیره‌ی پیام‌ها در دیتابیس، به هم متصل شوند. ← [راهنمای راه‌اندازی ۲ دقیقه‌ای](docs/cloudflare-remote-server.md)
+- **مدل‌های محلی Hugging Face × Unsloth Dynamic 2.0:** تشخیص خودکار سخت‌افزار (RAM/VRAM) و تولید یک‌کلیکی دستورات `ollama run`، `llama-server` و `unsloth python`. ← [مستندات Unsloth](docs/local-models-unsloth.md)
+- **ارائه‌دهندگان ایرانی هوش مصنوعی:** پیش‌تنظیم آماده برای **AvalAI**، **GapGPT** (داخلی و CDN)، **Liara AI**، **Metis AI** و **ArvanCloud AI** به‌همراه **OpenRouter** و **Hugging Face Router**. ← [راهنمای اتصال](docs/iranian-providers.md)
+- **اپلیکیشن اندروید مستقل (`v2.2.0`):** چت مستقیم با API، رنگ‌بندی شخصی شخصیت‌های زنده (`KiyaOrb3D`)، دانلودر مدل‌های GGUF و اتصال به سرور ریموت کلادفلر. ← [مستندات اندروید](apps/mobile/ANDROID_BUILD.md)
+- **وب‌سایت زنده روی کلادفلر:** منتشرشده روی [`kiyabot-website.avidkiya.workers.dev`](https://kiyabot-website.avidkiya.workers.dev) با استودیوی تعاملی ۶۰ فریم (`kiyabot-3d.js`). ← [راهنمای وب‌سایت](docs/website-cloudflare.md)
 
 ---
 
-## ۶ شخصیت مداری جدید (KiyaBot Orbital Personas)
+## ۶ هم‌تیمی پیش‌فرض
 
-| شخصیت | نقش | رنگ مداری | آواتار |
+| شخصیت | نقش | فرم ۳D | رنگ پیش‌فرض |
 | :--- | :--- | :---: | :---: |
-| **کیا (Kiya)** | فرمانده‌ی مداری و هماهنگ‌کننده‌ی تیم | `#14f1c6` | <img src="src/renderer/src/assets/characters/kiya-orchestrator.webp" width="56" alt="Kiya" /> |
-| **نووا (Nova)** | معمار کد و مهندس اصلی | `#00d4ff` | <img src="src/renderer/src/assets/characters/nova-coder.webp" width="56" alt="Nova" /> |
-| **سایه (Sayeh)** | پژوهشگر و تحلیلگر عمیق | `#a78bfa` | <img src="src/renderer/src/assets/characters/sayeh-research.webp" width="56" alt="Sayeh" /> |
-| **آرتین (Artin)** | کارگردان خلاق، طراح و نویسنده | `#f472b6` | <img src="src/renderer/src/assets/characters/artin-creative.webp" width="56" alt="Artin" /> |
-| **رادار (Radar)** | نگهبان امنیت و کنترل کیفیت | `#fbbf24` | <img src="src/renderer/src/assets/characters/radar-security.webp" width="56" alt="Radar" /> |
-| **سروش (Soroush)** | معمار خودکارسازی، DevOps و مدل‌های محلی | `#34d399` | <img src="src/renderer/src/assets/characters/soroush-automation.webp" width="56" alt="Soroush" /> |
+| **کیا (Kiya)** | فرمانده‌ی مداری و هماهنگ‌کننده | `squircle` | `#14f1c6` |
+| **نووا (Nova)** | معمار کد و مهندس اصلی | `hexagone` | `#00d4ff` |
+| **سایه (Sayeh)** | پژوهشگر و تحلیلگر عمیق | `galet` | `#9b7bff` |
+| **آرتین (Artin)** | طراح و نویسنده | `nuage` | `#f472b6` |
+| **رادار (Radar)** | نگهبان امنیت و QA | `losange` | `#fbbf24` |
+| **سروش (Soroush)** | خودکارسازی و عملیات محلی | `capsule` | `#34d399` |
+
+*(رنگ، فرم و نوع حلقه‌ی همه‌ی شخصیت‌ها کاملاً قابل تغییر است.)*
 
 ---
 
-## دانلود و استفاده
+## دانلود و استقرار
 
-| پلتفرم | وضعیت | دریافت / راهنما |
+| پلتفرم | وضعیت | دریافت / مستندات |
 | :--- | :---: | :--- |
-| **Windows (x64)** | آماده | [دانلود `KiyaBot-0.91.0-x64.exe`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
-| **Linux (x86_64)** | آماده | [دانلود `KiyaBot-0.91.0-x86_64.AppImage`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
-| **Android (Standalone v2.0.0)** | سورس آماده کامپایل | [راهنمای کامپایل APK (`apps/mobile/ANDROID_BUILD.md`)](apps/mobile/ANDROID_BUILD.md) |
-| **وب‌سایت مستقل (Cloudflare)** | آماده استقرار | [مستندات استقرار روی کلادفلر (`docs/website-cloudflare.md`)](docs/website-cloudflare.md) |
+| **Windows (x64)** | آماده | [دانلود `KiyaBot-x64.exe`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
+| **Linux (x86_64)** | آماده | [دانلود `KiyaBot-x86_64.AppImage`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
+| **Android (`v2.2.0`)** | آماده بیلد | [`apps/mobile/ANDROID_BUILD.md`](apps/mobile/ANDROID_BUILD.md) |
+| **وب‌سایت زنده** | آنلاین | [`kiyabot-website.avidkiya.workers.dev`](https://kiyabot-website.avidkiya.workers.dev) |
+| **سرور ریموت کلادفلر** | آماده استقرار | [`docs/cloudflare-remote-server.md`](docs/cloudflare-remote-server.md) |
 
 ---
 
-## امکانات کلیدی
+## ساختار مخزن
 
-- **مدل‌های محلی Hugging Face + Unsloth Dynamic 2.0:** تشخیص هوشمند مدل مناسب برای RAM و VRAM سیستم شما + تولید یک‌کلیکی دستورات `ollama run`، `llama-server` و `unsloth python` + جستجوی زنده در هاگینگ‌فیس. ← [راهنمای کامل](docs/local-models-unsloth.md)
-- **ارائه‌دهندگان ایرانی هوش مصنوعی:** پیش‌تنظیم آماده برای **AvalAI**، **GapGPT** (داخلی و CDN خارجی)، **Liara AI**، **Metis AI** و **ArvanCloud AI** به‌همراه **OpenRouter** و **Hugging Face Router**. ← [راهنمای اتصال](docs/iranian-providers.md)
-- **اپ اندروید مستقل (Standalone):** نه صرفاً ریموت کنترل کامپیوتر! چت مستقیم با کلیدهای API رمزنگاری‌شده در `SecureStore`، ۶ شخصیت آفلاین و دانلودر فایل‌های GGUF. ← [مستندات موبایل](docs/mobile-standalone.md)
-- **وب‌سایت پرچم‌دار کلادفلر:** طراحی تمام‌شیشه‌ای RTL/LTR در مسیر `apps/website/` با پیشنهاددهنده‌ی تعاملی مدل محلی. ← [راهنمای کلادفلر](docs/website-cloudflare.md)
-- **حریم خصوصی Local-First و فارسی RTL کامل:** ۱۹٬۶۳۱ از ۱۹٬۶۳۱ کلید فارسی ترجمه‌شده با فونت **Vazirmatn**.
+```text
+KiyaHub/
+├── src/                  # برنامه‌ی دسکتاپ Electron + SolidJS (پوسته‌ی Obsidian Nova Glass)
+├── packages/
+│   ├── brand/            # توکن‌های طراحی و رجیستری شخصیت‌های زنده‌ی سه‌بعدی
+│   ├── ui/               # کامپوننت‌های مشترک و AgentAvatar زنده
+│   ├── contracts/        # تایپ‌ها، کاتالوگ Unsloth و درگاه‌های ایرانی
+│   └── i18n/             # ترجمه‌های کامل از جمله فارسی RTL
+├── apps/
+│   ├── website/          # وب‌سایت زنده کلادفلر با موتور ۳D ۶۰ فریم
+│   ├── relay-server/     # سرور ریموت Cloudflare Workers + Durable Objects
+│   └── mobile/           # کلاینت مستقل اندروید (Expo / React Native)
+└── docs/                 # مستندات فارسی و انگلیسی
+```
 
 ---
 
-## اجرا از سورس (توسعه)
+## شروع سریع (توسعه)
 
 ```bash
 git clone https://github.com/AvidKiya/KiyaHub.git
 cd KiyaHub
 bun install
 bun run dev
+```
+
+### استقرار سرور ریموت کلادفلر
+
+```bash
+npx wrangler login
+npx wrangler deploy --config apps/relay-server/wrangler.jsonc
 ```
 
 </div>

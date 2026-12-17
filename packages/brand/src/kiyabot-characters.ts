@@ -1,6 +1,7 @@
 // KiyaBot by KiyaHub — Personalized Live 3D Orbital Plush Character Registry.
 // Each persona pairs a real-time soft-body 3D PlushBot silhouette, jewel colorway,
-// resting expression, and custom animated orbital halo geometry.
+// resting expression, and custom animated orbital halo geometry — and supports
+// full user-defined color, shape, and orbit customization on every platform.
 
 export type KiyaBotCharacterId = "kiya" | "nova" | "sayeh" | "artin" | "radar" | "soroush";
 
@@ -26,6 +27,24 @@ export type KiyaBotRestingExpression =
   | "somnolent"
   | "triste";
 
+export interface KiyaBotColorPreset {
+  readonly id: string;
+  readonly name: string;
+  readonly nameFa: string;
+  readonly primary: string;
+  readonly secondary: string;
+}
+
+export interface KiyaBotCharacterOverride {
+  readonly plushColor?: string;
+  readonly orbitSecondary?: string;
+  readonly plushShape?: KiyaBotPlushShape;
+  readonly orbitStyle?: KiyaBotOrbitStyle;
+  readonly customName?: string;
+}
+
+export type KiyaBotCharacterOverridesMap = Partial<Record<KiyaBotCharacterId, KiyaBotCharacterOverride>>;
+
 export interface KiyaBotCharacter {
   readonly id: KiyaBotCharacterId;
   readonly name: string;
@@ -45,6 +64,52 @@ export interface KiyaBotCharacter {
   readonly systemPrompt: string;
   readonly systemPromptFa: string;
 }
+
+export const KIYABOT_OVERRIDES_STORAGE_KEY = "kiyabot_character_overrides_v1";
+export const KIYABOT_STYLE_EVENT = "kiyabot:character-style-changed";
+
+export const KIYABOT_SHAPES: ReadonlyArray<{ id: KiyaBotPlushShape; label: string; labelFa: string }> = [
+  { id: "squircle", label: "Squircle", labelFa: "مربع‌نرم" },
+  { id: "hexagone", label: "Hex", labelFa: "شش‌ضلعی" },
+  { id: "galet", label: "Pebble", labelFa: "سنگ‌ریزه" },
+  { id: "nuage", label: "Cloud", labelFa: "ابر پفی" },
+  { id: "losange", label: "Diamond", labelFa: "الماس" },
+  { id: "capsule", label: "Capsule", labelFa: "کپسول" },
+  { id: "cercle", label: "Sphere", labelFa: "کروی" },
+  { id: "fantome", label: "Ghost", labelFa: "شبح ناز" },
+  { id: "meduse", label: "Jelly", labelFa: "مدوز" },
+  { id: "poulpe", label: "Octo", labelFa: "هشت‌پا" },
+];
+
+export const KIYABOT_ORBIT_STYLES: ReadonlyArray<{ id: KiyaBotOrbitStyle; label: string; labelFa: string }> = [
+  { id: "dual", label: "Dual Ring", labelFa: "مدار دوتایی" },
+  { id: "diamond", label: "Tilted", labelFa: "مورب نوری" },
+  { id: "aurora", label: "Aurora", labelFa: "هاله شفق" },
+  { id: "halo", label: "Halo", labelFa: "هاله ساده" },
+  { id: "radar", label: "Radar", labelFa: "رادار" },
+  { id: "satellite", label: "Satellite", labelFa: "ماهواره" },
+];
+
+export const KIYABOT_COLOR_PRESETS: readonly KiyaBotColorPreset[] = [
+  { id: "mint-aurora", name: "Mint Aurora", nameFa: "نعنایی شفق", primary: "#14f1c6", secondary: "#00d4ff" },
+  { id: "cyber-cyan", name: "Cyber Cyan", nameFa: "فیروزه‌ای سایبری", primary: "#00d4ff", secondary: "#6366f1" },
+  { id: "nova-violet", name: "Nova Violet", nameFa: "بنفش نووا", primary: "#9b7bff", secondary: "#e879f9" },
+  { id: "sakura-rose", name: "Sakura Rose", nameFa: "رز ساکورا", primary: "#f472b6", secondary: "#fbbf24" },
+  { id: "solar-amber", name: "Solar Amber", nameFa: "کهربایی خورشید", primary: "#fbbf24", secondary: "#fb7185" },
+  { id: "emerald-ops", name: "Emerald Ops", nameFa: "زمردی", primary: "#34d399", secondary: "#00d4ff" },
+  { id: "crimson-ruby", name: "Crimson Ruby", nameFa: "یاقوتی", primary: "#f43f5e", secondary: "#fb923c" },
+  { id: "arctic-ice", name: "Arctic Ice", nameFa: "یخی قطبی", primary: "#7dd3fc", secondary: "#e0f2fe" },
+  { id: "royal-gold", name: "Royal Gold", nameFa: "طلایی رویال", primary: "#facc15", secondary: "#fde68a" },
+  { id: "electric-indigo", name: "Electric Indigo", nameFa: "نیلی الکتریک", primary: "#6366f1", secondary: "#22d3ee" },
+  { id: "sunset-coral", name: "Sunset Coral", nameFa: "مرجانی غروب", primary: "#fb7185", secondary: "#a78bfa" },
+  { id: "obsidian-pearl", name: "Obsidian Pearl", nameFa: "مروارید دودی", primary: "#cbd5e1", secondary: "#38bdf8" },
+  { id: "jade-dragon", name: "Jade Dragon", nameFa: "یشمی", primary: "#10b981", secondary: "#facc15" },
+  { id: "lavender-mist", name: "Lavender Mist", nameFa: "اسطوخودوس", primary: "#c084fc", secondary: "#60a5fa" },
+  { id: "lime-volt", name: "Lime Volt", nameFa: "لیمویی ولت", primary: "#a3e635", secondary: "#14f1c6" },
+  { id: "ocean-teal", name: "Ocean Teal", nameFa: "اقیانوسی", primary: "#0ea5e9", secondary: "#14b8a6" },
+  { id: "copper-ember", name: "Copper Ember", nameFa: "مسی", primary: "#f97316", secondary: "#f43f5e" },
+  { id: "plasma-magenta", name: "Plasma Magenta", nameFa: "سرخابی پلاسما", primary: "#e879f9", secondary: "#14f1c6" },
+];
 
 export const KIYABOT_CHARACTERS: readonly KiyaBotCharacter[] = [
   {
@@ -176,6 +241,76 @@ export const KIYABOT_CHARACTERS: readonly KiyaBotCharacter[] = [
 ];
 
 export const DEFAULT_KIYABOT_CHARACTER: KiyaBotCharacter = KIYABOT_CHARACTERS[0]!;
+
+export function isValidHexColor(value: string | undefined | null): value is string {
+  if (!value) return false;
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value.trim());
+}
+
+export function normalizeHexColor(value: string, fallback: string): string {
+  const trimmed = value.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) return trimmed.toLowerCase();
+  if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
+    const r = trimmed[1]!;
+    const g = trimmed[2]!;
+    const b = trimmed[3]!;
+    return `#${r}${r}${g}${g}${b}${b}`.toLowerCase();
+  }
+  return fallback;
+}
+
+export function hexToGlow(hex: string, alpha = 0.45): string {
+  const norm = normalizeHexColor(hex, "#14f1c6").slice(1);
+  const r = Number.parseInt(norm.slice(0, 2), 16);
+  const g = Number.parseInt(norm.slice(2, 4), 16);
+  const b = Number.parseInt(norm.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+export function resolveKiyaBotCharacter(
+  character: KiyaBotCharacter,
+  override?: KiyaBotCharacterOverride | null,
+): KiyaBotCharacter {
+  if (!override) return character;
+  const plushColor = isValidHexColor(override.plushColor)
+    ? normalizeHexColor(override.plushColor, character.plushColor)
+    : character.plushColor;
+  const orbitSecondary = isValidHexColor(override.orbitSecondary)
+    ? normalizeHexColor(override.orbitSecondary, character.orbitSecondary)
+    : character.orbitSecondary;
+  return {
+    ...character,
+    plushColor,
+    accent: plushColor,
+    orbitSecondary,
+    glow: hexToGlow(plushColor, 0.46),
+    plushShape: override.plushShape ?? character.plushShape,
+    orbitStyle: override.orbitStyle ?? character.orbitStyle,
+    name: override.customName?.trim() || character.name,
+  };
+}
+
+export function readCharacterOverridesFromStorage(): KiyaBotCharacterOverridesMap {
+  try {
+    const raw = globalThis.localStorage?.getItem(KIYABOT_OVERRIDES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    return parsed && typeof parsed === "object" ? (parsed as KiyaBotCharacterOverridesMap) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveCharacterOverridesToStorage(overrides: KiyaBotCharacterOverridesMap): void {
+  try {
+    globalThis.localStorage?.setItem(KIYABOT_OVERRIDES_STORAGE_KEY, JSON.stringify(overrides));
+    if (typeof globalThis.dispatchEvent === "function" && typeof CustomEvent === "function") {
+      globalThis.dispatchEvent(new CustomEvent(KIYABOT_STYLE_EVENT, { detail: overrides }));
+    }
+  } catch {
+    // Ignore storage quota or private-mode failures.
+  }
+}
 
 export function kiyabotCharacterById(id: KiyaBotCharacterId): KiyaBotCharacter {
   return KIYABOT_CHARACTERS.find((character) => character.id === id) ?? DEFAULT_KIYABOT_CHARACTER;

@@ -703,6 +703,9 @@
   }
 
   function mountAll(root = document) {
+    registry.forEach((_, c) => {
+      if (!c.isConnected) registry.delete(c);
+    });
     root.querySelectorAll("canvas[data-kiyabot-3d]").forEach((canvas) => mount(canvas));
   }
 

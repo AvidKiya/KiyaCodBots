@@ -1,4 +1,4 @@
-import type { KiyaBotCharacterId } from "@kiyahub/brand/kiyabot-characters";
+import type { KiyaBotCharacterId, KiyaBotCharacterOverridesMap } from "@kiyahub/brand/kiyabot-characters";
 
 export type StandaloneTab = "chat" | "personas" | "providers" | "local";
 
@@ -17,6 +17,9 @@ export interface StandaloneConfig {
   readonly modelId: string;
   readonly activeCharacterId: KiyaBotCharacterId;
   readonly activeLocalModelPath: string | null;
+  readonly characterOverrides: KiyaBotCharacterOverridesMap;
+  readonly relayServerUrl: string;
+  readonly relayRoomId: string;
 }
 
 export interface DownloadedGgufModel {

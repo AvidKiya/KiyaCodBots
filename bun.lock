@@ -173,7 +173,7 @@
     },
     "apps/mobile": {
       "name": "@kiyahub/mobile",
-      "version": "2.0.0",
+      "version": "2.2.0",
       "dependencies": {
         "@bacons/apple-targets": "5.0.0",
         "@config-plugins/react-native-webrtc": "15.0.2",
@@ -300,6 +300,10 @@
         "obsidian": "1.14.4",
         "typescript": "catalog:",
       },
+    },
+    "apps/relay-server": {
+      "name": "@kiyahub/relay-server",
+      "version": "1.0.0",
     },
     "apps/site-router": {
       "name": "@kiyahub/site-router",
@@ -1233,6 +1237,8 @@
     "@kiyahub/mobile-updates": ["@kiyahub/mobile-updates@workspace:apps/mobile-updates"],
 
     "@kiyahub/obsidian-plugin": ["@kiyahub/obsidian-plugin@workspace:apps/obsidian-plugin"],
+
+    "@kiyahub/relay-server": ["@kiyahub/relay-server@workspace:apps/relay-server"],
 
     "@kiyahub/remote-api": ["@kiyahub/remote-api@workspace:remote/api"],
 
