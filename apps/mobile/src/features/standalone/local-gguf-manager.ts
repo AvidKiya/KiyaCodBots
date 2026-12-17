@@ -1,7 +1,7 @@
 import * as FileSystem from "expo-file-system/legacy";
 import type { DownloadedGgufModel } from "./types";
 
-export const MODELS_DIR = `${FileSystem.documentDirectory ?? ""}kiyabot-models/`;
+const MODELS_DIR = `${FileSystem.documentDirectory ?? ""}kiyabot-models/`;
 
 export interface MobileGgufPreset {
   readonly id: string;

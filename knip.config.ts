@@ -84,6 +84,9 @@ const config: KnipConfig = {
         "p-queue",
         "pino",
         "protobufjs",
+        "undici",
+        "ws",
+        "@types/ws",
       ],
       ignoreUnresolved: ["scripts/.+\\.ts"],
     },
@@ -101,6 +104,9 @@ const config: KnipConfig = {
     },
     "apps/browser-extension": {
       entry: ["src/x-content.ts"],
+    },
+    "apps/website": {
+      ignore: ["public/**"],
     },
     "apps/obsidian-plugin": {
       entry: ["src/main.ts", "styles.css", "adapters/**/*.ts"],
