@@ -7,9 +7,9 @@
     stars: 0,
     tag: "v0.93.0",
     windowsUrl: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x64.exe",
-    windowsSize: "258 MB",
+    windowsSize: "257 MB",
     linuxUrl: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x86_64.AppImage",
-    linuxSize: "272 MB",
+    linuxSize: "271 MB",
     androidUrl: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-2.2.0-android-arm64-UNOFFICIAL-TEST.apk",
     androidSize: "144 MB",
     androidSha: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-2.2.0-android-arm64-UNOFFICIAL-TEST.sha256",
@@ -23,20 +23,23 @@
   let sidebarFilter = "all";
   let simRunning = true;
   let simTimer = null;
+  let globalSquadMood = "idle";
 
   const AGENTS = [
     {
-      id: "kiya", name: "Kiya", role: "Chief Orchestrator", accent: "#14f1c6",
-      img: "characters/kiya-orchestrator.webp", model: "Claude 4 Sonnet", unread: 0,
+      id: "kiya", name: "Kiya", role: "Chief Orchestrator",
+      shape: "squircle", color: "#14f1c6", secondary: "#00d4ff", orbit: "dual", mood: "idle",
+      model: "Claude 4 Sonnet", unread: 0,
       desc: "Breaks ambitious goals into clean execution plans, coordinates all 5 specialists, and ships releases on time.",
       task: "Coordinating v0.93.0 release verification", progress: 84,
       messages: [
-        { role: "agent", trace: "2 steps · 1.1s · workspace.scan()", text: "Welcome to KiyaBot! All 6 orbital teammates are online and connected locally. Ask me to plan a launch, hand off tasks to Nova or Radar, or check the Worker relay." },
+        { role: "agent", trace: "2 steps · 1.1s · workspace.scan()", text: "Welcome to KiyaBot! All 6 live 3D orbital companions are online and connected locally. Hover over us to wink, click to boop, or ask me to plan a launch!" },
       ],
     },
     {
-      id: "nova", name: "Nova", role: "Principal Engineer", accent: "#00d4ff",
-      img: "characters/nova-coder.webp", model: "Codex (o3-pro)", unread: 1,
+      id: "nova", name: "Nova", role: "Principal Engineer",
+      shape: "hexagone", color: "#00d4ff", secondary: "#6366f1", orbit: "diamond", mood: "idle",
+      model: "Codex (o3-pro)", unread: 1,
       desc: "Designs modular TypeScript, Python & Rust architectures, catches subtle regressions, and ships clean PRs.",
       task: "Auditing Durable Object alarm() cleanup", progress: 68,
       messages: [
@@ -44,8 +47,9 @@
       ],
     },
     {
-      id: "sayeh", name: "Sayeh", role: "Deep Researcher", accent: "#9b7bff",
-      img: "characters/sayeh-research.webp", model: "Gemini 3.1 Pro", unread: 2,
+      id: "sayeh", name: "Sayeh", role: "Deep Researcher",
+      shape: "galet", color: "#9b7bff", secondary: "#e879f9", orbit: "aurora", mood: "thinking",
+      model: "Gemini 3.1 Pro", unread: 2,
       desc: "Synthesizes papers, benchmarks, and docs into crisp, structured briefings backed by primary sources.",
       task: "Comparing Unsloth Q4_K_M vs IQ4_XS speed", progress: 91,
       messages: [
@@ -53,17 +57,19 @@
       ],
     },
     {
-      id: "artin", name: "Artin", role: "Creative Director", accent: "#f472b6",
-      img: "characters/artin-creative.webp", model: "Claude 4 Sonnet", unread: 0,
-      desc: "Crafts bold product identities, crisp UI layouts, and natural bilingual copy across all 18 locales.",
+      id: "artin", name: "Artin", role: "Creative Director",
+      shape: "nuage", color: "#f472b6", secondary: "#fbbf24", orbit: "halo", mood: "happy",
+      model: "Claude 4 Sonnet", unread: 0,
+      desc: "Crafts bold product identities, crisp UI layouts, and natural copy across all 18 locales.",
       task: "Refining 18-language RTL/LTR spacing", progress: 76,
       messages: [
-        { role: "agent", trace: "1 step · 0.7s · brand.tokens", text: "The new official orbital crown logo and all 6 live robot portraits are synced across desktop, mobile, and kiyahub.pages.dev." },
+        { role: "agent", trace: "1 step · 0.7s · brand.tokens", text: "Our new official orbital crown logo and live 60 FPS googly 3D plush engine are synced across desktop, mobile, and kiyahub.pages.dev." },
       ],
     },
     {
-      id: "radar", name: "Radar", role: "Security & QA Sentinel", accent: "#fbbf24",
-      img: "characters/radar-security.webp", model: "Codex (o3-pro)", unread: 1,
+      id: "radar", name: "Radar", role: "Security & QA Sentinel",
+      shape: "losange", color: "#fbbf24", secondary: "#fb7185", orbit: "radar", mood: "idle",
+      model: "Codex (o3-pro)", unread: 1,
       desc: "Hunts vulnerabilities, token leaks, replay risks, and edge cases before anything reaches production.",
       task: "Stress-testing 5-strike 429 lockout", progress: 96,
       messages: [
@@ -71,23 +77,24 @@
       ],
     },
     {
-      id: "soroush", name: "Soroush", role: "Automation & Ops", accent: "#34d399",
-      img: "characters/soroush-automation.webp", model: "Unsloth Qwen3-14B (Local)", unread: 0,
+      id: "soroush", name: "Soroush", role: "Automation & Ops",
+      shape: "capsule", color: "#34d399", secondary: "#00d4ff", orbit: "satellite", mood: "happy",
+      model: "Unsloth Qwen3-14B (Local)", unread: 0,
       desc: "Builds Cloudflare Pages/Workers pipelines, GitHub release builds, and offline Ollama/llama.cpp runners.",
       task: "Monitoring Windows, Linux & APK artifacts", progress: 88,
       messages: [
-        { role: "agent", trace: "2 steps · 1.0s · gh.releases()", text: "Windows .exe (258 MB), Linux .AppImage (272 MB), and Android arm64 .apk (144 MB) are all indexed with SHA-256 verification." },
+        { role: "agent", trace: "2 steps · 1.0s · gh.releases()", text: "Windows .exe (257 MB), Linux .AppImage (271 MB), and Android arm64 .apk (144 MB) are all indexed with SHA-256 verification." },
       ],
     },
   ];
 
   const SIM_EVENTS = [
-    { id: "nova", state: "Writing tests", ticker: "patched WebSocket subprotocol token check.", task: "Verifying Sec-WebSocket-Protocol auth" },
-    { id: "sayeh", state: "Benchmarking", ticker: "scored Unsloth Dynamic 2.0 on 16 GB RAM.", task: "Measuring tokens/sec across 3 GGUFs" },
-    { id: "radar", state: "Auditing", ticker: "verified 409 hijack lock on RelayRoom.", task: "Running automated token replay checks" },
-    { id: "artin", state: "Polishing", ticker: "checked RTL alignment for Persian, Arabic & Hebrew.", task: "Auditing CJK & Thai line wrapping" },
-    { id: "soroush", state: "Deploying", ticker: "synced kiyahub.pages.dev & APK checksums.", task: "Checking Cloudflare Pages edge headers" },
-    { id: "kiya", state: "Delegating", ticker: "handed security sign-off from Nova to Radar.", task: "Reviewing v1.0 launch checklist" },
+    { id: "nova", state: "Writing tests", mood: "thinking", ticker: "patched WebSocket subprotocol token check.", task: "Verifying Sec-WebSocket-Protocol auth" },
+    { id: "sayeh", state: "Benchmarking", mood: "thinking", ticker: "scored Unsloth Dynamic 2.0 on 16 GB RAM.", task: "Measuring tokens/sec across 3 GGUFs" },
+    { id: "radar", state: "Auditing", mood: "idle", ticker: "verified 409 hijack lock on RelayRoom.", task: "Running automated token replay checks" },
+    { id: "artin", state: "Polishing", mood: "happy", ticker: "checked RTL alignment for Persian, Arabic & Hebrew.", task: "Auditing CJK & Thai line wrapping" },
+    { id: "soroush", state: "Deploying", mood: "happy", ticker: "synced kiyahub.pages.dev & APK checksums.", task: "Checking Cloudflare Pages edge headers" },
+    { id: "kiya", state: "Delegating", mood: "wink", ticker: "handed security sign-off from Nova to Radar.", task: "Reviewing v1.0 launch checklist" },
   ];
 
   const FAQS = {
@@ -97,15 +104,15 @@
       { q: "Is the Android app released?", a: "Yes — Android v2.2.0 arm64 test APK (144 MB) is attached directly to the latest GitHub release, ready to install and pair with your hardened Cloudflare Worker." },
       { q: "Can anyone unauthorized enter my Cloudflare Worker?", a: "No. Worker Relay v2.0.0 is fail-closed (HTTP 503 until RELAY_ADMIN_KEY >= 16 chars is configured). It uses separate 256-bit SHA-256 hashed desktop/mobile tokens, 1-device-per-role lock (409), 5-fail 15-min lockout (429), authenticated /status, instant DELETE revocation, and alarm() TTL wipe." },
       { q: "How many languages does KiyaBot support?", a: "All 18 languages from KiyaBot's i18n suite: English, Persian, Arabic, Hebrew, Turkish, German, French, Spanish, Italian, Dutch, Polish, Portuguese, Russian, Simplified/Traditional Chinese, Japanese, Korean, and Thai — with full RTL mirroring." },
-      { q: "Will links update automatically for github.com/KiyaHub/KiyaBot?", a: "Yes. Repo metadata, package.json, electron-builder, CODEOWNERS, and docs already target github.com/KiyaHub/KiyaBot. The website checks KiyaHub/KiyaBot first and falls back to AvidKiya/KiyaHub until the new repo is created." },
+      { q: "Are the live 3D characters interactive?", a: "Yes! Every agent is rendered live at 60 FPS with kiyabot-3d.js: eyes follow your cursor, they blink, breathe, wink on hover, show thinking bubbles while replying, and burst glowing stars when clicked." },
     ],
     fa: [
       { q: "آیا کیابات رایگان است؟", a: "بله. کیابات برای استفاده‌ی شخصی تحت لایسنس PolyForm Noncommercial 1.0.0 کاملاً رایگان است." },
       { q: "فایل‌های دانلود مستقیم از کجا گرفته می‌شوند؟", a: "سایت سیستم‌عامل شما را تشخیص می‌دهد و ابتدا github.com/KiyaHub/KiyaBot (و در صورت مهاجرت فعلاً AvidKiya/KiyaHub) را بررسی کرده و فایل‌های .exe ویندوز، .AppImage لینوکس و .apk اندروید را مستقیم همراه با SHA-256 دانلود می‌کند." },
       { q: "آیا اپلیکیشن اندروید منتشر شده است؟", a: "بله — فایل KiyaBot-2.2.0-android-arm64-UNOFFICIAL-TEST.apk (حجم ۱۴۴ مگابایت) مستقیم روی آخرین ریلیز قرار دارد و می‌توانید همین الان دانلودش کنید." },
       { q: "آیا کسی می‌تواند بدون اجازه وارد سرور Cloudflare Worker من شود؟", a: "خیر. نسخه‌ی ۲.۰ به‌صورت پیش‌فرض قفل است (۵۰۳ تا تنظیم RELAY_ADMIN_KEY)، توکن‌های ۲۵۶ بیتی مجزا با هش SHA-256 دارد، هر نقش را به ۱ دستگاه قفل می‌کند (۴۰۹)، بعد از ۵ خطا ۱۵ دقیقه قفل می‌شود (۴۲۹) و پس از انقضا تمام داده‌ها را با alarm() پاک می‌کند." },
-      { q: "چند زبان پشتیبانی می‌شود؟", a: "هر ۱۸ زبان کیابات شامل فارسی، عربی، عبری (راست‌به‌چپ RTL کامل)، انگلیسی، ترکی، آلمانی، فرانسوی، اسپانیایی، ایتالیایی، هلندی، لهستانی، پرتغالی، روسی، چینی ساده/سنتی، ژاپنی، کره‌ای و تایلندی." },
-      { q: "وضعیت انتقال مخزن به github.com/KiyaHub/KiyaBot چیست؟", a: "تمام فایل‌های مخزن، package.json، electron-builder، CODEOWNERS و مستندات برای github.com/KiyaHub/KiyaBot آماده شده‌اند. وب‌سایت هم خودکار اول آن را چک می‌کند و تا زمان ساخت اکانت جدید از AvidKiya/KiyaHub به‌عنوان پشتیبان استفاده می‌کند." },
+      { q: "چند زبان پشتیبانی می‌شود؟", a: "هر ۱۸ زبان کیابات با ترجمه‌ی کامل تمام بخش‌ها: فارسی، عربی، عبری (RTL کامل)، انگلیسی، ترکی، آلمانی، فرانسوی، اسپانیایی، ایتالیایی، هلندی، لهستانی، پرتغالی، روسی، چینی ساده/سنتی، ژاپنی، کره‌ای و تایلندی." },
+      { q: "آیا کاراکترهای ۳بُعدی گوگولی تعاملی هستند؟", a: "بله! هر ۶ ایجنت با kiyabot-3d.js به‌صورت زنده با ۶۰ فریم رندر می‌شوند: چشم‌هایشان ماوس را دنبال می‌کند، پلک می‌زنند، نفس می‌کشند، موقع هاور چشمک می‌زنند، موقع پاسخ‌دادن حباب فکر نشان می‌دهند و با کلیک ستاره می‌پاشند." },
     ],
   };
 
@@ -142,6 +149,15 @@
 
   function escapeHtml(str) {
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function botCanvasHtml(a, cls, size, moodOverride) {
+    const m = moodOverride || a.mood || "idle";
+    return `<canvas class="${cls}" width="${size}" height="${size}" data-kiyabot-3d data-shape="${a.shape}" data-color="${a.color}" data-secondary="${a.secondary}" data-orbit="${a.orbit}" data-mood="${m}"></canvas>`;
+  }
+
+  function mount3D(root = document) {
+    window.KiyaBot3D?.mountAll?.(root);
   }
 
   // ==================== REAL GITHUB STARS + RELEASE SYNC ====================
@@ -271,8 +287,7 @@
     if (search) search.placeholder = tr("langSearch");
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.dataset.i18n;
-      el.textContent = tr(key);
+      el.textContent = tr(el.dataset.i18n);
     });
     const agentSearch = document.getElementById("agentSearchInput");
     if (agentSearch) agentSearch.placeholder = tr("searchPh");
@@ -280,11 +295,13 @@
     if (composer) composer.placeholder = tr("composerPh");
 
     renderLangList();
+    renderShowcaseGrid();
+    renderSquadMonitor();
     renderFaq();
     syncDownloadUI();
   }
 
-  // ==================== REAL INTERACTIVE DESKTOP DEMO ====================
+  // ==================== REAL INTERACTIVE DESKTOP DEMO (LIVE 3D!) ====================
   function renderSidebar() {
     const wrap = document.getElementById("agentSidebarList");
     if (!wrap) return;
@@ -297,7 +314,7 @@
     wrap.innerHTML = filtered
       .map(
         (a) => `<button type="button" class="sb-agent ${a.id === activeAgentId ? "active" : ""}" data-agent="${a.id}">
-          <img src="${a.img}" alt="${a.name}" />
+          ${botCanvasHtml(a, "sb-bot-canvas", 42)}
           <div class="sb-agent-meta">
             <div class="sb-agent-top">
               <b>${a.name}</b>
@@ -311,11 +328,24 @@
     wrap.querySelectorAll(".sb-agent").forEach((btn) => {
       btn.addEventListener("click", () => selectAgent(btn.dataset.agent));
     });
+    mount3D(wrap);
+  }
+
+  function syncActiveHeaderCanvas(agent, mood) {
+    const canvas = document.getElementById("activeAgentCanvas");
+    if (!canvas || !window.KiyaBot3D) return;
+    window.KiyaBot3D.mount(canvas, {
+      shape: agent.shape,
+      color: agent.color,
+      secondary: agent.secondary,
+      orbitStyle: agent.orbit,
+      mood: mood || agent.mood,
+    });
   }
 
   function renderChat() {
     const agent = AGENTS.find((a) => a.id === activeAgentId) || AGENTS[0];
-    document.getElementById("activeAgentImg").src = agent.img;
+    syncActiveHeaderCanvas(agent);
     document.getElementById("activeAgentName").textContent = agent.name;
     document.getElementById("activeAgentRole").textContent = agent.role;
     const modelSel = document.getElementById("demoModelSelect");
@@ -326,7 +356,7 @@
     stream.innerHTML = agent.messages
       .map(
         (m) => `<div class="msg ${m.role}">
-          ${m.role === "agent" ? `<img src="${agent.img}" alt="${agent.name}" />` : ""}
+          ${m.role === "agent" ? botCanvasHtml(agent, "msg-bot-canvas", 34) : ""}
           <div class="msg-bubble">
             ${m.trace ? `<span class="msg-trace">▸ ${escapeHtml(m.trace)}</span><br/>` : ""}
             <span>${escapeHtml(m.text)}</span>
@@ -336,6 +366,7 @@
       )
       .join("");
     stream.scrollTop = stream.scrollHeight;
+    mount3D(stream);
   }
 
   function selectAgent(id) {
@@ -350,6 +381,8 @@
   function switchDemoView(view) {
     document.querySelectorAll(".rail-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     document.querySelectorAll(".win-view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
+    if (view === "squad") mount3D(document.getElementById("view-squad"));
+    if (view === "chat") mount3D(document.getElementById("view-chat"));
   }
 
   function buildAgentReply(agent, prompt) {
@@ -370,6 +403,7 @@
       const nova = AGENTS.find((a) => a.id === "nova");
       if (nova) {
         nova.unread += 1;
+        nova.mood = "happy";
         nova.messages.push({ role: "agent", trace: `handoff from ${agent.name}`, text: `Picked up "${prompt}" — ready to patch and submit for Radar's audit.` });
       }
       renderSidebar();
@@ -389,16 +423,26 @@
     if (!clean) return;
     const agent = AGENTS.find((a) => a.id === activeAgentId) || AGENTS[0];
     agent.messages.push({ role: "user", text: clean });
+    agent.mood = "thinking";
     renderChat();
 
     const stateEl = document.getElementById("activeAgentState");
     if (stateEl) stateEl.textContent = "● Thinking...";
+    syncActiveHeaderCanvas(agent, "thinking");
     setTimeout(() => {
       const reply = buildAgentReply(agent, clean);
       agent.messages.push({ role: "agent", ...reply });
+      agent.mood = "happy";
       if (stateEl) stateEl.textContent = "● Online";
       renderChat();
-    }, 650);
+      syncActiveHeaderCanvas(agent, "happy");
+      setTimeout(() => {
+        if (agent.id === activeAgentId) {
+          agent.mood = "idle";
+          syncActiveHeaderCanvas(agent, "idle");
+        }
+      }, 2800);
+    }, 680);
   }
 
   function renderSquadMonitor() {
@@ -407,7 +451,7 @@
     grid.innerHTML = AGENTS.map(
       (a) => `<div class="mon-card">
         <div class="mon-head">
-          <img src="${a.img}" alt="${a.name}" />
+          ${botCanvasHtml(a, "mon-bot-canvas", 52)}
           <div><b>${a.name}</b><small>${a.role}</small></div>
         </div>
         <div class="prog-bar"><div class="prog-fill" style="width:${a.progress}%"></div></div>
@@ -418,14 +462,18 @@
     grid.querySelectorAll("[data-open-agent]").forEach((btn) => {
       btn.addEventListener("click", () => selectAgent(btn.dataset.openAgent));
     });
+    mount3D(grid);
   }
 
   function renderShowcaseGrid() {
     const grid = document.getElementById("agentsShowcaseGrid");
     if (!grid) return;
     grid.innerHTML = AGENTS.map(
-      (a) => `<article class="agent-card" style="--card-accent:${a.accent}">
-        <div class="agent-portrait"><img src="${a.img}" alt="${a.name} — ${a.role}" loading="lazy" /></div>
+      (a) => `<article class="agent-card" style="--card-accent:${a.color}">
+        <div class="agent-portrait">
+          ${botCanvasHtml(a, "card-bot-canvas", 190, globalSquadMood === "idle" ? a.mood : globalSquadMood)}
+          <span class="card-boop-hint">Hover wink · Click boop</span>
+        </div>
         <div class="agent-body">
           <span class="agent-role-tag">${a.role}</span>
           <h3>${a.name}</h3>
@@ -440,6 +488,7 @@
         document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
       });
     });
+    mount3D(grid);
   }
 
   function renderWorkflows() {
@@ -548,14 +597,17 @@
       const ag = AGENTS.find((a) => a.id === ev.id);
       if (!ag) return;
       ag.task = ev.task;
+      ag.mood = ev.mood;
       ag.progress = Math.min(99, Math.max(42, ag.progress + (idx % 2 === 0 ? 5 : -4)));
       const ticker = document.getElementById("demoTicker");
       if (ticker) {
-        ticker.innerHTML = `<img src="${ag.img}" alt="" /><span><b>${ag.name}</b> ${ev.ticker}</span>`;
+        ticker.innerHTML = `${botCanvasHtml(ag, "ticker-bot-canvas", 32, ev.mood)}<span><b>${ag.name}</b> ${ev.ticker}</span>`;
+        mount3D(ticker);
       }
       if (ev.id === activeAgentId) {
         const st = document.getElementById("activeAgentState");
         if (st) st.textContent = `● ${ev.state}`;
+        syncActiveHeaderCanvas(ag, ev.mood);
       }
       renderSidebar();
       renderSquadMonitor();
@@ -580,6 +632,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    window.KiyaBot3D?.initStarfield?.(document.getElementById("starfieldCanvas"));
+    mount3D(document);
     renderShowcaseGrid();
     renderSidebar();
     renderChat();
@@ -590,6 +644,15 @@
     applyLang("en");
     hydrateGitHub();
     startSimulation();
+
+    // Global mood switcher on #squad (no public color picker — moods only!)
+    document.querySelectorAll("#globalMoodBar .mood-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        globalSquadMood = btn.dataset.mood || "idle";
+        document.querySelectorAll("#globalMoodBar .mood-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        window.KiyaBot3D?.setGlobalMood?.(globalSquadMood, document.getElementById("agentsShowcaseGrid"));
+      });
+    });
 
     // Orbit node jumps into real demo chat
     document.querySelectorAll("[data-jump-agent]").forEach((btn) => {

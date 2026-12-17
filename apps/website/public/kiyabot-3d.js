@@ -702,11 +702,26 @@
     return inst;
   }
 
-  function mountAll(root = document) {
-    registry.forEach((_, c) => {
-      if (!c.isConnected) registry.delete(c);
+  function cleanupDisconnected() {
+    registry.forEach((inst, c) => {
+      if (!c.isConnected) {
+        inst.destroy();
+        registry.delete(c);
+      }
     });
+  }
+
+  function mountAll(root = document) {
+    cleanupDisconnected();
     root.querySelectorAll("canvas[data-kiyabot-3d]").forEach((canvas) => mount(canvas));
+  }
+
+  function unmount(canvas) {
+    const inst = registry.get(canvas);
+    if (inst) {
+      inst.destroy();
+      registry.delete(canvas);
+    }
   }
 
   function setGlobalMood(mood, root = document) {
@@ -760,5 +775,5 @@
     registry.forEach((inst) => inst.resize());
   });
 
-  window.KiyaBot3D = { mount, mountAll, setGlobalMood, initStarfield, registry };
+  window.KiyaBot3D = { mount, mountAll, unmount, cleanupDisconnected, setGlobalMood, initStarfield, registry };
 })();
