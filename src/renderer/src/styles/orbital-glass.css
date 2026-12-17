@@ -60,90 +60,151 @@ body {
   }
 }
 
-/* ---------- 2. KiyaBot 3D Orbital Character Avatars ---------- */
+/* ---------- 2. KiyaBot Live 3D Orbital Plush Avatars ---------- */
 
-.kiyabot-orb-avatar.kiyabot-orb-character {
+.kiyabot-live-avatar.kiyabot-plush-3d {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--kiyahub-radius-pill);
-  background: var(--kiyahub-bg-frame);
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
-  box-shadow:
-    0 0 0 1px var(--kiyahub-orbital-rim),
-    0 4px 14px var(--kiyahub-orbital-shadow);
   transition:
     transform var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
-    box-shadow var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+    filter var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
 }
 
-.kiyabot-orb-image {
+.kiyabot-plush-stage {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: var(--kiyahub-radius-pill);
-  transform: scale(1.06);
+  filter: drop-shadow(0 6px 14px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring)));
 }
 
-.kiyabot-orb-ring {
+.kiyabot-plush-stage > .bloub-avatar-svg {
+  display: block;
+  width: 118%;
+  height: 118%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.kiyabot-orbit-halo {
   position: absolute;
-  inset: 0;
+  left: -14%;
+  top: 22%;
+  width: 128%;
+  height: 56%;
   border-radius: var(--kiyahub-radius-pill);
   border: 1.5px solid var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow));
-  opacity: 0.45;
   pointer-events: none;
-  transition: opacity var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+  transform: rotate(-18deg);
+  opacity: 0.7;
+  animation: kiyabot-orbit-spin 8.5s linear infinite;
 }
 
-.kiyabot-orb-character[data-mood="working"],
-.kiyabot-orb-character[data-mood="connecting"] {
+.kiyabot-orbit-back {
+  z-index: 1;
+  border-bottom-color: transparent;
+  border-left-color: var(--kiyabot-orb-secondary, var(--kiyahub-orbital-glow));
+  opacity: 0.55;
+  filter: blur(0.4px);
+}
+
+.kiyabot-orbit-front {
+  z-index: 3;
+  border-top-color: transparent;
+  border-right-color: var(--kiyabot-orb-secondary, var(--kiyahub-orbital-glow));
+  box-shadow: 0 0 12px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring));
+}
+
+.kiyabot-orbit-dot {
+  position: absolute;
+  top: -3px;
+  right: 18%;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--kiyahub-radius-pill);
+  background: var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow));
   box-shadow:
-    0 0 0 1px var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow)),
-    0 0 18px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring));
+    0 0 8px var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow)),
+    0 0 14px var(--kiyabot-orb-secondary, var(--kiyahub-orbital-glow));
 }
 
-.kiyabot-orb-character[data-mood="working"] .kiyabot-orb-ring,
-.kiyabot-orb-character[data-mood="connecting"] .kiyabot-orb-ring {
-  opacity: 0.95;
-  animation: kiyabot-orb-pulse 1.8s var(--kiyahub-ease-in-out) infinite;
+.kiyabot-plush-3d[data-orbit="diamond"] .kiyabot-orbit-halo {
+  transform: rotate(22deg);
 }
 
-.kiyabot-orb-character[data-mood="waiting"] .kiyabot-orb-ring {
+.kiyabot-plush-3d[data-orbit="aurora"] .kiyabot-orbit-halo {
+  transform: rotate(-10deg) scaleY(1.18);
+}
+
+.kiyabot-plush-3d[data-orbit="radar"] .kiyabot-orbit-halo {
+  border-style: dashed;
+  animation-duration: 6s;
+}
+
+.kiyabot-plush-3d[data-orbit="satellite"] .kiyabot-orbit-halo {
+  transform: rotate(14deg) scaleX(1.06);
+}
+
+.kiyabot-plush-3d[data-mood="working"] .kiyabot-orbit-halo,
+.kiyabot-plush-3d[data-mood="connecting"] .kiyabot-orbit-halo {
+  animation-duration: 2.6s;
+  opacity: 1;
+}
+
+.kiyabot-plush-3d[data-mood="waiting"] .kiyabot-orbit-halo {
   border-color: var(--kiyahub-warning);
-  opacity: 0.85;
-}
-
-.kiyabot-orb-character[data-mood="failed"] .kiyabot-orb-ring {
-  border-color: var(--kiyahub-danger);
   opacity: 0.9;
 }
 
-.kiyabot-orb-character[data-mood="responded"] .kiyabot-orb-ring {
+.kiyabot-plush-3d[data-mood="failed"] .kiyabot-orbit-halo {
+  border-color: var(--kiyahub-danger);
+  opacity: 0.95;
+}
+
+.kiyabot-plush-3d[data-mood="responded"] .kiyabot-orbit-halo {
   border-color: var(--kiyahub-success);
-  opacity: 0.8;
+  opacity: 0.95;
 }
 
-.kiyabot-orb-character[data-mood="asleep"] {
-  opacity: 0.72;
+.kiyabot-plush-3d[data-mood="asleep"] {
+  opacity: 0.78;
 }
 
-.agent-avatar-motion-hover:hover.kiyabot-orb-character {
-  transform: scale(1.06);
-  box-shadow:
-    0 0 0 1px var(--kiyabot-orb-accent, var(--kiyahub-orbital-glow)),
-    0 0 16px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring));
+.kiyabot-plush-3d[data-mood="asleep"] .kiyabot-orbit-halo {
+  animation-duration: 16s;
+  opacity: 0.35;
 }
 
-@keyframes kiyabot-orb-pulse {
-  0%, 100% {
-    opacity: 0.55;
-    transform: scale(1);
+.agent-avatar-motion-hover:hover.kiyabot-plush-3d {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 8px 20px var(--kiyabot-orb-glow, var(--kiyahub-orbital-focus-ring)));
+}
+
+@keyframes kiyabot-orbit-spin {
+  0% {
+    transform: rotate(-18deg) scaleX(1);
+    opacity: 0.65;
   }
   50% {
-    opacity: 1;
-    transform: scale(0.96);
+    transform: rotate(-12deg) scaleX(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    transform: rotate(-18deg) scaleX(1);
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiyabot-orbit-halo {
+    animation: none;
   }
 }
 
@@ -457,26 +518,43 @@ body {
 
 .kiyabot-hub-chars {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--kiyahub-space-2);
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: var(--kiyahub-space-3);
 }
 
 .kiyabot-hub-char-card {
-  padding: var(--kiyahub-space-3);
+  padding: var(--kiyahub-space-4) var(--kiyahub-space-3);
   border: 1px solid var(--kiyahub-orbital-divider);
-  border-radius: var(--kiyahub-radius-md);
-  background: var(--kiyahub-bg-surface);
+  border-radius: var(--kiyahub-radius-lg);
+  background:
+    linear-gradient(180deg, var(--kiyahub-orbital-sheen) 0%, transparent 45%),
+    var(--kiyahub-bg-surface);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--kiyahub-space-1-5);
+  gap: var(--kiyahub-space-2);
+  transition:
+    transform var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
+    border-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
+    box-shadow var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
 }
 
-.kiyabot-hub-char-img {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--kiyahub-radius-pill);
-  object-fit: cover;
-  border: 1.5px solid var(--kiyahub-orbital-rim-strong);
+.kiyabot-hub-char-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--kiyahub-orbital-rim-strong);
+  box-shadow: 0 12px 26px var(--kiyahub-orbital-shadow);
+}
+
+.kiyabot-hub-char-stage {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kiyabot-hub-char-live {
+  width: 64px;
+  height: 64px;
 }

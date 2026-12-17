@@ -1,6 +1,7 @@
+import { KIYABOT_CHARACTERS } from "@kiyahub/brand/kiyabot-characters";
 import type { AvatarHue } from "@kiyahub/contracts/ipc";
 
-const ONBOARDING_AVATAR_HUES: readonly AvatarHue[] = [0, 30, 55, 100, 150, 185, 215, 245, 280, 320];
+const KIYABOT_JEWEL_HUES: readonly AvatarHue[] = [150, 185, 280, 320, 55, 150];
 
 export type OnboardingAvatarVariant = {
   seed: string;
@@ -9,33 +10,28 @@ export type OnboardingAvatarVariant = {
 };
 
 export function onboardingSessionSeed(): string {
-  return `onboarding-${randomUnit().toString(36)}-${Date.now().toString(36)}`;
+  return `kiyabot-${randomUnit().toString(36).slice(2, 8)}-${Date.now().toString(36)}`;
 }
 
 export function createOnboardingAvatarVariant(sessionSeed: string, slot: string): OnboardingAvatarVariant {
+  const index = randomInt(KIYABOT_CHARACTERS.length);
+  const character = KIYABOT_CHARACTERS[index];
   return {
-    seed: `${sessionSeed}:${slot}:${randomUnit().toString(36)}`,
-    hue: randomItem(ONBOARDING_AVATAR_HUES),
-    animationOffset: randomUnit() * 2.4,
+    seed: `${character?.id ?? "kiya"}:${sessionSeed}:${slot}`,
+    hue: KIYABOT_JEWEL_HUES[index] ?? 150,
+    animationOffset: index * 0.35 + randomUnit() * 0.5,
   };
 }
 
 export function createOnboardingTeam(sessionSeed: string, count: number): OnboardingAvatarVariant[] {
-  const hues = [...ONBOARDING_AVATAR_HUES];
-  for (let index = hues.length - 1; index > 0; index -= 1) {
-    const other = randomInt(index + 1);
-    [hues[index], hues[other]] = [hues[other] ?? 0, hues[index] ?? 0];
-  }
-  return Array.from({ length: count }, (_, index) => ({
-    ...createOnboardingAvatarVariant(sessionSeed, `team-${index}`),
-    hue: hues[index % hues.length] ?? 0,
-  }));
-}
-
-function randomItem<T>(items: readonly T[]): T {
-  const item = items[randomInt(items.length)];
-  if (item === undefined) throw new Error("The onboarding avatar list is empty.");
-  return item;
+  return Array.from({ length: count }, (_, index) => {
+    const character = KIYABOT_CHARACTERS[index % KIYABOT_CHARACTERS.length];
+    return {
+      seed: `${character?.id ?? "kiya"}:${sessionSeed}:team-${index}`,
+      hue: KIYABOT_JEWEL_HUES[index % KIYABOT_JEWEL_HUES.length] ?? 150,
+      animationOffset: index * 0.42,
+    };
+  });
 }
 
 function randomInt(maxExclusive: number): number {

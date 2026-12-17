@@ -1,4 +1,8 @@
-import { KIYABOT_CHARACTERS, type KiyaBotCharacterId } from "@kiyahub/brand/kiyabot-characters";
+import {
+  DEFAULT_KIYABOT_CHARACTER,
+  KIYABOT_CHARACTERS,
+  type KiyaBotCharacterId,
+} from "@kiyahub/brand/kiyabot-characters";
 import { KIYAHUB_PROVIDER_PRESETS, type KiyaHubProviderPreset } from "@kiyahub/contracts/kiyahub-catalog";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
@@ -7,7 +11,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -19,7 +22,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { KIYABOT_MOBILE_AVATARS } from "./assets";
+import { KiyaOrb3D } from "./KiyaOrb3D";
 import {
   deleteGgufModel,
   downloadGgufModel,
@@ -40,16 +43,17 @@ import {
 import type { DownloadedGgufModel, StandaloneConfig, StandaloneMessage, StandaloneTab } from "./types";
 
 const COLORS = {
-  bg: "#030707",
-  surface: "#081412",
-  card: "#0b1a17",
-  rim: "rgba(20, 241, 198, 0.22)",
-  rimStrong: "rgba(0, 212, 255, 0.5)",
+  bg: "#020608",
+  surface: "#06131a",
+  card: "#081822",
+  rim: "rgba(94, 234, 212, 0.22)",
+  rimStrong: "rgba(0, 212, 255, 0.56)",
   mint: "#14f1c6",
   cyan: "#00d4ff",
-  text: "#eefaf7",
-  muted: "#8fb3aa",
-  dim: "#5e7f76",
+  violet: "#8b5cf6",
+  text: "#f0fbf8",
+  muted: "#93b5c0",
+  dim: "#5e7e8a",
   danger: "#f87171",
 };
 
@@ -80,23 +84,7 @@ export function StandaloneScreen() {
   const scrollRef = useRef<ScrollViewInstance>(null);
 
   const activeCharacter = useMemo(
-    () =>
-      KIYABOT_CHARACTERS.find((c) => c.id === config.activeCharacterId) ??
-      ({
-        id: "kiya",
-        name: "Kiya",
-        nameFa: "کیا",
-        role: "Chief Orchestrator",
-        roleFa: "فرمانده‌ی مداری",
-        tagline: "Commands your orbital AI team with calm precision.",
-        taglineFa: "فرمانده‌ی هوشمند تیم ایجنت‌های شما.",
-        accent: "#14f1c6",
-        glow: "rgba(20, 241, 198, 0.45)",
-        assetSlug: "kiya-orchestrator",
-        systemPrompt: "You are Kiya, the Chief Orchestrator of KiyaBot by KiyaHub.",
-        systemPromptFa: "تو کیا هستی، فرمانده‌ی مداری کیابات (زیرمجموعه‌ی کیاهاب).",
-        avatarDataUri: "",
-      } satisfies (typeof KIYABOT_CHARACTERS)[number]),
+    () => KIYABOT_CHARACTERS.find((c) => c.id === config.activeCharacterId) ?? DEFAULT_KIYABOT_CHARACTER,
     [config.activeCharacterId],
   );
   const activeProvider = useMemo(
@@ -273,10 +261,7 @@ export function StandaloneScreen() {
             {activeCharacter.nameFa} · {activeProvider.name}
           </Text>
         </View>
-        <Image
-          source={KIYABOT_MOBILE_AVATARS[activeCharacter.id]}
-          style={[styles.headerAvatar, { borderColor: activeCharacter.accent }]}
-        />
+        <KiyaOrb3D character={activeCharacter} size={44} mood={sending ? "thinking" : "idle"} />
       </View>
 
       {statusNotice ? (
@@ -296,10 +281,7 @@ export function StandaloneScreen() {
             <ScrollView ref={scrollRef} style={styles.flex} contentContainerStyle={styles.chatScroll}>
               {messages.length === 0 ? (
                 <View style={styles.emptyCard}>
-                  <Image
-                    source={KIYABOT_MOBILE_AVATARS[activeCharacter.id]}
-                    style={[styles.heroAvatar, { borderColor: activeCharacter.accent }]}
-                  />
+                  <KiyaOrb3D character={activeCharacter} size={108} mood="idle" />
                   <Text style={styles.emptyTitle}>
                     سلام! من {activeCharacter.nameFa} هستم
                   </Text>
@@ -383,9 +365,10 @@ export function StandaloneScreen() {
                       selected && { borderColor: char.accent, backgroundColor: "#0e2420" },
                     ]}
                   >
-                    <Image
-                      source={KIYABOT_MOBILE_AVATARS[char.id]}
-                      style={[styles.personaAvatar, { borderColor: char.accent }]}
+                    <KiyaOrb3D
+                      character={char}
+                      size={78}
+                      mood={selected ? "happy" : "idle"}
                     />
                     <Text style={styles.personaName}>
                       {char.nameFa} ({char.name})
