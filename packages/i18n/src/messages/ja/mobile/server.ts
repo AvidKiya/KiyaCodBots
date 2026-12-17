@@ -1598,7 +1598,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "Docker ホストで新しい KiyaHub イメージを pull し、同じデータボリュームでコンテナーを再作成してください。先に実行中の作業が終わるのを待ってください。データを保持するため、既存のボリュームはそのまま残してください。",
   "mobile.server.update.path.manual":
-    "このインストールは自分自身を置き換えられません。github.com/AvidKiya/KiyaHub/releases から互換性のあるリリースをインストールするよう、ホストの管理者に依頼してください。既存の KiyaHub のデータは残してください。",
+    "このインストールは自分自身を置き換えられません。github.com/KiyaHub/KiyaBot/releases から互換性のあるリリースをインストールするよう、ホストの管理者に依頼してください。既存の KiyaHub のデータは残してください。",
   "mobile.server.update.path.unavailable":
     "これは開発ビルドです。アップデートを確認するには、インストール済みの KiyaHub リリースを使用してください。",
   "mobile.server.update.check": "アップデートを確認",

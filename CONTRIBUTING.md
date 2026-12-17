@@ -5,7 +5,7 @@ review.
 
 ## What you can send
 
-These rules apply to people outside the `AvidKiya` organization. Organization members and
+These rules apply to people outside the `KiyaHub` organization. Organization members and
 users with write access to this repository skip them. So do their agents, which act as
 `kiyahubgit[bot]` through the KiyaHub GitHub App.
 
@@ -25,7 +25,7 @@ These need an issue with the `approved` label before you write code:
 - Large refactors, new dependencies, and changes to migrations, IPC contracts, the Team API,
   security boundaries, or CI.
 
-To propose one, open a [feature request](https://github.com/AvidKiya/KiyaHub/issues/new?template=feature_request.yml)
+To propose one, open a [feature request](https://github.com/KiyaHub/KiyaBot/issues/new?template=feature_request.yml)
 and wait. A maintainer adds `approved` when the change fits KiyaHub. Then link the issue in your
 pull request with `Closes #<number>`.
 
@@ -54,7 +54,7 @@ A maintainer who reopens a closed pull request starts a new 7-day period.
 ## Development setup
 
 ```bash
-git clone https://github.com/AvidKiya/KiyaHub.git
+git clone https://github.com/KiyaHub/KiyaBot.git
 cd kiyahub
 bun install --frozen-lockfile
 bun run check

@@ -299,7 +299,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         steps: [
           {
             text: "On Ubuntu 24.04 or 26.04 with systemd, install KiyaHub as an always-on server of your account, then sign in with an email code:",
-            code: "curl -fsSL https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/scripts/install-server.sh | sudo bash\nsudo kiyahub login",
+            code: "curl -fsSL https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/scripts/install-server.sh | sudo bash\nsudo kiyahub login",
           },
           { text: "Then use it from the desktop app, the mobile app or kiyahub.app/app." },
         ],

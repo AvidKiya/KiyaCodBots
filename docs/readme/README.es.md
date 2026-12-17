@@ -6,10 +6,10 @@
 
 ### Tu centro de mando privado y local-first para agentes de IA autónomos
 
-Creado por **AvidKiya** · Diseño **Aurora Obsidian Glass v2** · Se ejecuta en tu equipo sin depender de la nube
+Creado por **KiyaHub** · Diseño **Aurora Obsidian Glass v2** · Se ejecuta en tu equipo sin depender de la nube
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/KiyaHub/KiyaBot/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -53,7 +53,7 @@ Creado por **AvidKiya** · Diseño **Aurora Obsidian Glass v2** · Se ejecuta en
 
 ## Descargas
 
-Consigue las últimas versiones en la [página de Releases](https://github.com/AvidKiya/KiyaHub/releases/latest):
+Consigue las últimas versiones en la [página de Releases](https://github.com/KiyaHub/KiyaBot/releases/latest):
 
 - **Windows (64-bit):** `KiyaHub-*-x64.exe` (sin firma; elige *More info → Run anyway* si SmartScreen avisa)
 - **Linux (x86_64):** `KiyaHub-*-x86_64.AppImage` (ejecuta `chmod +x` y ábrelo)
@@ -66,7 +66,7 @@ Consigue las últimas versiones en la [página de Releases](https://github.com/A
 Requisitos: **Bun** `1.4.2+`, **Node.js** `>= 24.0.0`.
 
 ```bash
-git clone https://github.com/AvidKiya/KiyaHub.git
+git clone https://github.com/KiyaHub/KiyaBot.git
 cd KiyaHub
 bun install
 bun run dev
@@ -80,6 +80,6 @@ Distribuido bajo **PolyForm Noncommercial License 1.0.0**. Consulta [`LICENSE`](
 
 <div align="center">
 
-Creado con precisión por **AvidKiya**
+Creado con precisión por **KiyaHub**
 
 </div>

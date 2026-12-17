@@ -72,7 +72,7 @@ function draftPost(translate: AppTranslate): string {
 }
 
 const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: AppTranslate) => string)> = {
-  "agent-setup": "https://github.com/AvidKiya/KiyaHub/blob/main/docs/TROUBLESHOOTING.md",
+  "agent-setup": "https://github.com/KiyaHub/KiyaBot/blob/main/docs/TROUBLESHOOTING.md",
   "opencode-install": "https://opencode.ai/docs/",
   "opencode-auth": "https://opencode.ai/auth",
   "claude-install": "https://code.claude.com/docs",
@@ -83,7 +83,7 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: A
   changelog: "https://kiyahub.app/changelog",
   guides: "https://kiyahub.app/guides",
   discord: "https://discord.kiyahub.app",
-  github: "https://github.com/AvidKiya/KiyaHub",
+  github: "https://github.com/KiyaHub/KiyaBot",
   x: "https://x.com/KiyaHub_",
   threads: "https://www.threads.com/@kiyahub.app",
   instagram: "https://www.instagram.com/kiyahub.app/",

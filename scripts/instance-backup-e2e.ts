@@ -151,7 +151,7 @@ async function main(): Promise<void> {
     const fixtureCopied = run("docker", ["cp", `${fixture}/.`, `${dind}:/fixture`]);
     if (fixtureCopied.status !== 0) throw new Error(`The instance fixture did not copy: ${fixtureCopied.stderr}`);
     must(`mkdir -p /stand-in && cat >/stand-in/Dockerfile <<'EOF'\n${standIn}EOF`);
-    must("docker build --quiet --tag ghcr.io/AvidKiya/kiyahub:latest /stand-in >/dev/null");
+    must("docker build --quiet --tag ghcr.io/KiyaHub/kiyahub:latest /stand-in >/dev/null");
 
     must(`mkdir -p /srv/kiyahub/main/data /backups
       fallocate --length 256M /srv/kiyahub/main/data.img
@@ -159,7 +159,7 @@ async function main(): Promise<void> {
       mount -o loop /srv/kiyahub/main/data.img ${data}
       cp -a /fixture/. ${data}/ && chown -R 1000:1000 ${data} && chmod 0700 ${data}
       printf 'KIYAHUB_NAME=main\\nKIYAHUB_CPUS=1\\nKIYAHUB_MEM=1g\\nKIYAHUB_DISK=256M\\nKIYAHUB_BACKUP_DIR=/backups\\nKIYAHUB_BACKUP_KEEP=2\\nKIYAHUB_BACKUP_MAX_AGE=24\\n' >/opt/kiyahub-docker/instances/main.env
-      docker run --detach --name kiyahub-main --stop-timeout 20 -v ${data}:/data ghcr.io/AvidKiya/kiyahub:latest >/dev/null`);
+      docker run --detach --name kiyahub-main --stop-timeout 20 -v ${data}:/data ghcr.io/KiyaHub/kiyahub:latest >/dev/null`);
     const dataHash = must(`sha256sum ${data}/.config/KiyaHub/kiyahub.db | cut -d ' ' -f 1`);
 
     let result = instance("backups", "main");
@@ -408,7 +408,7 @@ async function main(): Promise<void> {
       `sed -n 's/^  "kiyahubVersion": "\\(.*\\)",$/\\1/p' /backups/main/${removedBackup}/manifest.json`,
     );
     must(
-      `docker run --detach --name kiyahub-main --stop-timeout 20 -v ${data}:/data ghcr.io/AvidKiya/kiyahub:latest >/dev/null`,
+      `docker run --detach --name kiyahub-main --stop-timeout 20 -v ${data}:/data ghcr.io/KiyaHub/kiyahub:latest >/dev/null`,
     );
     check(
       "a backup without a container has the version of the image",

@@ -1,6 +1,6 @@
 services:
   kiyahub:
-    image: ghcr.io/AvidKiya/kiyahub:${KIYAHUB_TAG:-latest}
+    image: ghcr.io/KiyaHub/kiyahub:${KIYAHUB_TAG:-latest}
     container_name: kiyahub-${KIYAHUB_NAME:?}
     restart: unless-stopped
     security_opt:

@@ -1,7 +1,7 @@
 import { KIYAHUB_LINKS } from "../../lib/landing-links";
 import { BENCHMARK_SOURCES, type RoundupComparison } from "./comparison";
 
-const KIYAHUB = "https://github.com/AvidKiya/KiyaHub";
+const KIYAHUB = "https://github.com/KiyaHub/KiyaBot";
 
 export const BEST_AI_AGENT_APPS: RoundupComparison = {
   kind: "roundup",

@@ -6,10 +6,10 @@
 
 ### Deine private, Local-First-Kommandozentrale für autonome KI-Agenten
 
-Entwickelt von **AvidKiya** · **Aurora Obsidian Glass v2** Design · Läuft lokal auf deinem System ohne Cloud-Zwang
+Entwickelt von **KiyaHub** · **Aurora Obsidian Glass v2** Design · Läuft lokal auf deinem System ohne Cloud-Zwang
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/KiyaHub/KiyaBot/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -53,7 +53,7 @@ Entwickelt von **AvidKiya** · **Aurora Obsidian Glass v2** Design · Läuft lok
 
 ## Downloads
 
-Die neuesten Releases findest du auf der [Releases-Seite](https://github.com/AvidKiya/KiyaHub/releases/latest):
+Die neuesten Releases findest du auf der [Releases-Seite](https://github.com/KiyaHub/KiyaBot/releases/latest):
 
 - **Windows (64-bit):** `KiyaHub-*-x64.exe` (unsigniert; bei SmartScreen *More info → Run anyway* wählen)
 - **Linux (x86_64):** `KiyaHub-*-x86_64.AppImage` (`chmod +x` ausführen und starten)
@@ -66,7 +66,7 @@ Die neuesten Releases findest du auf der [Releases-Seite](https://github.com/Avi
 Voraussetzungen: **Bun** `1.4.2+`, **Node.js** `>= 24.0.0`.
 
 ```bash
-git clone https://github.com/AvidKiya/KiyaHub.git
+git clone https://github.com/KiyaHub/KiyaBot.git
 cd KiyaHub
 bun install
 bun run dev
@@ -80,6 +80,6 @@ Lizenziert unter der **PolyForm Noncommercial License 1.0.0**. Details findest d
 
 <div align="center">
 
-Mit Präzision entwickelt von **AvidKiya**
+Mit Präzision entwickelt von **KiyaHub**
 
 </div>

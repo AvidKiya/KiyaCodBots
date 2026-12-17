@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-ALLOWED_REPOSITORY=AvidKiya/KiyaHub
+ALLOWED_REPOSITORY=KiyaHub/KiyaBot
 
 refuse() {
   echo "kiyahub-ci refuses this job: $1" >&2

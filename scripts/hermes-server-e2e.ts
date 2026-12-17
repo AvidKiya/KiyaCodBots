@@ -230,7 +230,7 @@ function startMockModel(requests: string[]) {
 }
 
 async function host(): Promise<void> {
-  const image = argument("--image") ?? "ghcr.io/AvidKiya/kiyahub:latest";
+  const image = argument("--image") ?? "ghcr.io/KiyaHub/kiyahub:latest";
   const tag = randomBytes(4).toString("hex");
   const testImage = `kiyahub-hermes-server-e2e:${tag}`;
   const volume = `kiyahub-hermes-server-e2e-${tag}`;

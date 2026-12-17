@@ -1,6 +1,6 @@
 {
   "name": "KiyaHubGit",
-  "url": "https://github.com/AvidKiya/KiyaHub",
+  "url": "https://github.com/KiyaHub/KiyaBot",
   "description": "Gives KiyaHub agents your repositories, issues and pull requests, through the GitHub MCP server, gh and git. The sign-in stays on the computer that runs KiyaHub.",
   "public": true,
   "hook_attributes": { "url": "https://signal.kiyahub.app/v1/github/events", "active": true },

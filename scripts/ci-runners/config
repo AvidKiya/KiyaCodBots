@@ -1,4 +1,4 @@
-ORG=AvidKiya
+ORG=KiyaHub
 LABEL=kiyahub-ci
 EXTRA_LABELS=
 RUNNER_PREFIX=kiyahub-ci-1

@@ -31,7 +31,7 @@ import {
 } from "./model";
 import "./status.css";
 
-export const ISSUES_URL = "https://github.com/AvidKiya/KiyaHub/issues?q=label%3Astatus";
+export const ISSUES_URL = "https://github.com/KiyaHub/KiyaBot/issues?q=label%3Astatus";
 const SITE_URL = "https://kiyahub.app";
 const LATE_CHECK_MS = 30 * 60_000;
 

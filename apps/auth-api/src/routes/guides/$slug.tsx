@@ -14,7 +14,7 @@ export const Route = createFileRoute("/guides/$slug")({
   loader: ({ params }) => {
     if (params.slug === "write-a-guide-for-kiyahub") {
       throw redirect({
-        href: "https://github.com/AvidKiya/KiyaHub/blob/main/CONTRIBUTING.md",
+        href: "https://github.com/KiyaHub/KiyaBot/blob/main/CONTRIBUTING.md",
         statusCode: 308,
       });
     }

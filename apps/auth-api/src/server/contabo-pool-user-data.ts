@@ -4,7 +4,7 @@ const SELF_PREPARE = "/usr/local/sbin/kiyahub-pool-self-prepare";
 const FIRST_OFFER = "/usr/local/sbin/kiyahub-pool-first-offer";
 const FIRST_OFFER_UNIT = "kiyahub-pool-first-offer.service";
 const LOG = "/var/log/kiyahub-pool-self-prepare.log";
-const RELEASES = "https://github.com/AvidKiya/KiyaHub/releases";
+const RELEASES = "https://github.com/KiyaHub/KiyaBot/releases";
 
 const selfPrepareScript = `#!/bin/bash
 set -euo pipefail

@@ -1666,7 +1666,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "Lade auf dem Docker-Host das neue KiyaHub-Image herunter und erstelle den Container mit denselben Datenvolumes neu. Warte zuerst, bis aktive Aufgaben beendet sind. Behalte die vorhandenen Volumes, um deine Daten zu erhalten.",
   "mobile.server.update.path.manual":
-    "Diese Installation kann sich nicht selbst ersetzen. Bitte den Host-Administrator, die kompatible Version von github.com/AvidKiya/KiyaHub/releases zu installieren. Behalte die vorhandenen KiyaHub-Daten.",
+    "Diese Installation kann sich nicht selbst ersetzen. Bitte den Host-Administrator, die kompatible Version von github.com/KiyaHub/KiyaBot/releases zu installieren. Behalte die vorhandenen KiyaHub-Daten.",
   "mobile.server.update.path.unavailable":
     "Dies ist eine Entwicklungsversion. Verwende eine installierte KiyaHub-Version, um nach Updates zu suchen.",
   "mobile.server.update.check": "Nach Updates suchen",

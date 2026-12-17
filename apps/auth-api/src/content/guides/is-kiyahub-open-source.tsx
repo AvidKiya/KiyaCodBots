@@ -107,7 +107,7 @@ export function IsKiyaHubOpenSource() {
       <p>
         The repository is{" "}
         <a href={KIYAHUB_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL}>
-          github.com/AvidKiya/KiyaHub
+          github.com/KiyaHub/KiyaBot
         </a>
         . The ready-to-use builds for macOS, Windows and Linux are on the{" "}
         <a href={KIYAHUB_LINKS.releases} target="_blank" rel={EXTERNAL_LINK_REL}>

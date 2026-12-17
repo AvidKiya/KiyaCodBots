@@ -23,7 +23,7 @@ export interface LatestReleaseContext {
 }
 
 const BLOCKED_VERSIONS_URL =
-  "https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/provider-runtime-blocklist.json";
+  "https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/provider-runtime-blocklist.json";
 
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_METADATA_BYTES = 4 * 1024 * 1024;

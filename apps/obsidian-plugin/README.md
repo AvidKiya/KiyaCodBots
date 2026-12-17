@@ -21,7 +21,7 @@ If you cannot find KiyaHub in the directory, use the package below.
 
 ## Install from a package
 
-1. Download [kiyahub.zip](https://github.com/AvidKiya/KiyaHub-obsidian/releases/latest/download/kiyahub.zip)
+1. Download [kiyahub.zip](https://github.com/KiyaHub/KiyaBot-obsidian/releases/latest/download/kiyahub.zip)
    or [build it](#build-and-test).
 2. Extract the `kiyahub` folder into `.obsidian/plugins/` in your vault. If you changed
    the vault configuration folder, use that folder in place of `.obsidian`.

@@ -2,7 +2,7 @@
 
 The KiyaHub image is the Linux release, run as a [self-hosted server](self-hosted-server.md) in a
 container. It is a normal Remote host of your account. You use it from the desktop app, the iPhone
-app or `kiyahub.app/app`. The image is `ghcr.io/AvidKiya/kiyahub`, for `linux/amd64` and
+app or `kiyahub.app/app`. The image is `ghcr.io/KiyaHub/kiyahub`, for `linux/amd64` and
 `linux/arm64`.
 
 ## Run
@@ -10,8 +10,8 @@ app or `kiyahub.app/app`. The image is `ghcr.io/AvidKiya/kiyahub`, for `linux/am
 With Docker Compose:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/docker/compose.yaml
-curl -fsSLO https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/docker/seccomp.json
+curl -fsSLO https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/docker/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/docker/seccomp.json
 docker compose up -d
 docker compose exec kiyahub kiyahub login
 ```
@@ -19,12 +19,12 @@ docker compose exec kiyahub kiyahub login
 With `docker run`:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/docker/seccomp.json
+curl -fsSLO https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/docker/seccomp.json
 docker run -d --name kiyahub --restart unless-stopped \
   --security-opt seccomp=seccomp.json --security-opt no-new-privileges:true \
   --shm-size 1g --stop-timeout 60 \
   -v kiyahub-data:/data \
-  ghcr.io/AvidKiya/kiyahub:latest
+  ghcr.io/KiyaHub/kiyahub:latest
 docker exec -it kiyahub kiyahub login
 ```
 
@@ -32,12 +32,12 @@ These commands get the files from `main` and run `latest`. To pin a release (see
 get the files of the same release tag, and use its version in the image. For example, for 0.76.1:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/AvidKiya/KiyaHub/v0.76.1/docker/compose.yaml
-curl -fsSLO https://raw.githubusercontent.com/AvidKiya/KiyaHub/v0.76.1/docker/seccomp.json
+curl -fsSLO https://raw.githubusercontent.com/KiyaHub/KiyaBot/v0.76.1/docker/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/KiyaHub/KiyaBot/v0.76.1/docker/seccomp.json
 ```
 
-Then set `image: ghcr.io/AvidKiya/kiyahub:0.76.1` in `compose.yaml`, or use
-`ghcr.io/AvidKiya/kiyahub:0.76.1` in `docker run`.
+Then set `image: ghcr.io/KiyaHub/kiyahub:0.76.1` in `compose.yaml`, or use
+`ghcr.io/KiyaHub/kiyahub:0.76.1` in `docker run`.
 
 `kiyahub login` asks for your email and the code that KiyaHub sends to it. An operator who sets up
 the container for somebody else can use `kiyahub login --claim` instead (see
@@ -285,7 +285,7 @@ and that no container uses (`docker image prune` with the label `org.opencontain
 KiyaHub). Each release adds about 1.4 GB, so without this the disk of the host fills up. Images of
 other programs, tagged images (`KIYAHUB_TAG`) and the images that a container uses stay. A host with
 an older copy of the `docker` folder keeps all old images: copy the new folder to the host, then run
-`docker image prune --filter label=org.opencontainers.image.source=https://github.com/AvidKiya/KiyaHub`
+`docker image prune --filter label=org.opencontainers.image.source=https://github.com/KiyaHub/KiyaBot`
 once.
 
 `setup` installs the units. `create`, `up` and `upgrade` make the folders, add the tmpfs of the
@@ -421,7 +421,7 @@ is the machine-readable source for the newest full release. For example, this re
 prints its tag:
 
 ```sh
-gh api repos/AvidKiya/KiyaHub/releases/latest --jq '.tag_name'
+gh api repos/KiyaHub/KiyaBot/releases/latest --jq '.tag_name'
 ```
 
 Automation can poll that metadata and download an image. Installation needs these checks:
@@ -508,9 +508,9 @@ environment of KiyaHub, so they can read these values.
   release:
 
   ```sh
-  gh attestation verify oci://ghcr.io/AvidKiya/kiyahub:<version> \
-    --repo AvidKiya/KiyaHub \
-    --signer-workflow AvidKiya/KiyaHub/.github/workflows/release.yml \
+  gh attestation verify oci://ghcr.io/KiyaHub/kiyahub:<version> \
+    --repo KiyaHub/KiyaBot \
+    --signer-workflow KiyaHub/KiyaBot/.github/workflows/release.yml \
     --source-ref refs/tags/v<version>
   ```
 
@@ -534,7 +534,7 @@ user namespace.
 ```sh
 sudo docker version --format '{{.Server.Version}}'
 sysctl user.max_user_namespaces kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns
-sudo docker run --rm --security-opt seccomp=seccomp.json --entrypoint unshare ghcr.io/AvidKiya/kiyahub:<version> --user --map-root-user true
+sudo docker run --rm --security-opt seccomp=seccomp.json --entrypoint unshare ghcr.io/KiyaHub/kiyahub:<version> --user --map-root-user true
 sudo journalctl -k | grep 'apparmor="DENIED"' | grep -i userns
 ```
 

@@ -1906,7 +1906,7 @@ export class KiyaHubToolRouter {
     if (!feedback) return kiyaHubToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return kiyaHubToolFailure(
-        "Only a person's message, in your KiyaHub chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an KiyaHub issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/AvidKiya/KiyaHub/issues/new/choose.",
+        "Only a person's message, in your KiyaHub chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an KiyaHub issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/KiyaHub/KiyaBot/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const searchKey = `${senderAgentId}\n${params.threadId}\n${params.turnId}\n${feedback.kind}\n${feedbackFingerprint(title)}`;
@@ -2095,15 +2095,15 @@ export class KiyaHubToolRouter {
         );
       case "notYours":
         return kiyaHubToolFailure(
-          "This account did not send a report on that issue, or the report was sent before KiyaHub could remove reports. Tell the user that only the KiyaHub team can remove it now, at https://github.com/AvidKiya/KiyaHub/discussions.",
+          "This account did not send a report on that issue, or the report was sent before KiyaHub could remove reports. Tell the user that only the KiyaHub team can remove it now, at https://github.com/KiyaHub/KiyaBot/discussions.",
         );
       case "unavailable":
         return kiyaHubToolFailure(
-          "KiyaHub cannot remove a whole issue now. Tell the user to try again later, or to ask the KiyaHub team at https://github.com/AvidKiya/KiyaHub/discussions.",
+          "KiyaHub cannot remove a whole issue now. Tell the user to try again later, or to ask the KiyaHub team at https://github.com/KiyaHub/KiyaBot/discussions.",
         );
       case "moved":
         return kiyaHubToolFailure(
-          "The issue moved to another public repository, so KiyaHub cannot remove the report. Tell the user to ask the KiyaHub team at https://github.com/AvidKiya/KiyaHub/discussions.",
+          "The issue moved to another public repository, so KiyaHub cannot remove the report. Tell the user to ask the KiyaHub team at https://github.com/KiyaHub/KiyaBot/discussions.",
         );
       case "limited":
         return kiyaHubToolFailure("Too many tries. Wait one minute, then try again once.");

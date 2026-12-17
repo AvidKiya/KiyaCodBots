@@ -84,7 +84,7 @@ export function InstallKiyaHubVPS() {
       <pre>
         <code>
           {
-            "curl -fsSL \\\n  https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/scripts/install-server.sh |\n  sudo bash"
+            "curl -fsSL \\\n  https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/scripts/install-server.sh |\n  sudo bash"
           }
         </code>
       </pre>
@@ -134,7 +134,7 @@ export function InstallKiyaHubVPS() {
       <pre>
         <code>
           {
-            "mkdir kiyahub-vps\ncd kiyahub-vps\ncurl -fsSLO \\\n  https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/docker/compose.yaml\ncurl -fsSLO \\\n  https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/docker/seccomp.json\nsudo docker compose up -d"
+            "mkdir kiyahub-vps\ncd kiyahub-vps\ncurl -fsSLO \\\n  https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/docker/compose.yaml\ncurl -fsSLO \\\n  https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/docker/seccomp.json\nsudo docker compose up -d"
           }
         </code>
       </pre>

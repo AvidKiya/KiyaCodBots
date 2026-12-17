@@ -6,11 +6,11 @@
 
 ### تیم ایجنت‌های هوش مصنوعی زنده‌ی سه‌بعدی — محصول **KiyaHub (کیاهاب)**
 
-ساخته شده توسط **AvidKiya** · پوسته‌ی **Obsidian Nova Glass** · رنگ‌بندی کاملاً آزاد برای هر شخصیت · سرور ریموت اختصاصی **Cloudflare** · مدل‌های محلی **Unsloth × Hugging Face**
+ساخته شده توسط **KiyaHub** · پوسته‌ی **Obsidian Nova Glass** · رنگ‌بندی کاملاً آزاد برای هر شخصیت · سرور ریموت اختصاصی **Cloudflare** · مدل‌های محلی **Unsloth × Hugging Face**
 
 <p>
   <a href="https://kiyahub.pages.dev"><img alt="Live Site" src="https://img.shields.io/badge/Website-kiyahub.pages.dev-14f1c6?style=flat-square&labelColor=020608" /></a>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/Release-v0.93.0-00d4ff?style=flat-square&labelColor=020608" /></a>
+  <a href="https://github.com/KiyaHub/KiyaBot/releases/latest"><img alt="Release" src="https://img.shields.io/badge/Release-v0.93.0-00d4ff?style=flat-square&labelColor=020608" /></a>
   <img alt="Android" src="https://img.shields.io/badge/Android-v2.2.0-8b5cf6?style=flat-square&labelColor=020608" />
   <img alt="Relay" src="https://img.shields.io/badge/Cloudflare%20Worker-v2.0.0-f472b6?style=flat-square&labelColor=020608" />
   <img alt="Unsloth" src="https://img.shields.io/badge/Local-Unsloth%20GGUF-34d399?style=flat-square&labelColor=020608" />
@@ -30,7 +30,7 @@
   <a href="docs/readme/README.ja.md">日本語</a>
 </p>
 
-**[وب‌سایت زنده](https://kiyahub.pages.dev)** · **[دانلود آخرین نسخه](https://github.com/AvidKiya/KiyaHub/releases/latest)** · **[سرور امن کلادفلر](docs/cloudflare-remote-server.md)** · **[استودیو رنگ داخل برنامه](docs/custom-characters.md)**
+**[وب‌سایت زنده](https://kiyahub.pages.dev)** · **[دانلود آخرین نسخه](https://github.com/KiyaHub/KiyaBot/releases/latest)** · **[سرور امن کلادفلر](docs/cloudflare-remote-server.md)** · **[استودیو رنگ داخل برنامه](docs/custom-characters.md)**
 
 </div>
 
@@ -72,9 +72,9 @@
 
 | پلتفرم | وضعیت | دریافت / مستندات |
 | :--- | :---: | :--- |
-| **Windows (x64)** | آماده | [دانلود `KiyaBot-x64.exe`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
-| **Linux (x86_64)** | آماده | [دانلود `KiyaBot-x86_64.AppImage`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
-| **Android (`v2.2.0`)** | آماده بیلد | [`apps/mobile/ANDROID_BUILD.md`](apps/mobile/ANDROID_BUILD.md) |
+| **Windows (x64)** | آماده | [دانلود `KiyaBot-x64.exe`](https://github.com/KiyaHub/KiyaBot/releases/latest) |
+| **Linux (x86_64)** | آماده | [دانلود `KiyaBot-x86_64.AppImage`](https://github.com/KiyaHub/KiyaBot/releases/latest) |
+| **Android (`v2.2.0` Test APK)** | آماده دانلود | [دانلود مستقیم `arm64 APK`](https://github.com/KiyaHub/KiyaBot/releases/latest) · [راهنمای ساخت](apps/mobile/ANDROID_BUILD.md) |
 | **وب‌سایت زنده** | آنلاین | [`kiyahub.pages.dev`](https://kiyahub.pages.dev) |
 | **سرور ریموت کلادفلر** | آماده استقرار | [`docs/cloudflare-remote-server.md`](docs/cloudflare-remote-server.md) |
 
@@ -102,7 +102,7 @@ KiyaHub/
 ## شروع سریع (توسعه)
 
 ```bash
-git clone https://github.com/AvidKiya/KiyaHub.git
+git clone https://github.com/KiyaHub/KiyaBot.git
 cd KiyaHub
 bun install
 bun run dev

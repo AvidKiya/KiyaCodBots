@@ -16,14 +16,14 @@ let
   asset = sources.assets.${system} or (throw "KiyaHub has no release for ${system}");
 
   src = fetchurl {
-    url = "https://github.com/AvidKiya/KiyaHub/releases/download/v${version}/${asset.name}";
+    url = "https://github.com/KiyaHub/KiyaBot/releases/download/v${version}/${asset.name}";
     inherit (asset) hash;
   };
 
   meta = {
     description = "Local-first multi-agent desktop workspace for Codex, Claude, Grok and other coding agents";
-    homepage = "https://github.com/AvidKiya/KiyaHub";
-    changelog = "https://github.com/AvidKiya/KiyaHub/releases/tag/v${version}";
+    homepage = "https://github.com/KiyaHub/KiyaBot";
+    changelog = "https://github.com/KiyaHub/KiyaBot/releases/tag/v${version}";
     license = {
       shortName = "polyform-nc-10";
       fullName = "PolyForm Noncommercial License 1.0.0";

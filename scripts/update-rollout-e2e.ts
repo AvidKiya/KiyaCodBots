@@ -114,7 +114,7 @@ if (parsed.values.manifests) {
     "download",
     RELEASE_TAG,
     "--repo",
-    "AvidKiya/KiyaHub",
+    "KiyaHub/KiyaBot",
     "--pattern",
     "*.yml",
     "--dir",
