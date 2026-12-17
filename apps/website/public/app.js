@@ -182,6 +182,25 @@
 
     const ghLink = document.getElementById("ghRepoLink");
     if (ghLink) ghLink.href = `https://github.com/${release.repo}`;
+    const ctaGhLink = document.getElementById("ctaGhLink");
+    if (ctaGhLink) ctaGhLink.href = `https://github.com/${release.repo}`;
+    const tileMacLink = document.getElementById("tileMacLink");
+    if (tileMacLink) tileMacLink.href = `https://github.com/${release.repo}#readme`;
+    const tileWorkerLink = document.getElementById("tileWorkerLink");
+    if (tileWorkerLink) tileWorkerLink.href = `https://github.com/${release.repo}/tree/main/apps/relay-server`;
+    const footDocs = document.getElementById("footDocs");
+    if (footDocs) footDocs.href = `https://github.com/${release.repo}#readme`;
+    const footUnsloth = document.getElementById("footUnsloth");
+    if (footUnsloth) footUnsloth.href = `https://github.com/${release.repo}/blob/main/docs/local-models-unsloth.md`;
+    const footIran = document.getElementById("footIran");
+    if (footIran) footIran.href = `https://github.com/${release.repo}/blob/main/docs/iranian-providers.md`;
+    const footRelay = document.getElementById("footRelay");
+    if (footRelay) footRelay.href = `https://github.com/${release.repo}/blob/main/docs/cloudflare-remote-server.md`;
+    const footGh = document.getElementById("footGh");
+    if (footGh) {
+      footGh.href = `https://github.com/${release.repo}`;
+      footGh.textContent = `github.com/${release.repo}`;
+    }
     const srcBadge = document.getElementById("liveSourceBadge");
     if (srcBadge) srcBadge.textContent = release.repo;
     const tagEl = document.getElementById("liveReleaseTag");

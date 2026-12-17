@@ -98,7 +98,7 @@ It runs only when a person with write access starts it (`workflow_dispatch`):
 gh workflow run provider-live-e2e.yml --ref <branch> -f provider=all
 ```
 
-Before a release, the [release-upgrade-safety](../.agents/skills/release-upgrade-safety/SKILL.md)
+Before a release, the release-upgrade-safety checklist (optional upstream `.agents/skills/release-upgrade-safety/SKILL.md`)
 skill starts it on the pull request branch of the release (Step 2c), before the merge and the tag.
 
 It has no provider secret: the providers use the sign-ins of the runner's user. It has no

@@ -15,7 +15,7 @@ fault. They do not start a background model session.
 Deploy the account service before the desktop and server release. Older clients still use the
 original issue search and comment behavior. Update the host for joined clients.
 
-Ask one question on an open issue from the app. Follow the [triage instructions](../.agents/skills/triage/SKILL.md).
+Ask one question on an open issue from the app. Follow the triage instructions (optional upstream `.agents/skills/triage/SKILL.md`).
 End the comment with a marker such as `<!-- kiyahub-request:steps -->`.
 Use `steps`, `frequency`, `regression`, `error`, `recovery` or `surface`.
 Only a GitHub organization member or owner can request a question this way.

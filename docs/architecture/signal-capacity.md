@@ -187,7 +187,7 @@ the certificate of the machine. The capacity report reads the metrics of each wo
 
 Each step changes a production machine or the account service and needs the approval of the
 developer. Run the host commands with `remote/bin/dotenvx run --overload -f remote/.env.production
--fk remote/.env.keys --`, as the [signal-deploy skill](../../.agents/skills/signal-deploy/SKILL.md)
+-fk remote/.env.keys --`, as the signal-deploy procedure (optional upstream `.agents/skills/signal-deploy/SKILL.md`)
 does.
 
 1. Add a DNS A record for each new name (for example `signal-us2.kiyahub.app`) to the address of the

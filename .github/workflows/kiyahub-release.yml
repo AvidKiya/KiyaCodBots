@@ -214,7 +214,7 @@ jobs:
           - **Windows (64-bit):** فایل <code dir="ltr">KiyaBot-${version}-x64.exe</code> را دانلود و اجرا کنید.
             - *نکته:* چون این نسخه بدون امضای دیجیتال (unsigned) ساخته شده، ممکن است Windows SmartScreen هشدار دهد؛ روی **More info ← Run anyway** کلیک کنید.
           - **Linux (x86_64):** فایل <code dir="ltr">KiyaBot-${version}-x86_64.AppImage</code> را دانلود کنید، با <code dir="ltr">chmod +x</code> مجوز اجرا بدهید و اجرا کنید.
-          - **Android (مستقل — Standalone v2.0.0):** سورس کامل اپ مستقل موبایل با درگاه‌های ایرانی، ۶ شخصیت آفلاین و دانلودر مدل‌های GGUF آماده کامپایل است ← <code dir="ltr">apps/mobile/ANDROID_BUILD.md</code>.
+          - **Android (مستقل — Standalone v2.2.0):** فایل تست آماده نصب <code dir="ltr">KiyaBot-2.2.0-android-arm64-UNOFFICIAL-TEST.apk</code> را بررسی کنید؛ سورس کامل اپ مستقل موبایل با درگاه‌های ایرانی، ۶ شخصیت ۳بُعدی زنده و دانلودر مدل‌های GGUF آماده کامپایل است ← <code dir="ltr">apps/mobile/ANDROID_BUILD.md</code>.
 
           ### ویژگی‌های بزرگ نسخه ${tag}
           - **هویت جدید KiyaBot (کیابات) زیرمجموعه‌ی برند KiyaHub (کیاهاب)**
@@ -232,7 +232,7 @@ jobs:
           ### Download & Install
           - **Windows (x64):** Download and run \`KiyaBot-${version}-x64.exe\` (unsigned build; choose **More info → Run anyway** if SmartScreen prompts).
           - **Linux (x86_64):** Download \`KiyaBot-${version}-x86_64.AppImage\`, run \`chmod +x\`, and launch.
-          - **Android Standalone (v2.0.0):** Complete standalone mobile app source ready to compile — see \`apps/mobile/ANDROID_BUILD.md\`.
+          - **Android Standalone (v2.2.0):** Install the arm64 test APK (\`KiyaBot-2.2.0-android-arm64-UNOFFICIAL-TEST.apk\`) when attached, or build from source — see \`apps/mobile/ANDROID_BUILD.md\`.
 
           ### Highlights (${tag})
           - Rebranded product identity: **KiyaBot** by **KiyaHub**.

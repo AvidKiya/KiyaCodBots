@@ -577,7 +577,7 @@ Use the tone, the terms, and the screen names of the app catalogs in [i18n.md](i
 Do not translate `zh-Hant.json`: `bun run i18n:check --fix` makes it from `zh.json`
 ([Traditional Chinese](i18n.md#traditional-chinese)).
 An agent gives these translations to small-model subagents, as the
-[release-upgrade-safety skill](../.agents/skills/release-upgrade-safety/SKILL.md#subagents-and-models) says.
+release-upgrade-safety skill (optional upstream `.agents/skills/release-upgrade-safety/SKILL.md`) says.
 `bun scripts/whats-new-translations.ts <version>` checks the files; `release:preflight` and the
 tag workflow run it and stop a release that has no translation. A release that a file does not
 have shows in English, so an older release that was never translated keeps its English text.
@@ -867,7 +867,7 @@ such as the SHA-512 or the size of a file.
 
 1. Push the tag. The release goes to 10% of the installs.
 2. Wait about one day. Then examine the release:
-   - Run the [release regression report](../.agents/skills/openpanel/SKILL.md#release-regression-report):
+   - Run the release regression report (see optional upstream `.agents/skills/openpanel/SKILL.md`):
      `gh workflow run release-regression.yml`. It posts to the private Discord channel. It compares
      the two newest releases that each have 30 computers in the last 14 days. For some hours, a
      10% stage can have fewer. When the report says that there is nothing to compare, or it does not
