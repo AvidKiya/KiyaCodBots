@@ -1,0 +1,280 @@
+name: Release Persian (fa) artifacts
+
+on:
+  push:
+    tags:
+      - "fa-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build and upload downloadable files to (e.g. fa-v0.91.0)
+        required: true
+        type: string
+        default: fa-v0.91.0
+
+permissions: {}
+
+concurrency:
+  group: release-fa-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  companions:
+    name: Build & upload companion apps (Extension, Obsidian, Web, Status)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Set up Bun and Node
+        uses: ./.github/actions/setup-bun
+        with:
+          install: ignore-scripts
+
+      - name: Build companion apps
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun run --cwd apps/browser-extension build
+          bun run --cwd apps/obsidian-plugin build
+          bun run --cwd apps/status build
+          bun run --cwd apps/auth-api build:web
+
+      - name: Package companion archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          (cd apps/browser-extension/dist && zip -rq "$GITHUB_WORKSPACE/release-assets/openbot-browser-extension-$TAG.zip" .)
+          cp apps/obsidian-plugin/dist/openbot.zip "release-assets/openbot-obsidian-plugin-$TAG.zip"
+          tar -czf "release-assets/openbot-status-page-$TAG.tar.gz" -C apps/status/dist .
+          tar -czf "release-assets/openbot-web-app-$TAG.tar.gz" -C apps/web/dist .
+          ls -lh release-assets
+
+      - name: Ensure release exists and upload companion assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" >/dev/null
+          gh release upload "$TAG" release-assets/* --clobber
+
+  linux:
+    name: Build & upload Linux ${{ matrix.arch }} AppImage
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-latest
+            suffix: linux
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            suffix: linux-arm64
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Set up Bun and Node
+        uses: ./.github/actions/setup-bun
+
+      - name: Install provider control artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun scripts/install-codex-runtime.ts linux "${{ matrix.arch }}"
+          bun scripts/install-claude-runtime.ts linux "${{ matrix.arch }}"
+          bun scripts/install-grok-runtime.ts linux "${{ matrix.arch }}"
+
+      - name: Build Linux AppImage
+        shell: bash
+        run: bun run ${{ matrix.arch == 'arm64' && 'dist:linux:arm64' || 'dist:linux' }}
+
+      - name: Upload Linux release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(dist/*.AppImage dist/latest-"${{ matrix.suffix }}".yml)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Linux artifacts found in dist/." >&2
+            exit 1
+          fi
+          ls -lh "${files[@]}"
+          gh release upload "$TAG" "${files[@]}" --clobber
+
+  windows:
+    name: Build & upload Windows x64 installer
+    runs-on: windows-2025
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Set up Bun and Node
+        uses: ./.github/actions/setup-bun
+
+      - name: Install and verify remote desktop runtime
+        shell: bash
+        run: bun scripts/install-remote-desktop-runtime.ts win32 x64 && bun run verify:remote-desktop-runtime --windows
+
+      - name: Install provider control artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun scripts/install-codex-runtime.ts win32 x64
+          bun scripts/install-claude-runtime.ts win32 x64
+          bun scripts/install-grok-runtime.ts win32 x64
+
+      - name: Build Windows NSIS installer (unsigned)
+        shell: pwsh
+        run: |
+          bun run dist:win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload Windows release files
+        shell: pwsh
+        run: |
+          $files = @()
+          $files += Get-ChildItem -Path dist -Filter "*.exe" | ForEach-Object { $_.FullName }
+          $files += Get-ChildItem -Path dist -Filter "*.exe.blockmap" | ForEach-Object { $_.FullName }
+          if (Test-Path "dist/latest.yml") { $files += (Resolve-Path "dist/latest.yml").Path }
+          if ($files.Count -eq 0) { throw "No Windows artifacts found in dist/." }
+          $files | ForEach-Object { Get-Item $_ | Select-Object Name, Length }
+          gh release upload $env:TAG @files --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  macos:
+    name: Build & upload macOS ${{ matrix.label }} DMG & ZIP
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            label: ARM64
+            os: macos-15
+          - arch: x64
+            label: x64
+            os: macos-15-intel
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Set up Bun and Node
+        uses: ./.github/actions/setup-bun
+
+      - name: Install native runtimes
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun run install:codex-runtime
+          bun run install:claude-runtime
+          bun run install:grok-runtime
+          bun run install:remote-desktop-runtime
+          bun run verify:remote-desktop-runtime
+          bun run prepare:cua-driver
+          bun run voice:prepare-runtime
+
+      - name: Build macOS DMG and ZIP (ad-hoc unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun run build
+          log="$RUNNER_TEMP/electron-builder-mac.log"
+          for attempt in 1 2 3; do
+            if bun x electron-builder --mac --${{ matrix.arch }} --publish never \
+              --config.mac.identity=null \
+              --config.mac.notarize=false \
+              --config.mac.hardenedRuntime=false 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if grep -Eq 'hdiutil: create failed - (Device not configured|Resource busy)' "$log"; then
+              echo "::warning::hdiutil failed (attempt $attempt of 3)."
+              hdiutil info || true
+            else
+              exit 1
+            fi
+          done
+          exit 1
+
+      - name: Upload macOS release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(dist/*.dmg dist/*.dmg.blockmap dist/*.zip dist/*.zip.blockmap)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No macOS artifacts found in dist/." >&2
+            exit 1
+          fi
+          if [ -f dist/latest-mac.yml ]; then
+            cp dist/latest-mac.yml "dist/latest-mac-${{ matrix.arch }}.yml"
+            files+=("dist/latest-mac-${{ matrix.arch }}.yml")
+          fi
+          ls -lh "${files[@]}"
+          gh release upload "$TAG" "${files[@]}" --clobber
+
+  checksums:
+    name: Generate & upload SHA256SUMS.txt
+    needs: [companions, linux, windows, macos]
+    if: always() && (needs.companions.result == 'success' || needs.linux.result == 'success' || needs.windows.result == 'success' || needs.macos.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download release assets and upload SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p sums
+          gh release download "$TAG" --dir sums --clobber
+          rm -f sums/SHA256SUMS.txt
+          (cd sums && sha256sum * > SHA256SUMS.txt)
+          cat sums/SHA256SUMS.txt
+          gh release upload "$TAG" sums/SHA256SUMS.txt --clobber
