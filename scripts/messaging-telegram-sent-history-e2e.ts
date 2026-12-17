@@ -14,6 +14,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
 import { MessagingThreads } from "../src/backend/messaging/messaging-threads";
@@ -23,7 +24,6 @@ import {
   TelegramCallError,
 } from "../src/backend/messaging/messaging-types";
 import { telegramDriver } from "../src/backend/messaging/telegram/telegram-driver";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/messaging-place-history-e2e");

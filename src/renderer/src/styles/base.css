@@ -34,8 +34,7 @@ body,
 
 body {
   background:
-    radial-gradient(120% 80% at 50% 0%, var(--kiyahub-accent-soft) 0%, transparent 56%),
-    var(--kiyahub-bg-canvas);
+    radial-gradient(120% 80% at 50% 0%, var(--kiyahub-accent-soft) 0%, transparent 56%), var(--kiyahub-bg-canvas);
   color: var(--kiyahub-text-primary);
   font-family: var(--kiyahub-font-sans);
   -webkit-font-smoothing: antialiased;

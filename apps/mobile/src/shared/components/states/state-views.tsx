@@ -12,10 +12,10 @@ import {
   CircleAlert,
   CircleArrowUp,
   ImageOff,
+  type KiyaHubIcon,
   Lock,
   MapPinOff,
   MicOff,
-  type KiyaHubIcon,
   WifiOff,
 } from "@/shared/ui/icons";
 

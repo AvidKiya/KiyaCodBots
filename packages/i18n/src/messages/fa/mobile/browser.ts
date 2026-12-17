@@ -77,7 +77,8 @@ export const messages = {
   "mobile.browser.help.clipboard.body": "دکمه کلیپ‌بورد در نوار پایین را برای کپی به گوشی و چسباندن از گوشی بزنید.",
   "mobile.browser.help.pointer": "وقتی نشانگر راحت‌تر است",
   "mobile.browser.help.trackpad.title": "حالت ترک‌پد",
-  "mobile.browser.help.trackpad.body": "هنگام باز شدن روشن است. انگشتتان نشانگر را حرکت می‌دهد؛ ضربه برای کلیک و دوضربه نگهداشتن برای کشیدن.",
+  "mobile.browser.help.trackpad.body":
+    "هنگام باز شدن روشن است. انگشتتان نشانگر را حرکت می‌دهد؛ ضربه برای کلیک و دوضربه نگهداشتن برای کشیدن.",
   "mobile.browser.help.handingBack": "بازگرداندن کنترل",
   "mobile.browser.help.handBack.title": "بازگرداندن به عامل",
   "mobile.browser.help.handBack.body": "پس از پایان کار، در منوی ··· گزینه «تمام شد» را بزنید تا عامل ادامه دهد.",

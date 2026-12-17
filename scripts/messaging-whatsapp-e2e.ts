@@ -33,6 +33,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
 import { WhatsAppRefusedError } from "../src/backend/messaging/messaging-types";
@@ -50,7 +51,6 @@ import {
   WhatsAppSession,
   type WhatsAppSocket,
 } from "../src/backend/messaging/whatsapp/whatsapp-session";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { RoutineResultStore } from "../src/backend/routine-results/routine-result-store";
 import { createRoutineResults, resultText } from "../src/backend/routine-results/routine-results";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";

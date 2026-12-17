@@ -171,7 +171,10 @@ export const messages = {
   "mobile.workflow.problem.duplicate": "این دو مرحله دو بار اتصال مشابه دارند.",
   "mobile.workflow.problem.noAsset": "تصویری برای این گره برگزینید.",
   "mobile.workflow.problem.inStep": "{step}: {problem}",
-  "mobile.workflow.problem.more": { one: "و {count} مرحله دیگر نیازمند اصلاح", other: "و {count} مرحله دیگر نیازمند اصلاح" },
+  "mobile.workflow.problem.more": {
+    one: "و {count} مرحله دیگر نیازمند اصلاح",
+    other: "و {count} مرحله دیگر نیازمند اصلاح",
+  },
   "mobile.workflow.add.title": "افزودن گره",
   "mobile.workflow.add.group.inputs": "ورودی‌ها",
   "mobile.workflow.add.group.steps": "مراحل",

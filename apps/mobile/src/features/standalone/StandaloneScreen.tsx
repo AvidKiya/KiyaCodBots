@@ -198,8 +198,13 @@ export function StandaloneScreen() {
     setRelayStatus("در حال بررسی...");
     try {
       const res = await fetch(`${base}/health`);
-      const data = (await res.json()) as { ok?: boolean; version?: string };
-      setRelayStatus(data.ok ? `سرور کلادفلر آنلاین است ✓ (v${data.version ?? "1.0.0"})` : "پاسخ نامعتبر از سرور");
+      const data = await res.json();
+      const ok = typeof data === "object" && data !== null && "ok" in data && data.ok === true;
+      const version =
+        typeof data === "object" && data !== null && "version" in data && typeof data.version === "string"
+          ? data.version
+          : "1.0.0";
+      setRelayStatus(ok ? `سرور کلادفلر آنلاین است ✓ (v${version})` : "پاسخ نامعتبر از سرور");
     } catch {
       setRelayStatus("خطا در اتصال به سرور رله.");
     }
@@ -352,9 +357,7 @@ export function StandaloneScreen() {
               {messages.length === 0 ? (
                 <View style={styles.emptyCard}>
                   <KiyaOrb3D character={activeCharacter} size={108} mood="idle" />
-                  <Text style={styles.emptyTitle}>
-                    سلام! من {activeCharacter.nameFa} هستم
-                  </Text>
+                  <Text style={styles.emptyTitle}>سلام! من {activeCharacter.nameFa} هستم</Text>
                   <Text style={styles.emptyDesc}>{activeCharacter.taglineFa}</Text>
                   <Text style={styles.emptyMeta}>
                     متصل به: {activeProvider.nameFa} ({config.modelId})
@@ -439,11 +442,7 @@ export function StandaloneScreen() {
                       selected && { borderColor: resolved.accent, backgroundColor: "#0e2420" },
                     ]}
                   >
-                    <KiyaOrb3D
-                      character={resolved}
-                      size={78}
-                      mood={selected ? "happy" : "idle"}
-                    />
+                    <KiyaOrb3D character={resolved} size={78} mood={selected ? "happy" : "idle"} />
                     <Text style={styles.personaName}>
                       {char.nameFa} ({resolved.name})
                     </Text>
@@ -609,8 +608,8 @@ export function StandaloneScreen() {
             <View style={styles.card}>
               <Text style={styles.cardTitle}>سرور ریموت کلادفلر (اتصال به دسکتاپ)</Text>
               <Text style={styles.cardDesc}>
-                سرور اختصاصی خود را با apps/relay-server روی Cloudflare Workers بسازید و اینجا آدرس و کد جفت‌سازی را
-                وارد کنید.
+                سرور اختصاصی خود را با apps/relay-server روی Cloudflare Workers بسازید و اینجا آدرس و کد جفت‌سازی را وارد
+                کنید.
               </Text>
               <Text style={styles.fieldLabel}>آدرس سرور رله (HTTPS)</Text>
               <TextInput
@@ -677,8 +676,8 @@ export function StandaloneScreen() {
           <ScrollView contentContainerStyle={styles.scrollPad}>
             <Text style={styles.sectionTitle}>مدل‌های محلی Unsloth (GGUF)</Text>
             <Text style={styles.sectionSub}>
-              مدل‌های سبک کوانتیزه‌شده را مستقیماً از Hugging Face روی گوشی دانلود کنید یا به سرور محلی
-              llama.cpp / Ollama متصل شوید.
+              مدل‌های سبک کوانتیزه‌شده را مستقیماً از Hugging Face روی گوشی دانلود کنید یا به سرور محلی llama.cpp / Ollama
+              متصل شوید.
             </Text>
 
             <View style={styles.listGap}>
@@ -699,13 +698,8 @@ export function StandaloneScreen() {
 
                     {installed ? (
                       <View style={styles.actionRow}>
-                        <Text style={styles.installedText}>
-                          دانلود شده ({formatBytes(installed.bytes)}) ✓
-                        </Text>
-                        <Pressable
-                          style={styles.dangerBtn}
-                          onPress={() => void handleDeleteModel(installed)}
-                        >
+                        <Text style={styles.installedText}>دانلود شده ({formatBytes(installed.bytes)}) ✓</Text>
+                        <Pressable style={styles.dangerBtn} onPress={() => void handleDeleteModel(installed)}>
                           <Text style={styles.dangerText}>حذف فایل</Text>
                         </Pressable>
                       </View>
@@ -716,10 +710,7 @@ export function StandaloneScreen() {
                       </View>
                     ) : (
                       <View style={styles.actionRow}>
-                        <Pressable
-                          style={styles.primaryBtnSm}
-                          onPress={() => void handleDownloadModel(preset)}
-                        >
+                        <Pressable style={styles.primaryBtnSm} onPress={() => void handleDownloadModel(preset)}>
                           <Text style={styles.primaryBtnText}>دانلود GGUF</Text>
                         </Pressable>
                         <Pressable

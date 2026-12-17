@@ -17,7 +17,8 @@ export const messages = {
   "mobile.onboarding.server.invitation": "دعوت‌نامه",
   "mobile.onboarding.server.invitationBody": "به سروری که با شما به اشتراک گذاشته شده بپیوندید.",
   "mobile.onboarding.server.computerTitle": "اتصال رایانه",
-  "mobile.onboarding.server.computerSteps": "روی گوشی خارج شوید. در KiyaHub دسکتاپ به تنظیمات ← اتصال موبایل بروید و کد را اسکن کنید.",
+  "mobile.onboarding.server.computerSteps":
+    "روی گوشی خارج شوید. در KiyaHub دسکتاپ به تنظیمات ← اتصال موبایل بروید و کد را اسکن کنید.",
   "mobile.onboarding.server.signOut": "خروج",
   "mobile.onboarding.server.connecting": "در حال اتصال به {name}…",
   "mobile.onboarding.agent.title": "اولین عامل خود را برگزینید",

@@ -1,4 +1,3 @@
-import { sha256 } from "@noble/hashes/sha2.js";
 import {
   decodeTeamProtocolV2FileControlFrame,
   encodeTeamProtocolV2FileChunk,
@@ -6,6 +5,7 @@ import {
   TEAM_PROTOCOL_V2_MAX_FILE_BYTES,
 } from "@kiyahub/contracts/team-protocol/v2";
 import { sourceText } from "@kiyahub/i18n/source";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import { base64ToBytes } from "./base64";
 import { clientRuntime } from "./client-runtime";

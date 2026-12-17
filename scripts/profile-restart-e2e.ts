@@ -4,8 +4,8 @@ import { join, resolve } from "node:path";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 import { readSetupState, startupDatabaseState, writeSetupState } from "../src/main/setup-store";
 
 const output = resolve(import.meta.dirname, "../.kiyahub-build/profile-restart-e2e");

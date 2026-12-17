@@ -6,8 +6,8 @@ import { join, resolve } from "node:path";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MessagingStore } from "../src/backend/messaging/messaging-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MessagingStore } from "../src/backend/messaging/messaging-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/messaging-thread-roster-e2e");
 const root = await mkdtemp(join(tmpdir(), "kiyahub-messaging-thread-roster-"));

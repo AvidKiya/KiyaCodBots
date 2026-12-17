@@ -44,5 +44,6 @@ export const messages = {
     one: "در حال اتصال مجدد {attempt}/{count}",
     other: "در حال اتصال مجدد {attempt}/{count}",
   },
-  "status.remote.messageCut": "[{size} مگابایت از این پیام روی این دستگاه نمایش داده نمی‌شود. برای مشاهده کامل روی رایانه سرور بازش کنید.]",
+  "status.remote.messageCut":
+    "[{size} مگابایت از این پیام روی این دستگاه نمایش داده نمی‌شود. برای مشاهده کامل روی رایانه سرور بازش کنید.]",
 } as const satisfies PartialTranslation<typeof source>;

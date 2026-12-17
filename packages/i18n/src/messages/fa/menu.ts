@@ -18,8 +18,7 @@ export const messages = {
   "menu.quitConfirm": "خروج",
   "menu.quitHint": "برای خروج ⌘Q را نگه دارید یا دو بار بزنید",
   "menu.closeWorkingTitle": { one: "{count} عامل هنوز مشغول کار است", other: "{count} عامل هنوز مشغول کار هستند" },
-  "menu.closeWorkingBody":
-    "اگر از KiyaHub خارج شوید، عامل‌ها متوقف می‌شوند. برنامه را باز نگه دارید تا کارشان تمام شود.",
+  "menu.closeWorkingBody": "اگر از KiyaHub خارج شوید، عامل‌ها متوقف می‌شوند. برنامه را باز نگه دارید تا کارشان تمام شود.",
   "menu.closeKeepRunning": "ادامه اجرا",
   "menu.trayOpen": "باز کردن KiyaHub",
   "menu.trayToggle": "نمایش یا پنهان‌سازی KiyaHub",

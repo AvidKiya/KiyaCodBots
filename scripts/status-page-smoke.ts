@@ -46,7 +46,7 @@ const probeServer = createServer((request, response) => {
   if (path === "/signal/health/turn") return reply("connections", '{"status":"ready"}');
   if (path === "/api/health/hosting") return reply("hosted", '{"status":"ok"}');
   if (path === "/api/v1/skills?limit=1") return reply("marketplace", '{"skills":[]}');
-  if (/^\/github\/KiyaHub\/kiyahub\/releases\/latest\/download\/latest(-mac|-linux)?\.yml$/.test(path)) {
+  if (/^\/github\/KiyaHub\/KiyaBot\/releases\/latest\/download\/latest(-mac|-linux)?\.yml$/.test(path)) {
     return reply("updates", "version: 0.42.0\n");
   }
   response.writeHead(404).end();
@@ -625,7 +625,7 @@ assert.equal(slack?.headers["x-kiyahub-signature"], undefined, "A chat subscript
 const slackText = JSON.parse(slack?.body ?? "{}").text;
 assert.match(slackText, /^\*New incident: Sign-in fails\*/);
 assert.match(slackText, /&lt;some&gt; users &amp; @everyone/, "Slack text is not escaped.");
-assert.match(slackText, /<https:\/\/github\.com\/KiyaHub\/kiyahub\/issues\/203\|Open>$/);
+assert.match(slackText, /<https:\/\/github\.com\/KiyaHub\/KiyaBot\/issues\/203\|Open>$/);
 const discord = JSON.parse(got.filter((item) => item.subscription === "discord").at(-1)?.body ?? "{}");
 assert.deepEqual(discord.allowed_mentions, { parse: [] }, "A Discord message can notify @everyone.");
 assert.match(

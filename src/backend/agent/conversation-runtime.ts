@@ -13,8 +13,8 @@ import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import { isTurnEndEvent, withoutQueuePositions } from "../database/conversation-writer";
 import { withTransaction } from "../database/sqlite-transaction";
-import { MAILBOX_CONVERSATION_MESSAGE_LIMIT } from "../mailbox-store";
 import type { KiyaHubDatabase } from "../kiyahub-database";
+import { MAILBOX_CONVERSATION_MESSAGE_LIMIT } from "../mailbox-store";
 import { perfCount, perfTimed } from "../perf-probe-hooks";
 import { conversationContentSignature, conversationMessageHash } from "./delivery-content";
 

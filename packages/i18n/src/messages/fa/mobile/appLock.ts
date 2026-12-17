@@ -8,15 +8,18 @@ export const messages = {
   "mobile.appLock.method.touchId": "Touch ID",
   "mobile.appLock.method.phone": "قفل گوشی",
   "mobile.appLock.methods.title": "باز کردن قفل با",
-  "mobile.appLock.methods.footer": "PIN، {method} یا هر دو را روشن کنید. KiyaHub هنگام خروج قفل می‌شود و هنگام بازگشت یکی از آن‌ها را می‌خواهد.",
-  "mobile.appLock.methods.footerPinOnly": "کد PIN را روشن کنید. KiyaHub هنگام خروج قفل می‌شود و هنگام بازگشت آن را می‌خواهد.",
+  "mobile.appLock.methods.footer":
+    "PIN، {method} یا هر دو را روشن کنید. KiyaHub هنگام خروج قفل می‌شود و هنگام بازگشت یکی از آن‌ها را می‌خواهد.",
+  "mobile.appLock.methods.footerPinOnly":
+    "کد PIN را روشن کنید. KiyaHub هنگام خروج قفل می‌شود و هنگام بازگشت آن را می‌خواهد.",
   "mobile.appLock.changePin": "تغییر PIN",
   "mobile.appLock.lockAfter.title": "قفل کردن KiyaHub",
   "mobile.appLock.lockAfter.immediately": "فوری",
   "mobile.appLock.lockAfter.minutes": { one: "پس از {count} دقیقه", other: "پس از {count} دقیقه" },
   "mobile.appLock.lockAfter.hours": { one: "پس از {count} ساعت", other: "پس از {count} ساعت" },
   "mobile.appLock.lockWithPhone": "هنگام قفل شدن گوشی",
-  "mobile.appLock.lockAfter.footer": "زمان از لحظه خروج از KiyaHub حساب می‌شود. برنامه هنگام باز شدن مجدد همیشه قفل است.",
+  "mobile.appLock.lockAfter.footer":
+    "زمان از لحظه خروج از KiyaHub حساب می‌شود. برنامه هنگام باز شدن مجدد همیشه قفل است.",
   "mobile.appLock.device.turnOnPrompt": "روشن کردن {method} برای KiyaHub",
   "mobile.appLock.device.failed": "{method} تایید نکرد. دوباره تلاش کنید.",
   "mobile.appLock.device.unavailable": "ابتدا روی گوشی خود رمز عبور بگذارید.",
@@ -51,7 +54,8 @@ export const messages = {
   "mobile.appLock.lock.forgotPin": "PIN را فراموش کرده‌اید؟",
   "mobile.appLock.lock.signOut": "خروج",
   "mobile.appLock.lock.signOutTitle": "از KiyaHub خارج شوید؟",
-  "mobile.appLock.lock.signOutBody": "قفل برنامه حذف و از این گوشی خارج می‌شوید. برای اتصال دوباره، کد جدید را از KiyaHub دسکتاپ اسکن کنید.",
+  "mobile.appLock.lock.signOutBody":
+    "قفل برنامه حذف و از این گوشی خارج می‌شوید. برای اتصال دوباره، کد جدید را از KiyaHub دسکتاپ اسکن کنید.",
   "mobile.appLock.lock.delete": "حذف رقم",
   "mobile.appLock.lock.progress": { one: "{count} از ۴ رقم وارد شد", other: "{count} از ۴ رقم وارد شد" },
 } as const satisfies PartialTranslation<typeof source>;

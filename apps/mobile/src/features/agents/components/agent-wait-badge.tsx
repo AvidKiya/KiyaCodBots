@@ -8,7 +8,7 @@ import { FeltCount, FeltSurface } from "@/features/agents/components/felt-surfac
 import type { MobileAgentWaitReason } from "@/features/workspace/model/agent-activity";
 import { useText } from "@/shared/lib/text";
 import { typeScale } from "@/shared/lib/type-scale";
-import { MessageCircleQuestionMark, MousePointer2, type KiyaHubIcon, ShieldCheck } from "@/shared/ui/icons";
+import { type KiyaHubIcon, MessageCircleQuestionMark, MousePointer2, ShieldCheck } from "@/shared/ui/icons";
 
 const WAIT_ICON = {
   question: MessageCircleQuestionMark,

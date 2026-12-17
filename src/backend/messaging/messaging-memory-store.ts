@@ -1,8 +1,8 @@
 import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
 import type { MemoryEntry } from "@kiyahub/contracts/ipc";
 import { sourceText } from "@kiyahub/i18n/source";
-import { MemoryStore, type MemoryTables } from "../memory-store";
 import type { KiyaHubDatabase } from "../kiyahub-database";
+import { MemoryStore, type MemoryTables } from "../memory-store";
 
 const MESSAGING_MEMORY_TABLES: MemoryTables = {
   table: "projection_messaging_memories",

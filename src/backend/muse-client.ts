@@ -1,16 +1,16 @@
 import { EventEmitter } from "node:events";
 import { readFile, realpath } from "node:fs/promises";
 import { toNamespacedPath } from "node:path";
+import { attachmentMimeTypeForName } from "@kiyahub/contracts/attachment-files";
+import { isString } from "@kiyahub/contracts/runtime-values";
+import { sourceText } from "@kiyahub/i18n/source";
+import { createKiyaHubLogger, redactText } from "@kiyahub/logging";
 import {
   type Connection,
   type SendUserTurnOptions,
   type SpawnedMspConnection,
   spawnMspConnection,
 } from "@muse-code/sdk";
-import { attachmentMimeTypeForName } from "@kiyahub/contracts/attachment-files";
-import { isString } from "@kiyahub/contracts/runtime-values";
-import { sourceText } from "@kiyahub/i18n/source";
-import { createKiyaHubLogger, redactText } from "@kiyahub/logging";
 import { Deferred, Effect, Exit, Fiber, Option, Result, Schema, Scope } from "effect";
 import { ACP_SESSION_PROCESS_START_TIMEOUT_MS } from "./acp-client";
 import { shownFailureDetail } from "./acp-flavor";

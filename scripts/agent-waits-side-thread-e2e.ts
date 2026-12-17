@@ -16,8 +16,8 @@ import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-stor
 import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits, AWAIT_EVENT_TOOL } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 import { RoutineTimer } from "../src/backend/routine-timer";
 import { parseCreateRoutine } from "../src/main/ipc/agent-inputs";
 

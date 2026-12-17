@@ -120,11 +120,7 @@ function isOriginAllowed(request: Request, env: Env): boolean {
   return allowlist.includes(origin);
 }
 
-function jsonResponse(
-  body: unknown,
-  status = 200,
-  extraHeaders: Record<string, string> = {},
-): Response {
+function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -141,9 +137,45 @@ function randomBase64Url(bytes = 32): string {
   crypto.getRandomValues(buf);
   let binary = "";
   for (let i = 0; i < buf.length; i += 1) {
-    binary += String.fromCharCode(buf[i]!);
+    binary += String.fromCharCode(buf[i] ?? 0);
   }
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function isPeerMeta(value: unknown): value is PeerMeta {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "role" in value &&
+    (value.role === "desktop" || value.role === "mobile") &&
+    "msgWindowStart" in value &&
+    typeof value.msgWindowStart === "number" &&
+    "msgCount" in value &&
+    typeof value.msgCount === "number" &&
+    "minuteWindowStart" in value &&
+    typeof value.minuteWindowStart === "number" &&
+    "minuteCount" in value &&
+    typeof value.minuteCount === "number"
+  );
+}
+
+function isRoomTokenPayload(value: unknown): value is {
+  desktopTokenHash: string;
+  mobileTokenHash: string;
+  expiresAt: number;
+} {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "desktopTokenHash" in value &&
+    typeof value.desktopTokenHash === "string" &&
+    value.desktopTokenHash.length === 64 &&
+    "mobileTokenHash" in value &&
+    typeof value.mobileTokenHash === "string" &&
+    value.mobileTokenHash.length === 64 &&
+    "expiresAt" in value &&
+    typeof value.expiresAt === "number"
+  );
 }
 
 async function sha256Hex(value: string): Promise<string> {
@@ -183,7 +215,10 @@ function checkPairRateLimit(ip: string): boolean {
   return true;
 }
 
-function extractBearerOrSubprotocolToken(request: Request, url: URL): {
+function extractBearerOrSubprotocolToken(
+  request: Request,
+  url: URL,
+): {
   token: string;
   acceptedProtocol: string | null;
 } {
@@ -276,7 +311,8 @@ export class RelayRoom implements DurableObject {
     let desktop = 0;
     let mobile = 0;
     for (const sock of this.state.getWebSockets()) {
-      const m = sock.deserializeAttachment() as PeerMeta | null;
+      const attachment = sock.deserializeAttachment();
+      const m = isPeerMeta(attachment) ? attachment : null;
       if (m?.role === "desktop") desktop += 1;
       else if (m?.role === "mobile") mobile += 1;
     }
@@ -295,7 +331,10 @@ export class RelayRoom implements DurableObject {
     }
   }
 
-  private async verifyRoleToken(token: string, expectedRole?: "desktop" | "mobile"): Promise<"desktop" | "mobile" | null> {
+  private async verifyRoleToken(
+    token: string,
+    expectedRole?: "desktop" | "mobile",
+  ): Promise<"desktop" | "mobile" | null> {
     if (!this.meta || token.length < MIN_TOKEN_LEN) return null;
     const now = Date.now();
     if (this.meta.lockedUntil > now) return null;
@@ -326,11 +365,9 @@ export class RelayRoom implements DurableObject {
       lockedUntil,
     });
     if (lockedUntil > now) {
-      return jsonResponse(
-        { error: "Room temporarily locked due to repeated invalid auth attempts" },
-        429,
-        { "Retry-After": String(Math.ceil((lockedUntil - now) / 1000)) },
-      );
+      return jsonResponse({ error: "Room temporarily locked due to repeated invalid auth attempts" }, 429, {
+        "Retry-After": String(Math.ceil((lockedUntil - now) / 1000)),
+      });
     }
     return jsonResponse({ error: "Forbidden" }, 403);
   }
@@ -362,26 +399,15 @@ export class RelayRoom implements DurableObject {
       if (this.meta) {
         return jsonResponse({ error: "Room already initialized" }, 409);
       }
-      const body = (await request.json().catch(() => ({}))) as {
-        desktopTokenHash?: string;
-        mobileTokenHash?: string;
-        expiresAt?: number;
-      };
-      if (
-        !body.desktopTokenHash ||
-        body.desktopTokenHash.length !== 64 ||
-        !body.mobileTokenHash ||
-        body.mobileTokenHash.length !== 64 ||
-        !body.expiresAt ||
-        body.expiresAt <= now
-      ) {
+      const rawBody = await request.json().catch(() => null);
+      if (!isRoomTokenPayload(rawBody) || rawBody.expiresAt <= now) {
         return jsonResponse({ error: "Invalid room init payload" }, 400);
       }
       await this.persistMeta({
-        desktopTokenHash: body.desktopTokenHash,
-        mobileTokenHash: body.mobileTokenHash,
+        desktopTokenHash: rawBody.desktopTokenHash,
+        mobileTokenHash: rawBody.mobileTokenHash,
         createdAt: now,
-        expiresAt: body.expiresAt,
+        expiresAt: rawBody.expiresAt,
         failedAttempts: 0,
         lockedUntil: 0,
       });
@@ -391,27 +417,16 @@ export class RelayRoom implements DurableObject {
     // Internal token rotation from Worker after admin authorization.
     if (request.method === "POST" && url.pathname === "/rotate") {
       if (!this.meta) return jsonResponse({ error: "Room not found" }, 404);
-      const body = (await request.json().catch(() => ({}))) as {
-        desktopTokenHash?: string;
-        mobileTokenHash?: string;
-        expiresAt?: number;
-      };
-      if (
-        !body.desktopTokenHash ||
-        body.desktopTokenHash.length !== 64 ||
-        !body.mobileTokenHash ||
-        body.mobileTokenHash.length !== 64 ||
-        !body.expiresAt ||
-        body.expiresAt <= now
-      ) {
+      const rawBody = await request.json().catch(() => null);
+      if (!isRoomTokenPayload(rawBody) || rawBody.expiresAt <= now) {
         return jsonResponse({ error: "Invalid rotation payload" }, 400);
       }
       this.closeAllSockets(4002, "Tokens rotated");
       await this.persistMeta({
-        desktopTokenHash: body.desktopTokenHash,
-        mobileTokenHash: body.mobileTokenHash,
+        desktopTokenHash: rawBody.desktopTokenHash,
+        mobileTokenHash: rawBody.mobileTokenHash,
         createdAt: now,
-        expiresAt: body.expiresAt,
+        expiresAt: rawBody.expiresAt,
         failedAttempts: 0,
         lockedUntil: 0,
       });
@@ -458,11 +473,9 @@ export class RelayRoom implements DurableObject {
     }
 
     if (this.meta.lockedUntil > now) {
-      return jsonResponse(
-        { error: "Room temporarily locked" },
-        429,
-        { "Retry-After": String(Math.ceil((this.meta.lockedUntil - now) / 1000)) },
-      );
+      return jsonResponse({ error: "Room temporarily locked" }, 429, {
+        "Retry-After": String(Math.ceil((this.meta.lockedUntil - now) / 1000)),
+      });
     }
 
     const roleParam = url.searchParams.get("role");
@@ -519,8 +532,7 @@ export class RelayRoom implements DurableObject {
   }
 
   async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
-    const byteLength =
-      typeof message === "string" ? new TextEncoder().encode(message).byteLength : message.byteLength;
+    const byteLength = typeof message === "string" ? new TextEncoder().encode(message).byteLength : message.byteLength;
     if (byteLength > MAX_FRAME_BYTES) {
       try {
         ws.close(1009, "Frame exceeds 256 KB limit");
@@ -531,14 +543,17 @@ export class RelayRoom implements DurableObject {
     }
 
     const now = Date.now();
-    const meta = (ws.deserializeAttachment() as PeerMeta | null) ?? {
-      role: "mobile",
-      connectedAt: now,
-      msgWindowStart: now,
-      msgCount: 0,
-      minuteWindowStart: now,
-      minuteCount: 0,
-    };
+    const attachment = ws.deserializeAttachment();
+    const meta: PeerMeta = isPeerMeta(attachment)
+      ? attachment
+      : {
+          role: "mobile",
+          connectedAt: now,
+          msgWindowStart: now,
+          msgCount: 0,
+          minuteWindowStart: now,
+          minuteCount: 0,
+        };
 
     if (now - meta.msgWindowStart >= 1000) {
       meta.msgWindowStart = now;
@@ -577,7 +592,8 @@ export class RelayRoom implements DurableObject {
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
-    const meta = ws.deserializeAttachment() as PeerMeta | null;
+    const attachment = ws.deserializeAttachment();
+    const meta = isPeerMeta(attachment) ? attachment : null;
     this.broadcast(
       {
         type: "peer_left",
@@ -630,8 +646,7 @@ export default {
       );
     }
 
-    const adminConfigured =
-      typeof env.RELAY_ADMIN_KEY === "string" && env.RELAY_ADMIN_KEY.length >= MIN_ADMIN_KEY_LEN;
+    const adminConfigured = typeof env.RELAY_ADMIN_KEY === "string" && env.RELAY_ADMIN_KEY.length >= MIN_ADMIN_KEY_LEN;
 
     const hasValidAdminKey = (): boolean => {
       if (!adminConfigured || !env.RELAY_ADMIN_KEY) return false;
@@ -668,10 +683,7 @@ export default {
       const mobileToken = randomBase64Url(32);
       const expiresAt = Date.now() + computeTtlMs(env);
 
-      const [desktopTokenHash, mobileTokenHash] = await Promise.all([
-        sha256Hex(desktopToken),
-        sha256Hex(mobileToken),
-      ]);
+      const [desktopTokenHash, mobileTokenHash] = await Promise.all([sha256Hex(desktopToken), sha256Hex(mobileToken)]);
 
       const stub = env.RELAY_ROOMS.get(env.RELAY_ROOMS.idFromName(roomId));
       const initRes = await stub.fetch("https://relay.internal/init", {
@@ -745,10 +757,7 @@ export default {
       const desktopToken = randomBase64Url(32);
       const mobileToken = randomBase64Url(32);
       const expiresAt = Date.now() + computeTtlMs(env);
-      const [desktopTokenHash, mobileTokenHash] = await Promise.all([
-        sha256Hex(desktopToken),
-        sha256Hex(mobileToken),
-      ]);
+      const [desktopTokenHash, mobileTokenHash] = await Promise.all([sha256Hex(desktopToken), sha256Hex(mobileToken)]);
       const stub = env.RELAY_ROOMS.get(env.RELAY_ROOMS.idFromName(roomId));
       const res = await stub.fetch("https://relay.internal/rotate", {
         method: "POST",

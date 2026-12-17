@@ -46,7 +46,8 @@ export const messages = {
   "error.import.hermesNoProfiles": "این پوشه پروفایل Hermes ندارد.",
   "error.import.hermesClosed": "پروفایل‌های Hermes دیگر باز نیستند؛ دوباره بخوانید.",
   "error.import.hermesProfileMissing": "پروفایل Hermes انتخاب‌شده خوانده نشده است.",
-  "error.import.hermesSoulLong": "{name}: SOUL.md طولانی‌تر از {limit} نویسه است؛ نسخه کامل در imported/hermes/SOUL.md ذخیره شد.",
+  "error.import.hermesSoulLong":
+    "{name}: SOUL.md طولانی‌تر از {limit} نویسه است؛ نسخه کامل در imported/hermes/SOUL.md ذخیره شد.",
   "error.import.hermesSkillSkipped": "{name}: مهارت «{skill}» رد شد. {reason}",
   "error.import.hermesSkillCodeAdded": "کد جدیدی به مهارت افزوده شده است؛ پروفایل‌ها را دوباره بخوانید.",
   "error.import.hermesLinkNotSaved": "{name}: پیوند پروفایل ذخیره نشد؛ واردسازی بعدی عامل جدیدی می‌سازد.",
@@ -66,11 +67,18 @@ export const messages = {
   "error.import.transferRunsSkipped": "{name}: تاریخچه اجرای روتین «{routine}» وارد نشد.",
   "error.import.transferSharedSkillsSkipped": "مهارت‌های مشترک خوانده نشدند و در فایل نیستند.",
   "error.import.transferSharedSkillsNotAdded": "مهارت‌های مشترک فایل به سرور اضافه نشدند.",
-  "error.import.transferMemberPreferencesSkipped": { one: "انتخاب‌های {count} عضو ذخیره نشد.", other: "انتخاب‌های {count} عضو ذخیره نشدند." },
+  "error.import.transferMemberPreferencesSkipped": {
+    one: "انتخاب‌های {count} عضو ذخیره نشد.",
+    other: "انتخاب‌های {count} عضو ذخیره نشدند.",
+  },
   "error.import.transferSharedSkillExists": "مهارت مشترکی با همین نام روی سرور هست.",
-  "error.import.transferServerPreferencesSkipped": { one: "{count} ترجیح سرور نامعتبر است و وارد نشد.", other: "{count} ترجیح سرور نامعتبرند و وارد نشدند." },
+  "error.import.transferServerPreferencesSkipped": {
+    one: "{count} ترجیح سرور نامعتبر است و وارد نشد.",
+    other: "{count} ترجیح سرور نامعتبرند و وارد نشدند.",
+  },
   "error.import.transferRoutineFlowSkipped": "یک جریان روتین رد شد. {reason}",
-  "error.import.transferCustomAgentCommand": "{name}: عامل سفارشی وارد نشد؛ دستور «{command}» را بررسی و دستی بیفزایید.",
+  "error.import.transferCustomAgentCommand":
+    "{name}: عامل سفارشی وارد نشد؛ دستور «{command}» را بررسی و دستی بیفزایید.",
   "error.import.transferSkillLimit": "{name}: فقط {limit} از {total} مهارت در فایل قرار گرفت.",
   "error.import.transferFilesGone": "{number} فایل حین خروجی گرفتن حذف شدند.",
   "error.import.transferProviderKey": "{name}: کلید API را دوباره در تنظیمات وارد کنید.",

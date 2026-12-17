@@ -43,9 +43,9 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser, TeamApiMcpSignIns, TeamApiSignInRelay } from "../src/main/team-api/dependencies";
 

@@ -30,7 +30,8 @@ export const messages = {
   "provider.status.unavailable": "در دسترس نیست",
   "provider.status.checking": "در حال بررسی",
   "provider.status.off": "خاموش",
-  "provider.gemini.hostSignIn": "برای اتصال Gemini، برنامه را روی رایانه میزبان باز کنید و از تنظیمات سرور ← ارائه‌دهندگان متصل شوید.",
+  "provider.gemini.hostSignIn":
+    "برای اتصال Gemini، برنامه را روی رایانه میزبان باز کنید و از تنظیمات سرور ← ارائه‌دهندگان متصل شوید.",
   "provider.key.free": "رایگان",
   "provider.action.connect": "اتصال",
   "provider.action.reconnect": "اتصال دوباره",
@@ -99,7 +100,8 @@ export const messages = {
   "provider.codeLogin.linkStep": "وارد {name} شوید؛ KiyaHub خودکار ادامه می‌دهد.",
   "provider.codeLogin.thisComputerDescription": "این لینک را در مرورگر همین رایانه باز کنید.",
   "provider.codeLogin.copyLink": "کپی لینک",
-  "provider.codeLogin.chatgptDeviceSetting": "در تنظیمات امنیتی ChatGPT گزینه ورود با کد دستگاه برای Codex را فعال کنید.",
+  "provider.codeLogin.chatgptDeviceSetting":
+    "در تنظیمات امنیتی ChatGPT گزینه ورود با کد دستگاه برای Codex را فعال کنید.",
   "provider.useApp.title": "اتصال {name} در اپلیکیشن KiyaHub",
   "provider.useApp.description": "ورود {name} نیازمند دریافت بازگشت در اپلیکیشن دسکتاپ است.",
   "provider.useApp.download": "دریافت اپلیکیشن",
@@ -269,7 +271,10 @@ export const messages = {
   "provider.settings.noMatch": "ارائه‌دهنده‌ای برای «{query}» یافت نشد.",
   "provider.settings.noConnectedMatch": "ارائه‌دهنده متصلی برای «{query}» یافت نشد.",
   "provider.settings.defaultHint": "عامل‌های جدید با این ارائه‌دهنده شروع می‌کنند.",
-  "provider.settings.accountsWaiting": { one: "{accounts} · {count} نیاز به ورود", other: "{accounts} · {count} نیاز به ورود" },
+  "provider.settings.accountsWaiting": {
+    one: "{accounts} · {count} نیاز به ورود",
+    other: "{accounts} · {count} نیاز به ورود",
+  },
   "provider.settings.badge.signIn": "ورود",
   "provider.settings.badge.error": "خطا",
   "provider.settings.status.needsSignIn": "نیاز به ورود",

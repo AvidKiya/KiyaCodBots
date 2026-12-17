@@ -56,9 +56,9 @@ import { isEmptyStoredFile, parseStoredJson } from "./atomic-json-file";
 import { routineNameInLimit } from "./database/legacy-conversation-message";
 import { type MailboxRowLookup, mailboxReactionRowKey } from "./database/mailbox-projection";
 import { withTransaction } from "./database/sqlite-transaction";
+import type { KiyaHubDatabase } from "./kiyahub-database";
 import { MailboxDeliveryGate } from "./mailbox-delivery-gate";
 import { runIdOrigins } from "./message-run-ids";
-import type { KiyaHubDatabase } from "./kiyahub-database";
 import { isRecord } from "./protocol";
 import { recordRestartActivity } from "./restart-activity";
 

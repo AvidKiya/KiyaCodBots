@@ -1,5 +1,5 @@
 import { hostedPlanMachineMetrics } from "@kiyahub/contracts/hosted-servers";
-import type { MachineMetrics, KiyaHubDesktopApi } from "@kiyahub/contracts/ipc";
+import type { KiyaHubDesktopApi, MachineMetrics } from "@kiyahub/contracts/ipc";
 import { MACHINE_RESOURCES_CAPABILITY } from "@kiyahub/contracts/team-protocol/machine-resources-v1";
 import { STORAGE_USER_FILES_CAPABILITY } from "@kiyahub/contracts/team-protocol/storage-user-files-v1";
 import { UsageMachineMeter } from "@kiyahub/ui/features/usage/UsageMachineMeter";

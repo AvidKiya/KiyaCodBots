@@ -140,6 +140,47 @@ function encode(base: readonly Item[], list: readonly Item[]): (Item | [number, 
   return encoded;
 }
 
+type EncodedItem = Item | [number, number];
+interface EncodedSchema {
+  migrations: EncodedItem[];
+  objects: EncodedItem[];
+}
+interface EncodedRelease {
+  tag: string;
+  newInstall: EncodedSchema;
+  upgraded?: EncodedSchema | undefined;
+}
+
+const encodedChanges = <T extends z.ZodTypeAny>(item: T) => z.array(z.union([item, z.tuple([z.number(), z.number()])]));
+const encodedSchema = z.object({
+  migrations: encodedChanges(z.number()),
+  objects: encodedChanges(z.string()),
+});
+const existingFileSchema = z.object({
+  releases: z.array(
+    z.object({
+      tag: z.string(),
+      newInstall: encodedSchema,
+      upgraded: encodedSchema.optional(),
+    }),
+  ),
+  statements: z.record(z.string(), z.string()),
+});
+
+function applyChanges<T extends Item>(base: readonly T[], changes: readonly (T | [number, number])[]): T[] {
+  const out: T[] = [];
+  for (const change of changes) {
+    if (Array.isArray(change)) {
+      out.push(...base.slice(change[0], change[1]));
+    } else {
+      out.push(change);
+    }
+  }
+  return out;
+}
+
+const tags = releaseTags();
+const firstPresentTag = tags[0];
 const statements: Record<string, string> = {};
 function releasedSchema(dump: Dump): ReleasedSchema {
   const objects = dump.objects.map((object) => {
@@ -150,17 +191,44 @@ function releasedSchema(dump: Dump): ReleasedSchema {
   return { migrations: dump.migrations, objects };
 }
 
-const releases: object[] = [];
+const releases: EncodedRelease[] = [];
 const empty: ReleasedSchema = { migrations: [], objects: [] };
 let previous = { newInstall: empty, upgraded: empty };
+if (firstPresentTag && compareVersions(firstPresentTag, FIRST_DATABASE_TAG) > 0) {
+  const existingText = await readFile(OUTPUT, "utf8").catch(() => "");
+  if (existingText) {
+    const existing = existingFileSchema.parse(JSON.parse(existingText));
+    for (const entry of existing.releases) {
+      if (compareVersions(entry.tag, firstPresentTag) >= 0) break;
+      const newInstall: ReleasedSchema = {
+        migrations: applyChanges(previous.newInstall.migrations, entry.newInstall.migrations),
+        objects: applyChanges(previous.newInstall.objects, entry.newInstall.objects),
+      };
+      const upgraded: ReleasedSchema | undefined = entry.upgraded
+        ? {
+            migrations: applyChanges(previous.upgraded.migrations, entry.upgraded.migrations),
+            objects: applyChanges(previous.upgraded.objects, entry.upgraded.objects),
+          }
+        : undefined;
+      for (const hash of [...newInstall.objects, ...(upgraded?.objects ?? [])]) {
+        const sql = existing.statements[hash];
+        if (sql !== undefined) statements[hash] = sql;
+      }
+      releases.push(entry);
+      previous = { newInstall, upgraded: upgraded ?? newInstall };
+    }
+  }
+}
+const seedFromPrevious = releases.length > 0;
 const upgradedDatabase = join(WORK, "upgraded.db");
 await rm(WORK, { recursive: true, force: true });
-for (const tag of releaseTags()) {
+for (const [tagIndex, tag] of tags.entries()) {
   const schemaModule = await exportTag(tag);
   const newDatabase = join(WORK, `${tag}.db`);
   const newInstall = releasedSchema(dumpDatabase(schemaModule, newDatabase));
-  if (releases.length === 0) await copyFile(newDatabase, upgradedDatabase);
-  const upgraded = releasedSchema(dumpDatabase(schemaModule, upgradedDatabase));
+  if (tagIndex === 0) await copyFile(newDatabase, upgradedDatabase);
+  const upgraded =
+    tagIndex === 0 && seedFromPrevious ? newInstall : releasedSchema(dumpDatabase(schemaModule, upgradedDatabase));
   await rm(join(WORK, tag), { recursive: true, force: true });
   const current = { newInstall, upgraded };
   if (JSON.stringify(current) === JSON.stringify(previous)) continue;

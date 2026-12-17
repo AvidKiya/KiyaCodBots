@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import type { WorkflowMediaCreditBalance, WorkflowMediaKind, WorkflowMediaSpecs } from "@kiyahub/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@kiyahub/contracts/runtime-values";
 import { sourceText } from "@kiyahub/i18n/source";
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { Duration, Effect } from "effect";
 import {
   callMediaTool,

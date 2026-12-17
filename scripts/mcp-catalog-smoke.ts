@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { createKiyaHubLogger, toLogValue } from "@kiyahub/logging";
 import {
   discoverAuthorizationServerMetadata,
   discoverOAuthProtectedResourceMetadata,
@@ -9,7 +10,6 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
-import { createKiyaHubLogger, toLogValue } from "@kiyahub/logging";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GOOGLE_MCP_SCOPES } from "../src/backend/google-mcp-sign-in";
 import { secureOAuthFetch } from "../src/backend/mcp-oauth-provider";

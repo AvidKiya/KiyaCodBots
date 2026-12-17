@@ -14,8 +14,8 @@ import {
 import { Effect, type Scope } from "effect";
 import { isMailboxMessageCopy } from "../conversation-snapshots";
 import { withoutQueuePositions } from "../database/conversation-writer";
-import type { MailboxStore } from "../mailbox-store";
 import type { KiyaHubDatabase } from "../kiyahub-database";
+import type { MailboxStore } from "../mailbox-store";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { conversationContentSignature } from "./delivery-content";
 import type { RoutineScheduler } from "./routine-scheduler";

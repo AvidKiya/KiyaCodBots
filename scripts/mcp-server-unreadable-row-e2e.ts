@@ -8,8 +8,8 @@ import { createKiyaHubLogger } from "@kiyahub/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpServerError, McpServerStore } from "../src/backend/mcp-server-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { McpServerError, McpServerStore } from "../src/backend/mcp-server-store";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/mcp-server-unreadable-row-e2e");

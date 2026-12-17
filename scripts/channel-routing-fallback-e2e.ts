@@ -11,8 +11,8 @@ import { ChannelOperationError } from "../src/backend/channel-effects";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/channel-routing-fallback-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };

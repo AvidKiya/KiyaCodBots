@@ -227,7 +227,10 @@ export const messages = {
   "crm.activity.paymentChanged": "{actor} مقدار {field} در {invoice} را از {from} به {to} تغییر داد",
   "crm.activity.paymentPaid": "{actor} فاکتور {invoice} ({amount}) را پرداخت‌شده علامت زد",
   "crm.activity.paymentUnpaid": "{actor} فاکتور {invoice} را پرداخت‌نشده علامت زد",
-  "crm.activity.paymentSplit": { one: "{actor} فاکتور {invoice} را به {count} بخش تقسیم کرد", other: "{actor} فاکتور {invoice} را به {count} بخش تقسیم کرد" },
+  "crm.activity.paymentSplit": {
+    one: "{actor} فاکتور {invoice} را به {count} بخش تقسیم کرد",
+    other: "{actor} فاکتور {invoice} را به {count} بخش تقسیم کرد",
+  },
   "crm.activity.paymentDeleted": "{actor} فاکتور {invoice} ({amount}) را حذف کرد",
   "crm.activity.proposalRejected": "{actor} یک پیشنهاد را رد کرد",
   "crm.activity.customerLinked": "{actor} این مشتری را متصل کرد ({id})",

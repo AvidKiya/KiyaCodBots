@@ -9,8 +9,8 @@ import { CrmAgentView } from "../src/backend/crm/crm-agent-view";
 import { CrmSourceStore, type SourcePayment, type SourcePlan } from "../src/backend/crm/crm-source-store";
 import { CrmStore, encodeCrmCursor } from "../src/backend/crm/crm-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpServerStore } from "../src/backend/mcp-server-store";
 import type { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { McpServerStore } from "../src/backend/mcp-server-store";
 
 function browser(database: KiyaHubDatabase) {
   const profiles = new BrowserProfileStore(database);

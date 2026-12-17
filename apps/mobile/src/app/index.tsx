@@ -1,6 +1,6 @@
-import { SignInScreen } from "@/features/auth/screens/sign-in-screen";
 import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { SignInScreen } from "@/features/auth/screens/sign-in-screen";
 
 export default function IndexScreen() {
   return (

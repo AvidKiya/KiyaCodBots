@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import {
   WORKFLOW_MEDIA_MODE_OPTION,
   type WorkflowMediaCreditBalance,
@@ -9,6 +8,7 @@ import {
 } from "@kiyahub/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@kiyahub/contracts/runtime-values";
 import { sourceText } from "@kiyahub/i18n/source";
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { Duration, Effect } from "effect";
 import { type HiggsfieldCatalogEntry, type HiggsfieldPlan, higgsfieldCatalogEntry } from "./higgsfield-catalog";
 import {

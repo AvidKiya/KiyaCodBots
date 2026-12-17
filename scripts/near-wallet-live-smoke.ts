@@ -12,8 +12,8 @@ import {
 } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createAgentApi } from "@near-intents-agent-api/sdk";
 import { type NearWalletStatus, parseNearDepositInput, parseNearWalletCreateInput } from "@kiyahub/contracts/ipc";
+import { createAgentApi } from "@near-intents-agent-api/sdk";
 import { Effect, Result } from "effect";
 import { z } from "zod";
 import { NearWalletService } from "../src/main/near-wallet-service";

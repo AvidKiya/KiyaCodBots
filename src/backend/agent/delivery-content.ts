@@ -24,7 +24,6 @@ import type { DeliveryContext } from "../mailbox-store";
 import { QUIET_ANSWER } from "../messaging/messaging-prompt";
 import { userComputerTurnNote } from "./client-computer-tools";
 import { deliveryObservations } from "./feedback-observations";
-import type { LiveVoiceRelayed } from "./live-voice";
 import {
   KIYAHUB_EXTERNAL_CHAT_VOICE_RULE,
   ROUTINE_LANGUAGE_LINE,
@@ -33,6 +32,7 @@ import {
   TEAMMATE_RESULT_FORMAT_LINE,
   USER_LANGUAGE_LINE,
 } from "./kiyahub-personality";
+import type { LiveVoiceRelayed } from "./live-voice";
 import { closedQuestionsNote } from "./prompts";
 import { quietRoutineRun, ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 import { pendingSkillSuggestionNote } from "./skill-suggestion";

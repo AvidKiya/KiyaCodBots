@@ -1,5 +1,5 @@
-import { type SpawnedMspConnection, spawnMspConnection } from "@muse-code/sdk";
 import { sourceText } from "@kiyahub/i18n/source";
+import { type SpawnedMspConnection, spawnMspConnection } from "@muse-code/sdk";
 import { Effect, Option, Schema } from "effect";
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "../cli";
 import {

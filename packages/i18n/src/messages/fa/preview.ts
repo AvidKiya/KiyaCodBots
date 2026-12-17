@@ -26,7 +26,8 @@ export const messages = {
   "preview.tooLarge.title": "فایل برای پیش‌نمایش بسیار بزرگ است",
   "preview.tooLarge.description": "پیش‌نمایش تا ۱۰۰ مگابایت پشتیبانی می‌شود. می‌توانید فایل را در برنامه پیش‌فرض باز کنید.",
   "preview.spreadsheet.readFailed": "خواندن این صفحه‌گسترده ممکن نشد.",
-  "preview.spreadsheet.tooLarge": "این صفحه‌گسترده برای پیش‌نمایش بسیار بزرگ است. برای دیدن کامل آن، فایل را باز یا دانلود کنید.",
+  "preview.spreadsheet.tooLarge":
+    "این صفحه‌گسترده برای پیش‌نمایش بسیار بزرگ است. برای دیدن کامل آن، فایل را باز یا دانلود کنید.",
   "preview.spreadsheet.truncated": "پیش‌نمایش به {rows} ردیف و {columns} ستون اول محدود است.",
   "preview.document.readFailed": "خواندن این سند ممکن نشد.",
   "preview.document.empty": "این سند متنی برای نمایش ندارد.",

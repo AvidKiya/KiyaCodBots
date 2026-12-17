@@ -4,6 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { isDynamicRecord, isNumber, isString } from "@kiyahub/contracts/runtime-values";
 import { Effect } from "effect";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { migrateKiyaHubDatabase } from "../src/backend/kiyahub-database-schema";
 import {
   buildDatabaseAtVersion,
   HARNESS_APPLIED_AT,
@@ -13,8 +15,6 @@ import {
   quote,
   seedEveryTable,
 } from "../src/backend/migration-harness";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
-import { migrateKiyaHubDatabase } from "../src/backend/kiyahub-database-schema";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/migration-large-db");
 const BIG_TABLES = ["orchestration_events", "provider_history_staging", "projection_thread_messages"] as const;

@@ -4,6 +4,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, request as httpRequest, type IncomingMessage, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import type { McpServerConfig } from "@kiyahub/contracts/ipc";
+import { sourceText } from "@kiyahub/i18n/source";
+import { createKiyaHubLogger, redactText } from "@kiyahub/logging";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -15,12 +18,10 @@ import {
   McpError,
   ToolListChangedNotificationSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { McpServerConfig } from "@kiyahub/contracts/ipc";
-import { sourceText } from "@kiyahub/i18n/source";
-import { createKiyaHubLogger, redactText } from "@kiyahub/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { toMcpOperationError } from "../src/backend/mcp-effects";
 import {
   McpOAuth,
@@ -38,7 +39,6 @@ import {
 } from "../src/backend/mcp-provider-shapes";
 import { McpServerStore } from "../src/backend/mcp-server-store";
 import { AddressLookupError, isPublicAddress } from "../src/backend/network-address";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/mcp-oauth-e2e");

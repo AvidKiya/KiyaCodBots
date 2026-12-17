@@ -152,7 +152,8 @@ export const messages = {
   "error.provider.cliTimedOut": "{provider} در زمان مقرر پاسخ نداد؛ دوباره تلاش می‌شود.",
   "error.provider.cliTimedOutRefresh": "{provider} پاسخ نداد؛ ارائه‌دهندگان را تازه‌سازی کنید.",
   "error.provider.stoppedBeforeStart": "{provider} پیش از شروع پیام متوقف شد.",
-  "error.provider.sessionStartTimedOut": "{provider} گفتگوی جدید را باز نکرد؛ از بخش ارائه‌دهندگان راه‌اندازی مجددش کنید.",
+  "error.provider.sessionStartTimedOut":
+    "{provider} گفتگوی جدید را باز نکرد؛ از بخش ارائه‌دهندگان راه‌اندازی مجددش کنید.",
   "error.provider.sessionResumeTimedOut": "{provider} این گفتگو را باز نکرد؛ راه‌اندازی مجددش کنید.",
   "error.provider.acpSessionOpenTimedOut": "{provider} این گفتگو را در زمان مقرر باز نکرد.",
   "error.provider.serviceUnreachable": "{provider} به سرویس خود دسترسی ندارد.",
@@ -420,7 +421,8 @@ export const messages = {
   "error.provider.accountLimit": "{provider} حداکثر {limit} حساب می‌پذیرد.",
   "error.provider.accountNotFound": "این حساب {provider} یافت نشد.",
   "error.provider.accountAlreadyAdded": "این حساب {provider} از قبل متصل است.",
-  "error.provider.accountAlreadyAddedFromBrowser": "Google با حسابی وارد شد که از قبل متصل است؛ از افزودن با کد استفاده کنید.",
+  "error.provider.accountAlreadyAddedFromBrowser":
+    "Google با حسابی وارد شد که از قبل متصل است؛ از افزودن با کد استفاده کنید.",
   "error.provider.accountDefault": "اولین حساب {provider} قابل حذف نیست.",
   "error.provider.accountUsesKey": "این حساب از کلید API ذخیره‌شده استفاده می‌کند.",
   "error.provider.accountNeedsKey": "حساب دوم به بعد نیازمند کلید API است.",

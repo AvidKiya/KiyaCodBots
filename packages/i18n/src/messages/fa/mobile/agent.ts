@@ -136,7 +136,8 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "این میزبان از مهارت‌ها پشتیبانی نمی‌کند.",
   "mobile.agent.info.noSkills": "هنوز مهارتی نیست.",
   "mobile.agent.info.skillsManaged": "مهارت‌های این عامل روی میزبان مدیریت می‌شوند.",
-  "mobile.agent.info.skillsAddOnComputer": "برای ساخت مهارت با عامل از + استفاده کنید. مهارت‌های مارکت‌پلیس را از دسکتاپ بیفزایید.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "برای ساخت مهارت با عامل از + استفاده کنید. مهارت‌های مارکت‌پلیس را از دسکتاپ بیفزایید.",
   "mobile.agent.info.filesUnsupported": "این میزبان از مدیریت فایل پشتیبانی نمی‌کند.",
   "mobile.agent.info.memoryGone": "این حافظه دیگر در دسترس نیست.",
   "mobile.agent.info.routineGone": "این روتین دیگر در دسترس نیست.",
@@ -271,7 +272,8 @@ export const messages = {
   "mobile.agent.record.missedPolicy.skip": "رد کردن این اجرا",
   "mobile.agent.record.missedPolicy.runOnce": "پس از بازگشت سرور یک بار اجرا شود",
   "mobile.agent.record.checkScript": "اسکریپت بررسی",
-  "mobile.agent.record.checkScript.help": "پیش از هر اجرای زمان‌بندی‌شده، این اسکریپت اجرا می‌شود؛ اگر چیز جدیدی نباشد مدل صدا زده نمی‌شود.",
+  "mobile.agent.record.checkScript.help":
+    "پیش از هر اجرای زمان‌بندی‌شده، این اسکریپت اجرا می‌شود؛ اگر چیز جدیدی نباشد مدل صدا زده نمی‌شود.",
   "mobile.agent.record.checkScript.remove": "حذف اسکریپت",
   "mobile.agent.record.checkScript.removeFailed": "حذف اسکریپت بررسی ممکن نشد.",
   "mobile.agent.record.resultDestination": "ارسال پاسخ‌ها به",
@@ -320,8 +322,10 @@ export const messages = {
   "mobile.agent.runtime.noModels": "مدلی برای این ارائه‌دهنده موجود نیست.",
   "mobile.agent.runtime.searchModels": "جستجوی مدل‌ها",
   "mobile.agent.runtime.noMatches": "مدلی مطابق جستجو نیست.",
-  "mobile.agent.runtime.openrouterNoMatches": "مدلی یافت نشد. تنظیمات حریم خصوصی openrouter.ai ممکن است مدل‌ها را مخفی کرده باشد.",
-  "mobile.agent.runtime.workspaceOnlyUnavailable": "این ارائه‌دهنده با حالت فقط فضای کاری روی ویندوز/لینوکس سازگار نیست.",
+  "mobile.agent.runtime.openrouterNoMatches":
+    "مدلی یافت نشد. تنظیمات حریم خصوصی openrouter.ai ممکن است مدل‌ها را مخفی کرده باشد.",
+  "mobile.agent.runtime.workspaceOnlyUnavailable":
+    "این ارائه‌دهنده با حالت فقط فضای کاری روی ویندوز/لینوکس سازگار نیست.",
   "mobile.agent.runtime.usageLimit": "سقف مصرف پر شده است",
   "mobile.agent.runtime.usageLimitWindow": "سقف {window}",
   "mobile.agent.runtime.usageLimitResets": "{limit} · بازنشانی {time}",
@@ -336,7 +340,8 @@ export const messages = {
   "mobile.agent.access.fullNote": "عامل بدون پرسش عمل می‌کند.",
   "mobile.agent.access.fullTitle": "دسترسی کامل داده شود؟",
   "mobile.agent.access.askTitle": "اجازه کار بیرون از فضای کاری داده شود؟",
-  "mobile.agent.access.fullBody": "عامل می‌تواند هر فایلی که کاربر میزبان به آن دسترسی دارد را تغییر یا حذف کند و دستور اجرا نماید.",
+  "mobile.agent.access.fullBody":
+    "عامل می‌تواند هر فایلی که کاربر میزبان به آن دسترسی دارد را تغییر یا حذف کند و دستور اجرا نماید.",
   "mobile.agent.access.noApproval": "عامل بدون پرسش دستور اجرا می‌کند و فایل تغییر می‌دهد.",
   "mobile.agent.access.fullConfirm": "اجازه دسترسی کامل",
   "mobile.agent.access.askConfirm": "استفاده از اول بپرس",
@@ -353,7 +358,8 @@ export const messages = {
   "mobile.agent.backupModels.valueAutomatic": "خودکار",
   "mobile.agent.backupModels.valueCount": { one: "{mode} · {count}", other: "{mode} · {count}" },
   "mobile.agent.backupModels.intro": "وقتی {model} به سقف مصرف برسد، {name} می‌پرسد از کدام مدل استفاده کند.",
-  "mobile.agent.backupModels.introAutomatic": "وقتی {model} به سقف برسد یا خطا دهد، {name} خودکار به اولین مدل در دسترس می‌رود.",
+  "mobile.agent.backupModels.introAutomatic":
+    "وقتی {model} به سقف برسد یا خطا دهد، {name} خودکار به اولین مدل در دسترس می‌رود.",
   "mobile.agent.backupModels.ask": "پیش از جابه‌جایی بپرس",
   "mobile.agent.backupModels.order": "ترتیب",
   "mobile.agent.backupModels.empty": "ترتیبی تعیین نشده است.",
@@ -539,7 +545,10 @@ export const messages = {
   "mobile.agent.list.openPinnedWithTitle": "باز کردن گفتگوی سنجاق‌شده با {name}، {title}",
   "mobile.agent.list.withState": "{label}. {state}",
   "mobile.agent.list.unread": { one: "{count} پیام خوانده‌نشده", other: "{count} پیام خوانده‌نشده" },
-  "mobile.agent.list.unreadThreads": { one: "{count} پیام خوانده‌نشده در رشته", other: "{count} پیام خوانده‌نشده در رشته‌ها" },
+  "mobile.agent.list.unreadThreads": {
+    one: "{count} پیام خوانده‌نشده در رشته",
+    other: "{count} پیام خوانده‌نشده در رشته‌ها",
+  },
   "mobile.agent.list.waiting.title": "نیازمند شما",
   "mobile.agent.list.waiting.label": { one: "نیازمند شما، {count} عامل", other: "نیازمند شما، {count} عامل" },
   "mobile.agent.list.unreadGroup.title": "خوانده‌نشده",
@@ -649,7 +658,8 @@ export const messages = {
   "mobile.agent.folders.excludedIn": "در {folder}",
   "mobile.agent.folders.remove": "حذف {folder}",
   "mobile.agent.folders.include": "لغو استثنای {folder}",
-  "mobile.agent.folders.wideAccess": "{access} اجازه تغییر همه فایل‌ها را به {agent} می‌دهد. این پوشه‌ها در {workspace} اعمال می‌شوند.",
+  "mobile.agent.folders.wideAccess":
+    "{access} اجازه تغییر همه فایل‌ها را به {agent} می‌دهد. این پوشه‌ها در {workspace} اعمال می‌شوند.",
   "mobile.agent.folders.removeBody": "{agent} دیگر نمی‌تواند فایل‌های {folder} را تغییر دهد",
   "mobile.agent.folders.includeBody": "{agent} دوباره می‌تواند فایل‌های {folder} را تغییر دهد",
   "mobile.agent.folders.alreadyAdded": "{folder} از قبل افزوده شده",
@@ -664,7 +674,10 @@ export const messages = {
   "mobile.agent.folders.inExcluded": "{folder} در {parent} مستثناست",
   "mobile.agent.folders.excludeOutside": "{folder} در پوشه‌های قابل تغییر {agent} نیست",
   "mobile.agent.folders.excludeRoot": "استثنا کردن {folder} ممکن نیست",
-  "mobile.agent.folders.excludeLimit": { one: "حداکثر {count} پوشه قابل استثناست", other: "حداکثر {count} پوشه قابل استثناست" },
+  "mobile.agent.folders.excludeLimit": {
+    one: "حداکثر {count} پوشه قابل استثناست",
+    other: "حداکثر {count} پوشه قابل استثناست",
+  },
   "mobile.agent.folders.unsupported": "این میزبان اجازه تغییر پوشه‌ها نمی‌دهد.",
   "mobile.agent.folders.loading": "در حال بارگذاری پوشه‌ها…",
   "mobile.agent.folders.readFailed": "بارگذاری پوشه‌ها ممکن نشد.",
@@ -678,7 +691,10 @@ export const messages = {
   "mobile.agent.folders.parent": "بالا به {folder}",
   "mobile.agent.folders.browseFailed": "باز کردن پوشه ممکن نشد.",
   "mobile.agent.folders.browseEmpty": "زیرپوشه‌ای وجود ندارد.",
-  "mobile.agent.folders.browseTruncated": { one: "فقط نخستین {count} پوشه نشان داده شد.", other: "فقط {count} پوشه نخست نشان داده شد." },
+  "mobile.agent.folders.browseTruncated": {
+    one: "فقط نخستین {count} پوشه نشان داده شد.",
+    other: "فقط {count} پوشه نخست نشان داده شد.",
+  },
   "mobile.agent.folders.addHere": "افزودن",
   "mobile.agent.folders.excludeHere": "استثنا",
   "mobile.agent.folders.locateHere": "انتخاب",

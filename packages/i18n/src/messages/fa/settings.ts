@@ -59,7 +59,8 @@ export const messages = {
   "settings.chatBackdrop.fireflies": "کرم شب‌تاب",
   "settings.chatBackdrop.coast": "ساحل نئون",
   "settings.chatBackdrop.upload": "آپلود…",
-  "settings.chatBackdrop.uploadRefused": "تصویر PNG/JPEG/GIF/WebP/AVIF حداکثر ۲۰ مگابایت یا ویدیوی MP4/WebM حداکثر ۱۰۰ مگابایت انتخاب کنید.",
+  "settings.chatBackdrop.uploadRefused":
+    "تصویر PNG/JPEG/GIF/WebP/AVIF حداکثر ۲۰ مگابایت یا ویدیوی MP4/WebM حداکثر ۱۰۰ مگابایت انتخاب کنید.",
   "settings.chatBackdrop.saveFailed": "پس‌زمینه ذخیره نشد.",
   "settings.chatBackdrop.removeFailed": "پس‌زمینه حذف نشد.",
   "settings.chatColor.title": "رنگ گفتگو",
@@ -336,7 +337,8 @@ export const messages = {
   "settings.agentDock.xwayland.unsupported": "در این دسکتاپ Wayland داک در پنجره KiyaHub نمایش داده می‌شود.",
   "settings.agentDock.xwayland.restart": "راه‌اندازی مجدد",
   "settings.agentDock.noCompositor.title": "نمایش در پنجره KiyaHub",
-  "settings.agentDock.noCompositor.description": "به دلیل پشتیبانی نشدن از شفافیت، جلوه‌های دسکتاپ (Compositor) را روشن کنید.",
+  "settings.agentDock.noCompositor.description":
+    "به دلیل پشتیبانی نشدن از شفافیت، جلوه‌های دسکتاپ (Compositor) را روشن کنید.",
   "settings.agentDock.display.title": "نمایشگر",
   "settings.agentDock.display.description": "در نبود نمایشگر انتخابی، روی نمایشگر پنجره اصلی ظاهر می‌شود.",
   "settings.agentDock.display.window": "همراه پنجره KiyaHub",
@@ -362,8 +364,10 @@ export const messages = {
   "settings.agentDock.agents.description": "عامل‌های {server}. هر سرور داک خودش را دارد.",
   "settings.agentDock.agents.empty": "این سرور هنوز عاملی ندارد.",
   "settings.analytics.title": "اتصال تحلیل‌ها به حساب من",
-  "settings.analytics.description": "روشن: ارسال فراداده استفاده همراه شناسه و ایمیل حساب. خاموش: فقط با شناسه تصادفی. چت‌ها و فایل‌ها هرگز ارسال نمی‌شوند.",
-  "settings.analytics.webDescription": "ارسال فراداده استفاده با یا بدون شناسه حساب (مختص این مرورگر). چت‌ها و فایل‌ها هرگز ارسال نمی‌شوند.",
+  "settings.analytics.description":
+    "روشن: ارسال فراداده استفاده همراه شناسه و ایمیل حساب. خاموش: فقط با شناسه تصادفی. چت‌ها و فایل‌ها هرگز ارسال نمی‌شوند.",
+  "settings.analytics.webDescription":
+    "ارسال فراداده استفاده با یا بدون شناسه حساب (مختص این مرورگر). چت‌ها و فایل‌ها هرگز ارسال نمی‌شوند.",
   "settings.tab.general.title": "عمومی",
   "settings.tab.general.description": "نحوه عملکرد گفتگوها و حریم خصوصی.",
   "settings.tab.agents.title": "عامل‌ها",
@@ -453,7 +457,8 @@ export const messages = {
   "settings.mobileConnect.link.actions": "اقدامات لینک دائمی",
   "settings.mobileConnect.link.revokeLink": "لغو لینک",
   "settings.mobileConnect.link.intro.title": "یک کد همیشه فعال",
-  "settings.mobileConnect.link.intro.description": "هر کس لینک را داشته باشد می‌تواند وارد شود؛ تا جای ممکن از کد یک‌بارمصرف استفاده کنید.",
+  "settings.mobileConnect.link.intro.description":
+    "هر کس لینک را داشته باشد می‌تواند وارد شود؛ تا جای ممکن از کد یک‌بارمصرف استفاده کنید.",
   "settings.mobileConnect.link.private.title": "این کد را خصوصی نگه دارید",
   "settings.mobileConnect.link.private.description": "کد تا {time} مخفی می‌شود.",
   "settings.mobileConnect.link.replace": "ساخت لینک جدید",
@@ -1004,14 +1009,20 @@ export const messages = {
   "settings.transfer.copy.all": { one: "همه {count} عامل", other: "همه {count} عامل" },
   "settings.transfer.copy.noAgents": "این سرور عاملی ندارد.",
   "settings.transfer.copy.new": "جدید",
-  "settings.transfer.copy.notCopied": "کانال‌ها، روتین‌ها، گردش‌کارها و پوشه مشترک کپی می‌شوند؛ کلیدها و تاریخچه چت کپی نمی‌شوند.",
-  "settings.transfer.copy.notCopiedNoFiles": "کانال‌ها، روتین‌ها و گردش‌کارها کپی می‌شوند؛ کلیدها و تاریخچه چت کپی نمی‌شوند.",
+  "settings.transfer.copy.notCopied":
+    "کانال‌ها، روتین‌ها، گردش‌کارها و پوشه مشترک کپی می‌شوند؛ کلیدها و تاریخچه چت کپی نمی‌شوند.",
+  "settings.transfer.copy.notCopiedNoFiles":
+    "کانال‌ها، روتین‌ها و گردش‌کارها کپی می‌شوند؛ کلیدها و تاریخچه چت کپی نمی‌شوند.",
   "settings.transfer.copy.submit": { one: "کپی {count} عامل", other: "کپی {count} عامل" },
   "settings.transfer.copy.duplicatesTitle": "عامل‌های تکراری کپی شوند؟",
-  "settings.transfer.copy.duplicatesDescription": "{server} هم‌اکنون این نام‌ها را دارد: {names}. نسخه جدید به‌صورت عامل مجزا افزوده می‌شود.",
+  "settings.transfer.copy.duplicatesDescription":
+    "{server} هم‌اکنون این نام‌ها را دارد: {names}. نسخه جدید به‌صورت عامل مجزا افزوده می‌شود.",
   "settings.transfer.copy.duplicatesConfirm": "کپی تکراری‌ها",
   "settings.transfer.copy.copying": "در حال کپی…",
-  "settings.transfer.copy.done": { one: "{count} عامل به {server} کپی شد.", other: "{count} عامل به {server} کپی شدند." },
+  "settings.transfer.copy.done": {
+    one: "{count} عامل به {server} کپی شد.",
+    other: "{count} عامل به {server} کپی شدند.",
+  },
   "settings.transfer.copy.open": "باز کردن {server}",
   "settings.transfer.copy.loadFailed": "خواندن عامل‌ها ممکن نشد",
   "settings.transfer.copy.failed": "کپی کامل نشد",
@@ -1024,7 +1035,8 @@ export const messages = {
   "settings.googleApps.description": "فراخوانی عامل‌ها به Gmail، Google Calendar و Google Drive.",
   "settings.googleApps.loadFailed": "بارگذاری مصرف برنامه‌های Google ممکن نشد.",
   "settings.googleApps.month.title": "این ماه",
-  "settings.googleApps.month.description": "سهمیه رایگان ماهانه: {free} فراخوانی؛ پس از آن ۱ اعتبار = {perCredit} فراخوانی (جست‌وجو = {search} فراخوانی).",
+  "settings.googleApps.month.description":
+    "سهمیه رایگان ماهانه: {free} فراخوانی؛ پس از آن ۱ اعتبار = {perCredit} فراخوانی (جست‌وجو = {search} فراخوانی).",
   "settings.googleApps.month.calls": "فراخوانی‌ها در {month}",
   "settings.googleApps.calls": { one: "{amount} فراخوانی", other: "{amount} فراخوانی" },
   "settings.googleApps.credits": { one: "{amount} اعتبار", other: "{amount} اعتبار" },
@@ -1047,7 +1059,8 @@ export const messages = {
   "settings.googleApps.limit.title": "سقف اعتبار ماهانه",
   "settings.googleApps.limit.description": "پس از رسیدن به سقف تا {date} متوقف می‌شود.",
   "settings.googleApps.limit.value": "سقف",
-  "settings.googleApps.limit.valueDescription": "۱ اعتبار = {perCredit} فراخوانی، یعنی {credits} = {calls} پس از سهمیه رایگان.",
+  "settings.googleApps.limit.valueDescription":
+    "۱ اعتبار = {perCredit} فراخوانی، یعنی {credits} = {calls} پس از سهمیه رایگان.",
   "settings.googleApps.limit.unit": "اعتبار در ماه",
   "settings.googleApps.stopped.limitTitle": "برنامه‌های Google برای این ماه متوقف شدند",
   "settings.googleApps.stopped.limit": "سقف {credits} پر شد؛ افزایش دهید یا تا {date} صبر کنید.",

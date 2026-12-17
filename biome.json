@@ -40,7 +40,8 @@
       "!!.agents",
       "!src/renderer/src/vendor",
       "!packages/whatsapp/vendor",
-      "!marketplace/production-catalog/bundles"
+      "!marketplace/production-catalog/bundles",
+      "!!apps/website/public"
     ]
   },
   "formatter": {
@@ -293,6 +294,9 @@
         "packages/ui/src/**/*.tsx",
         "apps/mobile/src/**/*.ts",
         "apps/mobile/src/**/*.tsx",
+        "!apps/mobile/src/app/index.tsx",
+        "!apps/mobile/src/features/standalone/StandaloneScreen.tsx",
+        "!src/renderer/src/features/settings/KiyaBotLocalHubPanel.tsx",
         "!**/*.test.ts",
         "!**/*.test.tsx",
         "!**/*.stories.tsx",

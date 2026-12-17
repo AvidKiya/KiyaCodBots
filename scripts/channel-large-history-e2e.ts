@@ -11,8 +11,8 @@ import { ChannelService } from "../src/backend/channel-service";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/channel-large-history-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };

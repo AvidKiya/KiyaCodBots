@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import {
   type AgentTask,
   type ConversationMessage,
-  MARKETPLACE_SUGGESTION_ITEM_TYPE_PREFIX,
   type KiyaHubDesktopApi,
+  MARKETPLACE_SUGGESTION_ITEM_TYPE_PREFIX,
 } from "@kiyahub/contracts/ipc";
 import { createKiyaHubLogger } from "@kiyahub/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";

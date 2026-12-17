@@ -8,9 +8,9 @@ import { createKiyaHubLogger } from "@kiyahub/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.kiyahub-build/mcp-own-sign-in-e2e");

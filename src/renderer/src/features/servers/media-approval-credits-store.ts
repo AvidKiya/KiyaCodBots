@@ -1,7 +1,7 @@
 import type {
+  KiyaHubDesktopApi,
   MediaApprovalCreditsSetting,
   MediaApprovalCreditsUpdate,
-  KiyaHubDesktopApi,
 } from "@kiyahub/contracts/ipc";
 import { createStore } from "solid-js";
 

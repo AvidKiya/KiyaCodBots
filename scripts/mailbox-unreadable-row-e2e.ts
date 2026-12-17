@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { databaseRow, requiredNumberColumn, requiredStringColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/mailbox-unreadable-row-e2e");
 const AGENT_ID = "agent-unreadable-row";

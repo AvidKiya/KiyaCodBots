@@ -1,3 +1,4 @@
+import { KIYABOT_CHARACTERS } from "@kiyahub/brand/kiyabot-characters";
 import * as FileSystem from "expo-file-system/legacy";
 import * as SecureStore from "expo-secure-store";
 import type { StandaloneConfig, StandaloneMessage } from "./types";
@@ -26,11 +27,38 @@ export async function loadStandaloneConfig(): Promise<StandaloneConfig> {
   try {
     const raw = await SecureStore.getItemAsync(CONFIG_KEY);
     if (!raw) return DEFAULT_STANDALONE_CONFIG;
-    const parsed = JSON.parse(raw) as Partial<StandaloneConfig>;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return DEFAULT_STANDALONE_CONFIG;
+    }
+    const obj = parsed;
+    const activeChar =
+      "activeCharacterId" in obj && typeof obj.activeCharacterId === "string"
+        ? KIYABOT_CHARACTERS.find((c) => c.id === obj.activeCharacterId)?.id
+        : undefined;
     return {
       ...DEFAULT_STANDALONE_CONFIG,
-      ...parsed,
-      characterOverrides: parsed.characterOverrides ?? {},
+      ...("activeProviderId" in obj && typeof obj.activeProviderId === "string"
+        ? { activeProviderId: obj.activeProviderId }
+        : {}),
+      ...("customBaseUrl" in obj && typeof obj.customBaseUrl === "string" ? { customBaseUrl: obj.customBaseUrl } : {}),
+      ...("modelId" in obj && typeof obj.modelId === "string" ? { modelId: obj.modelId } : {}),
+      ...(activeChar ? { activeCharacterId: activeChar } : {}),
+      ...("activeLocalModelPath" in obj &&
+      (typeof obj.activeLocalModelPath === "string" || obj.activeLocalModelPath === null)
+        ? { activeLocalModelPath: obj.activeLocalModelPath }
+        : {}),
+      ...("relayServerUrl" in obj && typeof obj.relayServerUrl === "string"
+        ? { relayServerUrl: obj.relayServerUrl }
+        : {}),
+      ...("relayRoomId" in obj && typeof obj.relayRoomId === "string" ? { relayRoomId: obj.relayRoomId } : {}),
+      characterOverrides:
+        "characterOverrides" in obj &&
+        typeof obj.characterOverrides === "object" &&
+        obj.characterOverrides !== null &&
+        !Array.isArray(obj.characterOverrides)
+          ? { ...obj.characterOverrides }
+          : {},
     };
   } catch {
     return DEFAULT_STANDALONE_CONFIG;
@@ -76,6 +104,19 @@ export async function saveRelayToken(token: string): Promise<void> {
   await SecureStore.setItemAsync(RELAY_TOKEN_KEY, trimmed);
 }
 
+function isStandaloneMessage(value: unknown): value is StandaloneMessage {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "string" &&
+    "role" in value &&
+    (value.role === "user" || value.role === "assistant" || value.role === "system") &&
+    "content" in value &&
+    typeof value.content === "string"
+  );
+}
+
 export async function loadChatHistory(): Promise<StandaloneMessage[]> {
   try {
     if (!FileSystem.documentDirectory) return [];
@@ -83,7 +124,7 @@ export async function loadChatHistory(): Promise<StandaloneMessage[]> {
     if (!info.exists) return [];
     const raw = await FileSystem.readAsStringAsync(HISTORY_FILE);
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as StandaloneMessage[]) : [];
+    return Array.isArray(parsed) ? parsed.filter(isStandaloneMessage) : [];
   } catch {
     return [];
   }

@@ -5,12 +5,12 @@ import {
   githubSkillId,
   type InstalledSkill,
   isGithubSkillId,
+  type KiyaHubDesktopApi,
   type LibrarySkill,
   type MarketplaceSkillDetail,
   type MarketplaceSkillPage,
   type MarketplaceSkillQuery,
   type MarketplaceSkillSummary,
-  type KiyaHubDesktopApi,
   type SkillSubmission,
 } from "@kiyahub/contracts/ipc";
 import {

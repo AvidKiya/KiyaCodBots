@@ -19,7 +19,8 @@ export const messages = {
   "mobile.link.unavailable.description": "این لینک نامعتبر است، دیگر موجود نیست یا در موبایل پشتیبانی نمی‌شود.",
   "mobile.link.unavailable.home": "بازگشت به خانه",
   "mobile.link.template.signInTitle": "برای افزودن این عامل وارد شوید",
-  "mobile.link.template.signInDescription": "کد QR را در KiyaHub رایانه اسکن کنید تا پیش از افزودن، عامل را بررسی نمایید.",
+  "mobile.link.template.signInDescription":
+    "کد QR را در KiyaHub رایانه اسکن کنید تا پیش از افزودن، عامل را بررسی نمایید.",
   "mobile.link.template.loading": "در حال بارگذاری عامل…",
   "mobile.link.template.creator": "توسط {name}",
   "mobile.link.template.section.instructions": "دستورالعمل‌ها",
@@ -40,5 +41,6 @@ export const messages = {
   "mobile.link.template.notFound.description": "این عامل مشترک وجود ندارد یا سازنده انتشار آن را لغو کرده است.",
   "mobile.link.template.error.title": "بارگذاری عامل ممکن نشد",
   "mobile.link.template.error.loadFailed": "خواندن عامل مشترک ممکن نشد. دوباره تلاش کنید.",
-  "mobile.link.template.error.unsupported": "این سرور امکان افزودن عامل‌های مشترک را ندارد. KiyaHub رایانه سرور را به‌روز کنید.",
+  "mobile.link.template.error.unsupported":
+    "این سرور امکان افزودن عامل‌های مشترک را ندارد. KiyaHub رایانه سرور را به‌روز کنید.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -6,8 +6,8 @@ import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/mailbox-history-scale-e2e");
 const SIZES = (process.env.HISTORY_SIZES ?? "10000,70000").split(",").map(Number);

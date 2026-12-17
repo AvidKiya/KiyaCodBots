@@ -217,7 +217,10 @@ export const messages = {
   "browser.proxies.dialogDescription": "از socks5، http یا https استفاده کنید. رمز به‌صورت رمزگذاری‌شده نگهداری می‌شود.",
   "browser.proxies.address": "نشانی",
   "browser.proxies.addressPlaceholder": "socks5://user:password@host:1080",
-  "browser.proxies.deleteUsed": { one: "{count} پروفایل به حالت خودکار می‌رود.", other: "{count} پروفایل به حالت خودکار می‌روند." },
+  "browser.proxies.deleteUsed": {
+    one: "{count} پروفایل به حالت خودکار می‌رود.",
+    other: "{count} پروفایل به حالت خودکار می‌روند.",
+  },
   "browser.proxies.deleteUnused": "هیچ پروفایلی از این پروکسی استفاده نمی‌کند.",
   "browser.proxies.failing": "{name} پاسخ نمی‌دهد",
   "browser.proxies.signInRefused": "{name} ورود را رد کرد",

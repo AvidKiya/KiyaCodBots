@@ -1,8 +1,8 @@
 import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
 import type {
   AgentMemorySelectionState,
-  MemoryEntry,
   KiyaHubDesktopApi,
+  MemoryEntry,
   SetAgentMemoryInclusionInput,
 } from "@kiyahub/contracts/ipc";
 

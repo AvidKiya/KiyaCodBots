@@ -1,22 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
 import {
-  type AgentApi,
-  AgentApiError,
-  type AgentApiOptions,
-  AgentApiRequestError,
-  AgentApiResponseTooLargeError,
-  createAgentApi,
-  createGrantCredential,
-  type GenerateIntentRequest,
-  type GenerateIntentResponse,
-  type IntentType,
-  type Policy,
-  type PolicyView,
-  type SignedData,
-  type StatusResponse,
-  type TokenView,
-} from "@near-intents-agent-api/sdk";
-import {
   isNearTransactionHash,
   NEAR_WALLET_LIMITS,
   type NearAgentsInput,
@@ -36,6 +19,23 @@ import {
 import type { NearWalletSigningPage, NearWalletSigningReturn } from "@kiyahub/contracts/team-protocol/near-wallet-v1";
 import { sourceText } from "@kiyahub/i18n/source";
 import { createKiyaHubLogger, redactText, registerSecretValue, toLogValue } from "@kiyahub/logging";
+import {
+  type AgentApi,
+  AgentApiError,
+  type AgentApiOptions,
+  AgentApiRequestError,
+  AgentApiResponseTooLargeError,
+  createAgentApi,
+  createGrantCredential,
+  type GenerateIntentRequest,
+  type GenerateIntentResponse,
+  type IntentType,
+  type Policy,
+  type PolicyView,
+  type SignedData,
+  type StatusResponse,
+  type TokenView,
+} from "@near-intents-agent-api/sdk";
 import { Context, Duration, Effect, Exit, Fiber, Result, Scope, Semaphore } from "effect";
 import {
   type NearPaymentPlan,

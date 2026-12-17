@@ -28,7 +28,6 @@ import {
   type SpawnOptions,
   tool,
 } from "@anthropic-ai/claude-agent-sdk";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { attachmentMimeTypeForName } from "@kiyahub/contracts/attachment-files";
 import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
 import {
@@ -42,6 +41,7 @@ import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from
 import { sourceText } from "@kiyahub/i18n/source";
 import { createKiyaHubLogger, redactText } from "@kiyahub/logging";
 import { classifyFailure } from "@kiyahub/telemetry";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { Deferred, Effect, Exit, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import { z } from "zod";
 import { advertisedZodShape } from "./agent/advertised-json-schema";

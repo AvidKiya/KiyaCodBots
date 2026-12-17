@@ -1,4 +1,3 @@
-import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
 import {
   type AgentAccess,
@@ -16,6 +15,7 @@ import {
 } from "@kiyahub/contracts/ipc";
 import { sourceText } from "@kiyahub/i18n/source";
 import { isSecretName, registerSecretValues } from "@kiyahub/logging";
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentClient } from "../agent-client";

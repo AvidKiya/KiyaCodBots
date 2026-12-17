@@ -89,8 +89,7 @@ export const messages = {
   "webClient.error.uploadCancelled": "آپلود پیوست لغو شد.",
   "webClient.error.duplication": "این سرور از تکثیر عامل پشتیبانی نمی‌کند.",
   "webClient.error.connectServerFirst": "ابتدا به این سرور متصل شوید.",
-  "webClient.error.agentInstallNotAllowed":
-    "فقط مالک یا مدیر می‌تواند اینجا عامل اضافه کند و سرور باید به‌روز باشد.",
+  "webClient.error.agentInstallNotAllowed": "فقط مالک یا مدیر می‌تواند اینجا عامل اضافه کند و سرور باید به‌روز باشد.",
   "webClient.error.linkDesktopOnly": "این لینک فقط در برنامه دسکتاپ باز می‌شود.",
   "webClient.error.saveEndpointOffline": "برای ذخیره اندپوینت، به سرور متصل شوید.",
   "webClient.error.removeEndpointOffline": "برای حذف اندپوینت، به سرور متصل شوید.",

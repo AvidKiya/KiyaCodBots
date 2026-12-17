@@ -26,7 +26,8 @@ export const messages = {
   "prompt.approval.allow": "اجازه دادن",
   "prompt.approval.alwaysAllow": "همیشه اجازه بده",
   "prompt.approval.deny": "رد کردن",
-  "prompt.approval.cut": "این کارت فقط ابتدای درخواست را نشان می‌دهد. اگر گزینه اجازه ظاهر نشد، KiyaHub سرور را به‌روزرسانی کنید.",
+  "prompt.approval.cut":
+    "این کارت فقط ابتدای درخواست را نشان می‌دهد. اگر گزینه اجازه ظاهر نشد، KiyaHub سرور را به‌روزرسانی کنید.",
   "prompt.approval.report.bugHeadline": "اشکالی پیدا کردید؟ بیایید رفعش کنیم.",
   "prompt.approval.report.ideaHeadline": "ایده‌ای دارید؟ بیایید بسازیمش.",
   "prompt.approval.report.dontSend": "فعلاً نه",
@@ -59,7 +60,8 @@ export const messages = {
   "prompt.browser.hostFallback": "مرورگر",
   "prompt.browser.signInBlocked.title": "{host} ورود از {server} را مسدود کرد",
   "prompt.browser.signInBlocked.cancelledTitle": "ورود به {host} لغو شد",
-  "prompt.browser.signInBlocked.body": "روی این رایانه وارد شوید. KiyaHub فقط نشست {host} را به {server} می‌فرستد تا {name} ادامه دهد.",
+  "prompt.browser.signInBlocked.body":
+    "روی این رایانه وارد شوید. KiyaHub فقط نشست {host} را به {server} می‌فرستد تا {name} ادامه دهد.",
   "prompt.browser.signInBlocked.desktopBody":
     "{host} ورود از سرور را نمی‌پذیرد. این گفتگو را در برنامه دسکتاپ KiyaHub باز کنید و آنجا وارد شوید تا {name} ادامه دهد.",
   "prompt.browser.signInBlocked.cancelledBody": "ورود لغو شد.",
@@ -101,8 +103,10 @@ export const messages = {
     other: "این {count} ویدیو {cost} هزینه دارند. موجودی شما {balance} است.",
   },
   "prompt.creditsHold.mixedCost": "این تصاویر و ویدیوها {cost} هزینه دارند. موجودی شما {balance} است.",
-  "prompt.creditsHold.agentsOffAdmin": "عامل‌های این سرور اجازه استفاده از اعتبار را ندارند. برای ادامه آن را فعال کنید.",
-  "prompt.creditsHold.agentsOffMember": "عامل‌های این سرور اجازه استفاده از اعتبار ندارند. از مدیر سرور بخواهید آن را فعال کند.",
+  "prompt.creditsHold.agentsOffAdmin":
+    "عامل‌های این سرور اجازه استفاده از اعتبار را ندارند. برای ادامه آن را فعال کنید.",
+  "prompt.creditsHold.agentsOffMember":
+    "عامل‌های این سرور اجازه استفاده از اعتبار ندارند. از مدیر سرور بخواهید آن را فعال کند.",
   "prompt.creditsHold.dontAsk": "دوباره نپرس",
   "prompt.creditsHold.skip": "رد کردن",
   "prompt.creditsHold.ownUse": "{cost} از اعتبار شخصی شما ({balance}) پرداخت شود؟",

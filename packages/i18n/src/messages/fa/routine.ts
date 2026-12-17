@@ -298,7 +298,8 @@ export const messages = {
   "routine.webhook.senderSecretFailed": "ذخیره کلید فرستنده ممکن نشد.",
   "routine.webhook.giveSecret": "ارسال کلید امضا به {name}",
   "routine.webhook.giveSecretTitle": "کلید امضای جدید به {name} داده شود؟",
-  "routine.webhook.giveSecretDescription": "کلید قبلی از کار افتاده و {name} کلید جدید را به‌عنوان کلید API ذخیره می‌کند.",
+  "routine.webhook.giveSecretDescription":
+    "کلید قبلی از کار افتاده و {name} کلید جدید را به‌عنوان کلید API ذخیره می‌کند.",
   "routine.webhook.giveSecretConfirm": "ارسال کلید",
   "routine.webhook.giveSecretFailed": "ارسال کلید به {name} ممکن نشد.",
   "routine.webhook.secretGiven": "{name} کلید امضای جدید را دریافت کرد.",

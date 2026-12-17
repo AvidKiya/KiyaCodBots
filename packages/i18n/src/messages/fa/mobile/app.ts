@@ -64,7 +64,8 @@ export const messages = {
   "mobile.app.update.group.deprecated": "منسوخ",
   "mobile.app.update.group.security": "امنیتی",
   "mobile.app.update.requiredTitle": "به‌روزرسانی الزامی",
-  "mobile.app.update.requiredBody": "نسخه {version} KiyaHub دیگر پشتیبانی نمی‌شود. برای ادامه به نسخه {minimum} یا جدیدتر به‌روز کنید.",
+  "mobile.app.update.requiredBody":
+    "نسخه {version} KiyaHub دیگر پشتیبانی نمی‌شود. برای ادامه به نسخه {minimum} یا جدیدتر به‌روز کنید.",
   "mobile.app.update.notesFailed": "بارگذاری یادداشت‌های انتشار ممکن نشد.",
   "mobile.app.update.notesEmpty": "هنوز یادداشت انتشاری برای این نسخه ثبت نشده است.",
   "mobile.app.update.fullChangelog": "فهرست کامل تغییرات",

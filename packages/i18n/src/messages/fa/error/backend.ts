@@ -67,7 +67,8 @@ export const messages = {
   "error.backend.sunshineNotReady": "Sunshine آماده نشد.",
   "error.backend.sunshineNotReadyReason": "Sunshine آماده نشد. {reason}",
   "error.backend.channelLeadModelUnavailable": "مدل سرپرست کانال در دسترس نیست.",
-  "error.backend.contextCompactionIneffective": "پس از دو فشرده‌سازی همچنان {percent}٪ از پنجره زمینه پر است؛ ابزارهای غیرضروری را خاموش کنید یا مدل بزرگ‌تر برگزینید.",
+  "error.backend.contextCompactionIneffective":
+    "پس از دو فشرده‌سازی همچنان {percent}٪ از پنجره زمینه پر است؛ ابزارهای غیرضروری را خاموش کنید یا مدل بزرگ‌تر برگزینید.",
   "error.backend.contextCompactionStopped": "دو فشرده‌سازی پیاپی ناموفق بود؛ فشرده‌سازی خودکار متوقف شد.",
   "error.backend.contextCompactionRetrying": "ارائه‌دهنده در حال تلاش مجدد برای فشرده‌سازی است.",
   "error.backend.contextCompactionFailed": "فشرده‌سازی گفتگو ناموفق بود.",
@@ -143,7 +144,8 @@ export const messages = {
   "error.backend.channelRoutineLimit": "حداکثر {limit} روتین برای هر کانال مجاز است.",
   "error.backend.agentRoutineLimit": "حداکثر {limit} روتین برای هر عامل مجاز است.",
   "error.backend.agentMemoryLimit": "حداکثر {limit} حافظه برای هر عامل مجاز است.",
-  "error.backend.agentMemoryLimitReached": "شما {saved} از {limit} حافظه دارید؛ دو حافظه را ادغام کنید یا یکی را فراموش نمایید.",
+  "error.backend.agentMemoryLimitReached":
+    "شما {saved} از {limit} حافظه دارید؛ دو حافظه را ادغام کنید یا یکی را فراموش نمایید.",
   "error.backend.agentMemoryLimitExceeded": "تعداد حافظه‌ها ({saved}) بیشتر از سقف ({limit}) است.",
   "error.backend.channelHistoryArriving": "یک پیام مشترک در حال دریافت است.",
   "error.backend.channelHistoryLeadRequired": "یک سرپرست کانال برای آماده‌سازی تاریخچه انتخاب کنید.",
@@ -295,7 +297,8 @@ export const messages = {
   "error.backend.githubToolsNotStarted": "{provider} نتوانست ابزارهای GitHub را دریافت کند.",
   "error.backend.computerUseNotStarted": "{provider} نتوانست Computer Use را شروع کند.",
   "error.backend.mcpAppReconnect": "دوباره {name} را در ChatGPT متصل کنید.",
-  "error.backend.mcpAppAutoReview": "این برنامه ChatGPT نیازمند بازبینی خودکار Codex است؛ حالت فقط فضای کاری را امتحان کنید.",
+  "error.backend.mcpAppAutoReview":
+    "این برنامه ChatGPT نیازمند بازبینی خودکار Codex است؛ حالت فقط فضای کاری را امتحان کنید.",
   "error.backend.mcpServerSignInPage": "ابتدا در مارکت‌پلیس ← برنامه‌ها وارد {name} شوید.",
   "error.backend.mcpServerRequestDeclined": "درخواست پشتیبانی‌نشده سرور MCP {name} رد شد.",
   "error.backend.mcpRequestDeclined": "درخواست پشتیبانی‌نشده سرور MCP رد شد.",

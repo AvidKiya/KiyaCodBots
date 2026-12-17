@@ -1,6 +1,6 @@
-import { tintRamp } from "@norbert_bodziony/bloub/plush";
 import { type ServerPlushColor, serverPlushColor, serverPlushHex } from "@kiyahub/brand/bloub-avatar";
 import type { ServerAppearance, ServerAppearanceShape } from "@kiyahub/contracts/team-protocol/host-appearance-v1";
+import { tintRamp } from "@norbert_bodziony/bloub/plush";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import ambre from "./assets/plush/server/ambre.webp";

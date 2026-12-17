@@ -3,10 +3,12 @@ import type { messages as source } from "../../en/error/agent";
 
 export const messages = {
   "error.agent.historyUnavailable": "تاریخچه برای این درخواست در دسترس نیست؛ دوباره بخوانید.",
-  "error.agent.historyArgumentsInvalid": "آرگومان‌های تاریخچه نادرستند: {detail} از kiyahub.tool_describe برای اسکیما استفاده کنید.",
+  "error.agent.historyArgumentsInvalid":
+    "آرگومان‌های تاریخچه نادرستند: {detail} از kiyahub.tool_describe برای اسکیما استفاده کنید.",
   "error.agent.toolRequestInvalid": "آرگومان‌های کشف ابزار نامعتبرند.",
   "error.agent.toolCallArgumentsNotObject": "ابزار اجرا نشد؛ مقدار arguments در tool_call باید یک شیء JSON باشد.",
-  "error.agent.toolCallDiscoveryTool": "ابزار اجرا نشد؛ kiyahub.tool_search و kiyahub.tool_describe را مستقیم صدا بزنید.",
+  "error.agent.toolCallDiscoveryTool":
+    "ابزار اجرا نشد؛ kiyahub.tool_search و kiyahub.tool_describe را مستقیم صدا بزنید.",
   "error.agent.toolCallEnvelopeKeys": "ابزار اجرا نشد؛ tool_call فقط کلیدهای name و arguments را می‌پذیرد.",
   "error.agent.toolCallMissingName": "ابزار اجرا نشد؛ tool_call فیلد name ندارد.",
   "error.agent.toolCallUnknownTool": "ابزار اجرا نشد؛ ابزاری با این نام در tool_call یافت نشد.",
@@ -57,9 +59,11 @@ export const messages = {
   "error.agent.providerNotReady": "{provider} اکنون آماده نیست: {reason} در {settings} اصلاح کنید.",
   "error.agent.providerOff": "{provider} خاموش است؛ در {settings} روشنش کنید.",
   "error.agent.creatorModelNotListed": "مدل «{model}» فعلاً در فهرست نیست؛ از مدل موجود در list_models استفاده کنید.",
-  "error.agent.reasoningEffortUnsupported": "مدل «{model}» از سطح تفکر «{effort}» پشتیبانی نمی‌کند. سطوح مجاز: {efforts}.",
+  "error.agent.reasoningEffortUnsupported":
+    "مدل «{model}» از سطح تفکر «{effort}» پشتیبانی نمی‌کند. سطوح مجاز: {efforts}.",
   "error.agent.reasoningEffortNotConfigurable": "مدل «{model}» تنظیم سطح تفکر ندارد.",
-  "error.agent.noStartingModelInSettings": "مدلی برای {provider} در دسترس نیست؛ در تنظیمات سرور ← ارائه‌دهندگان وارد شوید.",
+  "error.agent.noStartingModelInSettings":
+    "مدلی برای {provider} در دسترس نیست؛ در تنظیمات سرور ← ارائه‌دهندگان وارد شوید.",
   "error.agent.noStartingModel": "مدلی برای {provider} در دسترس نیست؛ ارائه‌دهنده پیش‌فرض را تغییر دهید.",
   "error.agent.waitBeforeProviderChange": "پیش از تغییر ارائه‌دهنده منتظر پایان نوبت فعلی و صف بمانید.",
   "error.agent.waitForTasksBeforeProviderChange": "کارهای این عامل در حال اجرا هستند؛ ابتدا متوقفشان کنید.",
@@ -86,7 +90,8 @@ export const messages = {
   "error.agent.repeatedStepStopped": "{provider} یک مرحله تکراری را متوقف نکرد و نوبت بسته شد.",
   "error.agent.answerCutOff": "عامل پیش از اتمام پاسخ متوقف شد؛ پیام را دوباره بفرستید.",
   "error.agent.compactionConnectionLost": "اتصال حین فشرده‌سازی زمینه قطع شد.",
-  "error.agent.compactionConnectionLostAddress": "اتصال حین فشرده‌سازی قطع شد؛ مقدار {variable} را در تنظیمات {provider} بررسی کنید.",
+  "error.agent.compactionConnectionLostAddress":
+    "اتصال حین فشرده‌سازی قطع شد؛ مقدار {variable} را در تنظیمات {provider} بررسی کنید.",
   "error.agent.compactionLoopStopped": "{provider} وارد حلقه فشرده‌سازی شد؛ مدل با پنجره زمینه بزرگ‌تر انتخاب کنید.",
   "error.agent.compactionLoopFreshSession": "{provider} وارد حلقه فشرده‌سازی شد؛ پیام بعدی نشست جدیدی باز می‌کند.",
   "error.agent.compactionRepeatStopped": "{provider} به دلیل بزرگی فایل یا نتیجه ابزار بیش از حد فشرده‌سازی کرد.",

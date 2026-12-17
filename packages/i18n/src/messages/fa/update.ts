@@ -69,7 +69,8 @@ export const messages = {
   "update.whatsNew.changelogFailed": "باز کردن گزارش تغییرات ممکن نشد.",
   "update.whatsNew.done": "متوجه شدم",
   "update.required.title": "به‌روزرسانی ضروری است",
-  "update.required.description": "نسخه {version} دیگر پشتیبانی نمی‌شود. برای ادامه به {minimum} یا جدیدتر به‌روزرسانی کنید.",
+  "update.required.description":
+    "نسخه {version} دیگر پشتیبانی نمی‌شود. برای ادامه به {minimum} یا جدیدتر به‌روزرسانی کنید.",
   "update.required.download": "دانلود KiyaHub",
   "update.required.continue": "ادامه بدون به‌روزرسانی",
   "update.required.failed": "به‌روزرسانی به پایان نرسید.",

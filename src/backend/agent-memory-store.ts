@@ -14,6 +14,7 @@ import { Schema } from "effect";
 import { initializeAgentMemorySelection } from "./agent-memory-selection";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
+import type { KiyaHubDatabase } from "./kiyahub-database";
 import {
   MemoryStore,
   type MemoryTables,
@@ -22,7 +23,6 @@ import {
   normalizeMemoryText,
   type SaveMemoryInput,
 } from "./memory-store";
-import type { KiyaHubDatabase } from "./kiyahub-database";
 
 const UNSPACED_SCRIPT =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;

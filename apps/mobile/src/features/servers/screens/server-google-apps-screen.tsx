@@ -30,7 +30,7 @@ import {
   useMobileWorkspaceSelector,
 } from "@/features/workspace/context/mobile-workspace-context";
 import { type MobileText, useText } from "@/shared/lib/text";
-import { Calendar, Coins, Gauge, HardDrive, Mail, type KiyaHubIcon, Plus } from "@/shared/ui/icons";
+import { Calendar, Coins, Gauge, HardDrive, type KiyaHubIcon, Mail, Plus } from "@/shared/ui/icons";
 
 const APP_ROWS: Record<GoogleApp, { label: MobileTextKey; icon: KiyaHubIcon }> = {
   gmail: { label: "mobile.server.googleApps.app.gmail", icon: Mail },

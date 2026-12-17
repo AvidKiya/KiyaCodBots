@@ -52,8 +52,7 @@ export const messages = {
   "remoteDesktop.setup.showInFinder": "نمایش Sunshine در Finder",
   "remoteDesktop.setup.liveTest": "آزمایش زنده اتصال",
   "remoteDesktop.setup.liveTestLocal": "تصویر، ماوس و صفحه‌کلید را روی این Mac آزمایش کنید.",
-  "remoteDesktop.setup.liveTestRemote":
-    "این آزمایش یک پنل موقت روی سرور باز می‌کند. سایر نشست‌ها باید ابتدا بسته شوند.",
+  "remoteDesktop.setup.liveTestRemote": "این آزمایش یک پنل موقت روی سرور باز می‌کند. سایر نشست‌ها باید ابتدا بسته شوند.",
   "remoteDesktop.setup.testSummary": "ویدیو: {video} · تصویر: {picture} · ماوس: {mouse} · صفحه‌کلید: {keyboard}",
   "remoteDesktop.setup.received": "دریافت شد",
   "remoteDesktop.setup.notReceived": "دریافت نشد",

@@ -32,7 +32,8 @@ export const messages = {
   "agentSettings.folders.notFound": "در {path} یافت نشد",
   "agentSettings.folders.locate": "یافتن مسیر…",
   "agentSettings.folders.remove": "حذف {folder}",
-  "agentSettings.folders.wideAccess": "سطح {access} اجازه تغییر همه فایل‌ها را به {agent} می‌دهد. این پوشه‌ها در حالت {workspace} اعمال می‌شوند.",
+  "agentSettings.folders.wideAccess":
+    "سطح {access} اجازه تغییر همه فایل‌ها را به {agent} می‌دهد. این پوشه‌ها در حالت {workspace} اعمال می‌شوند.",
   "agentSettings.folders.changeAccess": "تغییر",
   "agentSettings.folders.toastAdded": "{agent} اکنون می‌تواند فایل‌های {folder} را تغییر دهد",
   "agentSettings.folders.toastRemoved": "دسترسی {agent} به {folder} برداشته شد",
@@ -81,7 +82,8 @@ export const messages = {
   "agentSettings.backupModels.valueAutomatic": "خودکار",
   "agentSettings.backupModels.valueCount": { one: "{mode} · {count}", other: "{mode} · {count}" },
   "agentSettings.backupModels.intro": "وقتی {model} به سقف مصرف برسد، {name} از شما می‌پرسد از کدام مدل استفاده کند.",
-  "agentSettings.backupModels.introAutomatic": "هنگام خطا یا اتمام سهمیه {model}، {name} به‌طور خودکار به اولین مدل در دسترس می‌رود.",
+  "agentSettings.backupModels.introAutomatic":
+    "هنگام خطا یا اتمام سهمیه {model}، {name} به‌طور خودکار به اولین مدل در دسترس می‌رود.",
   "agentSettings.backupModels.ask": "پیش از تغییر بپرس",
   "agentSettings.backupModels.order": "ترتیب",
   "agentSettings.backupModels.listLabel": "مدل‌های پشتیبان به ترتیب",
@@ -96,7 +98,8 @@ export const messages = {
   "agentSettings.backupModels.workspaceOnly": "با حالت فقط فضای کاری سازگار نیست",
   "agentSettings.backupModels.withAccount": "{model} · {account}",
   "agentSettings.backupModels.withProvider": "{model} · {provider}",
-  "agentSettings.backupModels.note": "اگر محدودیت مصرف کار {name} را متوقف کند، با اولین مدل در دسترس ادامه می‌دهد و پس از رفع محدودیت یا ۱۰ دقیقه بعد از خطا به {model} برمی‌گردد.",
+  "agentSettings.backupModels.note":
+    "اگر محدودیت مصرف کار {name} را متوقف کند، با اولین مدل در دسترس ادامه می‌دهد و پس از رفع محدودیت یا ۱۰ دقیقه بعد از خطا به {model} برمی‌گردد.",
   "agentSettings.groups.brain": "هوش",
   "agentSettings.groups.knows": "دانش",
   "agentSettings.groups.does": "توانایی‌ها",
@@ -174,7 +177,8 @@ export const messages = {
   "agentSettings.busyMessage.hostDefaultSteer": "پیش‌فرض میزبان (هدایت)",
   "agentSettings.busyMessage.queue": "صف",
   "agentSettings.busyMessage.steer": "هدایت",
-  "agentSettings.busyMessage.steerUnsupported": "{provider} از هدایت در حین اجرا پشتیبانی نمی‌کند؛ پیام‌ها در صف می‌مانند.",
+  "agentSettings.busyMessage.steerUnsupported":
+    "{provider} از هدایت در حین اجرا پشتیبانی نمی‌کند؛ پیام‌ها در صف می‌مانند.",
   "agentSettings.notificationLevel.title": "اعلان‌ها",
   "agentSettings.notificationLevel.server": "پیش‌فرض سرور ({level})",
   "agentSettings.notificationLevel.note": "این انتخاب فقط برای شما و روی همه دستگاه‌هایتان اعمال می‌شود.",

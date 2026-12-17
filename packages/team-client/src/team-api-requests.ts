@@ -1,4 +1,3 @@
-import { sha256 } from "@noble/hashes/sha2.js";
 import type { FeedbackPhone } from "@kiyahub/contracts/feedback";
 import { feedbackChatPath } from "@kiyahub/contracts/feedback";
 import {
@@ -54,10 +53,10 @@ import {
   isRoutine,
   isRoutinePausedByRun,
   isRoutineRun,
+  type KiyaHubDesktopApi,
   type ListArchivedAgentTasksInput,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
-  type KiyaHubDesktopApi,
   type PinnedMessagesSnapshot,
   type QueuedMessageReceipt,
   type ReadAgentTaskAroundInput,
@@ -168,6 +167,7 @@ import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@kiyahub/cont
 import { VOICE_AGENT_PREPARE_ROUTE } from "@kiyahub/contracts/team-protocol/voice-agent-prepare-v1";
 import { WORKFLOW_BUILDER_ROUTES } from "@kiyahub/contracts/team-protocol/workflow-builder-v1";
 import { sourceText } from "@kiyahub/i18n/source";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { Effect, Schema } from "effect";
 import { base64ToBytes, bytesToBase64 } from "./base64";
 import type { RemoteFileUpload, RemoteFileUploadSource } from "./file-upload";
