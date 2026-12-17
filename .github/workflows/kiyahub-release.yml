@@ -217,7 +217,7 @@ jobs:
           - **Android (مستقل — Standalone v2.0.0):** سورس کامل اپ مستقل موبایل با درگاه‌های ایرانی، ۶ شخصیت آفلاین و دانلودر مدل‌های GGUF آماده کامپایل است ← <code dir="ltr">apps/mobile/ANDROID_BUILD.md</code>.
 
           ### ویژگی‌های بزرگ نسخه ${tag}
-          - **هویت جدید KiyaBot (کیابات) زیرمجموعه‌ی برند KiyaHub (کیاهاب)** ساخته‌ی **AvidKiya**
+          - **هویت جدید KiyaBot (کیابات) زیرمجموعه‌ی برند KiyaHub (کیاهاب)**
           - **۶ شخصیت سه‌بعدی جدید (Orbital Robot Personas):** کیا، نووا، سایه، آرتین، رادار و سروش با هاله‌ی نورانی پویا متناسب با وضعیت ایجنت
           - **بازطراحی کامل Aurora Obsidian Glass v2:** پس‌زمینه‌ی ابسیدین عمیق با طیف نعنایی-فیروزه‌ای-بنفش و پنل‌های شیشه‌ای بازطراحی‌شده
           - **هاب مدل‌های محلی Hugging Face + Unsloth:** پیشنهاد هوشمند مدل‌های Dynamic 2.0 GGUF بر اساس رم و VRAM سیستم شما + تولید یک‌کلیکی دستورات Ollama / llama.cpp / Python Unsloth + جستجوی زنده در Hugging Face
@@ -235,7 +235,7 @@ jobs:
           - **Android Standalone (v2.0.0):** Complete standalone mobile app source ready to compile — see \`apps/mobile/ANDROID_BUILD.md\`.
 
           ### Highlights (${tag})
-          - Rebranded product identity: **KiyaBot** by **KiyaHub** (**AvidKiya**).
+          - Rebranded product identity: **KiyaBot** by **KiyaHub**.
           - **6 brand-new 3D Orbital Robot agent characters** (Kiya, Nova, Sayeh, Artin, Radar, Soroush) with mood-reactive glow rings.
           - **Aurora Obsidian Glass v2** visual overhaul across desktop, website, and mobile.
           - **Hugging Face + Unsloth Local Model Hub** with RAM/VRAM-aware Dynamic 2.0 GGUF recommendations, live Hugging Face search, and one-click Ollama / llama.cpp / Python Unsloth commands.

@@ -23,7 +23,7 @@ import { listSiblingKiyaHubInstances } from "./update-sibling-instances";
 const logger = createKiyaHubLogger("update");
 const STALLED_INSTALL_DIALOG_MS = 10 * 60_000;
 const GUIDE_URL =
-  "https://github.com/AvidKiya/KiyaHub/blob/main/docs/TROUBLESHOOTING.md#kiyahub-says-a-newer-version-saved-your-data";
+  "https://github.com/KiyaHub/KiyaBot/blob/main/docs/TROUBLESHOOTING.md#kiyahub-says-a-newer-version-saved-your-data";
 
 interface NewerDatabaseRecoveryOptions {
   window: BrowserWindow | null;

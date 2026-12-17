@@ -34,8 +34,8 @@ releaseNotes: ""
 developer: Synthetify Labs
 website: https://kiyahub.app
 dependencies: []
-repo: https://github.com/AvidKiya/KiyaHub
-support: https://github.com/AvidKiya/KiyaHub/issues
+repo: https://github.com/KiyaHub/KiyaBot
+support: https://github.com/KiyaHub/KiyaBot/issues
 
 port: 4180
 gallery: []

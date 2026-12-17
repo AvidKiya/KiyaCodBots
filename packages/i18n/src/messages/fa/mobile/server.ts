@@ -1676,7 +1676,7 @@ export const messages = {
   "mobile.server.update.path.hosted": "سرویس میزبان‌شده در پس‌زمینه دانلود می‌کند.",
   "mobile.server.update.path.system": "روی میزبان دستور sudo kiyahub update را اجرا کنید.",
   "mobile.server.update.path.container": "روی Docker تصویر جدید KiyaHub را دریافت و کانتینر را بازسازی کنید.",
-  "mobile.server.update.path.manual": "نسخه جدید را از github.com/AvidKiya/KiyaHub/releases نصب کنید.",
+  "mobile.server.update.path.manual": "نسخه جدید را از github.com/KiyaHub/KiyaBot/releases نصب کنید.",
   "mobile.server.update.path.unavailable": "این یک نسخه توسعه است.",
   "mobile.server.update.check": "بررسی به‌روزرسانی‌ها",
   "mobile.server.update.start": "به‌روزرسانی هنگام بیکاری",

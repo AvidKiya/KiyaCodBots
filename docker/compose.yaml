@@ -1,6 +1,6 @@
 services:
   kiyahub:
-    image: ghcr.io/AvidKiya/kiyahub:latest
+    image: ghcr.io/KiyaHub/kiyahub:latest
     restart: unless-stopped
     security_opt:
       - seccomp=./seccomp.json

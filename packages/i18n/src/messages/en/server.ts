@@ -788,7 +788,7 @@ export const messages = defineMessages("server", {
   "server.update.path.container":
     "On the Docker host, pull the new KiyaHub image and create the container again with the same data volumes. Wait for active work to finish first. Keep the existing volumes to preserve your data.",
   "server.update.path.manual":
-    "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/AvidKiya/KiyaHub/releases. Keep the existing KiyaHub data.",
+    "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/KiyaHub/KiyaBot/releases. Keep the existing KiyaHub data.",
   "server.update.path.unavailable":
     "This is a development build. Use an installed KiyaHub release to check for updates.",
   "server.update.check": "Check for updates",

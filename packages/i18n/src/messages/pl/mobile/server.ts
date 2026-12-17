@@ -1769,7 +1769,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "Na hoście Docker pobierz nowy obraz KiyaHub i utwórz kontener ponownie z tymi samymi woluminami danych. Najpierw poczekaj na zakończenie aktywnej pracy. Zachowaj istniejące woluminy, aby nie stracić danych.",
   "mobile.server.update.path.manual":
-    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/AvidKiya/KiyaHub/releases. Zachowaj istniejące dane KiyaHub.",
+    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/KiyaHub/KiyaBot/releases. Zachowaj istniejące dane KiyaHub.",
   "mobile.server.update.path.unavailable":
     "To jest kompilacja deweloperska. Użyj zainstalowanego wydania KiyaHub, aby sprawdzać aktualizacje.",
   "mobile.server.update.check": "Sprawdź aktualizacje",

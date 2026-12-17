@@ -1,22 +1,22 @@
 {
-  "name": "kiyahub",
-  "productName": "KiyaHub",
-  "desktopName": "kiyahub.desktop",
+  "name": "kiyabot",
+  "productName": "KiyaBot",
+  "desktopName": "kiyabot.desktop",
   "version": "0.93.0",
-  "description": "KiyaHub — A local-first, bilingual (Persian/English) multi-agent desktop & web workspace for Codex, Claude, and Grok.",
+  "description": "KiyaBot by KiyaHub — Local-first multi-agent desktop, Android & Cloudflare Worker workspace with live 3D orbital agents, Unsloth local models, and Iranian AI gateways.",
   "author": {
-    "name": "AvidKiya (KiyaHub)",
-    "url": "https://github.com/AvidKiya"
+    "name": "KiyaHub",
+    "url": "https://github.com/KiyaHub"
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AvidKiya/KiyaHub.git"
+    "url": "git+https://github.com/KiyaHub/KiyaBot.git"
   },
   "bugs": {
-    "url": "https://github.com/AvidKiya/KiyaHub/issues"
+    "url": "https://github.com/KiyaHub/KiyaBot/issues"
   },
-  "homepage": "https://github.com/AvidKiya/KiyaHub#readme",
+  "homepage": "https://github.com/KiyaHub/KiyaBot#readme",
   "keywords": [
     "ai-agents",
     "bun",

@@ -42,7 +42,7 @@ in_container() {
 
 require_host() {
   in_container || return 0
-  fail "In a container, $1. See https://github.com/AvidKiya/KiyaHub/blob/main/docs/docker.md"
+  fail "In a container, $1. See https://github.com/KiyaHub/KiyaBot/blob/main/docs/docker.md"
 }
 
 require_root() {

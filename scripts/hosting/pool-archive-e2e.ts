@@ -266,7 +266,7 @@ async function rootPassword(machine: Vps) {
 
 async function newestRelease() {
   const body = JSON.parse(
-    execFileSync("gh", ["api", "repos/AvidKiya/KiyaHub/releases/latest"], {
+    execFileSync("gh", ["api", "repos/KiyaHub/KiyaBot/releases/latest"], {
       encoding: "utf8",
       maxBuffer: 16 * 1024 * 1024,
     }),

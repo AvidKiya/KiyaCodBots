@@ -1,6 +1,6 @@
 ## Linked issue
 
-<!-- `Closes #123`. A new feature or a change to how KiyaHub works needs an issue with the `approved` label first: see https://github.com/AvidKiya/KiyaHub/blob/main/CONTRIBUTING.md#what-you-can-send -->
+<!-- `Closes #123`. A new feature or a change to how KiyaHub works needs an issue with the `approved` label first: see https://github.com/KiyaHub/KiyaBot/blob/main/CONTRIBUTING.md#what-you-can-send -->
 
 ## Type of change
 

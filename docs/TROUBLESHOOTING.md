@@ -239,7 +239,7 @@ below, and keep the folder where it is until then.
 
 Facebook cannot give your account access through that sign-in app. A new password or a
 reinstallation of KiyaHub will not change the app status. Check the
-[Meta Ads issue](https://github.com/AvidKiya/KiyaHub/issues/13492) for updates.
+[Meta Ads issue](https://github.com/KiyaHub/KiyaBot/issues/13492) for updates.
 
 If your organization has its own approved Meta app, ask its administrator to check the
 [sign-in app and callback address](architecture/integrations.md#add-an-application).
@@ -339,7 +339,7 @@ update fails, install the latest version from [kiyahub.app/download](https://kiy
 When the latest version is the one that did not open several times in a row, KiyaHub does not install
 it again. It says that the latest KiyaHub did not open, and it keeps your data as it is. Install a
 version newer than the one it names when one is available on the
-[releases page](https://github.com/AvidKiya/KiyaHub/releases), and report the problem with the
+[releases page](https://github.com/KiyaHub/KiyaBot/releases), and report the problem with the
 details below.
 
 Then remove the older copy. On Windows, look for a second KiyaHub in Settings → Apps, and pin the
@@ -450,14 +450,14 @@ are independent and are not removed with KiyaHub.
 
 ## Report a problem
 
-Use the [bug report form](https://github.com/AvidKiya/KiyaHub/issues/new?template=bug_report.yml)
+Use the [bug report form](https://github.com/KiyaHub/KiyaBot/issues/new?template=bug_report.yml)
 for reproducible bugs. It asks for the platform, the KiyaHub version (Settings → Updates on the
 desktop), the operating system and hardware, the provider and its CLI version, the steps, and the
 expected and actual results. When a provider row shows an error, select **Copy diagnostics** in its
 menu and paste the result into the form.
 
 For a problem in the iPhone or Android app, use the
-[mobile app bug report form](https://github.com/AvidKiya/KiyaHub/issues/new?template=mobile_bug_report.yml).
+[mobile app bug report form](https://github.com/KiyaHub/KiyaBot/issues/new?template=mobile_bug_report.yml).
 It asks for the full app version line from Settings → About. Settings → Support → **Save log file**
 makes a log that you can attach. Attach it for a connection or network problem: we will most
 probably close such a report without it.

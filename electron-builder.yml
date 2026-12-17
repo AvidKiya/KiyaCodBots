@@ -21,8 +21,8 @@ electronFuses:
   grantFileProtocolExtraPrivileges: false
 publish:
   provider: github
-  owner: AvidKiya
-  repo: KiyaHub
+  owner: KiyaHub
+  repo: KiyaBot
 files:
   - out/**/*
   - package.json

@@ -6,10 +6,10 @@
 
 ### 自律型 AI エージェントのためのプライベート＆ローカルファースト司令塔
 
-**AvidKiya** 製 · **Aurora Obsidian Glass v2** デザイン · クラウド必須なし、あなたのマシンで即起動
+**KiyaHub** 製 · **Aurora Obsidian Glass v2** デザイン · クラウド必須なし、あなたのマシンで即起動
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/KiyaHub/KiyaBot/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -53,7 +53,7 @@
 
 ## ダウンロード
 
-最新リリースは [Releases ページ](https://github.com/AvidKiya/KiyaHub/releases/latest) から入手できます：
+最新リリースは [Releases ページ](https://github.com/KiyaHub/KiyaBot/releases/latest) から入手できます：
 
 - **Windows (64-bit):** `KiyaHub-*-x64.exe`（未署名ビルド；SmartScreen 表示時は *More info → Run anyway* を選択）
 - **Linux (x86_64):** `KiyaHub-*-x86_64.AppImage`（`chmod +x` 後に実行）
@@ -66,7 +66,7 @@
 必要環境：**Bun** `1.4.2+`、**Node.js** `>= 24.0.0`。
 
 ```bash
-git clone https://github.com/AvidKiya/KiyaHub.git
+git clone https://github.com/KiyaHub/KiyaBot.git
 cd KiyaHub
 bun install
 bun run dev
@@ -80,6 +80,6 @@ bun run dev
 
 <div align="center">
 
-Crafted with precision by **AvidKiya**
+Crafted with precision by **KiyaHub**
 
 </div>

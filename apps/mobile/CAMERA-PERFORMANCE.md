@@ -1,7 +1,7 @@
 # Camera transitions
 
-Related to [#427](https://github.com/AvidKiya/KiyaHub/issues/427) and
-[#428](https://github.com/AvidKiya/KiyaHub/issues/428).
+Related to [#427](https://github.com/KiyaHub/KiyaBot/issues/427) and
+[#428](https://github.com/KiyaHub/KiyaBot/issues/428).
 
 ## Decision
 

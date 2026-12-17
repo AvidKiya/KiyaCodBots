@@ -7,12 +7,12 @@ iPhone app or `kiyahub.app/app`, as any other server.
 ## Install
 
 The app is in the KiyaHub community app store,
-[AvidKiya/KiyaHub-umbrel-store](https://github.com/AvidKiya/KiyaHub-umbrel-store). It is not in
+[KiyaHub/KiyaBot-umbrel-store](https://github.com/KiyaHub/KiyaBot-umbrel-store). It is not in
 the official Umbrel App Store yet.
 
 1. On your Umbrel, open the **App Store**.
 2. Open the **⋯** menu at the top right and select **Community App Stores**.
-3. Paste `https://github.com/AvidKiya/KiyaHub-umbrel-store` and select **Add**.
+3. Paste `https://github.com/KiyaHub/KiyaBot-umbrel-store` and select **Add**.
 4. Open the **KiyaHub** store and install **KiyaHub**.
 
 Umbrel keeps the data of an app in a folder with the name of its app id, here `kiyahub-server`. An

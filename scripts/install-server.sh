@@ -2,7 +2,7 @@
 set -euo pipefail
 export LC_ALL=C DEBIAN_FRONTEND=noninteractive
 
-RELEASES=https://github.com/AvidKiya/KiyaHub/releases
+RELEASES=https://github.com/KiyaHub/KiyaBot/releases
 KIYAHUB=/usr/local/bin/kiyahub
 service_user=""
 auth_api_url=""
@@ -24,7 +24,7 @@ usage() {
   cat <<'EOF'
 Installs KiyaHub as a self-hosted server on a Linux computer with no screen:
 
-  curl -fsSL https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/scripts/install-server.sh | sudo bash
+  curl -fsSL https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/scripts/install-server.sh | sudo bash
 
 Options (after `sudo bash -s --`):
   --user <name>             The user that runs KiyaHub and its agents. Default: the user of the

@@ -11,7 +11,7 @@ import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/provider-runtime-blocked-e2e");
 const WAIT_MS = 15_000;
-const BLOCKLIST_URL = "https://raw.githubusercontent.com/AvidKiya/KiyaHub/main/provider-runtime-blocklist.json";
+const BLOCKLIST_URL = "https://raw.githubusercontent.com/KiyaHub/KiyaBot/main/provider-runtime-blocklist.json";
 const LICENSE = "fake OpenCode license\n";
 
 interface Scenario {

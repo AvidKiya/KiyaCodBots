@@ -34,7 +34,7 @@ newest version that is not blocked, also when that version is older. A CLI that 
 
 ## One-time GitHub setup
 
-Create the `release` environment in `AvidKiya/KiyaHub`, then add these environment secrets:
+Create the `release` environment in `KiyaHub/KiyaBot`, then add these environment secrets:
 
 - `CSC_LINK` — a base64-encoded Developer ID Application `.p12` file.
 - `MAC_PROVISIONING_PROFILE` — the base64-encoded Developer ID provisioning profile for
@@ -61,16 +61,16 @@ The Docker image needs no secret: the `docker-publish` job pushes with `GITHUB_T
 even when the source repository is public. A successful push does not confirm public access.
 
 After the first push, a package administrator must open the
-[KiyaHub package](https://github.com/orgs/AvidKiya/packages/container/package/kiyahub):
+[KiyaHub package](https://github.com/orgs/KiyaHub/packages/container/package/kiyahub):
 
 1. Open **Package settings** and set **Change visibility** to **Public**.
-2. Check that the package is linked to `AvidKiya/KiyaHub`. If it is not, use **Connect
+2. Check that the package is linked to `KiyaHub/KiyaBot`. If it is not, use **Connect
    repository** in the package settings: the Dockerfile label names `nightly-labs/openbot` (see below).
-3. Under **Manage Actions access**, check that `AvidKiya/KiyaHub` has write access.
+3. Under **Manage Actions access**, check that `KiyaHub/KiyaBot` has write access.
 
 If **Public** is disabled by organization administrators, an organization owner must enable
 **Public** under **Package creation** in the
-[organization package settings](https://github.com/organizations/AvidKiya/settings/packages).
+[organization package settings](https://github.com/organizations/KiyaHub/settings/packages).
 Make KiyaHub public, then restore the previous organization policy. Existing public packages stay
 public when this creation permission is disabled again.
 
@@ -78,7 +78,7 @@ If a release pushed its image but users cannot pull it, check these settings fir
 visibility makes the existing tags public; no rebuild is needed. Tags `0.30.0` and `0.31.0` have
 no `v` prefix. Later releases also publish `v<version>` as an alias.
 
-The repository moved from `nightly-labs` to `AvidKiya`. Installs that pull
+The repository moved from `nightly-labs` to `KiyaHub`. Installs that pull
 `ghcr.io/nightly-labs/openbot` still get each release: the `docker-publish` job copies the image,
 its architecture tags and `latest` to that package too, before the anonymous access check. The
 copy logs in with the repository secret `LEGACY_GHCR_TOKEN`: a classic personal access token with
@@ -99,8 +99,8 @@ Check access with an empty Docker configuration, so a saved login cannot hide th
 
 ```sh
 anonymous_config=$(mktemp -d)
-docker --config "$anonymous_config" manifest inspect ghcr.io/AvidKiya/kiyahub:latest
-docker --config "$anonymous_config" manifest inspect ghcr.io/AvidKiya/kiyahub:0.30.0
+docker --config "$anonymous_config" manifest inspect ghcr.io/KiyaHub/kiyahub:latest
+docker --config "$anonymous_config" manifest inspect ghcr.io/KiyaHub/kiyahub:0.30.0
 rm -rf "$anonymous_config"
 ```
 
@@ -160,7 +160,7 @@ A tag build signs the Windows release with Azure Artifact Signing. It needs no s
   certificate each day with the same subject.
 - The Entra app registration `kiyahub-release-signing` has the **Artifact Signing Certificate Profile
   Signer** role on that profile only. Its federated credential trusts the subject
-  `repo:AvidKiya@367891429/kiyahub@1332461149:environment:release`, because this repository uses
+  `repo:KiyaHub@367891429/kiyahub@1332461149:environment:release`, because this repository uses
   GitHub's immutable OIDC subject format. A dry run has no environment, so it cannot sign.
 - The `windows` job logs in with `azure/login`, caches a token for the signing service, and runs
   `bun run dist:win --config electron-builder.windows-signing.yml`, then runs `az account clear`, so
@@ -465,7 +465,7 @@ KiyaHub release. One reviewed commit per release.
 
 ## Release the Obsidian plugin
 
-Publish the plugin in [AvidKiya/KiyaHub-obsidian](https://github.com/AvidKiya/KiyaHub-obsidian).
+Publish the plugin in [KiyaHub/KiyaBot-obsidian](https://github.com/KiyaHub/KiyaBot-obsidian).
 Obsidian reads the root manifest on the default branch of that repository. Keep the
 plugin tags and downloads there. The KiyaHub desktop updater uses this repository's releases.
 
@@ -486,11 +486,11 @@ plugin tags and downloads there. The KiyaHub desktop updater uses this repositor
    The workflow builds the files and creates GitHub attestations. After both jobs pass, run
    `gh run download <run-id> --name kiyahub --dir <empty-directory>`.
 6. Compare the four downloads with the tested build. For each file, run
-   `gh attestation verify <file> --repo AvidKiya/KiyaHub-obsidian --source-ref refs/tags/<version> --source-digest <commit> --signer-workflow AvidKiya/KiyaHub-obsidian/.github/workflows/release.yml`.
+   `gh attestation verify <file> --repo KiyaHub/KiyaBot-obsidian --source-ref refs/tags/<version> --source-digest <commit> --signer-workflow KiyaHub/KiyaBot-obsidian/.github/workflows/release.yml`.
    Publish the verified `main.js`, `manifest.json`, `styles.css` and `kiyahub.zip` on the release
    for that tag. Check the update in Obsidian and the scan on the Community site.
 7. For the first release, follow [Obsidian’s submission procedure](https://docs.obsidian.md/plugins/releasing/submit-plugin).
-   Link the maintainer's GitHub account, submit `AvidKiya/KiyaHub-obsidian` and resolve
+   Link the maintainer's GitHub account, submit `KiyaHub/KiyaBot-obsidian` and resolve
    any review errors. Check installation in **Settings → Community plugins** in a clean vault.
 
 ## Release notes
@@ -717,14 +717,14 @@ The workflow:
 10. builds a Docker image (`docker/Dockerfile`) from each Linux AppImage on a runner of that
     architecture, after it checks the AppImage against its `SHA256SUMS` file. It starts each image
     with `docker/seccomp.json`, waits for `kiyahub status`, and stops it, which must exit with 0;
-11. after the GitHub Release is published, pushes both images to `ghcr.io/AvidKiya/kiyahub`
+11. after the GitHub Release is published, pushes both images to `ghcr.io/KiyaHub/kiyahub`
     with the tags `<version>-amd64` and `<version>-arm64`, joins them under `<version>`, `v<version>`,
     `latest` and `sha-<commit>`, and attests the build provenance of that image. It then checks
     anonymous access to both architectures. See [Docker](docker.md).
 
 Users can verify a downloaded artifact with
-`gh attestation verify <file> --repo AvidKiya/KiyaHub`. Artifacts of releases from before the
-move to `AvidKiya` need `--repo nightly-labs/openbot`.
+`gh attestation verify <file> --repo KiyaHub/KiyaBot`. Artifacts of releases from before the
+move to `KiyaHub` need `--repo nightly-labs/openbot`.
 
 ### When the tag run fails
 
@@ -921,7 +921,7 @@ To stop a bad release on each path at once, before the patch is ready, make the 
 the latest one:
 
 ```sh
-gh release edit vX.Y.(Z-1) --latest --repo AvidKiya/KiyaHub
+gh release edit vX.Y.(Z-1) --latest --repo KiyaHub/KiyaBot
 ```
 
 electron-updater then sees an older version and offers no update. The update script of hosted and
@@ -1013,7 +1013,7 @@ service routes. Use it on a pull request that changes the extension.
 2. In the Chrome Web Store Developer Dashboard of the "Nightly" publisher, add the service account
    email in **Account**. A publisher has one service account. Copy the publisher ID from
    **Publisher > Settings**.
-3. In `AvidKiya/KiyaHub`, create the `chrome-web-store` environment. Limit its deployments to
+3. In `KiyaHub/KiyaBot`, create the `chrome-web-store` environment. Limit its deployments to
    `v*.*.*` tags. Add the secret `CHROME_WEB_STORE_SERVICE_ACCOUNT_KEY` (the JSON key) and the
    variable `CHROME_WEB_STORE_PUBLISHER_ID`.
 4. In the dashboard, set the distribution and the rollout percentage. The API publishes with the
@@ -1085,7 +1085,7 @@ Before creating the first tag or any later release:
 0. run the Team API compatibility matrix for every protocol that remains in the adapter registry. The matrix must cover an older client with the new host, the new client with an older host, matching versions, no shared protocol, capability omission, unknown optional events, and malformed known events. Do not reduce this matrix because a protocol is old or because many application versions separate the peers. Confirm that each supported protocol still has unchanged client and host fixtures;
 
 1. run `bun run release:preflight` and resolve every reported release-secret or repository gate.
-   In a checkout with more than one GitHub remote, set `GH_REPO=AvidKiya/KiyaHub`: without it,
+   In a checkout with more than one GitHub remote, set `GH_REPO=KiyaHub/KiyaBot`: without it,
    `gh` cannot select a repository, and the preflight reports every secret as missing.
    It also stops when the live Marketplace does not have the catalog of `main`: publish it as
    [the catalog README](../marketplace/production-catalog/README.md#prepare-and-publish) says;

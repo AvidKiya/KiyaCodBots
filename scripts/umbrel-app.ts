@@ -6,7 +6,7 @@ import { Schema } from "effect";
 const logger = createKiyaHubLogger("umbrel-app");
 const ROOT = resolve(import.meta.dirname, "..");
 const TEMPLATE = join(ROOT, "docker/umbrel/kiyahub");
-const IMAGE = "AvidKiya/KiyaHub";
+const IMAGE = "KiyaHub/KiyaBot";
 const decodePullToken = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Struct({ token: Schema.String })));
 const INDEX_TYPES = [
   "application/vnd.oci.image.index.v1+json",

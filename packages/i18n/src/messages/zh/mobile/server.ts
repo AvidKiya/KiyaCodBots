@@ -1515,7 +1515,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "在 Docker 主机上，拉取新的 KiyaHub 镜像，并使用相同的数据卷重新创建容器。请先等进行中的工作完成。保留现有数据卷以保护你的数据。",
   "mobile.server.update.path.manual":
-    "此安装无法自行替换。请让主机管理员从 github.com/AvidKiya/KiyaHub/releases 安装兼容的版本，并保留现有的 KiyaHub 数据。",
+    "此安装无法自行替换。请让主机管理员从 github.com/KiyaHub/KiyaBot/releases 安装兼容的版本，并保留现有的 KiyaHub 数据。",
   "mobile.server.update.path.unavailable": "这是开发版本。请使用已安装的 KiyaHub 正式版本来检查更新。",
   "mobile.server.update.check": "检查新版本",
   "mobile.server.update.start": "闲时更新",

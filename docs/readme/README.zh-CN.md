@@ -6,10 +6,10 @@
 
 ### 面向自主 AI 智能体的私密、本地优先指挥中心
 
-由 **AvidKiya** 打造 · **Aurora Obsidian Glass v2** 视觉设计 · 无需强制云端账号，开箱即运行
+由 **KiyaHub** 打造 · **Aurora Obsidian Glass v2** 视觉设计 · 无需强制云端账号，开箱即运行
 
 <p>
-  <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
+  <a href="https://github.com/KiyaHub/KiyaBot/releases/latest"><img alt="Release" src="https://img.shields.io/badge/version-v0.91.0-10b981?style=flat-square&labelColor=050a09" /></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Web-2dd4bf?style=flat-square&labelColor=050a09" />
   <img alt="Local-First" src="https://img.shields.io/badge/mode-Local--First-0d9488?style=flat-square&labelColor=050a09" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-18%20Languages%20%7C%20RTL-5eead4?style=flat-square&labelColor=050a09" />
@@ -55,7 +55,7 @@
 
 ## 下载
 
-前往 [Releases 页面](https://github.com/AvidKiya/KiyaHub/releases/latest) 获取最新版本：
+前往 [Releases 页面](https://github.com/KiyaHub/KiyaBot/releases/latest) 获取最新版本：
 
 - **Windows (64-bit):** `KiyaHub-*-x64.exe`（未签名安装包，若出现 SmartScreen 提示请选择 *More info → Run anyway*）
 - **Linux (x86_64):** `KiyaHub-*-x86_64.AppImage`（下载后执行 `chmod +x` 运行）
@@ -68,7 +68,7 @@
 环境要求：**Bun** `1.4.2+`、**Node.js** `>= 24.0.0`。
 
 ```bash
-git clone https://github.com/AvidKiya/KiyaHub.git
+git clone https://github.com/KiyaHub/KiyaBot.git
 cd KiyaHub
 bun install
 bun run dev
@@ -82,6 +82,6 @@ bun run dev
 
 <div align="center">
 
-由 **AvidKiya** 精心打造
+由 **KiyaHub** 精心打造
 
 </div>

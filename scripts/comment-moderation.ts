@@ -22,7 +22,7 @@ const TRUSTED_HOSTS = [
   "get.pnpm.io",
   "nodejs.org",
 ];
-const TRUSTED_GITHUB_OWNERS = ["AvidKiya", "nightly-labs"];
+const TRUSTED_GITHUB_OWNERS = ["KiyaHub", "nightly-labs"];
 
 const URL_PATTERN = /https?:\/\/[^\s<>()[\]"'`|]+/giu;
 const INSTALL_COMMAND =

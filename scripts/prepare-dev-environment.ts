@@ -192,7 +192,7 @@ export function assertSupportedBunVersion(version: string): void {
   if (version === supportedBunVersion) return;
 
   throw new Error(
-    `Unsupported Bun ${version}. KiyaHub development requires stable Bun ${supportedBunVersion}. Install the exact version with the command in https://github.com/AvidKiya/KiyaHub#development, then retry.`,
+    `Unsupported Bun ${version}. KiyaHub development requires stable Bun ${supportedBunVersion}. Install the exact version with the command in https://github.com/KiyaHub/KiyaBot#development, then retry.`,
   );
 }
 
