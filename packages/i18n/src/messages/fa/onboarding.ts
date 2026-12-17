@@ -3,7 +3,8 @@ import type { messages as source } from "../en/onboarding";
 
 export const messages = {
   "onboarding.readFailed.title": "KiyaHub نتوانست تنظیمات راه‌اندازی را بخواند.",
-  "onboarding.readFailed.description": "داده‌های محلی شما تغییری نکرده است. دوباره تلاش کنید یا راه‌اندازی را تکرار نمایید.",
+  "onboarding.readFailed.description":
+    "داده‌های محلی شما تغییری نکرده است. دوباره تلاش کنید یا راه‌اندازی را تکرار نمایید.",
   "onboarding.readFailed.setUpAgain": "راه‌اندازی دوباره",
   "onboarding.setup.saveFailed": "ذخیره تنظیمات محلی ممکن نشد.",
   "onboarding.setup.verifyFailed": "تایید این دعوت‌نامه ممکن نشد.",
@@ -24,7 +25,8 @@ export const messages = {
   "onboarding.setup.remoteIcon": "میزبان راه‌دور",
   "onboarding.setup.remoteRouteDetail": "از عامل‌ها و گفتگوهای یک میزبان KiyaHub موجود استفاده کنید.",
   "onboarding.setup.defaultProvider": "ارائه‌دهنده پیش‌فرض",
-  "onboarding.setup.defaultProviderHint": "برای عامل‌های محلی جدید استفاده می‌شود. بعداً می‌توانید برای هر عامل تغییرش دهید.",
+  "onboarding.setup.defaultProviderHint":
+    "برای عامل‌های محلی جدید استفاده می‌شود. بعداً می‌توانید برای هر عامل تغییرش دهید.",
   "onboarding.setup.invitation": "دعوت‌نامه میزبان",
   "onboarding.setup.invitationPlaceholder": "پیوند دعوت‌نامه https://kiyahub.app/join را اینجا بچسبانید",
   "onboarding.setup.otherInvitation": "استفاده از دعوت‌نامه دیگر",

@@ -7,8 +7,8 @@ import {
   decodeMachineAlertSettings,
   decodeMachineMetrics,
   decodeStorageDisk,
-  type MachineAlertSettings,
   type KiyaHubDesktopApi,
+  type MachineAlertSettings,
 } from "@kiyahub/contracts/ipc";
 import {
   DASHBOARD_PAGES_CAPABILITY,

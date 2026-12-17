@@ -25,8 +25,8 @@ import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentService as AgentServiceType } from "../src/backend/agent-service";
-import type { MailboxStore as MailboxStoreType } from "../src/backend/mailbox-store";
 import type { KiyaHubDatabase as KiyaHubDatabaseType } from "../src/backend/kiyahub-database";
+import type { MailboxStore as MailboxStoreType } from "../src/backend/mailbox-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { completeLines } from "./complete-lines";
 

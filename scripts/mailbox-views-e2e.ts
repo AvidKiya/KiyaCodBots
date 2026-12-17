@@ -7,8 +7,8 @@ import { Effect } from "effect";
 import { withDatabaseTransaction } from "../src/backend/agent/conversation-runtime";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/mailbox-views-e2e");
 const AGENTS = 85;

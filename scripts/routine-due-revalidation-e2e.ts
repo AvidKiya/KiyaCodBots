@@ -20,8 +20,8 @@ import { ChannelRoutineScheduler } from "../src/backend/channel-routine-schedule
 import { ChannelRoutineStore } from "../src/backend/channel-routine-store";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 import { RoutineTimer } from "../src/backend/routine-timer";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { WorkflowTriggers, workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";

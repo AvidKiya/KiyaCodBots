@@ -7,8 +7,8 @@ import type { WorkflowGraph, WorkflowNode, WorkflowStep } from "@kiyahub/contrac
 import { sourceText } from "@kiyahub/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { MessagingPostFailure } from "../src/backend/messaging/messaging-threads";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import type { MessagingPostFailure } from "../src/backend/messaging/messaging-threads";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";

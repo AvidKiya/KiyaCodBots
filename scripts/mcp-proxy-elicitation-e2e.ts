@@ -12,10 +12,10 @@ import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { OPENCODE_SENDS_MCP_FORMS_SINCE } from "../src/backend/mcp-approval-filter";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.kiyahub-build/mcp-proxy-elicitation-e2e");

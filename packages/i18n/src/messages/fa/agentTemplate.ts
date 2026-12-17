@@ -13,7 +13,8 @@ export const messages = {
   "agentTemplate.routine.paused": "متوقف‌شده",
   "agentTemplate.install.title": "افزودن {name}",
   "agentTemplate.install.nameFallback": "عامل اشتراکی",
-  "agentTemplate.install.description": "پیش از افزودن این عامل اشتراکی، دستورالعمل‌ها، مهارت‌ها و روتین‌های آن را بخوانید.",
+  "agentTemplate.install.description":
+    "پیش از افزودن این عامل اشتراکی، دستورالعمل‌ها، مهارت‌ها و روتین‌های آن را بخوانید.",
   "agentTemplate.install.loading": "در حال بارگذاری عامل…",
   "agentTemplate.install.pending": "در حال افزودن…",
   "agentTemplate.install.action": "افزودن عامل",

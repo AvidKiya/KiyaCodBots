@@ -298,6 +298,13 @@ import {
 } from "./agent/image-generation";
 import type { ImageFitter } from "./agent/image-reader";
 import { InstructionsChanges } from "./agent/instructions-changes";
+import {
+  type AgentFeedback,
+  type AgentMessageSteer,
+  type AgentServerClaims,
+  KiyaHubToolRouter,
+  type McpServerOwnerHooks,
+} from "./agent/kiyahub-tool-router";
 import type { AgentLibraryFolders } from "./agent/library-folder-tools";
 import { LiveVoice, type LiveVoiceOwner, type LiveVoiceRelayed, type LiveVoiceReply } from "./agent/live-voice";
 import { MailboxSync } from "./agent/mailbox-sync";
@@ -321,13 +328,6 @@ import {
   startingModel,
   workflowProvider,
 } from "./agent/model-choice";
-import {
-  type AgentFeedback,
-  type AgentMessageSteer,
-  type AgentServerClaims,
-  type McpServerOwnerHooks,
-  KiyaHubToolRouter,
-} from "./agent/kiyahub-tool-router";
 import { PlanContinuation } from "./agent/plan-continuation";
 import { ProfileClients } from "./agent/profile-clients";
 import {

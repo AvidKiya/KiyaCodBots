@@ -8,8 +8,8 @@ import type {
   CentralAuthState,
   CentralAuthUser,
   CompanySignInSettings,
-  MobileConnectLink,
   KiyaHubDesktopApi,
+  MobileConnectLink,
 } from "@kiyahub/contracts/ipc";
 import type { OwnerTransfer } from "@kiyahub/contracts/owner-transfer";
 import { sourceText } from "@kiyahub/i18n/source";

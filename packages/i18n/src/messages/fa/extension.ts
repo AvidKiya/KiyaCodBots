@@ -26,7 +26,8 @@ export const messages = {
   "extension.connection.identityChanged": "هویت {server} تغییر کرده است. برای اعتماد دوباره وارد شوید.",
   "extension.connection.updateExtension": "برای استفاده از {server} افزونه KiyaHub را به‌روز کنید.",
   "extension.connection.updateServer": "{server} برای کار با این افزونه نیاز به به‌روزرسانی دارد.",
-  "extension.connection.noServers": "KiyaHub را روی رایانه خود باز کرده و «انتشار این سرور» را در تنظیمات سرور روشن کنید.",
+  "extension.connection.noServers":
+    "KiyaHub را روی رایانه خود باز کرده و «انتشار این سرور» را در تنظیمات سرور روشن کنید.",
   "extension.connection.noServersTitle": "سروری در دسترس نیست",
   "extension.connection.servers": "سرورها",
   "extension.connection.remote": "از راه دور",

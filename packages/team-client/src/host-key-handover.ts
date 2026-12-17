@@ -1,5 +1,5 @@
-import { sha256 } from "@noble/hashes/sha2.js";
 import { type HostKeyHandover, hostKeyHandoverStatement } from "@kiyahub/contracts/host-key-handover";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { Effect } from "effect";
 import { bytesToBase64Url } from "./base64";
 

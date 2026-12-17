@@ -8,11 +8,11 @@ import {
   Command,
   Hand,
   Keyboard,
+  type KiyaHubIcon,
   List,
   Monitor,
   MousePointer2,
   Move,
-  type KiyaHubIcon,
   SquareMousePointer,
   ZoomIn,
 } from "@/shared/ui/icons";

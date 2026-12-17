@@ -1,7 +1,7 @@
 import {
+  type KiyaHubDesktopApi,
   type McpSignInRelayPage,
   type McpTestResult,
-  type KiyaHubDesktopApi,
   relayableSignInLink,
   withKiyaHubSource,
 } from "@kiyahub/contracts/ipc";

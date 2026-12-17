@@ -25,7 +25,10 @@ export const messages = {
   "workflow.board.live.connected": "{from} به {to} متصل شد.",
   "workflow.board.live.connectedLoop": "{from} به {to} متصل شد و یک حلقه ساخت.",
   "workflow.board.live.connectedMany": { one: "{count} گره متصل شد.", other: "{count} گره متصل شدند." },
-  "workflow.board.live.connectedManyLoop": { one: "{count} گره متصل شد (دارای حلقه).", other: "{count} گره متصل شدند (دارای حلقه)." },
+  "workflow.board.live.connectedManyLoop": {
+    one: "{count} گره متصل شد (دارای حلقه).",
+    other: "{count} گره متصل شدند (دارای حلقه).",
+  },
   "workflow.board.live.disconnected": "اتصال حذف شد.",
   "workflow.board.live.deleted": "{name} حذف شد.",
   "workflow.board.live.deletedMany": { one: "{count} گره حذف شد.", other: "{count} گره حذف شدند." },
@@ -360,7 +363,10 @@ export const messages = {
   "workflow.telegram.emoji.eyes": "چشم‌ها",
   "workflow.telegram.emoji.party": "شادی",
   "workflow.telegram.emoji.okHand": "عالی",
-  "workflow.row.agentPicksFrom": { one: "عامل از {count} گزینه انتخاب می‌کند", other: "عامل از {count} گزینه انتخاب می‌کند" },
+  "workflow.row.agentPicksFrom": {
+    one: "عامل از {count} گزینه انتخاب می‌کند",
+    other: "عامل از {count} گزینه انتخاب می‌کند",
+  },
   "workflow.row.agentChooses": "عامل انتخاب می‌کند",
   "workflow.row.agentCanChoose": "عامل می‌تواند انتخاب کند",
   "workflow.row.whoChooses": "انتخاب‌کننده",

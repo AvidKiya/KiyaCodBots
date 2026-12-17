@@ -274,11 +274,13 @@ export const messages = {
   "sitePage.marketplace.missing.body": "حذف شده، تایید نشده یا لینک نادرست است.",
   "sitePage.marketplace.missing.open": "باز کردن مارکت‌پلیس",
   "sitePage.landing.title": "KiyaHub: تیم عامل‌های هوش مصنوعی روی رایانه شما",
-  "sitePage.landing.description": "اپلیکیشن رایگان دسکتاپ برای اجرای تیمی عامل‌های هوش مصنوعی با اشتراک فعلی یا مدل‌های محلی شما.",
+  "sitePage.landing.description":
+    "اپلیکیشن رایگان دسکتاپ برای اجرای تیمی عامل‌های هوش مصنوعی با اشتراک فعلی یا مدل‌های محلی شما.",
   "sitePage.landing.hero.new": "جدید",
   "sitePage.landing.hero.availableOn": "در دسترس روی",
   "sitePage.landing.hero.title": "با {name} آشنا شوید",
-  "sitePage.landing.hero.description": "{codex}، {claude}، {gemini}، {grok} و مدل‌های خودتان را در یک فضای کاری ماندگار اجرا کنید.",
+  "sitePage.landing.hero.description":
+    "{codex}، {claude}، {gemini}، {grok} و مدل‌های خودتان را در یک فضای کاری ماندگار اجرا کنید.",
   "sitePage.landing.hero.contact": "تماس",
   "sitePage.landing.hero.choosePlatform": "انتخاب پلتفرم دانلود",
   "sitePage.landing.hero.platforms": "پلتفرم‌های دانلود",
@@ -310,7 +312,8 @@ export const messages = {
   "sitePage.landing.features.team.title": "عامل‌ها به‌صورت تیمی کار می‌کنند",
   "sitePage.landing.features.team.description": "هر عامل نام، دستورالعمل و فضای کاری اختصاصی دارد.",
   "sitePage.landing.features.providers.title": "از اشتراک هوش مصنوعی فعلی استفاده کنید",
-  "sitePage.landing.features.providers.description": "پشتیبانی از {codex}، {claudeCode}، {gemini}، {grok}، {opencode}، {cursor}، {cline}، {museCode}، {pi}، {mercury}، {acp} و {local}.",
+  "sitePage.landing.features.providers.description":
+    "پشتیبانی از {codex}، {claudeCode}، {gemini}، {grok}، {opencode}، {cursor}، {cline}، {museCode}، {pi}، {mercury}، {acp} و {local}.",
   "sitePage.landing.features.providers.acpLink": "یک عامل ACP",
   "sitePage.landing.features.providers.localLink": "Ollama یا LM Studio",
   "sitePage.landing.features.local.title": "ذخیره‌شده روی رایانه شما",
@@ -318,7 +321,8 @@ export const messages = {
   "sitePage.landing.features.multiplayer.title": "حالت چندنفره",
   "sitePage.landing.features.multiplayer.description": "هم‌تیمی‌هایتان را به کانال‌های مشترک دعوت کنید.",
   "sitePage.landing.features.workflows.title": "گردش‌کارها",
-  "sitePage.landing.features.workflows.description": "عامل‌ها، مدل‌ها و مراحل تایید را در گردش‌کارهای چندمرحله‌ای ترکیب کنید.",
+  "sitePage.landing.features.workflows.description":
+    "عامل‌ها، مدل‌ها و مراحل تایید را در گردش‌کارهای چندمرحله‌ای ترکیب کنید.",
   "sitePage.landing.features.persist.title": "تغییر ارائه‌دهنده با حفظ عامل",
   "sitePage.landing.features.persist.description": "با تغییر مدل یا ارائه‌دهنده، تاریخچه و فضای کاری عامل حفظ می‌شود.",
   "sitePage.landing.picture.channel": "انتشار",
@@ -387,7 +391,8 @@ export const messages = {
   "sitePage.landing.faq.plans.question": "آیا می‌توانم از اشتراک ChatGPT یا Claude استفاده کنم؟",
   "sitePage.landing.faq.plans.answer": "بله، Codex، Claude Code، Gemini و مدل‌های رایگان OpenCode پشتیبانی می‌شوند.",
   "sitePage.landing.faq.models.question": "از کدام مدل‌های هوش مصنوعی پشتیبانی می‌شود؟",
-  "sitePage.landing.faq.models.answer": "Codex، Claude Code، Gemini، Grok، OpenCode، Cursor، Cline، Muse Code، Pi، Mercury، ACP، Ollama و LM Studio.",
+  "sitePage.landing.faq.models.answer":
+    "Codex، Claude Code، Gemini، Grok، OpenCode، Cursor، Cline، Muse Code، Pi، Mercury، ACP، Ollama و LM Studio.",
   "sitePage.landing.faq.limit.question": "وقتی سهمیه اشتراک تمام شود چه می‌شود؟",
   "sitePage.landing.faq.limit.answer": "عامل می‌تواند به مدل پشتیبان منتقل شود و گفتگو و فضای کاری خود را حفظ کند.",
   "sitePage.landing.faq.start.question": "چگونه شروع کنم؟",
@@ -397,7 +402,8 @@ export const messages = {
   "sitePage.landing.faq.computers.question": "روی چه سیستم‌هایی اجرا می‌شود؟",
   "sitePage.landing.faq.computers.answer": "macOS 13+، Windows 10+ (x64) و Linux (AppImage).",
   "sitePage.landing.faq.safety.question": "آیا اجرای عامل‌ها روی رایانه امن است؟",
-  "sitePage.landing.faq.safety.answer": "فقط کارهای مورد اعتماد بدهید، از دسترسی «فقط فضای کاری» استفاده کنید و پشتیبان داشته باشید.",
+  "sitePage.landing.faq.safety.answer":
+    "فقط کارهای مورد اعتماد بدهید، از دسترسی «فقط فضای کاری» استفاده کنید و پشتیبان داشته باشید.",
   "sitePage.landing.faq.compare": "مقایسه KiyaHub",
   "sitePage.landing.download.title": "دانلود KiyaHub",
   "sitePage.landing.download.description": "پلتفرم خود را انتخاب کنید.",
@@ -418,7 +424,10 @@ export const messages = {
   "sitePage.referral.card.invite": "دعوت‌نامه",
   "sitePage.referral.card.offer": "تخفیف اولین پرداخت",
   "sitePage.referral.card.code": "کد دعوت",
-  "sitePage.referral.keep": { one: "این مرورگر کد را {count} روز نگه می‌دارد.", other: "این مرورگر کد را {count} روز نگه می‌دارد." },
+  "sitePage.referral.keep": {
+    one: "این مرورگر کد را {count} روز نگه می‌دارد.",
+    other: "این مرورگر کد را {count} روز نگه می‌دارد.",
+  },
   "sitePage.referral.desktop": "در نسخه دسکتاپ هنگام ورود کد را بچسبانید.",
   "sitePage.referral.prices.title": "اولین پرداخت با {percent} تخفیف",
   "sitePage.referral.prices.description": "فقط در صورت نیاز به سرور میزبانی‌شده یا مجوز تجاری پرداخت کنید.",

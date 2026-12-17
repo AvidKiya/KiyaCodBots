@@ -20,7 +20,8 @@ export const messages = {
   "mcp.local.stepsTitle": "روشن کردن سرور در {name}",
   "mcp.local.address": "نشانی",
   "mcp.local.docs": "راهنمای راه‌اندازی",
-  "mcp.signIn.description": "وارد حساب {name} خود شوید. KiyaHub فقط به ابزارها دسترسی می‌گیرد و رمز عبورتان ذخیره نمی‌شود.",
+  "mcp.signIn.description":
+    "وارد حساب {name} خود شوید. KiyaHub فقط به ابزارها دسترسی می‌گیرد و رمز عبورتان ذخیره نمی‌شود.",
   "mcp.signIn.waiting": "منتظر مرورگر…",
   "mcp.signIn.continue": "ادامه به {name}",
   "mcp.signIn.pageDescription": "این صفحه در مرورگر {host} باز است. همینجا وارد شوید.",
@@ -126,7 +127,8 @@ export const messages = {
   "mcp.panel.appSaved": "اپلیکیشن ذخیره شد. برای استفاده وارد شوید.",
   "mcp.panel.appRemoved": "اپلیکیشن حذف شد.",
   "mcp.signIn.relayDescription": "در مرورگر روی {page} وارد شوید تا نشست به {host} ارسال گردد.",
-  "mcp.signIn.relayOpenDescription": "در مرورگر روی {page} وارد شوید و نشانی نهایی را اینجا بچسبانید تا به {host} ارسال شود.",
+  "mcp.signIn.relayOpenDescription":
+    "در مرورگر روی {page} وارد شوید و نشانی نهایی را اینجا بچسبانید تا به {host} ارسال شود.",
   "mcp.signIn.relayDeviceDescription": "در مرورگر روی {page} وارد شوید؛ {host} به‌طور خودکار آن را دریافت می‌کند.",
   "mcp.signIn.relayOpen": "باز کردن صفحه ورود",
   "mcp.signIn.relayCopy": "کپی لینک",

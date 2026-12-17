@@ -13,8 +13,8 @@ import { sourceText } from "@kiyahub/i18n/source";
 import { createKiyaHubLogger } from "@kiyahub/logging";
 import { Effect, Option, Result, Schema } from "effect";
 import { readLimitedBody } from "../limited-body";
-import type { LiveVoiceOwner, LiveVoiceRelayed, LiveVoiceReply } from "./live-voice";
 import { kiyaHubVoicePersonality } from "./kiyahub-personality";
+import type { LiveVoiceOwner, LiveVoiceRelayed, LiveVoiceReply } from "./live-voice";
 
 const GEMINI_LIVE_MODEL = "gemini-4-live";
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com";

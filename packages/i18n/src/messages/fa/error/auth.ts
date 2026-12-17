@@ -4,7 +4,8 @@ import type { messages as source } from "../../en/error/auth";
 export const messages = {
   "error.auth.serviceUnavailable": "دسترسی به سرویس حساب ممکن نشد. از اجرای API مطمئن شوید.",
   "error.auth.sessionTimeout": "KiyaHub در زمان مقرر پاسخ نداد. اتصال اینترنت را بررسی کنید.",
-  "error.auth.networkBlocked": "فایروال یا پروکسی دسترسی به {host} را مسدود کرده است. از مدیر شبکه بخواهید {host} را مجاز کند.",
+  "error.auth.networkBlocked":
+    "فایروال یا پروکسی دسترسی به {host} را مسدود کرده است. از مدیر شبکه بخواهید {host} را مجاز کند.",
   "error.auth.signInFirst": "ابتدا وارد KiyaHub شوید.",
   "error.auth.signInRequired": "ورود به حساب الزامی است.",
   "error.auth.chatColorUnavailable": "سرویس حساب هنوز از رنگ گفتگو پشتیبانی نمی‌کند.",

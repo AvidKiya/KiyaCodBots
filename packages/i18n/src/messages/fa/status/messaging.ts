@@ -38,14 +38,17 @@ export const messages = {
   "status.messaging.integrationsSection": "یکپارچه‌سازی‌ها",
   "status.messaging.signInReceived": "نصب Slack دریافت شد. می‌توانید این تب را ببندید.",
   "status.messaging.signInUnknown": "این نصب Slack از KiyaHub آغاز نشده است. دوباره از برنامه شروع کنید.",
-  "status.messaging.telegramNoAgent": "هنوز عاملی برای پاسخ در تلگرام نیست. از مارکت‌پلیس ← برنامه‌ها ← Telegram عامل اضافه کنید.",
+  "status.messaging.telegramNoAgent":
+    "هنوز عاملی برای پاسخ در تلگرام نیست. از مارکت‌پلیس ← برنامه‌ها ← Telegram عامل اضافه کنید.",
   "status.messaging.telegramLinked": "KiyaHub به این گفتگو متصل است. برای پرسش، {bot} را منشن یا به پیامش ریپلای کنید.",
-  "status.messaging.telegramNotLinked": "KiyaHub به این گفتگو متصل نیست. از مارکت‌پلیس ← برنامه‌ها ← Telegram متصلش کنید.",
+  "status.messaging.telegramNotLinked":
+    "KiyaHub به این گفتگو متصل نیست. از مارکت‌پلیس ← برنامه‌ها ← Telegram متصلش کنید.",
   "status.messaging.telegramLinkTaken": "حساب KiyaHub دیگری به این گفتگو متصل است. ابتدا از آن حساب قطع اتصال کنید.",
   "status.messaging.telegramLinkLimit": "تعداد گفتگوهای تلگرام به حداکثر رسیده است. یک گفتگوی دیگر را قطع اتصال کنید.",
   "status.messaging.telegramLinkExpired": "این لینک منقضی یا استفاده شده است. لینک جدیدی از تنظیمات Telegram بسازید.",
   "status.messaging.telegramLinkFailed": "اتصال این گفتگو ممکن نشد. چند دقیقه بعد دوباره تلاش کنید.",
-  "status.messaging.telegramLinkRefusedGroup": "اتصال این گروه ممکن نشد. ممکن است لینک منقضی یا گروه به حساب دیگری متصل باشد.",
+  "status.messaging.telegramLinkRefusedGroup":
+    "اتصال این گروه ممکن نشد. ممکن است لینک منقضی یا گروه به حساب دیگری متصل باشد.",
   "status.messaging.telegramOrchestratorName": "هماهنگ‌کننده تلگرام",
   "status.messaging.telegramOrchestratorTitle": "در تلگرام پاسخ می‌دهد و از تیم کمک می‌گیرد",
   "status.messaging.whatsappNoAgent": "هنوز عاملی برای پاسخ در واتساپ نیست. هماهنگ‌کننده WhatsApp را اضافه کنید.",
@@ -54,9 +57,12 @@ export const messages = {
   "status.messaging.whatsappPairingCode": "این شماره فقط به افراد مجاز پاسخ می‌دهد. این کد را به مالک بدهید: {code}",
   "status.messaging.whatsappPairingApproved": "اکنون می‌توانید به این شماره درخواست بفرستید.",
   "status.messaging.whatsappOwnChat": "پیام به خود",
-  "status.messaging.whatsappWelcomeOwn": "👋 *KiyaHub متصل شد*\n\nاینجا برای عامل‌های خود بنویسید. هماهنگ‌کننده واتساپ پاسخ می‌دهد یا کار را به عامل مناسب می‌سپارد.\n\nبرای توقف، *stop* بفرستید.",
-  "status.messaging.whatsappWelcomeDedicated": "👋 *KiyaHub متصل شد*\n\nافراد مجاز می‌توانند به این شماره پیام بدهند. افراد جدید یک کد می‌گیرند که در بخش درخواست‌ها تایید می‌شود.\n\nبرای توقف، *stop* بفرستید.",
-  "status.messaging.whatsappOtherKiyaHub": "KiyaHub دیگری به این شماره واتساپ متصل است. از دستگاه‌های متصل واتساپ نسخه اضافی را خارج کنید.",
+  "status.messaging.whatsappWelcomeOwn":
+    "👋 *KiyaHub متصل شد*\n\nاینجا برای عامل‌های خود بنویسید. هماهنگ‌کننده واتساپ پاسخ می‌دهد یا کار را به عامل مناسب می‌سپارد.\n\nبرای توقف، *stop* بفرستید.",
+  "status.messaging.whatsappWelcomeDedicated":
+    "👋 *KiyaHub متصل شد*\n\nافراد مجاز می‌توانند به این شماره پیام بدهند. افراد جدید یک کد می‌گیرند که در بخش درخواست‌ها تایید می‌شود.\n\nبرای توقف، *stop* بفرستید.",
+  "status.messaging.whatsappOtherKiyaHub":
+    "KiyaHub دیگری به این شماره واتساپ متصل است. از دستگاه‌های متصل واتساپ نسخه اضافی را خارج کنید.",
   "status.messaging.whatsappPaused": "به دلیل دریافت پیام زیاد، پاسخ‌گویی به مدت ۱۰ دقیقه متوقف شد.",
   "status.messaging.whatsappNotDelivered": "واتساپ این پاسخ را نپذیرفت و به گیرنده نرسید.",
   "status.messaging.whatsappPartlyDelivered": "واتساپ فقط بخشی از این پاسخ را پذیرفت و ارسال کرد.",

@@ -2,9 +2,9 @@ import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
 import {
   comparisonScore,
-  type MatchupComparison,
   KIYAHUB_PLANS,
   type KiyaHubPlan,
+  type MatchupComparison,
 } from "../../content/compare/comparison";
 import { PROVIDER_PAGES, providerPageSlug } from "../../content/providers";
 import { type CollectionArticle, type ContentCollection, formatArticleDate } from "../../lib/content-collection";

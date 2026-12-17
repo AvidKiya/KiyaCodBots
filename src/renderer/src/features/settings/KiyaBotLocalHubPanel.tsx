@@ -1,5 +1,6 @@
 import type { AvatarMood } from "@kiyahub/brand/bloub-avatar-motion";
 import {
+  DEFAULT_KIYABOT_CHARACTER,
   isValidHexColor,
   KIYABOT_CHARACTERS,
   KIYABOT_COLOR_PRESETS,
@@ -8,8 +9,6 @@ import {
   type KiyaBotCharacterId,
   type KiyaBotCharacterOverride,
   type KiyaBotCharacterOverridesMap,
-  type KiyaBotOrbitStyle,
-  type KiyaBotPlushShape,
   readCharacterOverridesFromStorage,
   resolveKiyaBotCharacter,
   saveCharacterOverridesToStorage,
@@ -49,8 +48,8 @@ interface PairingResult {
 }
 
 function detectDefaultRamGb(): number {
-  const nav = globalThis.navigator as { deviceMemory?: number } | undefined;
-  if (typeof nav?.deviceMemory === "number" && nav.deviceMemory >= 2) {
+  const nav = globalThis.navigator;
+  if (nav && "deviceMemory" in nav && typeof nav.deviceMemory === "number" && nav.deviceMemory >= 2) {
     return nav.deviceMemory;
   }
   return 16;
@@ -79,7 +78,7 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
   const [hfResults, setHfResults] = createSignal<readonly HuggingFaceModelHit[]>([]);
 
   const selectedBase = createMemo(
-    () => KIYABOT_CHARACTERS.find((c) => c.id === selectedCharId()) ?? KIYABOT_CHARACTERS[0]!,
+    () => KIYABOT_CHARACTERS.find((c) => c.id === selectedCharId()) ?? DEFAULT_KIYABOT_CHARACTER,
   );
   const selectedResolved = createMemo(() => resolveKiyaBotCharacter(selectedBase(), overrides()[selectedCharId()]));
 
@@ -109,8 +108,8 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
   }
 
   function randomizeCharacterStyle(charId: KiyaBotCharacterId): void {
-    const shape = KIYABOT_SHAPES[Math.floor(Math.random() * KIYABOT_SHAPES.length)]!.id;
-    const orbit = KIYABOT_ORBIT_STYLES[Math.floor(Math.random() * KIYABOT_ORBIT_STYLES.length)]!.id;
+    const shape = KIYABOT_SHAPES[Math.floor(Math.random() * KIYABOT_SHAPES.length)]?.id ?? "squircle";
+    const orbit = KIYABOT_ORBIT_STYLES[Math.floor(Math.random() * KIYABOT_ORBIT_STYLES.length)]?.id ?? "dual";
     updateOverride(charId, {
       plushColor: randomHex(),
       orbitSecondary: randomHex(),
@@ -142,12 +141,17 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
     try {
       const res = await fetch(`${base}/health`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { ok?: boolean; version?: string; mode?: string };
-      setRelayStatus(
-        data.ok
-          ? `سرور آنلاین است ✓ (نسخه ${data.version ?? "1.0.0"} · حالت: ${data.mode ?? "open"})`
-          : "پاسخ نامعتبر از سرور",
-      );
+      const data = await res.json();
+      const ok = typeof data === "object" && data !== null && "ok" in data && data.ok === true;
+      const version =
+        typeof data === "object" && data !== null && "version" in data && typeof data.version === "string"
+          ? data.version
+          : "1.0.0";
+      const mode =
+        typeof data === "object" && data !== null && "mode" in data && typeof data.mode === "string"
+          ? data.mode
+          : "open";
+      setRelayStatus(ok ? `سرور آنلاین است ✓ (نسخه ${version} · حالت: ${mode})` : "پاسخ نامعتبر از سرور");
     } catch (error) {
       setRelayStatus(error instanceof Error ? `خطای اتصال: ${error.message}` : "خطای اتصال به سرور رله");
     } finally {
@@ -164,18 +168,28 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (relayKey().trim()) headers["x-relay-key"] = relayKey().trim();
       const res = await fetch(`${base}/api/pair`, { method: "POST", headers });
-      const data = (await res.json()) as Partial<PairingResult> & { error?: string; ok?: boolean };
-      const mobileTok = data.mobileToken ?? data.token;
-      if (!res.ok || !data.roomId || !mobileTok || !data.pairUri) {
-        throw new Error(data.error ?? `HTTP ${res.status}`);
+      const raw = await res.json();
+      const record = typeof raw === "object" && raw !== null ? raw : {};
+      const roomId = "roomId" in record && typeof record.roomId === "string" ? record.roomId : undefined;
+      const mobileToken =
+        "mobileToken" in record && typeof record.mobileToken === "string" ? record.mobileToken : undefined;
+      const token = "token" in record && typeof record.token === "string" ? record.token : undefined;
+      const desktopToken =
+        "desktopToken" in record && typeof record.desktopToken === "string" ? record.desktopToken : undefined;
+      const expiresAt = "expiresAt" in record && typeof record.expiresAt === "number" ? record.expiresAt : undefined;
+      const pairUri = "pairUri" in record && typeof record.pairUri === "string" ? record.pairUri : undefined;
+      const errMsg = "error" in record && typeof record.error === "string" ? record.error : undefined;
+      const mobileTok = mobileToken ?? token;
+      if (!res.ok || !roomId || !mobileTok || !pairUri) {
+        throw new Error(errMsg ?? `HTTP ${res.status}`);
       }
       setPairing({
-        roomId: data.roomId,
+        roomId,
         token: mobileTok,
-        desktopToken: data.desktopToken,
+        desktopToken,
         mobileToken: mobileTok,
-        expiresAt: data.expiresAt,
-        pairUri: data.pairUri,
+        expiresAt,
+        pairUri,
       });
       setRelayStatus("اتاق امن با توکن‌های مجزای دسکتاپ و موبایل ساخته شد ✓");
     } catch (error) {
@@ -205,8 +219,8 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
           <div>
             <h3 class="kiyabot-hub-title">شخصیت‌های زنده‌ی سه‌بعدی و شخصی‌سازی رنگ (Live 3D Customizer)</h3>
             <p class="kiyabot-hub-subtitle">
-              روی هر شخصیت کلیک کنید تا رنگ بدنه، رنگ هاله‌ی مداری، فرم سه‌بعدی و نوع مدار آن را دلخواه عوض کنید —
-              تغییرات همان لحظه در کل برنامه ذخیره و اعمال می‌شود.
+              روی هر شخصیت کلیک کنید تا رنگ بدنه، رنگ هاله‌ی مداری، فرم سه‌بعدی و نوع مدار آن را دلخواه عوض کنید — تغییرات
+              همان لحظه در کل برنامه ذخیره و اعمال می‌شود.
             </p>
           </div>
           <span class="kiyabot-hub-badge">Live 3D · Custom Colors</span>
@@ -308,7 +322,11 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
             </label>
           </div>
 
-          <div class="kiyabot-swatch-strip" aria-label="پالت‌های آماده">
+          <fieldset
+            class="kiyabot-swatch-strip"
+            aria-label="پالت‌های آماده"
+            style={{ border: "0", margin: "0", padding: "0" }}
+          >
             <For each={KIYABOT_COLOR_PRESETS}>
               {(preset) => (
                 <Button
@@ -329,7 +347,7 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
                 />
               )}
             </For>
-          </div>
+          </fieldset>
 
           <div class="kiyabot-hub-controls">
             <span class="kiyabot-hub-subtitle">فرم بدنه:</span>
@@ -338,7 +356,7 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
                 <Button
                   variant={selectedResolved().plushShape === shape.id ? "default" : "secondary"}
                   size="sm"
-                  onClick={() => updateOverride(selectedCharId(), { plushShape: shape.id as KiyaBotPlushShape })}
+                  onClick={() => updateOverride(selectedCharId(), { plushShape: shape.id })}
                 >
                   {shape.labelFa}
                 </Button>
@@ -353,7 +371,7 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
                 <Button
                   variant={selectedResolved().orbitStyle === orbit.id ? "default" : "secondary"}
                   size="sm"
-                  onClick={() => updateOverride(selectedCharId(), { orbitStyle: orbit.id as KiyaBotOrbitStyle })}
+                  onClick={() => updateOverride(selectedCharId(), { orbitStyle: orbit.id })}
                 >
                   {orbit.labelFa}
                 </Button>
@@ -435,8 +453,8 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
           <div>
             <h3 class="kiyabot-hub-title">ارائه‌دهندگان ایرانی هوش مصنوعی (بدون نیاز به VPN · پرداخت ریالی)</h3>
             <p class="kiyabot-hub-subtitle">
-              درگاه‌های سازگار با OpenAI ویژه کاربران ایرانی — آدرس API را با یک کلیک کپی کنید یا مستقیم در تنظیمات
-              سرویس سفارشی اضافه کنید.
+              درگاه‌های سازگار با OpenAI ویژه کاربران ایرانی — آدرس API را با یک کلیک کپی کنید یا مستقیم در تنظیمات سرویس
+              سفارشی اضافه کنید.
             </p>
           </div>
           <span class="kiyabot-hub-badge">ایران · OpenAI Compatible</span>
@@ -627,11 +645,7 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
                     </p>
                     <code class="kiyabot-hub-code">{runCmd}</code>
                     <div class="kiyabot-hub-actions">
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => void copyCommand(`hf-${hit.id}`, runCmd)}
-                      >
+                      <Button variant="secondary" size="sm" onClick={() => void copyCommand(`hf-${hit.id}`, runCmd)}>
                         {copiedId() === `hf-${hit.id}` ? "کپی شد ✓" : "کپی دستور اجرا"}
                       </Button>
                     </div>

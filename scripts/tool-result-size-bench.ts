@@ -6,6 +6,8 @@ import { createServer, type Server as HttpServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { GITHUB_CONNECTOR_MCP_SERVER_ID, GITHUB_CONNECTOR_MCP_SERVER_NAME } from "@kiyahub/contracts/ipc";
+import { redactText, registerSecretValue } from "@kiyahub/logging";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -17,8 +19,6 @@ import {
   CallToolResultSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { GITHUB_CONNECTOR_MCP_SERVER_ID, GITHUB_CONNECTOR_MCP_SERVER_NAME } from "@kiyahub/contracts/ipc";
-import { redactText, registerSecretValue } from "@kiyahub/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { codexMcpServers, GITHUB_TEXT_PAGES_HEADER, usableMcpServers } from "../src/backend/mcp-provider-shapes";

@@ -3,11 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COMPUTER_USE_MCP_SERVER_NAME } from "@kiyahub/contracts/ipc";
 import { Effect } from "effect";
+import { KIYAHUB_DYNAMIC_TOOLS } from "./kiyahub-tools";
 import type { LocalMcpSession } from "./local-mcp-bridge";
 import type { ClaudeMcpServer } from "./mcp-provider-shapes";
 import { isInheritedProfileValue } from "./mcp-redaction";
 import { type StdioMcpRelay, startStdioMcpRelay } from "./mcp-stdio-relay";
-import { KIYAHUB_DYNAMIC_TOOLS } from "./kiyahub-tools";
 import { COMPUTER_USE_GUIDE_URI, piMcpServerName } from "./pi-mcp-names";
 import { providerCall } from "./provider-client-effects";
 

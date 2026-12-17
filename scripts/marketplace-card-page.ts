@@ -1,8 +1,8 @@
-import { BloubBot } from "@norbert_bodziony/bloub";
 import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@kiyahub/brand/app-logo-shape";
 import { bloubAvatarProfile } from "@kiyahub/brand/bloub-avatar";
 import { Blocks, type IconShape, ShieldCheck } from "@kiyahub/brand/icons";
 import type { AvatarHue } from "@kiyahub/contracts/ipc";
+import { BloubBot } from "@norbert_bodziony/bloub";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 

@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateKiyaHubDatabase, NewerDatabaseError } from "./kiyahub-database-schema";
 import { releasedDatabaseCases } from "./migration-harness";
 import { migration as compactionMigration } from "./migrations/0064-provider-history-compaction";
 import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateKiyaHubDatabase, NewerDatabaseError } from "./kiyahub-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {

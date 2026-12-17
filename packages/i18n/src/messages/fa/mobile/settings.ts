@@ -132,7 +132,10 @@ export const messages = {
   "mobile.settings.credits.move.amount": "مقدار اعتبار",
   "mobile.settings.credits.move.available": "{amount} موجود",
   "mobile.settings.credits.move.youHave": { one: "{amount} اعتبار دارید", other: "{amount} اعتبار دارید" },
-  "mobile.settings.credits.move.serverHas": { one: "{name} دارای {amount} اعتبار است", other: "{name} دارای {amount} اعتبار است" },
+  "mobile.settings.credits.move.serverHas": {
+    one: "{name} دارای {amount} اعتبار است",
+    other: "{name} دارای {amount} اعتبار است",
+  },
   "mobile.settings.credits.move.all": "همه",
   "mobile.settings.credits.move.less": "−{amount}",
   "mobile.settings.credits.move.lessLabel": "انتقال {amount} اعتبار کمتر",
@@ -791,7 +794,8 @@ export const messages = {
   "mobile.settings.voice.profile.model": "مدل صدا",
   "mobile.settings.voice.profile.modelFooter": "مدل ({size}) روی گوشی اجرا می‌شود.",
   "mobile.settings.voice.profile.readTitle": "این متن را بلند بخوانید",
-  "mobile.settings.voice.profile.text": "قطار صبحگاهی ساعت هفت با مسافرها و نان تازه ایستگاه را ترک کرد. آسمان از خاکستری به آبی روشن تغییر کرد و سگی کوچک کنار پل پارس کرد.",
+  "mobile.settings.voice.profile.text":
+    "قطار صبحگاهی ساعت هفت با مسافرها و نان تازه ایستگاه را ترک کرد. آسمان از خاکستری به آبی روشن تغییر کرد و سگی کوچک کنار پل پارس کرد.",
   "mobile.settings.voice.profile.record": "ضبط صدای من",
   "mobile.settings.voice.profile.recordAgain": "ضبط مجدد",
   "mobile.settings.voice.profile.recording": "در حال ضبط… {seconds} ثانیه",

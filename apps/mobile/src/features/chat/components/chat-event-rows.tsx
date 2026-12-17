@@ -15,11 +15,11 @@ import {
   Globe,
   Hash,
   KeyRound,
+  type KiyaHubIcon,
   ListChecks,
   LogIn,
   MessageCircle,
   MessageCircleX,
-  type KiyaHubIcon,
   Puzzle,
   TriangleAlert,
 } from "@/shared/ui/icons";

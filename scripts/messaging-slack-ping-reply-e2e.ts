@@ -9,6 +9,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
 import type {
@@ -18,7 +19,6 @@ import type {
   TransportSink,
 } from "../src/backend/messaging/messaging-types";
 import { slackInboundMessage } from "../src/backend/messaging/slack/slack-events";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/messaging-slack-ping-reply-e2e");

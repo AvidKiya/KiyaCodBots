@@ -11,8 +11,8 @@ import { ReplyMask } from "../src/backend/agent/reply-mask";
 import { AgentStore } from "../src/backend/agent-store";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { modelTextMask } from "../src/backend/mcp-redaction";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { modelTextMask } from "../src/backend/mcp-redaction";
 
 const NAME = "streaming-disk-writes-e2e";
 const OUT = resolve(import.meta.dirname, `../.kiyahub-build/${NAME}`);

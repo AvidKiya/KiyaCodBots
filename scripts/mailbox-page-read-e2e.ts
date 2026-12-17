@@ -17,8 +17,8 @@ import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { withoutQueuePositions } from "../src/backend/database/conversation-writer";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 import { RoutineTimer } from "../src/backend/routine-timer";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/mailbox-page-read-e2e");

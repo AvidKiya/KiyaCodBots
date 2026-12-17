@@ -1,4 +1,3 @@
-import type { ExpressionId } from "@norbert_bodziony/bloub";
 import {
   AVATAR_EXPRESSIONS,
   type AvatarStyle,
@@ -8,6 +7,7 @@ import {
   SUPPORTED_AVATAR_SILHOUETTES,
   type SupportedAvatarSilhouetteId,
 } from "@kiyahub/brand/bloub-avatar";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
 import * as Crypto from "expo-crypto";
 
 interface AvatarCandidates {

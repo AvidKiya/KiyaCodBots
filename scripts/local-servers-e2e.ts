@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { LOCAL_SERVER_LIMIT, type KiyaHubDesktopApi, type ServerSummary } from "@kiyahub/contracts/ipc";
+import { type KiyaHubDesktopApi, LOCAL_SERVER_LIMIT, type ServerSummary } from "@kiyahub/contracts/ipc";
 import { en } from "@kiyahub/i18n";
 import { createKiyaHubLogger } from "@kiyahub/logging";
 import type { Page } from "playwright-core";

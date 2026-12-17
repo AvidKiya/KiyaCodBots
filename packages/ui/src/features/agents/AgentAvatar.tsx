@@ -112,15 +112,18 @@ export function AgentAvatar(props: AgentAvatarProps) {
     if (mood() === "asleep") return "asleep";
     if (mood() === "failed") return "failed";
     if (mood() === "connecting") return "notify";
-    if (interacting() && hoverReaction()) return hoverReaction()!.state;
+    const reaction = hoverReaction();
+    if (interacting() && reaction) return reaction.state;
     if (mood() === "working" || props.activity) return "thinking";
     return "idle";
   });
 
   const resolvedExpression = createMemo<ExpressionId>(() => {
     if (props.expression) return props.expression;
-    if (interacting() && hoverReaction()) return hoverReaction()!.expression;
-    if (mood() === "working" && props.workingFaces && workingFace()) return workingFace()!;
+    const reaction = hoverReaction();
+    if (interacting() && reaction) return reaction.expression;
+    const face = workingFace();
+    if (mood() === "working" && props.workingFaces && face) return face;
     return moodInfo().expression ?? character().restingExpression;
   });
 

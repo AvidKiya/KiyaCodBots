@@ -1,4 +1,3 @@
-import type { ExpressionId } from "@norbert_bodziony/bloub";
 import {
   agentProviderDescriptor,
   agentProviderName,
@@ -106,6 +105,7 @@ import {
   type BrowserProfileSelectProfile,
 } from "@kiyahub/ui/features/browser/BrowserProfileSelect";
 import { errorReference } from "@kiyahub/user-errors";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

@@ -73,10 +73,10 @@ import { END_X } from "@/shared/lib/text-direction";
 import { typeScale } from "@/shared/lib/type-scale";
 import {
   ChevronDown,
+  type KiyaHubIcon,
   MessageCircle,
   MessageCircleQuestionMark,
   MousePointer2,
-  type KiyaHubIcon,
   ShieldCheck,
   TriangleAlert,
 } from "@/shared/ui/icons";

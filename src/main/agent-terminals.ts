@@ -3,7 +3,6 @@ import { access, chmod, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { sep, win32 } from "node:path";
-import type { IPty } from "@lydell/node-pty";
 import {
   TERMINAL_OUTPUT_LIMIT,
   TERMINAL_SCROLLBACK_LIMIT,
@@ -15,6 +14,7 @@ import {
 } from "@kiyahub/contracts/ipc";
 import { sourceText } from "@kiyahub/i18n/source";
 import { createKiyaHubLogger, toLogValue } from "@kiyahub/logging";
+import type { IPty } from "@lydell/node-pty";
 import { Effect, Option, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 

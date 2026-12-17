@@ -4,8 +4,8 @@ import { Effect, Schema } from "effect";
 import type { AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { copyBranchMessages } from "./agent-threads/agent-thread-store";
 import { databaseRows, decodeConversationMessageJson, requiredStringColumn } from "./database/database-rows";
-import type { MailboxStore } from "./mailbox-store";
 import type { KiyaHubDatabase } from "./kiyahub-database";
+import type { MailboxStore } from "./mailbox-store";
 
 export const HISTORY_IMPORTED_EVENT = "thread.history-imported";
 const IMPORT_BATCH = 200;

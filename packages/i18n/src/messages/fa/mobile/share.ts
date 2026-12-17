@@ -3,7 +3,8 @@ import type { messages as source } from "../../en/mobile/share";
 
 export const messages = {
   "mobile.share.signInTitle": "برای اشتراک‌گذاری وارد شوید",
-  "mobile.share.signInDescription": "کد QR را در KiyaHub رایانه اسکن کنید تا عامل یا کانال دریافت‌کننده را انتخاب نمایید.",
+  "mobile.share.signInDescription":
+    "کد QR را در KiyaHub رایانه اسکن کنید تا عامل یا کانال دریافت‌کننده را انتخاب نمایید.",
   "mobile.share.reading": "در حال خواندن محتوای اشتراکی…",
   "mobile.share.readFailedTitle": "خواندن محتوا ممکن نشد",
   "mobile.share.readFailed": "KiyaHub نتوانست محتوای اشتراکی را بخواند. دوباره به اشتراک بگذارید.",

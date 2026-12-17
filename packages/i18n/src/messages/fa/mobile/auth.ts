@@ -38,7 +38,10 @@ export const messages = {
   "mobile.auth.email.send": "ارسال کد",
   "mobile.auth.email.sending": "در حال ارسال کد…",
   "mobile.auth.email.tryAgainIn": "تلاش مجدد تا {time} دیگر",
-  "mobile.auth.email.tryAgainInHours": { one: "تلاش مجدد تا {count} ساعت دیگر", other: "تلاش مجدد تا {count} ساعت دیگر" },
+  "mobile.auth.email.tryAgainInHours": {
+    one: "تلاش مجدد تا {count} ساعت دیگر",
+    other: "تلاش مجدد تا {count} ساعت دیگر",
+  },
   "mobile.auth.email.tryAgainInDays": { one: "تلاش مجدد تا {count} روز دیگر", other: "تلاش مجدد تا {count} روز دیگر" },
   "mobile.auth.email.humanCheck": "تایید کنید که انسان هستید",
   "mobile.auth.email.humanCheckHint": "کد نرسیده است؟ پوشه هرزنامه را ببینید یا یک بررسی کوتاه انجام دهید.",
@@ -95,8 +98,10 @@ export const messages = {
   "mobile.auth.error.signOutUnconfirmed": "تایید خروج ممکن نشد. اتصال را بررسی کنید.",
   "mobile.auth.extensionSignIn.sheetTitle": "ورود افزونه",
   "mobile.auth.extensionSignIn.pendingTitle": "به افزونه Chrome وارد می‌شوید؟",
-  "mobile.auth.extensionSignIn.pendingBody": "مرورگر Chrome روی {platform} می‌خواهد با {email} وارد شود. عدد نمایش‌داده‌شده را بزنید.",
-  "mobile.auth.extensionSignIn.pendingBodyUnknown": "مرورگر Chrome می‌خواهد با {email} وارد شود. عدد نمایش‌داده‌شده را بزنید.",
+  "mobile.auth.extensionSignIn.pendingBody":
+    "مرورگر Chrome روی {platform} می‌خواهد با {email} وارد شود. عدد نمایش‌داده‌شده را بزنید.",
+  "mobile.auth.extensionSignIn.pendingBodyUnknown":
+    "مرورگر Chrome می‌خواهد با {email} وارد شود. عدد نمایش‌داده‌شده را بزنید.",
   "mobile.auth.extensionSignIn.number": "عدد {value}",
   "mobile.auth.extensionSignIn.deny": "رد",
   "mobile.auth.extensionSignIn.snooze": "تعویق",
@@ -107,12 +112,14 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "تا زمانی که دوباره روشن کنم",
   "mobile.auth.extensionSignIn.snoozedTitle": "درخواست‌های ورود به تعویق افتاد",
   "mobile.auth.extensionSignIn.snoozedBody": "درخواست رد شد. درخواست‌های جدید افزونه تا {time} پنهان می‌مانند.",
-  "mobile.auth.extensionSignIn.snoozedBodyOff": "درخواست رد شد. درخواست‌های جدید تا فعال‌سازی مجدد در تنظیمات ← پروفایل پنهانند.",
+  "mobile.auth.extensionSignIn.snoozedBodyOff":
+    "درخواست رد شد. درخواست‌های جدید تا فعال‌سازی مجدد در تنظیمات ← پروفایل پنهانند.",
   "mobile.auth.extensionSignIn.undo": "واگرد",
   "mobile.auth.extensionSignIn.approvedTitle": "افزونه وارد شد",
   "mobile.auth.extensionSignIn.approvedBody": "افزونه اکنون از {email} استفاده می‌کند.",
   "mobile.auth.extensionSignIn.blockedTitle": "ورود مسدود شد",
-  "mobile.auth.extensionSignIn.blockedBody": "عدد مطابقت نداشت و کسی وارد نشد. اگر خودتان درخواست نکردید نادیده بگیرید.",
+  "mobile.auth.extensionSignIn.blockedBody":
+    "عدد مطابقت نداشت و کسی وارد نشد. اگر خودتان درخواست نکردید نادیده بگیرید.",
   "mobile.auth.extensionSignIn.failedTitle": "پاسخ ارسال نشد",
   "mobile.auth.extensionSignIn.failedBody": "دسترسی به سرویس حساب ممکن نشد. افزونه همچنان منتظر است.",
   "mobile.auth.extensionSignIn.expiredTitle": "درخواست منقضی شد",

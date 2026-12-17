@@ -1,4 +1,4 @@
-import type { OnePasswordConnectorStatus, KiyaHubDesktopApi } from "@kiyahub/contracts/ipc";
+import type { KiyaHubDesktopApi, OnePasswordConnectorStatus } from "@kiyahub/contracts/ipc";
 import { sourceText } from "@kiyahub/i18n/source";
 
 export type OnePasswordConnectorPort = Omit<

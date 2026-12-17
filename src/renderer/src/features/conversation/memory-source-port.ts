@@ -2,8 +2,8 @@ import {
   agentMemoryAppConfig,
   agentMemoryChoice,
   type ClientAgentSummary,
-  LOCAL_SERVER_ID,
   type KiyaHubDesktopApi,
+  LOCAL_SERVER_ID,
 } from "@kiyahub/contracts/ipc";
 import type { AgentMemorySourceApi, AgentMemorySourceRelay } from "@kiyahub/ui/features/conversation/AgentMemorySource";
 

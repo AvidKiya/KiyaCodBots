@@ -11,10 +11,10 @@ import { z } from "zod";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { handleMcpServerTool, mcpServersFromGateway, searchSignIns } from "../src/backend/agent/mcp-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { McpOAuth, type McpOAuthRecord, mcpOAuthRecordSchema } from "../src/backend/mcp-oauth-provider";
 import { testMcpServer } from "../src/backend/mcp-probe";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const out = resolve(import.meta.dirname, "../.kiyahub-build/mcp-sign-in-client-metadata-document-e2e");

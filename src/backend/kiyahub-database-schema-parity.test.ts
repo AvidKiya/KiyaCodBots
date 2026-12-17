@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { readAppliedVersions, readNormalizedDeclarations } from "./migration-harness";
 import { migrateKiyaHubDatabase } from "./kiyahub-database-schema";
 import recordedSchemaHistory from "./kiyahub-database-schema-history.json";
+import { readAppliedVersions, readNormalizedDeclarations } from "./migration-harness";
 
 const appliedAt = "2026-09-03T10:00:00.000Z";
 

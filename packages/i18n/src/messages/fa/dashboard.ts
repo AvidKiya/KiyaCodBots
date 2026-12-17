@@ -64,10 +64,8 @@ export const messages = {
   "dashboard.doc.publicOutdated": "نسخه عمومی به‌روز نیست",
   "dashboard.doc.updatePublic": "به‌روزرسانی صفحه عمومی",
   "dashboard.doc.publishConfirm.title": "«{title}» منتشر شود؟",
-  "dashboard.doc.publishConfirm.text":
-    "هر کسی با این لینک می‌تواند این صفحه را ببیند. اطلاعات خصوصی را منتشر نکنید.",
-  "dashboard.doc.publishConfirm.protectedText":
-    "فقط افرادی که لینک و رمز عبور دارند می‌توانند این صفحه را باز کنند.",
+  "dashboard.doc.publishConfirm.text": "هر کسی با این لینک می‌تواند این صفحه را ببیند. اطلاعات خصوصی را منتشر نکنید.",
+  "dashboard.doc.publishConfirm.protectedText": "فقط افرادی که لینک و رمز عبور دارند می‌توانند این صفحه را باز کنند.",
   "dashboard.doc.publishConfirm.confirm": "انتشار",
   "dashboard.doc.linkCopied": "لینک کپی شد",
   "dashboard.doc.protected": "محافظت‌شده با رمز",
@@ -111,8 +109,7 @@ export const messages = {
   "dashboard.doc.updating": "{agent} در حال به‌روزرسانی صفحه است…",
   "dashboard.doc.sent": "برای {agent} ارسال شد. صفحه هنوز تغییر نکرده است.",
   "dashboard.doc.prompt.ask": "درباره صفحه داشبورد «{title}» (شناسه {id}): {request}",
-  "dashboard.doc.prompt.comments":
-    "صفحه داشبورد «{title}» (شناسه {id}) را طبق این یادداشت‌ها تغییر بده:\n\n{comments}",
+  "dashboard.doc.prompt.comments": "صفحه داشبورد «{title}» (شناسه {id}) را طبق این یادداشت‌ها تغییر بده:\n\n{comments}",
   "dashboard.doc.prompt.comment": "در این بخش:\n\n{block}\n\nیادداشت: {comment}",
   "dashboard.doc.prompt.commentQuote": "در این بخش:\n\n{block}\n\nدرباره این متن: «{quote}»\n\nیادداشت: {comment}",
   "dashboard.doc.prompt.choice": "در این بخش:\n\n{block}\n\nانتخاب: {choice} (عمل {action})",

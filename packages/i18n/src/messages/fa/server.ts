@@ -22,7 +22,8 @@ export const messages = {
   "server.connection.planHint": "برای بررسی طرح سرور تنظیمات حساب را باز کنید.",
   "server.connection.loadingHint": "حین بارگذاری می‌توانید سرور دیگری را انتخاب کنید.",
   "server.connection.cachedHint": "محتوا و پیش‌نویس‌های بارگذاری‌شده حفظ می‌شوند و پس از اتصال ادامه می‌یابند.",
-  "server.connection.computerOffline": "{name} آفلاین است. رایانه را روشن کرده و «انتشار این سرور» را در تنظیمات اعضا بررسی کنید.",
+  "server.connection.computerOffline":
+    "{name} آفلاین است. رایانه را روشن کرده و «انتشار این سرور» را در تنظیمات اعضا بررسی کنید.",
   "server.connection.conversationFailed": "گفتگو بارگذاری نشد. دوباره تلاش کنید.",
   "server.connection.panelsFailed": "برخی پنل‌های فضای کاری بارگذاری نشدند.",
   "server.connection.retry": "تلاش دوباره",
@@ -49,8 +50,10 @@ export const messages = {
   "server.compatibility.unsafeDataTitle": "میزبان داده ناامن برگرداند",
   "server.compatibility.cannotConnectTitle": "اتصال به {name} ممکن نیست",
   "server.compatibility.safeModeTitle": "{name} اجرا نمی‌شود",
-  "server.compatibility.updateClientDescription": "این برنامه فقط از پروتکل‌های قدیمی‌تر از میزبان پشتیبانی می‌کند. ابتدا به‌روزش کنید.",
-  "server.compatibility.updateHostDescription": "میزبان فقط از پروتکل‌های قدیمی‌تر پشتیبانی می‌کند. ابتدا میزبان را به‌روز کنید.",
+  "server.compatibility.updateClientDescription":
+    "این برنامه فقط از پروتکل‌های قدیمی‌تر از میزبان پشتیبانی می‌کند. ابتدا به‌روزش کنید.",
+  "server.compatibility.updateHostDescription":
+    "میزبان فقط از پروتکل‌های قدیمی‌تر پشتیبانی می‌کند. ابتدا میزبان را به‌روز کنید.",
   "server.compatibility.unsafeDataDescription": "اتصال به دلیل داده نامعتبر متوقف شد؛ داده‌های فعلی دست‌نخورده ماندند.",
   "server.compatibility.clientVersion": "نسخه کلاینت",
   "server.compatibility.hostVersion": "نسخه میزبان",
@@ -150,7 +153,8 @@ export const messages = {
   },
   "server.add.limit.manage": "مدیریت سرورها",
   "server.upsell.modal.title": "روتین‌ها هنگام خواب رایانه متوقف می‌شوند",
-  "server.upsell.modal.description": "{name} فقط وقتی رایانه‌تان روشن است اجرا می‌شود. سرور KiyaHub آن را ۲۴/۷ فعال نگه می‌دارد.",
+  "server.upsell.modal.description":
+    "{name} فقط وقتی رایانه‌تان روشن است اجرا می‌شود. سرور KiyaHub آن را ۲۴/۷ فعال نگه می‌دارد.",
   "server.upsell.modal.computer": "رایانه شما",
   "server.upsell.modal.server": "سرور KiyaHub",
   "server.upsell.modal.running": "در حال اجرا",
@@ -252,7 +256,8 @@ export const messages = {
   "server.plan.status": "طرح پایان یافت، حذف در {date}",
   "server.plan.deletedOn": "حذف در {date}",
   "server.plan.dialogTitle": "عامل‌هایتان را از دست ندهید",
-  "server.plan.dialogDescription": "{name} به دلیل پایان طرح متوقف شد و در تاریخ {date} با همه گفتگوها و فایل‌ها حذف می‌شود.",
+  "server.plan.dialogDescription":
+    "{name} به دلیل پایان طرح متوقف شد و در تاریخ {date} با همه گفتگوها و فایل‌ها حذف می‌شود.",
   "server.plan.dialogDaysLeft": { one: "{count} روز مانده", other: "{count} روز مانده" },
   "server.plan.later": "بعداً",
   "server.plan.keepAgents": "نگه‌داشتن عامل‌ها",
@@ -285,8 +290,10 @@ export const messages = {
   "server.settings.publicationLocalOnly": "فقط سرور محلی می‌تواند انتشار را تغییر دهد.",
   "server.compatibility.versionMismatchTitle": "تفاوت نسخه KiyaHub روی {name}",
   "server.compatibility.versionMismatchDescription": "پروتکل {protocol}. کلاینت {clientVersion}؛ میزبان {hostVersion}.",
-  "server.compatibility.versionMismatchUpdateHostDescription": "KiyaHub را روی {name} به‌روز کنید. پروتکل {protocol}، کلاینت {clientVersion}، میزبان {hostVersion}.",
-  "server.compatibility.versionMismatchUpdateClientDescription": "این برنامه را به‌روز کنید. پروتکل {protocol}، کلاینت {clientVersion}، میزبان {hostVersion}.",
+  "server.compatibility.versionMismatchUpdateHostDescription":
+    "KiyaHub را روی {name} به‌روز کنید. پروتکل {protocol}، کلاینت {clientVersion}، میزبان {hostVersion}.",
+  "server.compatibility.versionMismatchUpdateClientDescription":
+    "این برنامه را به‌روز کنید. پروتکل {protocol}، کلاینت {clientVersion}، میزبان {hostVersion}.",
   "server.connection.failedTitle": "اتصال ناموفق بود",
   "server.connection.failedDescription": "بررسی کنید میزبان آنلاین باشد و دوباره تلاش کنید.",
   "server.notifications.changeFailedTitle": "تغییر اعلان‌های سرور ممکن نشد",
@@ -353,7 +360,8 @@ export const messages = {
   "server.settings.experimentalCrm": "CRM",
   "server.settings.experimentalCrmDescription": "نمایش صفحه CRM به مالکان/مدیران و همگام‌سازی Stripe.",
   "server.settings.backgroundCompaction": "فشرده‌سازی پس‌زمینه",
-  "server.settings.backgroundCompactionDescription": "آماده‌سازی فشرده‌سازی زمینه در حین کار عامل‌های Claude و Pi (هر بار یک فراخوانی مدل اضافه).",
+  "server.settings.backgroundCompactionDescription":
+    "آماده‌سازی فشرده‌سازی زمینه در حین کار عامل‌های Claude و Pi (هر بار یک فراخوانی مدل اضافه).",
   "server.settings.backgroundCompactionLoadFailed": "خواندن تنظیم فشرده‌سازی پس‌زمینه ممکن نشد.",
   "server.settings.email": "ایمیل",
   "server.settings.emailDescription": "نمایش صفحه ایمیل به اعضا و بررسی خودکار صندوق‌های پستی.",
@@ -411,7 +419,8 @@ export const messages = {
   "server.companySignIn.removeDescription": "اعضای این دامنه‌ها دوباره با کد ایمیل وارد می‌شوند.",
   "server.companySignIn.setUpTitle": "راه‌اندازی ورود یکپارچه",
   "server.companySignIn.editTitle": "ویرایش ورود یکپارچه",
-  "server.companySignIn.dialogSubtitle": "از یک برنامه OpenID Connect مانند Microsoft Entra ID، Okta یا Google Workspace استفاده کنید.",
+  "server.companySignIn.dialogSubtitle":
+    "از یک برنامه OpenID Connect مانند Microsoft Entra ID، Okta یا Google Workspace استفاده کنید.",
   "server.companySignIn.redirectUrl": "نشانی بازگشت (Redirect URL)",
   "server.companySignIn.issuer": "نشانی Issuer",
   "server.companySignIn.clientId": "Client ID",
@@ -499,7 +508,8 @@ export const messages = {
   "server.settings.skillLearningOff": "خاموش",
   "server.settings.skillLearningLoadFailed": "بارگذاری تنظیم یادگیری مهارت ممکن نشد.",
   "server.settings.browsingMemory": "یادگیری از مرور من",
-  "server.settings.browsingMemoryDescription": "یادگیری ساختار سایت‌ها حین کنترل مرورگر توسط شما (متن تایپ‌شده ذخیره نمی‌شود).",
+  "server.settings.browsingMemoryDescription":
+    "یادگیری ساختار سایت‌ها حین کنترل مرورگر توسط شما (متن تایپ‌شده ذخیره نمی‌شود).",
   "server.settings.browsingMemoryLoadFailed": "بارگذاری تنظیم مرور ممکن نشد.",
   "server.settings.rolesTitle": "مجوزها",
   "server.settings.rolesDescription": "عامل‌های قابل دسترسی برای اعضا و نقش‌ها. مالکان و مدیران به همه دسترسی دارند.",
@@ -516,7 +526,8 @@ export const messages = {
   "server.settings.hostKeyDescription": "ساخت کلید هویت جدید بدون قطع دستگاه‌های جفت‌شده و وب‌هوک‌ها.",
   "server.settings.hostKeyRotateAction": "تغییر کلید",
   "server.settings.hostKeyConfirmTitle": "کلید سرور تغییر کند؟",
-  "server.settings.hostKeyConfirmDescription": "در صورت افشای کلید فعلی این کار را انجام دهید؛ برنامه‌ها در اتصال بعدی کلید جدید را می‌گیرند.",
+  "server.settings.hostKeyConfirmDescription":
+    "در صورت افشای کلید فعلی این کار را انجام دهید؛ برنامه‌ها در اتصال بعدی کلید جدید را می‌گیرند.",
   "server.settings.hostKeyRotated": "کلید سرور تغییر کرد",
   "server.settings.hostKeyChanged": "آخرین تغییر",
   "server.settings.hostKeyChangedDescription": "{date}. کلید قبلی و جدید هر دو این انتقال را امضا کردند.",
@@ -534,7 +545,8 @@ export const messages = {
   "server.settings.leaving": "در حال ترک…",
   "server.settings.leftTitle": "{name} را ترک کردید",
   "server.settings.restartConfirmTitle": "{name} راه‌اندازی مجدد شود؟",
-  "server.settings.restartConfirmDescription": "حدود یک دقیقه طول می‌کشد و نوبت‌های فعال متوقف می‌شوند؛ فایل‌ها محفوظ می‌مانند.",
+  "server.settings.restartConfirmDescription":
+    "حدود یک دقیقه طول می‌کشد و نوبت‌های فعال متوقف می‌شوند؛ فایل‌ها محفوظ می‌مانند.",
   "server.settings.restartTitle": "راه‌اندازی مجدد",
   "server.settings.restarting": "در حال راه‌اندازی مجدد…",
   "server.settings.restartedTitle": "{name} در حال راه‌اندازی مجدد است",
@@ -849,7 +861,8 @@ export const messages = {
   "server.ownerTransfer.incomingYours": "سرور و همه داده‌های آن متعلق به شما می‌شود.",
   "server.ownerTransfer.incomingPrevious": "دسترسی {name} قطع می‌شود.",
   "server.ownerTransfer.incomingStays": "کلیدها، ورودها و برنامه‌های متصل روی سرور باقی می‌مانند.",
-  "server.ownerTransfer.incomingMachine": "هر کس دسترسی به سیستم میزبان داشته باشد می‌تواند به حسابتان دسترسی یابد؛ رمزها و کلیدهای SSH را عوض کنید.",
+  "server.ownerTransfer.incomingMachine":
+    "هر کس دسترسی به سیستم میزبان داشته باشد می‌تواند به حسابتان دسترسی یابد؛ رمزها و کلیدهای SSH را عوض کنید.",
   "server.ownerTransfer.later": "بعداً",
   "server.ownerTransfer.decline": "رد",
   "server.ownerTransfer.accept": "پذیرش",
@@ -858,11 +871,14 @@ export const messages = {
   "server.ownerTransfer.declineFailed": "رد انتقال مالکیت ممکن نشد.",
   "server.settings.privacyTitle": "حریم خصوصی",
   "server.settings.remoteChatContent": "بارگذاری محتوای راه‌دور در گفتگوها",
-  "server.settings.remoteChatContentDescription": "نمایش خودکار تصاویر، آیکون سایت‌ها و نمودارهای خارجی در چت برای همه اعضای سرور.",
+  "server.settings.remoteChatContentDescription":
+    "نمایش خودکار تصاویر، آیکون سایت‌ها و نمودارهای خارجی در چت برای همه اعضای سرور.",
   "server.settings.computerAccessTitle": "رایانه شما",
   "server.settings.computerAccess": "اشتراک‌گذاری این رایانه با عامل‌ها",
-  "server.settings.computerAccessDescription": "اجازه اجرای دستور، خواندن/نوشتن فایل و اسکرین‌شات روی این رایانه هنگام درخواست شما.",
-  "server.settings.computerAccessComputerUseDescription": "اجازه کنترل موس، کیبورد و برنامه‌های این رایانه از طریق Computer Use هنگام درخواست شما.",
+  "server.settings.computerAccessDescription":
+    "اجازه اجرای دستور، خواندن/نوشتن فایل و اسکرین‌شات روی این رایانه هنگام درخواست شما.",
+  "server.settings.computerAccessComputerUseDescription":
+    "اجازه کنترل موس، کیبورد و برنامه‌های این رایانه از طریق Computer Use هنگام درخواست شما.",
   "server.settings.computerAccessMode": "تایید",
   "server.settings.computerAccessAsk": "هر بار بپرس",
   "server.settings.computerAccessFull": "دسترسی کامل",

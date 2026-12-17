@@ -13,9 +13,9 @@ import {
   ChevronRight,
   Forward,
   Inbox,
+  type KiyaHubIcon,
   Megaphone,
   MessagesSquare,
-  type KiyaHubIcon,
   Send,
   UserCheck,
 } from "@/shared/ui/icons";

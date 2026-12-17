@@ -22,7 +22,7 @@ import { SettingsSection } from "@/features/settings/components/settings-content
 import { useMobileWorkspace } from "@/features/workspace/context/mobile-workspace-context";
 import { haptics } from "@/shared/lib/haptics";
 import { type MobileText, useText } from "@/shared/lib/text";
-import { Cpu, HardDrive, MemoryStick, type KiyaHubIcon } from "@/shared/ui/icons";
+import { Cpu, HardDrive, type KiyaHubIcon, MemoryStick } from "@/shared/ui/icons";
 
 const RING_SIZE = 36;
 const RING_STROKE = 2.5;

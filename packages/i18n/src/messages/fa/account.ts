@@ -66,7 +66,8 @@ export const messages = {
   "account.login.signInTitle": "ورود به KiyaHub",
   "account.login.connectingDescription": "در حال راه‌اندازی سرویس حساب کاربری. چند لحظه صبر کنید.",
   "account.login.unavailableDescription": "در حال حاضر دسترسی به سرویس حساب کاربری ممکن نیست.",
-  "account.login.signInDescription": "برای ورود یا ساخت حساب، ایمیل خود را وارد کنید تا کد یک‌بارمصرف برایتان ارسال شود.",
+  "account.login.signInDescription":
+    "برای ورود یا ساخت حساب، ایمیل خود را وارد کنید تا کد یک‌بارمصرف برایتان ارسال شود.",
   "account.login.keyringChangedDescription": "ورود قبلی از دست رفت. لطفاً یک بار دیگر وارد شوید.",
   "account.login.codeAccepted": "کد شما تایید شد.",
   "account.login.codeSent": "کدی به {email} ارسال شد.",

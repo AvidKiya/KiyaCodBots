@@ -2,6 +2,7 @@
 
 import type { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
+import { migrateKiyaHubDatabase } from "./kiyahub-database-schema";
 import {
   actualRows,
   buildDatabaseAtVersion,
@@ -20,7 +21,6 @@ import {
   seedEveryTable,
   sortedRows,
 } from "./migration-harness";
-import { migrateKiyaHubDatabase } from "./kiyahub-database-schema";
 
 const connections: DatabaseSync[] = [];
 afterEach(() => {

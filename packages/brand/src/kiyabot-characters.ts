@@ -19,13 +19,7 @@ export type KiyaBotPlushShape =
 
 export type KiyaBotOrbitStyle = "dual" | "diamond" | "aurora" | "halo" | "radar" | "satellite";
 
-export type KiyaBotRestingExpression =
-  | "neutre"
-  | "attentif"
-  | "curieux"
-  | "heureux"
-  | "somnolent"
-  | "triste";
+export type KiyaBotRestingExpression = "neutre" | "attentif" | "curieux" | "heureux" | "somnolent" | "triste";
 
 export interface KiyaBotColorPreset {
   readonly id: string;
@@ -240,7 +234,25 @@ export const KIYABOT_CHARACTERS: readonly KiyaBotCharacter[] = [
   },
 ];
 
-export const DEFAULT_KIYABOT_CHARACTER: KiyaBotCharacter = KIYABOT_CHARACTERS[0]!;
+export const DEFAULT_KIYABOT_CHARACTER: KiyaBotCharacter = KIYABOT_CHARACTERS[0] ?? {
+  id: "kiya",
+  name: "Kiya",
+  nameFa: "کیا",
+  role: "Chief Orchestrator",
+  roleFa: "هماهنگ‌کننده اصلی",
+  tagline: "Plans, delegates, and delivers across your orbital squad.",
+  taglineFa: "برنامه‌ریزی، هماهنگی و تحویل پروژه‌ها در تیم مداری.",
+  accent: "#14f1c6",
+  plushColor: "#14f1c6",
+  orbitSecondary: "#00d4ff",
+  glow: "rgba(20, 241, 198, 0.45)",
+  plushShape: "squircle",
+  orbitStyle: "dual",
+  restingExpression: "curieux",
+  assetSlug: "kiya-orchestrator",
+  systemPrompt: "You are Kiya, the Chief Orchestrator of KiyaBot by KiyaHub.",
+  systemPromptFa: "تو «کیا» هماهنگ‌کننده اصلی کیابات (از کیاهاب) هستی.",
+};
 
 export function isValidHexColor(value: string | undefined | null): value is string {
   if (!value) return false;
@@ -251,9 +263,9 @@ export function normalizeHexColor(value: string, fallback: string): string {
   const trimmed = value.trim();
   if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) return trimmed.toLowerCase();
   if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
-    const r = trimmed[1]!;
-    const g = trimmed[2]!;
-    const b = trimmed[3]!;
+    const r = trimmed[1] ?? "0";
+    const g = trimmed[2] ?? "0";
+    const b = trimmed[3] ?? "0";
     return `#${r}${r}${g}${g}${b}${b}`.toLowerCase();
   }
   return fallback;
@@ -290,12 +302,25 @@ export function resolveKiyaBotCharacter(
   };
 }
 
+function isKiyaBotCharacterId(value: string): value is KiyaBotCharacterId {
+  return KIYABOT_CHARACTERS.some((c) => c.id === value);
+}
+
+function isCharacterOverride(value: unknown): value is KiyaBotCharacterOverride {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 export function readCharacterOverridesFromStorage(): KiyaBotCharacterOverridesMap {
   try {
     const raw = globalThis.localStorage?.getItem(KIYABOT_OVERRIDES_STORAGE_KEY);
     if (!raw) return {};
-    const parsed = JSON.parse(raw) as unknown;
-    return parsed && typeof parsed === "object" ? (parsed as KiyaBotCharacterOverridesMap) : {};
+    const parsed = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return {};
+    const out: KiyaBotCharacterOverridesMap = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (isKiyaBotCharacterId(key) && isCharacterOverride(value)) out[key] = value;
+    }
+    return out;
   } catch {
     return {};
   }

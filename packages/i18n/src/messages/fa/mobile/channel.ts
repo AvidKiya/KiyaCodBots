@@ -101,7 +101,8 @@ export const messages = {
   "mobile.channel.newConversation.starting": "در حال شروع گفتگوی جدید…",
   "mobile.channel.newConversation.footer": "اعضا پیام‌های قبلی را فراموش می‌کنند اما تنظیمات کانال می‌ماند.",
   "mobile.channel.newConversation.confirmTitle": "گفتگوی جدید در {name} شروع شود؟",
-  "mobile.channel.newConversation.confirmBody": "اعضا پیام‌های قبلی را فراموش می‌کنند و پیام‌ها بالای یک جداکننده می‌مانند.",
+  "mobile.channel.newConversation.confirmBody":
+    "اعضا پیام‌های قبلی را فراموش می‌کنند و پیام‌ها بالای یک جداکننده می‌مانند.",
   "mobile.channel.newConversation.confirm": "شروع گفتگوی جدید",
   "mobile.channel.newConversation.failed": "شروع گفتگوی جدید ممکن نشد",
   "mobile.channel.newConversation.failedBody": "میزبان نتوانست گفتگوی جدید باز کند.",

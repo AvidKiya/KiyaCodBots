@@ -15,8 +15,8 @@ import {
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
-import { buildDatabaseAtVersion, openHarnessDatabase } from "../src/backend/migration-harness";
 import { LATEST_SCHEMA_VERSION } from "../src/backend/kiyahub-database-schema";
+import { buildDatabaseAtVersion, openHarnessDatabase } from "../src/backend/migration-harness";
 import { completeLines } from "./complete-lines";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 

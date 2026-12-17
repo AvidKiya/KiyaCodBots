@@ -24,7 +24,8 @@ export const messages = {
   "status.agent.routineSkippedUsageLimit": "رد شد: سقف مصرف پر شده است",
   "status.agent.modelSwitchedForError": "خطای ارائه‌دهنده. مدل به {model} تغییر یافت.",
   "status.agent.modelSwitchedForSpentBalance": "اعتبار {previous} تمام شده است. مدل به {model} تغییر یافت.",
-  "status.agent.modelSwitchedForNoLicense": "حساب Google شما اجازه استفاده از {previous} را ندارد. مدل به {model} تغییر یافت.",
+  "status.agent.modelSwitchedForNoLicense":
+    "حساب Google شما اجازه استفاده از {previous} را ندارد. مدل به {model} تغییر یافت.",
   "status.agent.modelReturnedAfterError": "پس از رفع خطای ارائه‌دهنده، بازگشت به {model}.",
   "status.agent.modelReturnedWhenListed": "{model} دوباره در دسترس است. بازگشت به آن.",
   "status.agent.modelSwitchedForRemovedModel": "{previous} دیگر در دسترس نیست. مدل به {model} تغییر یافت.",
@@ -51,10 +52,12 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "ممکن است macOS مجوز ضبط صفحه را برای KiyaHub درخواست کند.",
   "status.agent.screenCaptureDisplay": "تصویربرداری از نمایشگر {name} و ارسال به مدل عامل.",
   "status.agent.screenCaptureWindow": "تصویربرداری از پنجره {name} و ارسال به مدل عامل.",
-  "status.agent.screenCaptureRegion": "تصویربرداری از محدوده {x}، {y} به اندازه {width} × {height} و ارسال به مدل عامل.",
+  "status.agent.screenCaptureRegion":
+    "تصویربرداری از محدوده {x}، {y} به اندازه {width} × {height} و ارسال به مدل عامل.",
   "status.agent.vaultCardFill": "پر کردن کارت ذخیره‌شده {card} در {site}. پس از تایید، این سایت در صندوقچه مجاز می‌شود.",
   "status.agent.reportProblem": "این گزارش به‌صورت عمومی (بدون نام شما) در GitHub ثبت می‌شود.",
-  "status.agent.reportPhoneProblem": "این گزارش همراه با نسخه و لاگ گوشی به‌صورت عمومی (بدون نام شما) در GitHub ثبت می‌شود.",
+  "status.agent.reportPhoneProblem":
+    "این گزارش همراه با نسخه و لاگ گوشی به‌صورت عمومی (بدون نام شما) در GitHub ثبت می‌شود.",
   "status.agent.sendIdea": "این پیشنهاد به‌صورت عمومی (بدون نام شما) در GitHub ثبت می‌شود.",
   "status.agent.feedbackRecentErrors": "خطاهای اخیر در گفتگو:",
   "status.agent.feedbackSameAs": "افزودن به ایشو #{issue}",
@@ -63,7 +66,8 @@ export const messages = {
   "status.agent.feedbackRecovery": "پشتیبانی KiyaHub درباره ایشو #{issue} می‌پرسد: هنگام تلاش مجدد چه اتفاقی افتاد؟",
   "status.agent.feedbackRegression": "پشتیبانی KiyaHub درباره ایشو #{issue} می‌پرسد: در کدام نسخه درست کار می‌کرد؟",
   "status.agent.feedbackSteps": "پشتیبانی KiyaHub درباره ایشو #{issue} می‌پرسد: دقیقاً پیش از بروز مشکل چه کردید؟",
-  "status.agent.feedbackSurface": "پشتیبانی KiyaHub درباره ایشو #{issue} می‌پرسد: این مشکل در دسکتاپ، وب یا موبایل رخ داد؟",
+  "status.agent.feedbackSurface":
+    "پشتیبانی KiyaHub درباره ایشو #{issue} می‌پرسد: این مشکل در دسکتاپ، وب یا موبایل رخ داد؟",
   "status.agent.feedbackSent": "برای تیم KiyaHub ارسال شد: {title}",
   "status.agent.feedbackWithdrawn": "از GitHub حذف شد: {title}",
   "status.agent.feedbackWithdrawCommand": "حذف گزارش #{issue} از GitHub",
@@ -74,7 +78,8 @@ export const messages = {
   "status.agent.browserProfileNamed": "انتقال {agents} به پروفایل مرورگر {profile}. تب‌های باز بسته می‌شوند.",
   "status.agent.commitCoAuthorOff": "توقف افزودن KiyaHub به‌عنوان هم‌نویسنده در کامیت‌های همه عامل‌ها.",
   "status.agent.commitCoAuthorOn": "افزودن دوباره KiyaHub به‌عنوان هم‌نویسنده در کامیت‌های همه عامل‌ها.",
-  "status.agent.browserProfileNew": "ساخت پروفایل مرورگر جدید {profile} و انتقال {agents} به آن. تب‌های باز بسته می‌شوند.",
+  "status.agent.browserProfileNew":
+    "ساخت پروفایل مرورگر جدید {profile} و انتقال {agents} به آن. تب‌های باز بسته می‌شوند.",
   "status.agent.browserProfileShared": "انتقال {agents} به پروفایل مرورگر مشترک. تب‌های باز بسته می‌شوند.",
   "status.agent.browserProfileOwn": "اختصاص پروفایل مرورگر جداگانه به هر یک از {agents}. تب‌های باز بسته می‌شوند.",
   "status.agent.addFolders": "اعطای دسترسی تغییر فایل در {folders} به {agent}.",
@@ -148,7 +153,8 @@ export const messages = {
   "status.agent.gitChecking": "در حال بررسی مخزن Git…",
   "status.agent.commandRunning": "در حال اجرای دستور {program}…",
   "status.agent.memoryChanges": "حافظه: {saved} ذخیره، {updated} به‌روز، {forgotten} فراموش شد.",
-  "status.agent.memoryChangesWithConflicts": "حافظه: {saved} ذخیره، {updated} به‌روز، {forgotten} فراموش، {notChanged} بدون تغییر به دلیل تداخل.",
+  "status.agent.memoryChangesWithConflicts":
+    "حافظه: {saved} ذخیره، {updated} به‌روز، {forgotten} فراموش، {notChanged} بدون تغییر به دلیل تداخل.",
   "status.agent.mcpServerAdd": "افزودن سرور MCP {name}: {target}. همه عامل‌ها به ابزارهای آن دسترسی می‌یابند.",
   "status.agent.mcpServerChange": "تغییر سرور MCP {name} به {target}. همه عامل‌ها به ابزارهای آن دسترسی می‌یابند.",
   "status.agent.mcpServerHeaders": "همچنین این هدرها تغییر می‌کنند: {names}.",

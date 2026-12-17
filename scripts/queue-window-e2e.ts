@@ -36,8 +36,8 @@ import {
 } from "@kiyahub/contracts/team-protocol/v7-webrtc-adapter";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 import { HttpError } from "../src/main/team-api/http-error";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { requestCapabilities, requestProtocol } from "../src/main/team-api/request-helpers";

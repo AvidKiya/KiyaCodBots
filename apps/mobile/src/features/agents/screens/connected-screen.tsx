@@ -1,7 +1,7 @@
-import type { LegendListRef } from "@legendapp/list/react-native";
-import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import type { ChannelSummary, SidebarLayoutSnapshot } from "@kiyahub/contracts/ipc";
 import type { MobileTextKey } from "@kiyahub/i18n/mobile";
+import type { LegendListRef } from "@legendapp/list/react-native";
+import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { GlassView } from "expo-glass-effect";
 import { type Href, router, Stack, useIsFocused } from "expo-router";
 import { Button, Typography } from "heroui-native";

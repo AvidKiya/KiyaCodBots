@@ -151,11 +151,7 @@ export function KiyaOrb3D({ character, size = 64, mood = "idle" }: KiyaOrb3DProp
             borderRadius: radius,
             backgroundColor: character.plushColor,
             shadowColor: character.accent,
-            transform: [
-              { translateY },
-              { scale },
-              { rotate: isDiamond ? "45deg" : "0deg" },
-            ],
+            transform: [{ translateY }, { scale }, { rotate: isDiamond ? "45deg" : "0deg" }],
           },
         ]}
       >

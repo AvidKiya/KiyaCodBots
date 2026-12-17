@@ -1,4 +1,4 @@
-import { nextSpeechSpeed, type KiyaHubDesktopApi, type SpeechSettings, type SpeechSpeed } from "@kiyahub/contracts/ipc";
+import { type KiyaHubDesktopApi, nextSpeechSpeed, type SpeechSettings, type SpeechSpeed } from "@kiyahub/contracts/ipc";
 import { toast } from "@kiyahub/ui";
 import { currentText } from "@kiyahub/ui/text";
 import { createSignal } from "solid-js";

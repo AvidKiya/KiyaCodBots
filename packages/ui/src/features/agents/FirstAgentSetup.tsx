@@ -1,4 +1,3 @@
-import type { ExpressionId } from "@norbert_bodziony/bloub";
 import { agentProviderDescriptor } from "@kiyahub/contracts/agent-providers";
 import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
 import type {
@@ -16,6 +15,7 @@ import type {
 } from "@kiyahub/contracts/ipc";
 import type { AppTextKey, AppTranslate } from "@kiyahub/i18n";
 import { Button, Field, Input, Textarea } from "@kiyahub/ui";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import {
   AVATAR_COLOR_CHOICES,

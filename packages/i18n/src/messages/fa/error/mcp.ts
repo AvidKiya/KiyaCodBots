@@ -6,7 +6,8 @@ export const messages = {
   "error.mcp.redirectNotSignIn": "این نشانی بخشی از فرآیند ورود نیست.",
   "error.mcp.redirectRefused": "ورود رد شد؛ به KiyaHub بازگردید و دوباره تلاش کنید.",
   "error.mcp.redirectNoSignIn": "این ورود دیگر فعال نیست؛ دوباره شروعش کنید.",
-  "error.mcp.redirectNotWaiting": "این نسخه KiyaHub منتظر این ورود نیست؛ اگر از وب یا موبایل شروع کرده‌اید نشانی کامل صفحه را در آن پنجره بچسبانید.",
+  "error.mcp.redirectNotWaiting":
+    "این نسخه KiyaHub منتظر این ورود نیست؛ اگر از وب یا موبایل شروع کرده‌اید نشانی کامل صفحه را در آن پنجره بچسبانید.",
   "error.mcp.redirectSignedIn": "ورود در KiyaHub انجام شد؛ می‌توانید این پنجره را ببندید.",
   "error.mcp.redirectNotSaved": "ورود کامل نشد؛ برای دیدن دلیل به KiyaHub بازگردید.",
   "error.mcp.signInFileUnreadable": "فایل ورود MCP خواندنی نیست.",

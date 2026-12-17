@@ -32,7 +32,8 @@ export const messages = {
   "channel.stoppedTask.label": "کار متوقف‌شده برای {name}",
   "channel.stoppedTask.reassignLabel": "واگذاری دوباره کار {name}",
   "channel.stoppedTask.cancel": "لغو کار",
-  "channel.stoppedTask.assignmentLoop": "{names} این کار را بیش از حد بین خود ردوبدل کردند و برای جلوگیری از حلقه متوقف شد.",
+  "channel.stoppedTask.assignmentLoop":
+    "{names} این کار را بیش از حد بین خود ردوبدل کردند و برای جلوگیری از حلقه متوقف شد.",
   "channel.stoppedTask.assignmentLoopMembers": "اعضا این کار را بیش از حد ردوبدل کردند و متوقف شد.",
   "channel.conversation.noMembers": "برای شروع کار، در تنظیمات کانال عامل اضافه کنید.",
   "channel.conversation.waitFull": "در انتظار - {name} پس از پایان کار جاری شروع می‌کند",
@@ -88,7 +89,8 @@ export const messages = {
   "channel.settings.deleteHistory.description": "پیام‌ها حذف می‌شوند اما تنظیمات کانال باقی می‌ماند.",
   "channel.settings.deleteHistory.button": "حذف",
   "channel.settings.deleteHistory.confirmTitle": "تاریخچه {name} حذف شود؟",
-  "channel.settings.deleteHistory.confirmDescription": "تمام پیام‌ها و فایل‌های این کانال حذف می‌شوند و قابل بازگردانی نیستند.",
+  "channel.settings.deleteHistory.confirmDescription":
+    "تمام پیام‌ها و فایل‌های این کانال حذف می‌شوند و قابل بازگردانی نیستند.",
   "channel.settings.deleteHistory.confirm": "حذف تاریخچه",
   "channel.settings.deleteHistory.failed": "حذف تاریخچه ممکن نشد.",
   "channel.settings.routines": "روتین‌ها",

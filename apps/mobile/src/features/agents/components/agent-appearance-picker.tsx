@@ -1,4 +1,3 @@
-import type { ExpressionId } from "@norbert_bodziony/bloub";
 import {
   AVATAR_COLOR_CHOICES,
   AVATAR_EXPRESSIONS,
@@ -16,6 +15,7 @@ import {
 } from "@kiyahub/brand/bloub-avatar";
 import type { AvatarColor, AvatarHue } from "@kiyahub/contracts/ipc";
 import type { MobileTextKey } from "@kiyahub/i18n/mobile";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { memo, type ReactNode, useCallback, useMemo, useState } from "react";

@@ -37,7 +37,8 @@ export const messages = {
   "mobile.car.voice.reading": "در حال خواندن",
   "mobile.car.voice.sending": "در حال ارسال",
   "mobile.car.voice.unavailable": "گفتگوی صوتی در KiyaHub راه‌اندازی نشده است.",
-  "mobile.car.voice.needsVoiceMatch": "برای گفتگو در خودرو، «{setting}» را در تنظیمات گوشی ← {section} ← {page} روشن کنید.",
+  "mobile.car.voice.needsVoiceMatch":
+    "برای گفتگو در خودرو، «{setting}» را در تنظیمات گوشی ← {section} ← {page} روشن کنید.",
   "mobile.car.voice.needsVoiceMatchShort": "«{setting}» را روی گوشی روشن کنید",
   "mobile.car.voice.ok": "تایید",
   "mobile.car.action.mute": "بی‌صدا",

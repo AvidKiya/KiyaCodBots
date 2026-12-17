@@ -15,8 +15,8 @@ import { sourceText } from "@kiyahub/i18n/source";
 import { createKiyaHubLogger, type Logger } from "@kiyahub/logging";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "./database/database-rows";
 import { withTransaction } from "./database/sqlite-transaction";
-import { registerMcpSecretValues } from "./mcp-redaction";
 import type { KiyaHubDatabase } from "./kiyahub-database";
+import { registerMcpSecretValues } from "./mcp-redaction";
 
 export class McpServerError extends Error {}
 

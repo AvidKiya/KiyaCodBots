@@ -1,5 +1,3 @@
-import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
-import type { AnchoredEndSpaceConfig } from "@legendapp/list/react-native";
 import { avatarHeadColor } from "@kiyahub/brand/bloub-avatar";
 import type { AgentProviderId } from "@kiyahub/contracts/agent-providers";
 import { expandAttachmentReferences } from "@kiyahub/contracts/attachment-references";
@@ -12,6 +10,8 @@ import {
   type TurnRetryOffer,
 } from "@kiyahub/contracts/ipc";
 import { markdownInlinePlainText, markdownPlainText } from "@kiyahub/contracts/markdown-preview-text";
+import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
+import type { AnchoredEndSpaceConfig } from "@legendapp/list/react-native";
 import { router, useIsFocused } from "expo-router";
 import { Button, Spinner, Typography } from "heroui-native";
 import {

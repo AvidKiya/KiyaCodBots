@@ -11,8 +11,8 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
 import { KiyaHubDatabase } from "../src/backend/kiyahub-database";
+import { MailboxStore } from "../src/backend/mailbox-store";
 import { type BrowserProfileService, createBrowserProfileService } from "../src/main/browser-profile-service";
 
 const OUT = resolve(import.meta.dirname, "../.kiyahub-build/browser-profile-agents-e2e");

@@ -140,11 +140,6 @@ import {
   gmailSendCardSpec,
   sendGmailDraft,
 } from "../gmail-drafts";
-import type { MailboxStore, TeammateRequestSender } from "../mailbox-store";
-import type { McpOperationError } from "../mcp-effects";
-import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp-provider-shapes";
-import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
-import { isMessagingOutboundCall } from "../messaging/messaging-tools";
 import {
   ACKNOWLEDGE_REQUEST_ACTIONS,
   acknowledgeRequestToolSchema,
@@ -166,6 +161,11 @@ import {
   webSearchToolSchema,
   writeHealthToolSchema,
 } from "../kiyahub-tools";
+import type { MailboxStore, TeammateRequestSender } from "../mailbox-store";
+import type { McpOperationError } from "../mcp-effects";
+import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp-provider-shapes";
+import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
+import { isMessagingOutboundCall } from "../messaging/messaging-tools";
 import { PASSWORD_MANAGER_BRANDS } from "../password-vault";
 import {
   type AppServerRequest,

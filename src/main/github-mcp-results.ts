@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { CallToolResult, ContentBlock, Tool } from "@modelcontextprotocol/sdk/types.js";
 import { isDynamicRecord, isString } from "@kiyahub/contracts/runtime-values";
 import { redactSecrets, toSecretSafeValue } from "@kiyahub/logging";
+import type { CallToolResult, ContentBlock, Tool } from "@modelcontextprotocol/sdk/types.js";
 
 export const GITHUB_PAGE_TOOL = {
   name: "kiyahub_read_result_page",

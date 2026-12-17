@@ -1,5 +1,5 @@
-import { tintRamp } from "@norbert_bodziony/bloub/plush";
 import type { BloubAvatarProfile, SupportedAvatarSilhouetteId } from "@kiyahub/ui/bloub-avatar";
+import { tintRamp } from "@norbert_bodziony/bloub/plush";
 import kiyaHubMark from "../../assets/felt-card/kiyahub-mark.svg?url";
 
 const WORLDS = import.meta.glob<string>("../../assets/felt-card/world/*.webp", {

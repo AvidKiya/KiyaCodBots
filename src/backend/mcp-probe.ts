@@ -2,6 +2,10 @@ import { basename } from "node:path";
 import type { Readable } from "node:stream";
 import { StringDecoder } from "node:string_decoder";
 import { stripVTControlCharacters } from "node:util";
+import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
+import { GITHUB_CONNECTOR_MCP_SERVER_ID, type McpServerConfig } from "@kiyahub/contracts/ipc";
+import { isDynamicRecord } from "@kiyahub/contracts/runtime-values";
+import { sourceText } from "@kiyahub/i18n/source";
 import {
   Client as ModernClient,
   StreamableHTTPClientTransport as ModernHttpTransport,
@@ -20,10 +24,6 @@ import {
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { type CallToolRequest, ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
-import { INPUT_LIMITS } from "@kiyahub/contracts/input-limits";
-import { GITHUB_CONNECTOR_MCP_SERVER_ID, type McpServerConfig } from "@kiyahub/contracts/ipc";
-import { isDynamicRecord } from "@kiyahub/contracts/runtime-values";
-import { sourceText } from "@kiyahub/i18n/source";
 import { Effect, Result, Schema } from "effect";
 import { z } from "zod";
 import { causeHelpers } from "./effect-boundary";

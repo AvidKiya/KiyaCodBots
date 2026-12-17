@@ -1,4 +1,8 @@
 import { randomUUID } from "node:crypto";
+import { MCP_SIGN_IN_TIMEOUT_MS, relayCallbackQuery } from "@kiyahub/contracts/ipc";
+import { mcpAccountFragment } from "@kiyahub/contracts/mcp-accounts";
+import { sourceText } from "@kiyahub/i18n/source";
+import type { Logger } from "@kiyahub/logging";
 import {
   auth,
   discoverAuthorizationServerMetadata,
@@ -30,10 +34,6 @@ import {
 } from "@modelcontextprotocol/sdk/shared/auth.js";
 import { checkResourceAllowed, resourceUrlFromServerUrl } from "@modelcontextprotocol/sdk/shared/auth-utils.js";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { MCP_SIGN_IN_TIMEOUT_MS, relayCallbackQuery } from "@kiyahub/contracts/ipc";
-import { mcpAccountFragment } from "@kiyahub/contracts/mcp-accounts";
-import { sourceText } from "@kiyahub/i18n/source";
-import type { Logger } from "@kiyahub/logging";
 import { Deferred, Effect, Exit, Fiber, Result, Scope } from "effect";
 import { getDomain } from "tldts";
 import { z } from "zod";

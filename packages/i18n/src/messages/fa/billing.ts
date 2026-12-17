@@ -343,8 +343,14 @@ export const messages = {
   "billing.credits.rate": "{price} = {credits}",
   "billing.credits.save": "−{percent}",
   "billing.credits.regularPrice": "قیمت عادی",
-  "billing.credits.images": { one: "{amount} تصویر {model} ({resolution})", other: "{amount} تصویر {model} ({resolution})" },
-  "billing.credits.videos": { one: "{amount} ویدیو {model} ({seconds} ثانیه، {resolution})", other: "{amount} ویدیو {model} ({seconds} ثانیه، {resolution})" },
+  "billing.credits.images": {
+    one: "{amount} تصویر {model} ({resolution})",
+    other: "{amount} تصویر {model} ({resolution})",
+  },
+  "billing.credits.videos": {
+    one: "{amount} ویدیو {model} ({seconds} ثانیه، {resolution})",
+    other: "{amount} ویدیو {model} ({seconds} ثانیه، {resolution})",
+  },
   "billing.credits.pay": "پرداخت {amount}",
   "billing.credits.confirmPay": "تایید و پرداخت {amount}",
   "billing.credits.discount": "تخفیف",
@@ -361,7 +367,10 @@ export const messages = {
   "billing.credits.added": { one: "{amount} اعتبار به {name} اضافه شد", other: "{amount} اعتبار به {name} اضافه شد" },
   "billing.credits.serversTitle": "اعتبار سرورها",
   "billing.credits.serverLine": "{credits} · {role}",
-  "billing.credits.expiring": { one: "{amount} اعتبار رایگان در {date} منقضی می‌شود", other: "{amount} اعتبار رایگان در {date} منقضی می‌شوند" },
+  "billing.credits.expiring": {
+    one: "{amount} اعتبار رایگان در {date} منقضی می‌شود",
+    other: "{amount} اعتبار رایگان در {date} منقضی می‌شوند",
+  },
   "billing.credits.moveTitle": "انتقال اعتبار",
   "billing.credits.moveFrom": "از",
   "billing.credits.moveTo": "به",
@@ -413,7 +422,8 @@ export const messages = {
   "billing.credits.explainer.chatText": "گفتگو از ارائه‌دهنده خودتان استفاده می‌کند و اعتباری مصرف نمی‌کند.",
   "billing.credits.explainer.chatFree": "۰ اعتبار",
   "billing.credits.explainer.modelsTitle": "هر مدل قیمت خودش را دارد",
-  "billing.credits.explainer.modelsText": "تصویر {pictureMin}–{pictureMax} و ویدیو {seconds} ثانیه‌ای {videoMin}–{videoMax} اعتبار مصرف می‌کند.",
+  "billing.credits.explainer.modelsText":
+    "تصویر {pictureMin}–{pictureMax} و ویدیو {seconds} ثانیه‌ای {videoMin}–{videoMax} اعتبار مصرف می‌کند.",
   "billing.credits.explainer.perPicture": "/ تصویر",
   "billing.credits.explainer.perClip": "/ ویدیوی {seconds} ثانیه‌ای",
   "billing.credits.explainer.getTitle": "دریافت اعتبار",

@@ -50,12 +50,17 @@ export async function sendOpenAiChatCompletion(req: ChatCompletionRequest): Prom
     throw new Error(`خطای سرور (${response.status}): ${errText.slice(0, 220) || response.statusText}`);
   }
 
-  const data = (await response.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
-  };
-  const reply = data.choices?.[0]?.message?.content;
-  if (!reply || !reply.trim()) {
+  const data = await response.json();
+  const choices =
+    typeof data === "object" && data !== null && "choices" in data && Array.isArray(data.choices) ? data.choices : [];
+  const first = choices[0];
+  const message = typeof first === "object" && first !== null && "message" in first ? first.message : undefined;
+  const content =
+    typeof message === "object" && message !== null && "content" in message && typeof message.content === "string"
+      ? message.content
+      : undefined;
+  if (!content?.trim()) {
     throw new Error("پاسخی از مدل دریافت نشد.");
   }
-  return reply.trim();
+  return content.trim();
 }

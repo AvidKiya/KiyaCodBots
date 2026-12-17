@@ -2,9 +2,9 @@ import {
   type GithubSkillSource,
   type InstalledSkill,
   type InstallSkillInput,
+  type KiyaHubDesktopApi,
   type LibrarySkill,
   LOCAL_SERVER_ID,
-  type KiyaHubDesktopApi,
   type SetEnabledSkillInput,
   type UninstallSkillInput,
 } from "@kiyahub/contracts/ipc";

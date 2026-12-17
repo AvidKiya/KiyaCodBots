@@ -489,8 +489,14 @@ export const messages = {
   "mobile.chat.activityGroup.hide": "مخفی کردن {items} با {agents}",
   "mobile.chat.exchange.agentCount": { one: "{count} عامل", other: "{count} عامل" },
   "mobile.chat.exchange.group": { one: "{count} پیام با", other: "{count} پیام با" },
-  "mobile.chat.exchange.showMessages": { one: "نمایش {count} پیام با {agents}", other: "نمایش {count} پیام با {agents}" },
-  "mobile.chat.exchange.hideMessages": { one: "مخفی کردن {count} پیام با {agents}", other: "مخفی کردن {count} پیام با {agents}" },
+  "mobile.chat.exchange.showMessages": {
+    one: "نمایش {count} پیام با {agents}",
+    other: "نمایش {count} پیام با {agents}",
+  },
+  "mobile.chat.exchange.hideMessages": {
+    one: "مخفی کردن {count} پیام با {agents}",
+    other: "مخفی کردن {count} پیام با {agents}",
+  },
   "mobile.chat.exchange.assignedTo": "واگذارشده به",
   "mobile.chat.speaker.superseded": "{name} · جایگزین‌شده",
   "mobile.chat.speaker.memberFallback": "عضو تیم",

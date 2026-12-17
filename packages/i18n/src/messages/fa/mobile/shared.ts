@@ -18,7 +18,8 @@ export const messages = {
   "mobile.shared.permission.photos.title": "دسترسی به تصاویر خاموش است",
   "mobile.shared.permission.photos.body": "برای ذخیره و پیوست عکس، دسترسی تصاویر KiyaHub را در تنظیمات روشن کنید.",
   "mobile.shared.permission.notifications.title": "اعلان‌ها خاموش هستند",
-  "mobile.shared.permission.notifications.body": "برای دریافت پاسخ‌ها و درخواست‌ها، اعلان‌های KiyaHub را در تنظیمات روشن کنید.",
+  "mobile.shared.permission.notifications.body":
+    "برای دریافت پاسخ‌ها و درخواست‌ها، اعلان‌های KiyaHub را در تنظیمات روشن کنید.",
   "mobile.shared.permission.location.title": "دسترسی به موقعیت خاموش است",
   "mobile.shared.permission.location.body": "برای اشتراک موقعیت مکانی، دسترسی KiyaHub را در تنظیمات روشن کنید.",
   "mobile.shared.unavailable.permissionTitle": "برای نقش شما در دسترس نیست",

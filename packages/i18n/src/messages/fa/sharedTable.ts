@@ -3,7 +3,8 @@ import type { messages as source } from "../en/sharedTable";
 
 export const messages = {
   "sharedTable.title": "جدول‌ها",
-  "sharedTable.description": "اطلاعاتی که عامل‌ها بین کارها نگه می‌دارند، به‌همراه عاملی که هر مجموعه رکورد را آغاز کرده است",
+  "sharedTable.description":
+    "اطلاعاتی که عامل‌ها بین کارها نگه می‌دارند، به‌همراه عاملی که هر مجموعه رکورد را آغاز کرده است",
   "sharedTable.close": "بستن جدول‌ها",
   "sharedTable.loading": "در حال بارگذاری جدول‌ها…",
   "sharedTable.empty":

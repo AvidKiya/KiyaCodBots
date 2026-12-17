@@ -86,9 +86,9 @@ import {
 import { ChannelMemoryStore } from "./channel-memory-store";
 import { CHANNEL_REPLY_ID_PREFIX, channelReplyExpectedResult, checkChannelReply, isReplyTask } from "./channel-replies";
 import { type ChannelAssignment, type ChannelContext, ChannelStore } from "./channel-store";
+import type { KiyaHubDatabase } from "./kiyahub-database";
 import type { DeliveryContext, MailboxStore } from "./mailbox-store";
 import { type MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
-import type { KiyaHubDatabase } from "./kiyahub-database";
 import { extractJsonObject, StructuredOutputError } from "./structured-output";
 
 const logger = createKiyaHubLogger("channel-service");

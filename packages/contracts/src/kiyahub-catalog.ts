@@ -89,7 +89,8 @@ export const KIYAHUB_PROVIDER_PRESETS: readonly KiyaHubProviderPreset[] = [
     requiresWorkspacePath: true,
     docsUrl: "https://developers.liara.ir/pages/ai",
     apiKeyLabel: "LIARA_AI_API_KEY",
-    description: "Liara PaaS OpenAI-compatible AI gateway with Rial billing. Replace WORKSPACE_ID with your workspace ID.",
+    description:
+      "Liara PaaS OpenAI-compatible AI gateway with Rial billing. Replace WORKSPACE_ID with your workspace ID.",
     descriptionFa: "پلتفرم ابری لیارا با پرداخت ریالی. مقدار WORKSPACE_ID را با شناسه‌ی فضای کاری خودتان جایگزین کنید.",
     defaultModels: [
       { id: "openai/gpt-4o-mini", name: "GPT-4o mini (Liara)", contextWindow: 128000 },
@@ -188,7 +189,9 @@ export const KIYAHUB_PROVIDER_PRESETS: readonly KiyaHubProviderPreset[] = [
     apiKeyLabel: "NONE_REQUIRED",
     description: "Run any Unsloth GGUF from Hugging Face directly via Ollama (`ollama run hf.co/unsloth/...`).",
     descriptionFa: "اجرای مستقیم مدل‌های Unsloth هاگینگ‌فیس در Ollama با یک دستور.",
-    defaultModels: [{ id: "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:UD-Q4_K_XL", name: "Qwen3 4B Unsloth", contextWindow: 32768 }],
+    defaultModels: [
+      { id: "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:UD-Q4_K_XL", name: "Qwen3 4B Unsloth", contextWindow: 32768 },
+    ],
   },
 ];
 
@@ -378,7 +381,7 @@ export function buildUnslothCommands(model: Pick<UnslothLocalModel, "repoId" | "
     hfDownload: `pip install -U huggingface_hub && hf download ${model.repoId} --include "*${model.quant}*" --local-dir ./models/${model.repoId.split("/")[1] ?? "unsloth"}`,
     unslothPython: [
       "pip install -U unsloth",
-      "python -c \"from unsloth import FastLanguageModel;",
+      'python -c "from unsloth import FastLanguageModel;',
       `m, t = FastLanguageModel.from_pretrained('${model.repoId.replace(/-GGUF$/i, "")}', load_in_4bit=True);`,
       "print('Loaded Unsloth model ready for inference / LoRA fine-tuning')\"",
     ].join(" "),
@@ -403,16 +406,24 @@ export async function searchHuggingFaceUnslothModels(query = "", limit = 12): Pr
   if (query.trim()) params.set("search", query.trim());
   const response = await fetch(`https://huggingface.co/api/models?${params.toString()}`);
   if (!response.ok) throw new Error(`Hugging Face API returned ${response.status}`);
-  const rows = (await response.json()) as Array<{ id?: string; modelId?: string; downloads?: number; likes?: number }>;
-  return rows
-    .map((row) => {
-      const id = row.id ?? row.modelId ?? "";
-      return {
-        id,
-        downloads: typeof row.downloads === "number" ? row.downloads : 0,
-        likes: typeof row.likes === "number" ? row.likes : 0,
-        url: `https://huggingface.co/${id}`,
-      };
-    })
-    .filter((row) => row.id.length > 0);
+  const payload = await response.json();
+  if (!Array.isArray(payload)) return [];
+  const results: HuggingFaceModelHit[] = [];
+  for (const row of payload) {
+    if (typeof row !== "object" || row === null) continue;
+    const id =
+      "id" in row && typeof row.id === "string"
+        ? row.id
+        : "modelId" in row && typeof row.modelId === "string"
+          ? row.modelId
+          : "";
+    if (!id) continue;
+    results.push({
+      id,
+      downloads: "downloads" in row && typeof row.downloads === "number" ? row.downloads : 0,
+      likes: "likes" in row && typeof row.likes === "number" ? row.likes : 0,
+      url: `https://huggingface.co/${id}`,
+    });
+  }
+  return results;
 }

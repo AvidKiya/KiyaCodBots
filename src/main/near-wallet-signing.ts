@@ -1,7 +1,6 @@
 import { createHash, createPublicKey, randomBytes, timingSafeEqual, verify } from "node:crypto";
 import { createServer, type Server } from "node:http";
 import type { Socket } from "node:net";
-import type { Intent, SignedData } from "@near-intents-agent-api/sdk";
 import type { NearOwnerAction, NearPasskeyBackup } from "@kiyahub/contracts/ipc";
 import {
   NEAR_WALLET_SIGNING_ORIGIN,
@@ -10,6 +9,7 @@ import {
   type NearWalletSigningReturn,
 } from "@kiyahub/contracts/team-protocol/near-wallet-v1";
 import { sourceText } from "@kiyahub/i18n/source";
+import type { Intent, SignedData } from "@near-intents-agent-api/sdk";
 import { z } from "zod";
 import { parseDeepLink } from "./deep-link-router";
 import type { NearOwner } from "./near-wallet-store";

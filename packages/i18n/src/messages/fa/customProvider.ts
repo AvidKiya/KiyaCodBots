@@ -107,7 +107,10 @@ export const messages = {
   "customProvider.discovery.selectAll": "انتخاب همه",
   "customProvider.discovery.deselectAll": "لغو انتخاب همه",
   "customProvider.discovery.noMatch": "مدلی با این جست‌وجو یافت نشد.",
-  "customProvider.discovery.unlisted": { one: "{count} مدل در لیست نیست: {names}.", other: "{count} مدل در لیست نیستند: {names}." },
+  "customProvider.discovery.unlisted": {
+    one: "{count} مدل در لیست نیست: {names}.",
+    other: "{count} مدل در لیست نیستند: {names}.",
+  },
   "customProvider.discovery.unlistedMore": { one: "{count} مورد دیگر", other: "{count} مورد دیگر" },
   "customProvider.discovery.removeUnlisted": { one: "حذف {count} مدل", other: "حذف {count} مدل" },
   "customProvider.preset.title": "افزودن ارائه‌دهنده یا عامل",

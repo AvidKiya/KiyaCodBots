@@ -27,7 +27,8 @@ export const messages = {
   "mobile.workspace.error.agentUnavailableOnHost": "عامل روی این میزبان در دسترس نیست.",
   "mobile.workspace.error.agentUnavailable": "عامل در دسترس نیست.",
   "mobile.workspace.error.formUnavailable": "این فرم دیگر در دسترس نیست.",
-  "mobile.workspace.error.approvalInactive": "این درخواست دیگر منتظر نیست؛ دستگاه دیگری پاسخ داده یا کار متوقف شده است.",
+  "mobile.workspace.error.approvalInactive":
+    "این درخواست دیگر منتظر نیست؛ دستگاه دیگری پاسخ داده یا کار متوقف شده است.",
   "mobile.workspace.error.approvalOffline": "برای پاسخ به این درخواست به سرور متصل شوید.",
   "mobile.workspace.alert.preferencesTitle": "ذخیره ترجیحات گفتگو ممکن نشد",
   "mobile.workspace.alert.preferencesBody": "ترجیحات قبلی حفظ شدند. دوباره تلاش کنید.",
