@@ -13,6 +13,7 @@ import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { ChatChartProvider } from "../src/features/conversation/chat-chart";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
+import { KiyaHubPlayground } from "../src/preview/KiyaHubPlayground";
 import {
   MOCK_DASHBOARD,
   MOCK_DASHBOARD_ALL_CHARTS,
@@ -20,7 +21,6 @@ import {
   MOCK_DASHBOARD_USAGE,
 } from "../src/preview/mock-dashboard";
 import { mockDashboardPages, mockDashboardPagesInKorean } from "../src/preview/mock-dashboard-pages";
-import { KiyaHubPlayground } from "../src/preview/KiyaHubPlayground";
 import { STORY_AGENTS } from "./fixtures";
 
 const EMPTY: DashboardSnapshot = { revision: 0, cards: [] };

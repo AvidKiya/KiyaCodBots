@@ -1,9 +1,9 @@
-import { BloubBot, POSES } from "@norbert_bodziony/bloub";
 import type { AvatarMood } from "@kiyahub/brand/bloub-avatar-motion";
 import { Button } from "@kiyahub/ui";
 import { bloubAvatarProfile } from "@kiyahub/ui/bloub-avatar";
 import { AgentAvatar } from "@kiyahub/ui/features/agents/AgentAvatar";
 import { TeamPersonAvatar } from "@kiyahub/ui/features/team/TeamPersonAvatar";
+import { BloubBot, POSES } from "@norbert_bodziony/bloub";
 import { createStore, For, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { STORY_AGENTS, STORY_PRESENCE } from "./fixtures";

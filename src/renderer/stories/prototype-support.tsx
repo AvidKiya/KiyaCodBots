@@ -2,8 +2,8 @@ import { type JSX, Portal } from "@solidjs/web";
 import { createStore, onSettled, Show, untrack } from "solid-js";
 import { App } from "../src/App";
 import { skipStartupSplash } from "../src/AppView";
-import { createMockKiyaHub, type MockKiyaHubControls, type MockKiyaHubOptions } from "../src/preview/mock-kiyahub";
 import { KiyaHubPlayground } from "../src/preview/KiyaHubPlayground";
+import { createMockKiyaHub, type MockKiyaHubControls, type MockKiyaHubOptions } from "../src/preview/mock-kiyahub";
 
 export function PrototypeApp(props: { options?: MockKiyaHubOptions; setup?: (mock: MockKiyaHubControls) => void }) {
   skipStartupSplash();
