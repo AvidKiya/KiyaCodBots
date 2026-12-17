@@ -1,5 +1,10 @@
 import { type AvatarMood, avatarMoodPresentation } from "@kiyahub/brand/bloub-avatar-motion";
-import { kiyabotCharacterForSeed } from "@kiyahub/brand/kiyabot-characters";
+import {
+  KIYABOT_STYLE_EVENT,
+  kiyabotCharacterForSeed,
+  readCharacterOverridesFromStorage,
+  resolveKiyaBotCharacter,
+} from "@kiyahub/brand/kiyabot-characters";
 import type { AgentStepActivity, AvatarColor, AvatarHue } from "@kiyahub/contracts/ipc";
 import type { ExpressionId } from "@norbert_bodziony/bloub";
 import { PlushBot, type PlushState, type PlushTransition } from "@norbert_bodziony/bloub/plush";
@@ -60,9 +65,9 @@ interface AgentAvatarProps {
 
 /**
  * KiyaBot Live 3D Orbital Plush Avatar (by KiyaHub).
- * Uses the real-time soft-body 3D PlushBot engine with pointer-tracking eyes,
- * natural blinking, breathing, playful hover winks, live mood morphing, AND
- * KiyaBot's personalized glowing 3D orbital halo ring.
+ * Renders a real-time soft-body 3D PlushBot with pointer-tracking eyes, blinking,
+ * breathing, playful hover winks, live mood morphing, AND user-customizable colors,
+ * silhouettes, and animated orbital halo geometry synced live across the app.
  */
 export function AgentAvatar(props: AgentAvatarProps) {
   let element: HTMLSpanElement | undefined;
@@ -70,7 +75,9 @@ export function AgentAvatar(props: AgentAvatarProps) {
   const motion = (): AvatarMotion => props.motion ?? "hover";
   const url = createMemo(() => (props.url !== undefined ? props.url : (props.agent?.avatarUrl ?? null)));
   const mood = (): AvatarMood => props.mood ?? "idle";
-  const character = createMemo(() => kiyabotCharacterForSeed(seed()));
+  const [overrides, setOverrides] = createSignal(readCharacterOverridesFromStorage());
+  const baseCharacter = createMemo(() => kiyabotCharacterForSeed(seed()));
+  const character = createMemo(() => resolveKiyaBotCharacter(baseCharacter(), overrides()[baseCharacter().id]));
   const ambientMotion = useAmbientMotion();
   const [imageFailed, setImageFailed] = createSignal(false);
   const [interacting, setInteracting] = createSignal(false);
@@ -90,6 +97,8 @@ export function AgentAvatar(props: AgentAvatarProps) {
   const isBusy = () => BUSY_MOODS.has(mood()) && ambientMotion() && props.paused !== true;
   const resolvedShape = createMemo<SupportedAvatarSilhouetteId>(() => props.shape ?? character().plushShape);
   const resolvedColor = createMemo(() => {
+    const customOverride = overrides()[baseCharacter().id];
+    if (customOverride?.plushColor) return character().plushColor;
     if (props.color) return props.color;
     if (props.hue !== undefined && props.hue !== null) return avatarHeadColor(seed(), props.hue, null);
     if (props.agent?.avatarColor) return props.agent.avatarColor;
@@ -150,11 +159,15 @@ export function AgentAvatar(props: AgentAvatarProps) {
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const syncReduced = () => setPrefersReduced(media?.matches ?? false);
     const syncFocus = () => setDocumentFocused(document.hasFocus());
+    const syncOverrides = () => setOverrides(readCharacterOverridesFromStorage());
     syncReduced();
     syncFocus();
+    syncOverrides();
     media?.addEventListener?.("change", syncReduced);
     window.addEventListener("focus", syncFocus);
     window.addEventListener("blur", syncFocus);
+    window.addEventListener(KIYABOT_STYLE_EVENT, syncOverrides);
+    window.addEventListener("storage", syncOverrides);
 
     const group = element?.closest<HTMLElement>(HOVER_GROUP);
     const target = group ?? element;
@@ -173,6 +186,8 @@ export function AgentAvatar(props: AgentAvatarProps) {
       media?.removeEventListener?.("change", syncReduced);
       window.removeEventListener("focus", syncFocus);
       window.removeEventListener("blur", syncFocus);
+      window.removeEventListener(KIYABOT_STYLE_EVENT, syncOverrides);
+      window.removeEventListener("storage", syncOverrides);
       target?.removeEventListener("pointerenter", onEnter);
       target?.removeEventListener("pointerleave", onLeave);
     };

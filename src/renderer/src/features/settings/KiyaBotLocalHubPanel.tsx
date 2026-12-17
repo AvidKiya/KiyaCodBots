@@ -1,5 +1,19 @@
 import type { AvatarMood } from "@kiyahub/brand/bloub-avatar-motion";
-import { KIYABOT_CHARACTERS } from "@kiyahub/brand/kiyabot-characters";
+import {
+  isValidHexColor,
+  KIYABOT_CHARACTERS,
+  KIYABOT_COLOR_PRESETS,
+  KIYABOT_ORBIT_STYLES,
+  KIYABOT_SHAPES,
+  type KiyaBotCharacterId,
+  type KiyaBotCharacterOverride,
+  type KiyaBotCharacterOverridesMap,
+  type KiyaBotOrbitStyle,
+  type KiyaBotPlushShape,
+  readCharacterOverridesFromStorage,
+  resolveKiyaBotCharacter,
+  saveCharacterOverridesToStorage,
+} from "@kiyahub/brand/kiyabot-characters";
 import {
   buildUnslothCommands,
   type HuggingFaceModelHit,
@@ -25,6 +39,12 @@ interface KiyaBotLocalHubPanelProps {
   readonly onQuickConnectPreset?: ((preset: KiyaHubProviderPreset) => void) | undefined;
 }
 
+interface PairingResult {
+  readonly roomId: string;
+  readonly token: string;
+  readonly pairUri: string;
+}
+
 function detectDefaultRamGb(): number {
   const nav = globalThis.navigator as { deviceMemory?: number } | undefined;
   if (typeof nav?.deviceMemory === "number" && nav.deviceMemory >= 2) {
@@ -33,21 +53,68 @@ function detectDefaultRamGb(): number {
   return 16;
 }
 
+function randomHex(): string {
+  const value = Math.floor(Math.random() * 0xffffff);
+  return `#${value.toString(16).padStart(6, "0")}`;
+}
+
 export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
   const [ramGb, setRamGb] = createSignal(detectDefaultRamGb());
   const [vramGb, setVramGb] = createSignal(0);
   const [previewMood, setPreviewMood] = createSignal<AvatarMood>("idle");
+  const [selectedCharId, setSelectedCharId] = createSignal<KiyaBotCharacterId>("kiya");
+  const [overrides, setOverrides] = createSignal<KiyaBotCharacterOverridesMap>(readCharacterOverridesFromStorage());
+  const [relayUrl, setRelayUrl] = createSignal("https://kiyabot-relay.YOUR-SUBDOMAIN.workers.dev");
+  const [relayKey, setRelayKey] = createSignal("");
+  const [relayStatus, setRelayStatus] = createSignal("");
+  const [pairing, setPairing] = createSignal<PairingResult | null>(null);
+  const [relayBusy, setRelayBusy] = createSignal(false);
   const [copiedId, setCopiedId] = createSignal<string | null>(null);
   const [hfQuery, setHfQuery] = createSignal("");
   const [hfLoading, setHfLoading] = createSignal(false);
   const [hfError, setHfError] = createSignal("");
   const [hfResults, setHfResults] = createSignal<readonly HuggingFaceModelHit[]>([]);
 
+  const selectedBase = createMemo(
+    () => KIYABOT_CHARACTERS.find((c) => c.id === selectedCharId()) ?? KIYABOT_CHARACTERS[0]!,
+  );
+  const selectedResolved = createMemo(() => resolveKiyaBotCharacter(selectedBase(), overrides()[selectedCharId()]));
+
   const recommendations = createMemo(() =>
     recommendUnslothModels({ ramGb: ramGb(), vramGb: vramGb(), platform: "desktop" }),
   );
   const iranianPresets = () => KIYAHUB_PROVIDER_PRESETS.filter((preset) => preset.region === "iran");
   const globalAndLocalPresets = () => KIYAHUB_PROVIDER_PRESETS.filter((preset) => preset.region !== "iran");
+
+  function updateOverride(charId: KiyaBotCharacterId, patch: KiyaBotCharacterOverride): void {
+    const next: KiyaBotCharacterOverridesMap = {
+      ...overrides(),
+      [charId]: {
+        ...overrides()[charId],
+        ...patch,
+      },
+    };
+    setOverrides(next);
+    saveCharacterOverridesToStorage(next);
+  }
+
+  function resetCharacterStyle(charId: KiyaBotCharacterId): void {
+    const next: KiyaBotCharacterOverridesMap = { ...overrides() };
+    delete next[charId];
+    setOverrides(next);
+    saveCharacterOverridesToStorage(next);
+  }
+
+  function randomizeCharacterStyle(charId: KiyaBotCharacterId): void {
+    const shape = KIYABOT_SHAPES[Math.floor(Math.random() * KIYABOT_SHAPES.length)]!.id;
+    const orbit = KIYABOT_ORBIT_STYLES[Math.floor(Math.random() * KIYABOT_ORBIT_STYLES.length)]!.id;
+    updateOverride(charId, {
+      plushColor: randomHex(),
+      orbitSecondary: randomHex(),
+      plushShape: shape,
+      orbitStyle: orbit,
+    });
+  }
 
   async function copyCommand(id: string, command: string): Promise<void> {
     try {
@@ -58,6 +125,52 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
       }, 2000);
     } catch {
       setCopiedId(null);
+    }
+  }
+
+  async function checkRelayHealth(): Promise<void> {
+    const base = relayUrl().trim().replace(/\/+$/, "");
+    if (!base.startsWith("http")) {
+      setRelayStatus("آدرس سرور باید با https:// شروع شود.");
+      return;
+    }
+    setRelayBusy(true);
+    setRelayStatus("");
+    try {
+      const res = await fetch(`${base}/health`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { ok?: boolean; version?: string; mode?: string };
+      setRelayStatus(
+        data.ok
+          ? `سرور آنلاین است ✓ (نسخه ${data.version ?? "1.0.0"} · حالت: ${data.mode ?? "open"})`
+          : "پاسخ نامعتبر از سرور",
+      );
+    } catch (error) {
+      setRelayStatus(error instanceof Error ? `خطای اتصال: ${error.message}` : "خطای اتصال به سرور رله");
+    } finally {
+      setRelayBusy(false);
+    }
+  }
+
+  async function createPairingRoom(): Promise<void> {
+    const base = relayUrl().trim().replace(/\/+$/, "");
+    setRelayBusy(true);
+    setRelayStatus("");
+    setPairing(null);
+    try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (relayKey().trim()) headers["x-relay-key"] = relayKey().trim();
+      const res = await fetch(`${base}/api/pair`, { method: "POST", headers });
+      const data = (await res.json()) as Partial<PairingResult> & { error?: string; ok?: boolean };
+      if (!res.ok || !data.roomId || !data.token || !data.pairUri) {
+        throw new Error(data.error ?? `HTTP ${res.status}`);
+      }
+      setPairing({ roomId: data.roomId, token: data.token, pairUri: data.pairUri });
+      setRelayStatus("کد جفت‌سازی اختصاصی ساخته شد ✓");
+    } catch (error) {
+      setRelayStatus(error instanceof Error ? `خطای ساخت اتاق: ${error.message}` : "ساخت اتاق ناموفق بود");
+    } finally {
+      setRelayBusy(false);
     }
   }
 
@@ -79,13 +192,13 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
       <div class="kiyabot-hub-card">
         <div class="kiyabot-hub-heading">
           <div>
-            <h3 class="kiyabot-hub-title">شخصیت‌های زنده‌ی سه‌بعدی کیابات (Live 3D Orbital Plush)</h3>
+            <h3 class="kiyabot-hub-title">شخصیت‌های زنده‌ی سه‌بعدی و شخصی‌سازی رنگ (Live 3D Customizer)</h3>
             <p class="kiyabot-hub-subtitle">
-              موس را حرکت دهید! همه‌ی ۶ شخصیت با چشمان سه‌بعدی زنده شما را دنبال می‌کنند، پلک می‌زنند، روی هاور چشمک
-              می‌زنند و با هاله‌ی مداری اختصاصی کیابات واکنش نشان می‌دهند.
+              روی هر شخصیت کلیک کنید تا رنگ بدنه، رنگ هاله‌ی مداری، فرم سه‌بعدی و نوع مدار آن را دلخواه عوض کنید —
+              تغییرات همان لحظه در کل برنامه ذخیره و اعمال می‌شود.
             </p>
           </div>
-          <span class="kiyabot-hub-badge">Live 3D · KiyaBot</span>
+          <span class="kiyabot-hub-badge">Live 3D · Custom Colors</span>
         </div>
         <div class="kiyabot-hub-controls">
           <For each={PREVIEW_MOODS}>
@@ -102,26 +215,208 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
         </div>
         <div class="kiyabot-hub-chars">
           <For each={KIYABOT_CHARACTERS}>
-            {(char) => (
-              <div class="kiyabot-hub-char-card">
-                <div class="kiyabot-hub-char-stage">
-                  <AgentAvatar
-                    seed={char.id}
-                    mood={previewMood()}
-                    motion="always"
-                    followPointer
-                    workingFaces
-                    class="kiyabot-hub-char-live"
-                  />
-                </div>
-                <span class="kiyabot-hub-name">
-                  {char.nameFa} ({char.name})
-                </span>
-                <span class="kiyabot-hub-desc">{char.roleFa}</span>
-              </div>
-            )}
+            {(char) => {
+              const resolved = createMemo(() => resolveKiyaBotCharacter(char, overrides()[char.id]));
+              return (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  class={`kiyabot-hub-char-card ${selectedCharId() === char.id ? "kiyabot-hub-char-active" : ""}`}
+                  onClick={() => setSelectedCharId(char.id)}
+                >
+                  <div class="kiyabot-hub-char-stage">
+                    <AgentAvatar
+                      seed={char.id}
+                      mood={previewMood()}
+                      motion="always"
+                      followPointer
+                      workingFaces
+                      class="kiyabot-hub-char-live"
+                    />
+                  </div>
+                  <span class="kiyabot-hub-name">
+                    {char.nameFa} ({resolved().name})
+                  </span>
+                  <span class="kiyabot-hub-desc">{char.roleFa}</span>
+                </Button>
+              );
+            }}
           </For>
         </div>
+
+        <div class="kiyabot-customizer-box">
+          <div class="kiyabot-hub-heading">
+            <span class="kiyabot-hub-name">
+              تنظیم رنگ و فرم «{selectedBase().nameFa} ({selectedResolved().name})»
+            </span>
+            <div class="kiyabot-hub-actions">
+              <Button variant="secondary" size="sm" onClick={() => randomizeCharacterStyle(selectedCharId())}>
+                رنگ تصادفی
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => resetCharacterStyle(selectedCharId())}>
+                بازگشت به پیش‌فرض
+              </Button>
+            </div>
+          </div>
+
+          <div class="kiyabot-hub-controls">
+            <label class="kiyabot-color-field">
+              <span>رنگ بدنه:</span>
+              <Input
+                type="color"
+                class="kiyabot-color-input"
+                value={selectedResolved().plushColor}
+                onInput={(e) => updateOverride(selectedCharId(), { plushColor: e.currentTarget.value })}
+              />
+              <Input
+                value={selectedResolved().plushColor}
+                onInput={(e) => {
+                  if (isValidHexColor(e.currentTarget.value)) {
+                    updateOverride(selectedCharId(), { plushColor: e.currentTarget.value });
+                  }
+                }}
+              />
+            </label>
+
+            <label class="kiyabot-color-field">
+              <span>رنگ حلقه مداری:</span>
+              <Input
+                type="color"
+                class="kiyabot-color-input"
+                value={selectedResolved().orbitSecondary}
+                onInput={(e) => updateOverride(selectedCharId(), { orbitSecondary: e.currentTarget.value })}
+              />
+              <Input
+                value={selectedResolved().orbitSecondary}
+                onInput={(e) => {
+                  if (isValidHexColor(e.currentTarget.value)) {
+                    updateOverride(selectedCharId(), { orbitSecondary: e.currentTarget.value });
+                  }
+                }}
+              />
+            </label>
+          </div>
+
+          <div class="kiyabot-swatch-strip" aria-label="پالت‌های آماده">
+            <For each={KIYABOT_COLOR_PRESETS}>
+              {(preset) => (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  title={`${preset.nameFa} (${preset.name})`}
+                  aria-label={preset.nameFa}
+                  class="kiyabot-swatch-btn"
+                  style={{
+                    background: `linear-gradient(135deg, ${preset.primary}, ${preset.secondary})`,
+                  }}
+                  onClick={() =>
+                    updateOverride(selectedCharId(), {
+                      plushColor: preset.primary,
+                      orbitSecondary: preset.secondary,
+                    })
+                  }
+                />
+              )}
+            </For>
+          </div>
+
+          <div class="kiyabot-hub-controls">
+            <span class="kiyabot-hub-subtitle">فرم بدنه:</span>
+            <For each={KIYABOT_SHAPES}>
+              {(shape) => (
+                <Button
+                  variant={selectedResolved().plushShape === shape.id ? "default" : "secondary"}
+                  size="sm"
+                  onClick={() => updateOverride(selectedCharId(), { plushShape: shape.id as KiyaBotPlushShape })}
+                >
+                  {shape.labelFa}
+                </Button>
+              )}
+            </For>
+          </div>
+
+          <div class="kiyabot-hub-controls">
+            <span class="kiyabot-hub-subtitle">نوع حلقه:</span>
+            <For each={KIYABOT_ORBIT_STYLES}>
+              {(orbit) => (
+                <Button
+                  variant={selectedResolved().orbitStyle === orbit.id ? "default" : "secondary"}
+                  size="sm"
+                  onClick={() => updateOverride(selectedCharId(), { orbitStyle: orbit.id as KiyaBotOrbitStyle })}
+                >
+                  {orbit.labelFa}
+                </Button>
+              )}
+            </For>
+          </div>
+        </div>
+      </div>
+
+      <div class="kiyabot-hub-card">
+        <div class="kiyabot-hub-heading">
+          <div>
+            <h3 class="kiyabot-hub-title">سرور ریموت کلادفلر (اتصال امن گوشی ↔ دسکتاپ)</h3>
+            <p class="kiyabot-hub-subtitle">
+              با Cloudflare Workers + Durable Objects سرور رله‌ی اختصاصی خودتان را در ۲ دقیقه راه‌اندازی کنید و بدون
+              ذخیره‌سازی پیام در دیتابیس، موبایل و کامپیوتر را به هم متصل کنید.
+            </p>
+          </div>
+          <span class="kiyabot-hub-badge">Cloudflare Relay · v1.0</span>
+        </div>
+        <code class="kiyabot-hub-code">npx wrangler deploy --config apps/relay-server/wrangler.jsonc</code>
+        <div class="kiyabot-hub-controls">
+          <Input
+            type="url"
+            placeholder="https://kiyabot-relay.your-subdomain.workers.dev"
+            value={relayUrl()}
+            onInput={(e) => setRelayUrl(e.currentTarget.value)}
+          />
+          <Input
+            type="password"
+            placeholder="RELAY_ADMIN_KEY (اختیاری)"
+            value={relayKey()}
+            onInput={(e) => setRelayKey(e.currentTarget.value)}
+          />
+        </div>
+        <div class="kiyabot-hub-actions">
+          <Button variant="secondary" size="sm" onClick={() => void checkRelayHealth()} disabled={relayBusy()}>
+            تست اتصال (/health)
+          </Button>
+          <Button variant="default" size="sm" onClick={() => void createPairingRoom()} disabled={relayBusy()}>
+            ساخت کد جفت‌سازی موبایل
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() =>
+              void copyCommand("relay-cmd", "npx wrangler deploy --config apps/relay-server/wrangler.jsonc")
+            }
+          >
+            {copiedId() === "relay-cmd" ? "کپی شد ✓" : "کپی دستور Deploy"}
+          </Button>
+        </div>
+        <Show when={relayStatus()}>
+          <p class="kiyabot-hub-desc">{relayStatus()}</p>
+        </Show>
+        <Show when={pairing()}>
+          {(info) => (
+            <div class="kiyabot-hub-item">
+              <div class="kiyabot-hub-item-head">
+                <span class="kiyabot-hub-name">اتاق آماده اتصال</span>
+                <span class="kiyabot-hub-badge">{info().roomId}</span>
+              </div>
+              <code class="kiyabot-hub-code">{info().pairUri}</code>
+              <div class="kiyabot-hub-actions">
+                <Button variant="secondary" size="sm" onClick={() => void copyCommand("pair-uri", info().pairUri)}>
+                  {copiedId() === "pair-uri" ? "کپی شد ✓" : "کپی لینک جفت‌سازی"}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => void copyCommand("pair-token", info().token)}>
+                  {copiedId() === "pair-token" ? "کپی شد ✓" : "کپی توکن"}
+                </Button>
+              </div>
+            </div>
+          )}
+        </Show>
       </div>
 
       <div class="kiyabot-hub-card">

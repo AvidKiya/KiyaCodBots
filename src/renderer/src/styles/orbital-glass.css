@@ -523,6 +523,8 @@ body {
 }
 
 .kiyabot-hub-char-card {
+  height: auto;
+  white-space: normal;
   padding: var(--kiyahub-space-4) var(--kiyahub-space-3);
   border: 1px solid var(--kiyahub-orbital-divider);
   border-radius: var(--kiyahub-radius-lg);
@@ -534,16 +536,71 @@ body {
   align-items: center;
   text-align: center;
   gap: var(--kiyahub-space-2);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
   transition:
     transform var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
     border-color var(--kiyahub-duration-fast) var(--kiyahub-ease-out),
     box-shadow var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
 }
 
-.kiyabot-hub-char-card:hover {
+.kiyabot-hub-char-card:hover,
+.kiyabot-hub-char-active {
   transform: translateY(-2px);
   border-color: var(--kiyahub-orbital-rim-strong);
-  box-shadow: 0 12px 26px var(--kiyahub-orbital-shadow);
+  box-shadow:
+    0 0 0 1px var(--kiyahub-orbital-rim-strong),
+    0 12px 26px var(--kiyahub-orbital-shadow);
+}
+
+.kiyabot-customizer-box {
+  padding: var(--kiyahub-space-4);
+  border: 1px solid var(--kiyahub-orbital-divider);
+  border-radius: var(--kiyahub-radius-lg);
+  background: var(--kiyahub-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiyahub-space-3);
+}
+
+.kiyabot-color-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kiyahub-space-2);
+  font-size: var(--kiyahub-text-xs);
+  color: var(--kiyahub-text-muted);
+}
+
+.kiyabot-color-input {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--kiyahub-orbital-rim);
+  border-radius: var(--kiyahub-radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.kiyabot-swatch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kiyahub-space-2);
+}
+
+.kiyabot-swatch-btn {
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--kiyahub-radius-pill);
+  border: 1px solid var(--kiyahub-orbital-highlight);
+  cursor: pointer;
+  transition: transform var(--kiyahub-duration-fast) var(--kiyahub-ease-out);
+}
+
+.kiyabot-swatch-btn:hover {
+  transform: scale(1.16);
 }
 
 .kiyabot-hub-char-stage {

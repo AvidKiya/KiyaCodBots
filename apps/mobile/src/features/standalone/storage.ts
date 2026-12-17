@@ -2,8 +2,9 @@ import * as FileSystem from "expo-file-system/legacy";
 import * as SecureStore from "expo-secure-store";
 import type { StandaloneConfig, StandaloneMessage } from "./types";
 
-const CONFIG_KEY = "kiyabot_standalone_config_v1";
+const CONFIG_KEY = "kiyabot_standalone_config_v2";
 const API_KEY_PREFIX = "kiyabot_api_key_";
+const RELAY_TOKEN_KEY = "kiyabot_relay_token_v1";
 const HISTORY_FILE = `${FileSystem.documentDirectory ?? ""}kiyabot_standalone_history.json`;
 
 export const DEFAULT_STANDALONE_CONFIG: StandaloneConfig = {
@@ -12,6 +13,9 @@ export const DEFAULT_STANDALONE_CONFIG: StandaloneConfig = {
   modelId: "gpt-4o-mini",
   activeCharacterId: "kiya",
   activeLocalModelPath: null,
+  characterOverrides: {},
+  relayServerUrl: "",
+  relayRoomId: "",
 };
 
 function sanitizeKey(providerId: string): string {
@@ -26,6 +30,7 @@ export async function loadStandaloneConfig(): Promise<StandaloneConfig> {
     return {
       ...DEFAULT_STANDALONE_CONFIG,
       ...parsed,
+      characterOverrides: parsed.characterOverrides ?? {},
     };
   } catch {
     return DEFAULT_STANDALONE_CONFIG;
@@ -52,6 +57,23 @@ export async function saveProviderApiKey(providerId: string, apiKey: string): Pr
     return;
   }
   await SecureStore.setItemAsync(key, trimmed);
+}
+
+export async function loadRelayToken(): Promise<string> {
+  try {
+    return (await SecureStore.getItemAsync(RELAY_TOKEN_KEY)) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export async function saveRelayToken(token: string): Promise<void> {
+  const trimmed = token.trim();
+  if (!trimmed) {
+    await SecureStore.deleteItemAsync(RELAY_TOKEN_KEY);
+    return;
+  }
+  await SecureStore.setItemAsync(RELAY_TOKEN_KEY, trimmed);
 }
 
 export async function loadChatHistory(): Promise<StandaloneMessage[]> {

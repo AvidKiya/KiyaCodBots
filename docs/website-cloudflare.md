@@ -1,31 +1,26 @@
-# Deploying the KiyaBot Website to Cloudflare
+# استقرار وب‌سایت مستقل کیابات روی Cloudflare
 
-The standalone flagship website lives in `apps/website/` — pure static HTML, CSS, and vanilla JavaScript with zero server bindings and instant edge caching on Cloudflare.
+وب‌سایت زنده: **https://kiyabot-website.avidkiya.workers.dev**
 
-## Option 1 — Cloudflare Wrangler CLI (Fastest)
+## معماری
+
+- مسیر فایل‌های استاتیک: `apps/website/public/`
+- پیکربندی Wrangler: `apps/website/wrangler.jsonc` (`workers_dev: true`, `assets.directory: "./public"`)
+- موتور شخصیت‌های زنده‌ی ۳D بدون وابستگی خارجی: `apps/website/public/kiyabot-3d.js`
+- گردش‌کار خودکار GitHub Actions: `.github/workflows/deploy-website.yml`
+
+## استقرار دستی
 
 ```bash
-cd apps/website
 npx wrangler login
-npx wrangler deploy
+npx wrangler deploy --config apps/website/wrangler.jsonc
 ```
 
-`apps/website/wrangler.jsonc` uses Cloudflare Workers Static Assets (`./public`) and works out of the box with no external services or D1/KV bindings required.
+## استقرار خودکار با GitHub Actions
 
-## Option 2 — Cloudflare Dashboard (Pages / Git Connect)
+در **Settings → Secrets and variables → Actions** مخزن، دو سکرت زیر را اضافه کنید:
 
-1. Open **Cloudflare Dashboard → Workers & Pages → Create → Connect to Git**.
-2. Select repository **`AvidKiya/KiyaHub`**.
-3. Set:
-   - **Root directory:** `apps/website`
-   - **Build command:** *(leave empty — static assets)*
-   - **Build output directory:** `public`
-4. Deploy. Add your custom domain (for example `kiyabot.kiyahub.app` or `kiyahub.app`) under **Settings → Domains & Routes**.
-
-## Option 3 — Automatic GitHub Actions Deploy
-
-Add two repository secrets in **GitHub → Settings → Secrets and variables → Actions**:
-- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_API_TOKEN` (با دسترسی `Workers Scripts: Edit`, `Workers Routes: Edit`, `Account Settings: Read`)
 - `CLOUDFLARE_ACCOUNT_ID`
 
-The workflow `.github/workflows/deploy-website.yml` automatically deploys whenever files under `apps/website/` change on `main`.
+پس از ثبت سکرت‌ها، هر پوش به `main` که فایل‌های `apps/website/**` را تغییر دهد، سایت را به‌طور خودکار در Cloudflare منتشر می‌کند و لینک زنده را در GitHub Job Summary نمایش می‌دهد.
