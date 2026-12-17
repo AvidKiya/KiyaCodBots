@@ -1,26 +1,27 @@
-# استقرار وب‌سایت مستقل کیابات روی Cloudflare
+# استقرار وب‌سایت مستقل کیابات روی Cloudflare Pages
 
-وب‌سایت زنده: **https://kiyabot-website.avidkiya.workers.dev**
+وب‌سایت زنده: **https://kiyahub.pages.dev**
 
 ## معماری
 
+- پروژه‌ی Cloudflare Pages: **`kiyahub`**
 - مسیر فایل‌های استاتیک: `apps/website/public/`
-- پیکربندی Wrangler: `apps/website/wrangler.jsonc` (`workers_dev: true`, `assets.directory: "./public"`)
-- موتور شخصیت‌های زنده‌ی ۳D بدون وابستگی خارجی: `apps/website/public/kiyabot-3d.js`
+- هدرهای امنیتی و CSP: `apps/website/public/_headers`
 - گردش‌کار خودکار GitHub Actions: `.github/workflows/deploy-website.yml`
 
 ## استقرار دستی
 
 ```bash
 npx wrangler login
-npx wrangler deploy --config apps/website/wrangler.jsonc
+npx wrangler pages project create kiyahub --production-branch=main
+npx wrangler pages deploy apps/website/public --project-name=kiyahub --branch=main
 ```
 
 ## استقرار خودکار با GitHub Actions
 
-در **Settings → Secrets and variables → Actions** مخزن، دو سکرت زیر را اضافه کنید:
+در **Settings → Secrets and variables → Actions** مخزن، سکرت‌های زیر را اضافه کنید:
 
-- `CLOUDFLARE_API_TOKEN` (با دسترسی `Workers Scripts: Edit`, `Workers Routes: Edit`, `Account Settings: Read`)
+- `CLOUDFLARE_API_TOKEN` (با دسترسی **`Cloudflare Pages: Edit`** و `Account Settings: Read` — و برای رله: `Workers Scripts: Edit`)
 - `CLOUDFLARE_ACCOUNT_ID`
 
-پس از ثبت سکرت‌ها، هر پوش به `main` که فایل‌های `apps/website/**` را تغییر دهد، سایت را به‌طور خودکار در Cloudflare منتشر می‌کند و لینک زنده را در GitHub Job Summary نمایش می‌دهد.
+هر تغییر روی `apps/website/**` پس از مرج در `main` به‌طور خودکار روی **`https://kiyahub.pages.dev`** منتشر می‌شود.

@@ -9,10 +9,10 @@
 ساخته شده توسط **AvidKiya** · پوسته‌ی **Obsidian Nova Glass** · رنگ‌بندی کاملاً آزاد برای هر شخصیت · سرور ریموت اختصاصی **Cloudflare** · مدل‌های محلی **Unsloth × Hugging Face**
 
 <p>
-  <a href="https://kiyabot-website.avidkiya.workers.dev"><img alt="Live Site" src="https://img.shields.io/badge/Website-Live%203D-14f1c6?style=flat-square&labelColor=020608" /></a>
+  <a href="https://kiyahub.pages.dev"><img alt="Live Site" src="https://img.shields.io/badge/Website-kiyahub.pages.dev-14f1c6?style=flat-square&labelColor=020608" /></a>
   <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/Release-v0.93.0-00d4ff?style=flat-square&labelColor=020608" /></a>
   <img alt="Android" src="https://img.shields.io/badge/Android-v2.2.0-8b5cf6?style=flat-square&labelColor=020608" />
-  <img alt="Relay" src="https://img.shields.io/badge/Cloudflare%20Relay-v1.0.0-f472b6?style=flat-square&labelColor=020608" />
+  <img alt="Relay" src="https://img.shields.io/badge/Cloudflare%20Worker-v2.0.0-f472b6?style=flat-square&labelColor=020608" />
   <img alt="Unsloth" src="https://img.shields.io/badge/Local-Unsloth%20GGUF-34d399?style=flat-square&labelColor=020608" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=020608" /></a>
 </p>
@@ -30,7 +30,7 @@
   <a href="docs/readme/README.ja.md">日本語</a>
 </p>
 
-**[وب‌سایت زنده](https://kiyabot-website.avidkiya.workers.dev)** · **[دانلود آخرین نسخه](https://github.com/AvidKiya/KiyaHub/releases/latest)** · **[سرور ریموت کلادفلر](docs/cloudflare-remote-server.md)** · **[استودیو رنگ شخصیت‌ها](docs/custom-characters.md)**
+**[وب‌سایت زنده](https://kiyahub.pages.dev)** · **[دانلود آخرین نسخه](https://github.com/AvidKiya/KiyaHub/releases/latest)** · **[سرور امن کلادفلر](docs/cloudflare-remote-server.md)** · **[استودیو رنگ داخل برنامه](docs/custom-characters.md)**
 
 </div>
 
@@ -49,7 +49,7 @@
 - **مدل‌های محلی Hugging Face × Unsloth Dynamic 2.0:** تشخیص خودکار سخت‌افزار (RAM/VRAM) و تولید یک‌کلیکی دستورات `ollama run`، `llama-server` و `unsloth python`. ← [مستندات Unsloth](docs/local-models-unsloth.md)
 - **ارائه‌دهندگان ایرانی هوش مصنوعی:** پیش‌تنظیم آماده برای **AvalAI**، **GapGPT** (داخلی و CDN)، **Liara AI**، **Metis AI** و **ArvanCloud AI** به‌همراه **OpenRouter** و **Hugging Face Router**. ← [راهنمای اتصال](docs/iranian-providers.md)
 - **اپلیکیشن اندروید مستقل (`v2.2.0`):** چت مستقیم با API، رنگ‌بندی شخصی شخصیت‌های زنده (`KiyaOrb3D`)، دانلودر مدل‌های GGUF و اتصال به سرور ریموت کلادفلر. ← [مستندات اندروید](apps/mobile/ANDROID_BUILD.md)
-- **وب‌سایت زنده روی کلادفلر:** منتشرشده روی [`kiyabot-website.avidkiya.workers.dev`](https://kiyabot-website.avidkiya.workers.dev) با استودیوی تعاملی ۶۰ فریم (`kiyabot-3d.js`). ← [راهنمای وب‌سایت](docs/website-cloudflare.md)
+- **وب‌سایت زنده روی Cloudflare Pages:** منتشرشده روی [`kiyahub.pages.dev`](https://kiyahub.pages.dev) با تشخیص خودکار سیستم‌عامل و دانلود مستقیم نصاب‌ها. ← [راهنمای وب‌سایت](docs/website-cloudflare.md)
 
 ---
 
@@ -75,7 +75,7 @@
 | **Windows (x64)** | آماده | [دانلود `KiyaBot-x64.exe`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
 | **Linux (x86_64)** | آماده | [دانلود `KiyaBot-x86_64.AppImage`](https://github.com/AvidKiya/KiyaHub/releases/latest) |
 | **Android (`v2.2.0`)** | آماده بیلد | [`apps/mobile/ANDROID_BUILD.md`](apps/mobile/ANDROID_BUILD.md) |
-| **وب‌سایت زنده** | آنلاین | [`kiyabot-website.avidkiya.workers.dev`](https://kiyabot-website.avidkiya.workers.dev) |
+| **وب‌سایت زنده** | آنلاین | [`kiyahub.pages.dev`](https://kiyahub.pages.dev) |
 | **سرور ریموت کلادفلر** | آماده استقرار | [`docs/cloudflare-remote-server.md`](docs/cloudflare-remote-server.md) |
 
 ---

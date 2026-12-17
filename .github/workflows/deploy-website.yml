@@ -1,4 +1,4 @@
-name: Deploy KiyaBot Website (Cloudflare)
+name: Deploy KiyaBot Website (Cloudflare Pages)
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Deploy to Cloudflare Workers Static Assets
+    name: Deploy to Cloudflare Pages (kiyahub.pages.dev)
     runs-on: ubuntu-latest
     steps:
       - name: Check Cloudflare secrets
@@ -27,7 +27,7 @@ jobs:
             echo "::warning::Skipping deploy: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Repository Secrets."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Cloudflare secrets detected (token len=${#CLOUDFLARE_API_TOKEN}, account len=${#CLOUDFLARE_ACCOUNT_ID})."
+            echo "::notice::Cloudflare secrets detected — deploying Pages project kiyahub."
           fi
 
       - name: Check out repository
@@ -46,25 +46,32 @@ jobs:
           mkdir -p /tmp/wrangler-cli
           npm --prefix /tmp/wrangler-cli install --no-audit --no-fund wrangler@4
 
-      - name: Deploy static site with Wrangler
+      - name: Ensure Cloudflare Pages project exists
+        if: steps.cf_check.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          WRANGLER=/tmp/wrangler-cli/node_modules/.bin/wrangler
+          "$WRANGLER" pages project create kiyahub --production-branch=main 2>&1 || true
+
+      - name: Deploy static site to kiyahub.pages.dev
         if: steps.cf_check.outputs.ready == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
-          LOG=/tmp/wrangler-deploy.log
-          if /tmp/wrangler-cli/node_modules/.bin/wrangler deploy --config apps/website/wrangler.jsonc 2>&1 | tee "$LOG"; then
-            LIVE_URL=$(grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' "$LOG" | head -n 1 || true)
-            if [ -n "$LIVE_URL" ]; then
-              echo "::notice title=KiyaBot Website Live::$LIVE_URL"
-              echo "### KiyaBot Website Deployed :rocket:" >> "$GITHUB_STEP_SUMMARY"
-              echo "Live URL: $LIVE_URL" >> "$GITHUB_STEP_SUMMARY"
-            else
-              echo "::notice title=KiyaBot Website Deployed::Wrangler deploy succeeded."
-            fi
+          WRANGLER=/tmp/wrangler-cli/node_modules/.bin/wrangler
+          LOG=/tmp/wrangler-pages-deploy.log
+          if "$WRANGLER" pages deploy apps/website/public --project-name=kiyahub --branch=main --commit-dirty=true 2>&1 | tee "$LOG"; then
+            LIVE_URL=$(grep -Eo 'https://[a-zA-Z0-9._-]+\.pages\.dev' "$LOG" | tail -n 1 || true)
+            echo "::notice title=KiyaHub Pages Live::${LIVE_URL:-https://kiyahub.pages.dev}"
+            echo "### KiyaHub Website Deployed to Cloudflare Pages" >> "$GITHUB_STEP_SUMMARY"
+            echo "Production URL: https://kiyahub.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+            [ -n "$LIVE_URL" ] && echo "Deployment URL: $LIVE_URL" >> "$GITHUB_STEP_SUMMARY" || true
           else
             ERR_TAIL=$(tr '\n' ' ' < "$LOG" | sed 's/  */ /g' | tail -c 600)
-            echo "::error title=Wrangler deploy failed::$ERR_TAIL"
+            echo "::error title=Cloudflare Pages deploy failed::$ERR_TAIL"
             exit 1
           fi

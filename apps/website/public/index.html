@@ -1,567 +1,915 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KiyaBot — کیابات v0.93.0 | تیم هوش مصنوعی زنده‌ی کیاهاب</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KiyaBot — Meet your first AI teammate | KiyaHub</title>
     <meta
       name="description"
-      content="کیابات (KiyaBot) محصول پرچم‌دار کیاهاب (KiyaHub): تیم ایجنت‌های سه‌بعدی با رنگ‌بندی کاملاً شخصی، سرور ریموت کلادفلر برای اتصال گوشی و دسکتاپ، اجرای محلی Unsloth و Hugging Face و پشتیبانی از ارائه‌دهندگان ایرانی."
+      content="Run Codex, Claude, Gemini, Grok, Iranian providers and local Unsloth models in one persistent workspace. Free for personal use with zero-trust Cloudflare Worker relay."
     />
-    <meta name="theme-color" content="#020608" />
-    <meta property="og:title" content="KiyaBot by KiyaHub — Run a team of AI agents on your machine & phone" />
+    <meta name="theme-color" content="#111113" />
+    <meta property="og:title" content="KiyaBot — KiyaHub" />
     <meta
       property="og:description"
-      content="Live 3D AI agents with unlimited custom colors, self-hosted Cloudflare remote relay, Unsloth + Hugging Face local models, Iranian AI gateways, and standalone Android."
+      content="Persistent AI teammates on your own computer. Direct downloads for Windows & Linux, hardened Cloudflare Worker relay."
     />
-    <meta property="og:image" content="./logo.png" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta property="og:url" content="https://kiyahub.pages.dev" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
-    <div class="aurora-bg" aria-hidden="true">
-      <div class="aurora-orb orb-mint"></div>
-      <div class="aurora-orb orb-cyan"></div>
-      <div class="aurora-orb orb-violet"></div>
-      <div class="aurora-orb orb-pink"></div>
-      <div class="orbital-grid"></div>
-    </div>
-
-    <header class="nav-shell">
-      <nav class="nav" aria-label="ناوبری اصلی">
-        <a class="brand" href="#top">
-          <img src="./logo.webp" alt="KiyaBot Logo" class="brand-logo" width="38" height="38" />
-          <div class="brand-text">
-            <span class="brand-name">KiyaBot <span class="brand-ver">v0.93</span></span>
-            <span class="brand-sub" data-i18n="brandSub">از کیاهاب · KiyaHub</span>
-          </div>
+    <!-- Top Floating Pill Navbar -->
+    <header class="navbar-wrap">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="#top" class="brand">
+          <span class="brand-badge" aria-hidden="true">
+            <span class="brand-eyes"><i></i><i></i></span>
+          </span>
+          <span class="brand-name">KiyaBot</span>
         </a>
-        <div class="nav-links">
-          <a href="#studio" data-i18n="navStudio">استودیو رنگ</a>
-          <a href="#characters" data-i18n="navChars">شخصیت‌ها</a>
-          <a href="#server" data-i18n="navServer">سرور کلادفلر</a>
-          <a href="#unsloth" data-i18n="navUnsloth">مدل محلی</a>
-          <a href="#iran" data-i18n="navIran">درگاه ایرانی</a>
-          <a href="#download" data-i18n="navDownload">دانلود</a>
-          <a href="#faq" data-i18n="navFaq">پرسش‌ها</a>
+
+        <a
+          href="https://github.com/AvidKiya/KiyaHub"
+          target="_blank"
+          rel="noopener"
+          class="gh-stars"
+          aria-label="GitHub repository"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span class="star-icon">★</span>
+          <span id="ghStarCount">KiyaHub</span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#machine" data-i18n="navMachine">Machine</a>
+          <a href="#features" data-i18n="navFeatures">Features</a>
+          <a href="#compare" data-i18n="navCompare">Compare</a>
+          <a href="#teams" data-i18n="navTeams">For Teams</a>
+          <a href="#pricing" data-i18n="navPricing">Pricing</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
         </div>
+
         <div class="nav-actions">
-          <button id="langToggle" class="btn btn-ghost btn-sm" type="button">EN</button>
-          <a href="https://github.com/AvidKiya/KiyaHub" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GitHub</a>
-          <a href="#download" class="btn btn-primary btn-sm" data-i18n="navCta">دانلود</a>
+          <button type="button" class="nav-lang" id="langToggle" aria-label="Switch language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="langLabel">FA</span>
+          </button>
+
+          <a href="#download" class="btn-nav-white js-direct-download" data-os="auto">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span data-i18n="navDownload">Download</span>
+          </a>
+
+          <a href="#teams" class="btn-nav-ghost" data-i18n="navServer">Relay →</a>
         </div>
       </nav>
     </header>
 
     <main id="top">
-      <!-- HERO (openbot.run inspired + Live 3D Orbital Stage) -->
-      <section class="hero container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="pill-badge">
-              <span class="pulse-dot"></span>
-              <span data-i18n="heroBadge">نسخه‌ی ۰.۹۳.۰ · موجود روی Windows · Linux · macOS · Android · Web</span>
-            </div>
+      <!-- 1. HERO + VOLUMETRIC LIGHT BEAM + REALISTIC APP MOCKUP -->
+      <section class="hero">
+        <div class="hero-beam-wrap" aria-hidden="true">
+          <div class="hero-beam-halo"></div>
+          <div class="hero-beam-core"></div>
+          <div class="hero-beam-flare"></div>
+          <div class="hero-beam-floor"></div>
+        </div>
 
-            <h1 class="hero-title" data-i18n="heroTitle">
-              با <span class="text-aurora">کیابات</span> آشنا شو.<br />
-              تیم هوش مصنوعی خودت.
-            </h1>
+        <div class="hero-inner container">
+          <div class="hero-pill">
+            <span class="pill-new" data-i18n="heroNew">NEW</span>
+            <span class="pill-text" data-i18n="heroAvail">
+              Available on <b>macOS</b> · <b>Windows</b> · <b>Linux</b> · <b>iOS</b> · <b>Android</b>
+            </span>
+          </div>
 
-            <p class="hero-desc" data-i18n="heroDesc">
-              <strong>Codex، Claude، Gemini، Grok</strong>، مدل‌های محلی <strong>Unsloth × Hugging Face</strong> و
-              <strong>درگاه‌های ایرانی</strong> را در یک اتاق فرمان زنده اجرا کن. هر شخصیت را به هر رنگی که دوست داری
-              شخصی‌سازی کن و با <strong>سرور اختصاصی کلادفلر</strong> گوشی و کامپیوترت را مستقیم به هم وصل کن. رایگان برای
-              استفاده‌ی شخصی.
-            </p>
+          <h1 class="hero-title">
+            <span data-i18n="heroMeet">Meet</span>
+            <span class="hero-mark" aria-hidden="true">
+              <span class="hero-mark-eyes"><i></i><i></i></span>
+            </span>
+            <span>KiyaBot</span>
+          </h1>
 
-            <div class="hero-ctas">
+          <p class="hero-subtitle" data-i18n="heroSub">
+            Run <b>Codex</b>, <b>Claude</b>, <b>Gemini</b>, <b>Grok</b>, Iranian gateways and local
+            <b>Unsloth</b> models in one persistent workspace. Agents hand off work, use tools and
+            collaborate with your real teammates. Free for personal use.
+          </p>
+
+          <div class="hero-cta-row">
+            <div class="split-download" id="heroSplitDownload">
               <a
-                href="https://github.com/AvidKiya/KiyaHub/releases/latest"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-primary btn-lg"
-                data-i18n="heroWin"
+                href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x64.exe"
+                class="split-main js-direct-download"
+                id="heroPrimaryDl"
+                data-os="auto"
               >
-                دانلود دسکتاپ (v0.93.0)
+                <span class="os-icon" id="heroOsIcon" aria-hidden="true"></span>
+                <span id="heroDlText">Download for Windows</span>
               </a>
-              <a href="#studio" class="btn btn-glass btn-lg" data-i18n="heroStudio">رنگ‌بندی شخصی ۳D</a>
-              <a href="#server" class="btn btn-outline btn-lg" data-i18n="heroServer">ساخت سرور کلادفلر</a>
-            </div>
-
-            <div class="hero-meta">
-              <span data-i18n="meta1">$0 رایگان برای استفاده‌ی شخصی</span>
-              <span class="dot-sep">•</span>
-              <span data-i18n="meta2">فارسی RTL و انگلیسی</span>
-              <span class="dot-sep">•</span>
-              <span data-i18n="meta3">کاملاً Local-First</span>
-            </div>
-          </div>
-
-          <div class="hero-stage glass-card spotlight-card">
-            <div class="stage-header">
-              <span class="stage-chip"><span class="pulse-dot"></span> Live 3D · 60 FPS</span>
-              <span class="stage-hint" data-i18n="stageHint">موس را حرکت بده یا روی ربات کلیک کن!</span>
-            </div>
-
-            <div class="hero-orbit-stage">
-              <canvas
-                id="heroMainBot"
-                data-kiyabot-3d
-                data-char-id="kiya"
-                data-shape="squircle"
-                data-color="#14f1c6"
-                data-secondary="#00d4ff"
-                data-orbit="dual"
-                width="320"
-                height="320"
-                aria-label="Kiya live 3D character"
-              ></canvas>
-              <canvas
-                class="mini-bot mini-1"
-                data-kiyabot-3d
-                data-char-id="nova"
-                data-shape="hexagone"
-                data-color="#00d4ff"
-                data-secondary="#6366f1"
-                data-orbit="diamond"
-                width="104"
-                height="104"
-                aria-label="Nova"
-              ></canvas>
-              <canvas
-                class="mini-bot mini-2"
-                data-kiyabot-3d
-                data-char-id="sayeh"
-                data-shape="galet"
-                data-color="#9b7bff"
-                data-secondary="#e879f9"
-                data-orbit="aurora"
-                width="96"
-                height="96"
-                aria-label="Sayeh"
-              ></canvas>
-              <canvas
-                class="mini-bot mini-3"
-                data-kiyabot-3d
-                data-char-id="artin"
-                data-shape="nuage"
-                data-color="#f472b6"
-                data-secondary="#fbbf24"
-                data-orbit="dual"
-                width="90"
-                height="90"
-                aria-label="Artin"
-              ></canvas>
-            </div>
-
-            <div class="mood-bar" role="group" aria-label="حالت شخصیت‌های زنده">
-              <button class="mood-pill active" data-mood="idle" type="button" data-i18n="mIdle">عادی</button>
-              <button class="mood-pill" data-mood="thinking" type="button" data-i18n="mThink">در حال فکر</button>
-              <button class="mood-pill" data-mood="happy" type="button" data-i18n="mHappy">خوشحال</button>
-              <button class="mood-pill" data-mood="wink" type="button" data-i18n="mWink">چشمک</button>
-              <button class="mood-pill" data-mood="wide" type="button" data-i18n="mWide">متعجب</button>
-              <button class="mood-pill" data-mood="asleep" type="button" data-i18n="mSleep">خواب‌آلود</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- INTERACTIVE APPLICATION PREVIEW -->
-      <section id="preview" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="previewEyebrow">پیش‌نمایش تعاملی اپلیکیشن</span>
-          <h2 class="section-title" data-i18n="previewTitle">اتاق فرمان هوشمند کیابات</h2>
-          <p class="section-desc" data-i18n="previewDesc">
-            با یک کلیک بین ارائه‌دهنده، مدل محلی، درگاه ایرانی و سرور ریموت کلادفلر جابه‌جا شو — همه‌ی زمینه و حافظه‌ی ایجنت حفظ می‌شود.
-          </p>
-        </div>
-
-        <div class="mock-window glass-card">
-          <div class="mock-topbar">
-            <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="mock-tabs" role="tablist">
-              <button class="mock-tab active" data-tab="team" type="button" data-i18n="tabTeam">چت تیمی</button>
-              <button class="mock-tab" data-tab="unsloth" type="button" data-i18n="tabUnsloth">مدل محلی Unsloth</button>
-              <button class="mock-tab" data-tab="iran" type="button" data-i18n="tabIran">درگاه‌های ایرانی</button>
-              <button class="mock-tab" data-tab="relay" type="button" data-i18n="tabRelay">ریموت کلادفلر</button>
-            </div>
-            <div class="mock-status"><span class="pulse-dot"></span><span>Live 3D · Local-First</span></div>
-          </div>
-          <div class="mock-body">
-            <aside class="mock-sidebar" id="mockSidebar"></aside>
-            <div class="mock-chat" id="mockChatContent"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FULL CUSTOM COLOR & 3D CHARACTER STUDIO -->
-      <section id="studio" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="studioEyebrow">استودیوی رنگ‌بندی نامحدود ۳D</span>
-          <h2 class="section-title" data-i18n="studioTitle">هر شخصیت را به هر رنگی که می‌خواهی دربیاور</h2>
-          <p class="section-desc" data-i18n="studioDesc">
-            رنگ بدنه و حلقه‌ی مداری را با پالت آزاد، اسلایدر HSL، کد Hex یا ۱۸ تم آماده تغییر بده — با کلیک روی «اعمال روی شخصیت»، تغییر روی تمام بخش‌های سایت ذخیره می‌شود!
-          </p>
-        </div>
-
-        <div class="glass-card studio-shell spotlight-card">
-          <div class="studio-preview">
-            <div class="chip-row" id="studioTargetChars"></div>
-            <canvas
-              id="studioBot"
-              data-kiyabot-3d
-              data-shape="squircle"
-              data-color="#14f1c6"
-              data-secondary="#00d4ff"
-              data-orbit="dual"
-              width="320"
-              height="320"
-              aria-label="Custom KiyaBot 3D preview"
-            ></canvas>
-            <div class="studio-badge-row">
-              <span id="studioNameLabel" class="studio-name-tag">کیا · Kiya</span>
-              <button id="studioBoopBtn" class="btn btn-glass btn-sm" type="button" data-i18n="boopBtn">✨ ضربه (Boop)</button>
-              <button id="studioRandomBtn" class="btn btn-outline btn-sm" type="button" data-i18n="randomBtn">🎲 رنگ تصادفی</button>
-            </div>
-          </div>
-
-          <div class="studio-controls">
-            <div class="color-pickers-row">
-              <label class="picker-card">
-                <span class="control-label" data-i18n="stPrimary">رنگ بدنه (آزاد)</span>
-                <div class="picker-input-row">
-                  <input id="studioPrimaryPicker" type="color" class="color-wheel" value="#14f1c6" />
-                  <input id="studioPrimaryHex" type="text" class="studio-input mono-in" value="#14f1c6" maxlength="7" />
-                </div>
-              </label>
-
-              <label class="picker-card">
-                <span class="control-label" data-i18n="stSecondary">رنگ حلقه‌ی مداری (آزاد)</span>
-                <div class="picker-input-row">
-                  <input id="studioSecondaryPicker" type="color" class="color-wheel" value="#00d4ff" />
-                  <input id="studioSecondaryHex" type="text" class="studio-input mono-in" value="#00d4ff" maxlength="7" />
-                </div>
-              </label>
-            </div>
-
-            <div class="control-block">
-              <span class="control-label" data-i18n="stHsl">تنظیم دقیق رنگ (HSL — هر طیف رنگی)</span>
-              <div class="hsl-grid">
-                <label class="hsl-item"><span>Hue <b id="hslHVal">168°</b></span><input id="hslH" type="range" min="0" max="360" value="168" class="hue-slider" /></label>
-                <label class="hsl-item"><span>Sat <b id="hslSVal">89%</b></span><input id="hslS" type="range" min="15" max="100" value="89" /></label>
-                <label class="hsl-item"><span>Light <b id="hslLVal">51%</b></span><input id="hslL" type="range" min="28" max="84" value="51" /></label>
+              <button
+                type="button"
+                class="split-caret"
+                id="heroDlCaret"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-label="More download platforms"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="dl-dropdown" id="heroDlMenu" role="menu" hidden>
+                <a class="dl-opt js-direct-download" data-os="windows" href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x64.exe" role="menuitem">
+                  <span><b>Windows (x64)</b> <small id="metaWin">v0.93.0 · .exe</small></span>
+                  <span class="dl-tag">Direct</span>
+                </a>
+                <a class="dl-opt js-direct-download" data-os="linux" href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x86_64.AppImage" role="menuitem">
+                  <span><b>Linux (x86_64)</b> <small id="metaLin">v0.93.0 · .AppImage</small></span>
+                  <span class="dl-tag">Direct</span>
+                </a>
+                <a class="dl-opt" href="https://github.com/AvidKiya/KiyaHub/blob/main/apps/mobile/ANDROID_BUILD.md" target="_blank" rel="noopener" role="menuitem">
+                  <span><b>Android (v2.2.0)</b> <small>Standalone client</small></span>
+                  <span class="dl-tag subtle">Guide</span>
+                </a>
+                <a class="dl-opt" href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noopener" role="menuitem">
+                  <span><b>SHA-256 Checksums</b> <small id="metaVersion">v0.93.0</small></span>
+                  <span class="dl-tag subtle">Verify</span>
+                </a>
               </div>
             </div>
 
-            <div class="control-block">
-              <span class="control-label" data-i18n="stPresets">۱۸ پالت جواهری آماده</span>
-              <div class="swatch-row" id="studioColors"></div>
-            </div>
+            <a href="#teams" class="btn-hero-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span data-i18n="heroWorkerBtn">Cloudflare Worker</span>
+            </a>
+          </div>
+          <p class="hero-dl-meta" id="heroDlMeta">
+            Latest release <b id="releaseTagLabel">v0.93.0</b> · Direct installer download from GitHub Releases
+          </p>
 
-            <div class="control-block">
-              <span class="control-label" data-i18n="stShape">فرم بدنه‌ی سه‌بعدی</span>
-              <div class="chip-row" id="studioShapes"></div>
-            </div>
+          <!-- Realistic Desktop Application Preview Frame -->
+          <div class="app-frame" role="region" aria-label="KiyaBot desktop preview">
+            <aside class="app-rail" aria-hidden="true">
+              <div class="traffic">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+              </div>
+              <div class="rail-icon active"></div>
+              <div class="rail-icon"></div>
+              <div class="rail-icon"></div>
+              <div class="rail-icon"></div>
+              <div class="rail-icon"></div>
+              <div class="rail-spacer"></div>
+              <div class="rail-pill-count">24</div>
+              <div class="rail-avatar-dot"></div>
+            </aside>
 
-            <div class="control-block">
-              <span class="control-label" data-i18n="stOrbit">نوع حلقه‌ی مداری و حالت چهره</span>
-              <div class="chip-row" id="studioOrbits"></div>
-              <div class="chip-row" id="studioMoods"></div>
-            </div>
+            <aside class="app-sidebar">
+              <div class="sb-top">
+                <div class="sb-search">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span data-i18n="mockSearch">Search</span>
+                </div>
+                <span class="sb-plus">+</span>
+              </div>
+              <div class="sb-tabs">
+                <span class="active" data-i18n="mockAll">All</span>
+                <span data-i18n="mockUnread">Unread</span>
+              </div>
+              <div class="sb-group-title" data-i18n="mockLaunch">Launch</div>
+              <div class="sb-item">
+                <img src="characters/kiya-orchestrator.webp" alt="Kiya" class="sb-ava" />
+                <div class="sb-copy">
+                  <div class="sb-row"><b>launch</b><time>2:41 AM</time></div>
+                  <p>Release v0.93.0 verified & live</p>
+                </div>
+              </div>
+              <div class="sb-item">
+                <img src="characters/nova-coder.webp" alt="Nova" class="sb-ava" />
+                <div class="sb-copy">
+                  <div class="sb-row"><b>Nova</b><time>1:54 AM</time></div>
+                  <p>Worker v2.0 zero-trust locked</p>
+                </div>
+              </div>
+              <div class="sb-item">
+                <img src="characters/radar-security.webp" alt="Radar" class="sb-ava" />
+                <div class="sb-copy">
+                  <div class="sb-row"><b>Radar</b><time>2:22 AM</time></div>
+                  <p>All 5 auth gates passed audit</p>
+                </div>
+              </div>
+              <div class="sb-item">
+                <img src="characters/artin-creative.webp" alt="Artin" class="sb-ava" />
+                <div class="sb-copy">
+                  <div class="sb-row"><b>Artin</b><time>2:30 AM</time></div>
+                  <p>Pages site ready on kiyahub</p>
+                </div>
+              </div>
 
-            <div class="control-block">
-              <span class="control-label" data-i18n="stName">نام دلخواه</span>
-              <div class="studio-name-row">
-                <input id="studioNameInput" class="studio-input" type="text" value="Kiya" maxlength="28" />
-                <button id="studioApplyBtn" class="btn btn-primary btn-sm" type="button" data-i18n="applyPersona">اعمال روی شخصیت ✓</button>
-                <button id="studioCopyBtn" class="btn btn-glass btn-sm" type="button" data-i18n="copyPersona">کپی JSON</button>
-                <button id="studioResetBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="resetPersona">بازنشانی</button>
+              <div class="sb-group-title" data-i18n="mockResearch">Research</div>
+              <div class="sb-item active">
+                <img src="characters/sayeh-research.webp" alt="Sayeh" class="sb-ava" />
+                <div class="sb-copy">
+                  <div class="sb-row"><b>Sayeh</b><time>2:10 AM</time></div>
+                  <p>Unsloth GGUF benchmarks ready</p>
+                </div>
+              </div>
+            </aside>
+
+            <div class="app-chat">
+              <div class="chat-top">
+                <div class="chat-agent">
+                  <img src="characters/sayeh-research.webp" alt="" class="chat-ava-sm" />
+                  <b>Sayeh</b>
+                  <span class="chat-role">Research</span>
+                </div>
+                <div class="chat-model-pill">✦ Gemini 3.1 Pro · High ▾</div>
+              </div>
+
+              <div class="chat-body">
+                <div class="chat-table-wrap">
+                  <table class="chat-table">
+                    <thead>
+                      <tr><th>Target</th><th>Quant</th><th>RAM</th><th>Risk</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Qwen 3 14B Unsloth</td><td>Q4_K_M</td><td>10 GB</td><td>Low</td></tr>
+                      <tr><td>DeepSeek R1 Distill</td><td>UD-IQ4_XS</td><td>8 GB</td><td>Low</td></tr>
+                      <tr><td>Gemma 3 12B</td><td>Q5_K_M</td><td>12 GB</td><td>Medium</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="chat-sources">
+                  Sources: Hugging Face Unsloth Dynamic 2.0, local RTX benchmark & release notes.
+                </div>
+
+                <div class="chat-file-card">
+                  <span class="file-icon">MD</span>
+                  <div>
+                    <b>launch-deck.md</b>
+                    <small>3.4 KB</small>
+                  </div>
+                </div>
+
+                <div class="chat-user-row">
+                  <div class="chat-user-bubble" data-i18n="mockPrompt">
+                    Is the Cloudflare Worker locked so nobody unauthorized can join?
+                  </div>
+                </div>
+
+                <div class="chat-steps">3 steps · 2.1s ›</div>
+
+                <div class="chat-reply">
+                  <p>Yes — Relay Worker <b>v2.0.0</b> enforces fail-closed pairing and role-bound tokens:</p>
+                  <div class="chat-table-wrap compact">
+                    <table class="chat-table">
+                      <thead><tr><th>Control</th><th>Status</th><th>Detail</th></tr></thead>
+                      <tbody>
+                        <tr><td>Admin Key Gate</td><td class="ok">Active</td><td>503 if secret unset</td></tr>
+                        <tr><td>Role Slot Lock</td><td class="ok">Active</td><td>1 desktop + 1 mobile max</td></tr>
+                        <tr><td>Auth Lockout</td><td class="ok">Active</td><td>5 fails → 15 min 429</td></tr>
+                        <tr><td>Auto TTL Wipe</td><td class="ok">Active</td><td>Durable Object alarm()</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-composer">
+                <span class="composer-plus">+</span>
+                <span class="composer-ph" data-i18n="mockComposer">Message Sayeh...</span>
+                <span class="composer-send">↑</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 6 LIVE 3D CHARACTERS -->
-      <section id="characters" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="charsEyebrow">۶ هم‌تیمی هوشمند</span>
-          <h2 class="section-title" data-i18n="charsTitle">شخصیت‌های زنده‌ی سه‌بعدی با رنگ شخصی تو</h2>
-          <p class="section-desc" data-i18n="charsDesc">
-            روی هر شخصیت کلیک کن تا رنگ و فرم آن در استودیوی بالا باز شود و یا پرامپت سیستم آن را کپی کنی.
+      <!-- 2. MEET THE AGENT MACHINE (INTERACTIVE HARDWARE CONSOLE) -->
+      <section class="section machine-section" id="machine">
+        <div class="container">
+          <h2 class="section-heading center" data-i18n="machineTitle">Meet the agent machine.</h2>
+          <p class="section-sub center" data-i18n="machineSub">
+            Press a key to switch providers. Your agent keeps its work. Switch a channel cable or turn the voice dial.
           </p>
-        </div>
-        <div id="charactersGrid" class="characters-grid"></div>
-      </section>
 
-      <!-- WHAT KIYABOT DOES (openbot.run 6 core pillars) -->
-      <section class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="featEyebrow">کیابات چه کاری انجام می‌دهد؟</span>
-          <h2 class="section-title" data-i18n="featTitle">یک اپلیکیشن برای تیم ایجنت‌های هوش مصنوعی تو</h2>
-          <p class="section-desc" data-i18n="featDesc">
-            روی کامپیوتر، گوشی یا سرور شخصی کلادفلر خودت اجرا می‌شود — بدون قفل اشتراک اضافه.
-          </p>
-        </div>
-        <div class="features-grid">
-          <article class="glass-card feature-card spotlight-card">
-            <div class="feat-icon">🤝</div>
-            <h3 data-i18n="f1Title">ایجنت‌ها تیمی کار می‌کنند</h3>
-            <p data-i18n="f1Desc">هر ایجنت نام، دستورالعمل و فضای کاری مستقل دارد. ایجنت‌ها به هم پیام می‌دهند، کار تحویل می‌دهند و فایل به اشتراک می‌گذارند.</p>
-          </article>
-          <article class="glass-card feature-card spotlight-card">
-            <div class="feat-icon">🔌</div>
-            <h3 data-i18n="f2Title">از اشتراک و مدل خودت استفاده کن</h3>
-            <p data-i18n="f2Desc">Codex، Claude، Gemini، Grok، OpenCode، درگاه‌های ایرانی، Ollama، LM Studio و Unsloth Dynamic GGUF از Hugging Face.</p>
-          </article>
-          <article class="glass-card feature-card spotlight-card">
-            <div class="feat-icon">🔒</div>
-            <h3 data-i18n="f3Title">ذخیره روی سیستم خودت</h3>
-            <p data-i18n="f3Desc">گفتگوها، فایل‌ها، تنظیمات رنگ و داده‌های مرورگر روی کامپیوتر و گوشی خودت ذخیره می‌شوند نه روی سرور ما.</p>
-          </article>
-          <article class="glass-card feature-card spotlight-card">
-            <div class="feat-icon">⚙️</div>
-            <h3 data-i18n="f4Title">گردش‌کارها (Workflows)</h3>
-            <p data-i18n="f4Desc">ایجنت‌ها، مدل‌ها و مراحل تأیید را در پایپ‌لاین‌های چندمرحله‌ای ترکیب کن و هر بار دوباره استفاده کن.</p>
-          </article>
-          <article class="glass-card feature-card spotlight-card">
-            <div class="feat-icon">👥</div>
-            <h3 data-i18n="f5Title">حالت چندنفره و سرور کلادفلر</h3>
-            <p data-i18n="f5Desc">سرور رله‌ی شخصی‌ات را در ۲ دقیقه روی کلادفلر بساز تا موبایل، دسکتاپ و هم‌تیمی‌هایت مستقیم متصل شوند.</p>
-          </article>
-          <article class="glass-card feature-card spotlight-card">
-            <div class="feat-icon">🔄</div>
-            <h3 data-i18n="f6Title">عوض کردن مدل بدون از دست رفتن کار</h3>
-            <p data-i18n="f6Desc">هر لحظه بین مدل‌ها جابه‌جا شو یا Fallback تعریف کن تا وقتی سهمیه‌ی یک مدل تمام شد کار متوقف نشود.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- SELF-HOSTED CLOUDFLARE REMOTE SERVER BUILDER -->
-      <section id="server" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="srvEyebrow">سرور اختصاصی کلادفلر (گوشی ↔ دسکتاپ)</span>
-          <h2 class="section-title" data-i18n="srvTitle">سرور ریموت خودت را در ۲ دقیقه روی Cloudflare بساز</h2>
-          <p class="section-desc" data-i18n="srvDesc">
-            پوشه‌ی <code>apps/relay-server</code> یک رله‌ی واقعی WebSocket با Cloudflare Workers + Durable Objects است. بدون هیچ دیتابیس و بدون ذخیره‌ی پیام‌ها، گوشی و دسکتاپ تو را از هر جای دنیا به هم متصل می‌کند.
-          </p>
-        </div>
-
-        <div class="glass-card server-shell spotlight-card">
-          <div class="server-left">
-            <div class="control-block">
-              <span class="control-label" data-i18n="srvNameLabel">نام Worker کلادفلر تو</span>
-              <input id="relayWorkerName" class="studio-input mono-in" type="text" value="my-kiyabot-relay" maxlength="40" />
+          <div class="machine-chassis">
+            <!-- Top-left: nameplate + 3 tactile mechanical keycaps -->
+            <div class="mach-left">
+              <div class="mach-plate">
+                <div class="mach-brand">
+                  <span class="mach-logo-sq"><i></i><i></i></span>
+                  <strong>KiyaBot</strong>
+                </div>
+                <p>Your AI team on your computer.</p>
+              </div>
+              <div class="mach-keys" role="group" aria-label="AI provider keycaps">
+                <button type="button" class="keycap key-orange active" data-provider="Claude" data-color="#ff6b35">
+                  <span class="key-led"></span>
+                  <span class="key-glyph">✳</span>
+                  <span class="key-label">Claude</span>
+                </button>
+                <button type="button" class="keycap key-cream" data-provider="Codex" data-color="#f3efe6">
+                  <span class="key-led"></span>
+                  <span class="key-glyph">◎</span>
+                  <span class="key-label">Codex</span>
+                </button>
+                <button type="button" class="keycap key-lilac" data-provider="Gemini" data-color="#b49bff">
+                  <span class="key-led"></span>
+                  <span class="key-glyph">✦</span>
+                  <span class="key-label">Gemini</span>
+                </button>
+              </div>
             </div>
-            <div class="server-steps">
-              <div class="step-row"><span class="step-num">1</span><span data-i18n="srvS1">وارد حساب کلادفلر شو: <code>npx wrangler login</code></span></div>
-              <div class="step-row"><span class="step-num">2</span><span data-i18n="srvS2">سرور رله را در ۲ ثانیه منتشر کن (دستور آماده کنار)</span></div>
-              <div class="step-row"><span class="step-num">3</span><span data-i18n="srvS3">در دسکتاپ «ساخت کد جفت‌سازی» را بزن و در موبایل وارد کن</span></div>
+
+            <!-- Top-center: CRT Dot-Matrix Animated Face -->
+            <div class="mach-crt" aria-label="Agent status matrix display">
+              <canvas id="matrixCanvas" width="260" height="220"></canvas>
             </div>
-            <div class="code-box" id="relayCmdBox">npx wrangler deploy --config apps/relay-server/wrangler.jsonc --name my-kiyabot-relay</div>
-            <div class="hero-ctas">
-              <button id="copyRelayCmd" class="btn btn-primary btn-sm" type="button" data-i18n="srvCopyCmd">کپی دستور Deploy</button>
-              <button id="copyRelayConfig" class="btn btn-glass btn-sm" type="button" data-i18n="srvCopyCfg">کپی wrangler.jsonc</button>
-              <a
-                href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-outline btn-sm"
-                data-i18n="srvGuide"
-              >
-                راهنمای کامل
-              </a>
+
+            <!-- Right: Orange Live Voice Speaker & Rotary Dial -->
+            <div class="mach-voice">
+              <div class="voice-head">
+                <span>Live voice</span>
+                <span class="voice-led" id="voiceLed"></span>
+              </div>
+              <canvas id="voiceGrill" width="160" height="120" aria-hidden="true"></canvas>
+              <button type="button" class="voice-knob" id="voiceKnob" aria-label="Adjust voice intensity" title="Click to adjust level">
+                <span class="knob-indicator" id="knobPointer"></span>
+              </button>
+            </div>
+
+            <!-- Bottom-left: Lavender Parallel Tasks Thermal Printer -->
+            <div class="mach-tasks">
+              <div class="tasks-head">
+                <span>Parallel tasks</span>
+                <span class="grill-lines"></span>
+              </div>
+              <div class="tasks-slot">
+                <div class="tasks-paper" id="tasksPaper">
+                  <div class="paper-row"><span>✦ Write the docs</span><i class="chk on">✓</i></div>
+                  <div class="paper-row"><span>◎ Run the tests</span><i class="chk on">✓</i></div>
+                  <div class="paper-row"><span>✳ Build the page</span><i class="chk on">✓</i></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom-center: Cream Shared Channels Patch Bay -->
+            <div class="mach-patch">
+              <div class="patch-head">
+                <span>Shared channels</span>
+                <span class="patch-dots"><i></i><i></i><i class="on"></i></span>
+              </div>
+              <svg class="patch-cables" viewBox="0 0 260 96" aria-hidden="true">
+                <path id="cableA" d="M 38 30 C 90 95, 165 85, 222 30" fill="none" stroke="#a68cff" stroke-width="11" stroke-linecap="round"/>
+                <path id="cableB" d="M 38 30 C 78 65, 125 65, 130 30" fill="none" stroke="#f46c3a" stroke-width="10" stroke-linecap="round"/>
+                <path id="cableC" d="M 130 30 C 175 68, 195 68, 222 30" fill="none" stroke="#47474e" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="38" cy="30" r="9" fill="#18181b" stroke="#2c2c32" stroke-width="3"/>
+                <circle cx="130" cy="30" r="9" fill="#18181b" stroke="#2c2c32" stroke-width="3"/>
+                <circle cx="222" cy="30" r="9" fill="#18181b" stroke="#2c2c32" stroke-width="3"/>
+              </svg>
+              <div class="patch-labels">
+                <button type="button" class="patch-btn active" data-agent="Kiya">Kiya</button>
+                <button type="button" class="patch-btn" data-agent="Nova">Nova</button>
+                <button type="button" class="patch-btn" data-agent="Sayeh">Sayeh</button>
+              </div>
+            </div>
+
+            <!-- Bottom-right: Routines Flip Clock -->
+            <div class="mach-routine">
+              <div class="routine-head">
+                <span>Routines</span>
+                <button type="button" class="mach-toggle on" id="routineToggle" aria-label="Toggle daily routine"></button>
+              </div>
+              <div class="flip-clock" id="flipClock">
+                <span>0</span><span>8</span><span class="colon">:</span><span>0</span><span>0</span>
+              </div>
+              <div class="routine-foot">
+                <span>Morning brief</span>
+                <span>Daily</span>
+              </div>
             </div>
           </div>
 
-          <div class="server-right">
-            <span class="control-label" data-i18n="srvTestLabel">تست زنده‌ی سرور رله‌ی کلادفلر (/health)</span>
-            <input id="relayTestUrl" class="studio-input mono-in" type="url" placeholder="https://kiyabot-relay.your-subdomain.workers.dev" />
-            <button id="relayTestBtn" class="btn btn-glass btn-block" type="button" data-i18n="srvTestBtn">بررسی وضعیت سرور</button>
-            <div id="relayTestResult" class="code-box">GET /health → waiting...</div>
-            <p class="card-note" data-i18n="srvPrivacy">
-              حریم خصوصی: سرور رله فقط توکن SHA-256 اتاق را نگه می‌دارد و پیام‌ها را لحظه‌ای بین گوشی و دسکتاپ عبور می‌دهد (Ephemeral Relay · $0 Free Tier).
+          <div class="mach-bar">
+            <span id="machCaption"><b>Kiya</b> is writing the docs with <b>Claude</b>.</span>
+            <div class="mach-controls">
+              <button type="button" id="machPlayBtn" class="mach-ctrl-btn" aria-label="Pause or play">❚❚</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHAT KIYABOT DOES (BENTO GRID) -->
+      <section class="section" id="features">
+        <div class="container">
+          <h2 class="section-heading" data-i18n="featHeading">What KiyaBot does</h2>
+          <p class="section-sub" data-i18n="featSub">
+            One app for a team of AI agents that work on your computer or a private Cloudflare Worker. Running on the plans and models you already have.
+          </p>
+
+          <div class="bento-grid">
+            <!-- Large Team Chat Card -->
+            <article class="bento-card bento-team">
+              <div class="mock-channel">
+                <div class="mock-ch-head">
+                  <span># launch</span>
+                  <div class="mini-stack">
+                    <img src="characters/kiya-orchestrator.webp" alt="" />
+                    <img src="characters/nova-coder.webp" alt="" />
+                    <img src="characters/radar-security.webp" alt="" />
+                  </div>
+                </div>
+                <div class="mock-msg">
+                  <img src="characters/kiya-orchestrator.webp" alt="" />
+                  <div>
+                    <p class="m-name"><b>Kiya</b> <span>9:12</span></p>
+                    <p class="m-text">The auth lockout test fails on replay. Nova, can you patch it?</p>
+                  </div>
+                </div>
+                <div class="mock-divider">Kiya gave the task to Nova</div>
+                <div class="mock-msg">
+                  <img src="characters/nova-coder.webp" alt="" />
+                  <div>
+                    <p class="m-name"><b>Nova</b> <span>9:26</span></p>
+                    <p class="m-text">Fixed in RelayRoom.ts. Radar, can you audit it?</p>
+                  </div>
+                </div>
+                <div class="mock-msg">
+                  <img src="characters/radar-security.webp" alt="" />
+                  <div>
+                    <p class="m-name"><b>Radar</b> <span>9:31</span></p>
+                    <p class="m-text">Looks solid. 5-strike 429 lockout verified.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bento-copy">
+                <h3 data-i18n="f1Title">Agents work as a team</h3>
+                <p data-i18n="f1Desc">
+                  Each agent has its own name, instructions and workspace. Agents send each other messages, hand off tasks and share files.
+                </p>
+              </div>
+            </article>
+
+            <!-- Provider Marquee Card -->
+            <article class="bento-card bento-providers">
+              <div class="marquee-wrap" aria-hidden="true">
+                <div class="marquee-row">
+                  <span class="prov-chip">✦ Gemini</span>
+                  <span class="prov-chip">Ø Grok</span>
+                  <span class="prov-chip">AvalAI</span>
+                  <span class="prov-chip">GapGPT</span>
+                  <span class="prov-chip">Liara AI</span>
+                  <span class="prov-chip">Metis AI</span>
+                  <span class="prov-chip">✦ Gemini</span>
+                  <span class="prov-chip">Ø Grok</span>
+                  <span class="prov-chip">AvalAI</span>
+                </div>
+                <div class="marquee-row reverse">
+                  <span class="prov-chip">✳ Claude Code</span>
+                  <span class="prov-chip">◎ Codex</span>
+                  <span class="prov-chip">ArvanCloud</span>
+                  <span class="prov-chip">Ollama</span>
+                  <span class="prov-chip">LM Studio</span>
+                  <span class="prov-chip">Unsloth GGUF</span>
+                  <span class="prov-chip">✳ Claude Code</span>
+                  <span class="prov-chip">◎ Codex</span>
+                </div>
+              </div>
+              <div class="bento-copy">
+                <h3 data-i18n="f2Title">Use the AI plan you have</h3>
+                <p data-i18n="f2Desc">
+                  Run Codex, Claude Code, Gemini, Grok, AvalAI, GapGPT, Liara AI, Metis AI, ArvanCloud, Ollama or LM Studio with zero lock-in.
+                </p>
+              </div>
+            </article>
+
+            <!-- Lavender Highlight Card: Stored Locally -->
+            <article class="bento-card bento-local">
+              <div class="local-split">
+                <div class="bento-copy dark-ink">
+                  <h3 data-i18n="f3Title">Stored on your computer</h3>
+                  <p data-i18n="f3Desc">
+                    Workspaces, conversations, files and browser data stay on your machine — never persisted on our servers.
+                  </p>
+                </div>
+                <div class="local-vault">
+                  <div class="vault-head">
+                    <span>On this computer</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                  <ul>
+                    <li>Workspaces</li>
+                    <li>Conversations</li>
+                    <li>Files &amp; GGUF</li>
+                    <li>Browser data</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Multiplayer Card -->
+            <article class="bento-card bento-multi">
+              <div class="mock-channel compact">
+                <div class="mock-ch-head">
+                  <span># launch</span>
+                  <span class="invite-pill">Invite</span>
+                </div>
+                <div class="mock-msg">
+                  <span class="human-ava">M</span>
+                  <div>
+                    <p class="m-name"><b>Maya</b> <span>11:02</span></p>
+                    <p class="m-text">Kiya, can you draft the release announcement?</p>
+                  </div>
+                </div>
+                <div class="mock-msg">
+                  <img src="characters/kiya-orchestrator.webp" alt="" />
+                  <div>
+                    <p class="m-name"><b>Kiya</b> <span>11:05</span></p>
+                    <p class="m-text">Done. Soroush, can you check the deploy?</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bento-copy">
+                <h3 data-i18n="f4Title">Multiplayer mode</h3>
+                <p data-i18n="f4Desc">
+                  Pair your desktop and Android phone privately through your own locked Cloudflare Worker relay.
+                </p>
+              </div>
+            </article>
+
+            <!-- Tall Workflows Node Graph -->
+            <article class="bento-card bento-workflows">
+              <div class="wf-canvas">
+                <div class="wf-node">
+                  <span class="wf-tag">⚡ Trigger</span>
+                  <small>Every Monday at 9:00</small>
+                </div>
+                <div class="wf-line"></div>
+                <div class="wf-pair">
+                  <div class="wf-node">
+                    <span class="wf-tag"><i class="wf-dot purple"></i> Kiya</span>
+                    <small>Summarize issues</small>
+                  </div>
+                  <div class="wf-node">
+                    <span class="wf-tag"><i class="wf-dot cyan"></i> Sayeh</span>
+                    <small>Gather benchmarks</small>
+                  </div>
+                </div>
+                <div class="wf-line"></div>
+                <div class="wf-pair">
+                  <div class="wf-node">
+                    <span class="wf-tag"><i class="wf-dot green"></i> Nova</span>
+                    <small>Draft changelog</small>
+                  </div>
+                  <div class="wf-node">
+                    <span class="wf-tag"><i class="wf-dot amber"></i> Radar</span>
+                    <small>Audit security</small>
+                  </div>
+                </div>
+                <div class="wf-line"></div>
+                <div class="wf-node wf-approve">
+                  <span class="wf-tag">✓ Approval</span>
+                  <small>Publish release?</small>
+                  <button type="button" class="wf-btn" id="wfApproveBtn">Approve</button>
+                </div>
+              </div>
+              <div class="bento-copy">
+                <h3 data-i18n="f5Title">Workflows</h3>
+                <p data-i18n="f5Desc">
+                  Combine agents, models and approval steps into clear multi-step pipelines you can reuse anytime.
+                </p>
+              </div>
+            </article>
+
+            <!-- Switch Provider Card -->
+            <article class="bento-card bento-switch">
+              <div class="switch-mock">
+                <div class="switch-head">
+                  <span class="switch-agent">
+                    <img src="characters/nova-coder.webp" alt="" />
+                    <b>Nova</b>
+                  </span>
+                  <select id="providerSwitchMock" aria-label="Preview switching provider">
+                    <option value="Codex">Codex</option>
+                    <option value="Claude">Claude Code</option>
+                    <option value="AvalAI">AvalAI (Iran)</option>
+                    <option value="Unsloth">Unsloth Local</option>
+                  </select>
+                </div>
+                <div class="switch-line">
+                  <small id="switchProvTag">Codex · 9:58</small>
+                  <p>I audited the relay routes. Five auth gates check every request.</p>
+                </div>
+                <div class="switch-user">Move pairing to separate role tokens.</div>
+                <div class="switch-line">
+                  <small id="switchProvTag2">Codex · 10:04</small>
+                  <p>Done. Desktop and mobile now use independent 256-bit SHA-256 tokens.</p>
+                </div>
+              </div>
+              <div class="bento-copy">
+                <h3 data-i18n="f6Title">Change the provider, keep the agent</h3>
+                <p data-i18n="f6Desc">
+                  An agent keeps its workspace and history when you restart or switch to a backup model.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. $0 FREE FOR PERSONAL USE -->
+      <section class="section pricing-section" id="pricing">
+        <div class="container center">
+          <p class="eyebrow" data-i18n="priceEye">Free for personal use</p>
+          <div class="chrome-zero" aria-label="$0">$0</div>
+          <div class="price-checks">
+            <span data-i18n="pCheck1">✓ Every feature</span>
+            <span data-i18n="pCheck2">✓ Runs on your own computer</span>
+            <span data-i18n="pCheck3">✓ Uses the AI plans you already pay for</span>
+          </div>
+          <div class="price-ctas">
+            <a href="#download" class="btn-white-pill js-direct-download" data-os="auto" data-i18n="pBtnDl">Download</a>
+            <a href="#teams" class="btn-dark-pill" data-i18n="pBtnTeam">Cloudflare Worker →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. KIYABOT FOR TEAMS (STACKED PASTEL GRAPH CARDS + HARDENED WORKER) -->
+      <section class="section teams-section" id="teams">
+        <div class="container teams-grid">
+          <div class="teams-sticky">
+            <h2 class="section-heading" data-i18n="teamsTitle">KiyaBot for Teams</h2>
+            <p class="section-sub" data-i18n="teamsSub">
+              Private Cloudflare Worker relay with zero-trust authentication. Nobody enters your room without cryptographic keys.
             </p>
-          </div>
-        </div>
-      </section>
+            <div class="teams-btns">
+              <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noopener" class="btn-white-pill" data-i18n="teamsDeploy">Deploy Worker</a>
+              <a href="https://github.com/AvidKiya/KiyaHub/tree/main/apps/relay-server" target="_blank" rel="noopener" class="btn-dark-pill" data-i18n="teamsSrc">Source code →</a>
+            </div>
 
-      <!-- FREE FOR PERSONAL USE & TEAMS / SELF-HOSTED (openbot.run style) -->
-      <section class="section container">
-        <div class="split-cards">
-          <div class="glass-card price-card spotlight-card">
-            <span class="eyebrow" data-i18n="freeEyebrow">رایگان برای استفاده‌ی شخصی</span>
-            <div class="price-big">$0</div>
-            <ul class="clean-list">
-              <li data-i18n="fr1">تمام امکانات باز و بدون قفل</li>
-              <li data-i18n="fr2">اجرا روی سیستم و گوشی خودت</li>
-              <li data-i18n="fr3">استفاده از کلید API یا مدل‌های محلی Unsloth</li>
-              <li data-i18n="fr4">سرور رله‌ی کلادفلر شخصی بدون هزینه‌ی اضافه</li>
-            </ul>
-            <div class="hero-ctas">
-              <a href="#download" class="btn btn-primary" data-i18n="navCta">دانلود</a>
-              <a href="https://github.com/AvidKiya/KiyaHub/blob/main/LICENSE" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="freeLic">مشاهده مجوز</a>
+            <div class="teams-index" id="teamsIndex">
+              <button type="button" class="t-idx active" data-step="0"><span>01</span> <b>Zero-trust Worker relay</b></button>
+              <button type="button" class="t-idx" data-step="1"><span>02</span> <b>Role-bound SHA-256 tokens</b></button>
+              <button type="button" class="t-idx" data-step="2"><span>03</span> <b>Brute-force lockout &amp; TTL wipe</b></button>
+              <button type="button" class="t-idx" data-step="3"><span>04</span> <b>Instant deploy on your account</b></button>
             </div>
           </div>
 
-          <div class="glass-card price-card spotlight-card">
-            <span class="eyebrow" data-i18n="teamEyebrow">کیابات برای تیم‌ها و سرور شخصی</span>
-            <h3 class="team-heading" data-i18n="teamTitle">همکاران هوش مصنوعی برای کل تیم تو</h3>
-            <div class="team-grid">
-              <div><strong class="num-pill">1</strong><h4 data-i18n="tm1">سرور همیشه روشن</h4><p data-i18n="tm1d">Cloudflare Workers + Docker بدون نیاز به لپ‌تاپ روشن</p></div>
-              <div><strong class="num-pill">2</strong><h4 data-i18n="tm2">اتاق مشترک یا شخصی</h4><p data-i18n="tm2d">هر کاربر یا تیم، اتاق ایزوله با توکن اختصاصی</p></div>
-              <div><strong class="num-pill">3</strong><h4 data-i18n="tm3">اتصال ابزارهای تو</h4><p data-i18n="tm3d">APIهای ایرانی، مدل‌های داخلی، MCP و وب‌هوک‌ها</p></div>
-              <div><strong class="num-pill">4</strong><h4 data-i18n="tm4">مالکیت کامل سورس</h4><p data-i18n="tm4d">تمام کدها روی GitHub، قابل بررسی و سفارشی‌سازی</p></div>
-            </div>
+          <div class="teams-stack">
+            <article class="pastel-card pastel-lilac active" data-step="0">
+              <div class="pc-top">
+                <span class="pc-pill">MANAGED WORKER</span>
+                <span class="pc-num">01 / 04</span>
+              </div>
+              <h3>Always locked</h3>
+              <p>Fail-closed pairing returns 503 until your <code>RELAY_ADMIN_KEY</code> secret is set. No database stores messages.</p>
+              <svg class="pc-art" viewBox="0 0 120 90" fill="none" stroke="rgba(17,17,19,.45)" stroke-width="1.6"><path d="M32 62h54a18 18 0 0 0 2-35.8A24 24 0 0 0 42 20a18 18 0 0 0-10 42Z"/></svg>
+            </article>
+
+            <article class="pastel-card pastel-mint" data-step="1">
+              <div class="pc-top">
+                <span class="pc-pill">ACCESS CONTROL</span>
+                <span class="pc-num">02 / 04</span>
+              </div>
+              <h3>One device per role</h3>
+              <p>Independent 256-bit tokens for desktop and mobile. Duplicate slot hijacks are rejected with 409 Conflict.</p>
+              <svg class="pc-art" viewBox="0 0 120 90" fill="none" stroke="rgba(17,17,19,.45)" stroke-width="1.6"><circle cx="52" cy="46" r="24"/><circle cx="72" cy="46" r="24"/><circle cx="62" cy="46" r="8"/></svg>
+            </article>
+
+            <article class="pastel-card pastel-amber" data-step="2">
+              <div class="pc-top">
+                <span class="pc-pill">DEFENSE IN DEPTH</span>
+                <span class="pc-num">03 / 04</span>
+              </div>
+              <h3>Auto-lock &amp; wipe</h3>
+              <p>5 invalid attempts trigger a 15-minute lockout (429). Durable Object alarms automatically wipe expired rooms.</p>
+              <svg class="pc-art" viewBox="0 0 120 90" fill="none" stroke="rgba(17,17,19,.45)" stroke-width="1.6"><path d="M60 12 92 26v22c0 20-14 32-32 38-18-6-32-18-32-38V26L60 12Z"/></svg>
+            </article>
+
+            <article class="pastel-card pastel-sky" data-step="3">
+              <div class="pc-top">
+                <span class="pc-pill">SELF-HOSTED DEPLOY</span>
+                <span class="pc-num">04 / 04</span>
+              </div>
+              <h3>Your own Worker</h3>
+              <p>Run both commands once to launch a private Cloudflare Worker under your account:</p>
+              <div class="worker-cmd">
+                <code id="workerCmdText">npx wrangler secret put RELAY_ADMIN_KEY --config apps/relay-server/wrangler.jsonc &amp;&amp; npx wrangler deploy --config apps/relay-server/wrangler.jsonc</code>
+                <button type="button" id="copyWorkerBtn">Copy</button>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- INTERACTIVE UNSLOTH + HUGGING FACE RECOMMENDER -->
-      <section id="unsloth" class="section container">
-        <div class="section-head">
-          <span class="eyebrow">Hugging Face × Unsloth</span>
-          <h2 class="section-title" data-i18n="unslothTitle">انتخاب هوشمند مدل محلی متناسب با سخت‌افزار</h2>
-          <p class="section-desc" data-i18n="unslothDesc">رم و حافظه گرافیک (VRAM) را انتخاب کن تا بهترین مدل‌های Dynamic 2.0 GGUF از Unsloth پیشنهاد شوند.</p>
-        </div>
-        <div class="glass-card recommender-shell spotlight-card">
-          <div class="rec-controls">
-            <div class="rec-group">
-              <span class="rec-label" data-i18n="ramLabel">رم سیستم (RAM)</span>
-              <div class="chip-row" id="ramChips"></div>
-            </div>
-            <div class="rec-group">
-              <span class="rec-label" data-i18n="vramLabel">کارت گرافیک (VRAM)</span>
-              <div class="chip-row" id="vramChips"></div>
-            </div>
+      <!-- 6. QUESTIONS (FAQ ACCORDION) -->
+      <section class="section faq-section" id="faq">
+        <div class="container faq-grid">
+          <div class="faq-left">
+            <h2 class="section-heading" data-i18n="faqTitle">Questions</h2>
+            <p class="section-sub" data-i18n="faqSub">
+              Short answers about downloads, security, providers and your data.
+            </p>
+            <a href="https://github.com/AvidKiya/KiyaHub/issues" target="_blank" rel="noopener" class="faq-more" data-i18n="faqMore">
+              Ask us something else →
+            </a>
           </div>
-          <div id="modelsGrid" class="models-grid"></div>
+          <div class="faq-list" id="faqList"></div>
         </div>
       </section>
 
-      <!-- IRANIAN PROVIDERS -->
-      <section id="iran" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="iranEyebrow">ارائه‌دهندگان ایرانی و بین‌المللی</span>
-          <h2 class="section-title" data-i18n="iranTitle">آماده با پرداخت ریالی و سازگار با OpenAI</h2>
-          <p class="section-desc" data-i18n="iranDesc">Base URL رسمی هر سرویس را با یک کلیک کپی کن و در دسکتاپ یا اندروید استفاده کن.</p>
-        </div>
-        <div id="providersGrid" class="providers-grid"></div>
-      </section>
-
-      <!-- DOWNLOADS (ALL PLATFORMS) -->
-      <section id="download" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="dlEyebrow">دریافت کیابات</span>
-          <h2 class="section-title" data-i18n="dlTitle">پلتفرم خودت را انتخاب کن</h2>
-          <p class="section-desc" data-i18n="dlDesc">دسکتاپ، موبایل مستقل اندروید، سرور رله‌ی کلادفلر و وب‌سایت — همه در یک مخزن واحد.</p>
-        </div>
-        <div class="downloads-grid">
-          <div class="glass-card dl-card spotlight-card">
-            <span class="dl-badge ok" data-i18n="badgeReady">آماده دانلود</span>
-            <h3>Windows</h3>
-            <p>Windows 10 / 11 · x64 (NSIS .exe · v0.93)</p>
-            <a href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noopener" class="btn btn-primary btn-block" data-i18n="dlWinBtn">دانلود ویندوز</a>
-          </div>
-          <div class="glass-card dl-card spotlight-card">
-            <span class="dl-badge ok" data-i18n="badgeReady">آماده دانلود</span>
-            <h3>Linux</h3>
-            <p>x86_64 · AppImage (v0.93)</p>
-            <a href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noopener" class="btn btn-glass btn-block" data-i18n="dlLinuxBtn">دانلود لینوکس</a>
-          </div>
-          <div class="glass-card dl-card spotlight-card">
-            <span class="dl-badge dev" data-i18n="badgeSource">آماده بیلد APK</span>
-            <h3>Android (v2.2)</h3>
-            <p data-i18n="dlAndroidDesc">مستقل + رنگ شخصی + GGUF + ریموت کلادفلر</p>
-            <a href="https://github.com/AvidKiya/KiyaHub/blob/main/apps/mobile/ANDROID_BUILD.md" target="_blank" rel="noopener" class="btn btn-outline btn-block" data-i18n="dlAndroidBtn">راهنمای اندروید</a>
-          </div>
-          <div class="glass-card dl-card spotlight-card">
-            <span class="dl-badge muted" data-i18n="badgeCloud">Cloudflare Edge</span>
-            <h3>Relay Server</h3>
-            <p data-i18n="dlRelayDesc">سرور رله اختصاصی برای اتصال گوشی و دسکتاپ</p>
-            <a href="#server" class="btn btn-outline btn-block" data-i18n="dlRelayBtn">ساخت سرور رله</a>
-          </div>
+      <!-- 7. COMPARE KIYABOT (VIBRANT MESH CARDS) -->
+      <section class="section compare-section" id="compare">
+        <div class="container">
+          <h2 class="section-sub-heading" data-i18n="cmpTitle">Compare KiyaBot</h2>
+          <div class="compare-grid" id="compareGrid"></div>
         </div>
       </section>
 
-      <!-- FAQ (openbot.run complete Q&A list) -->
-      <section id="faq" class="section container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="faqEyebrow">پرسش‌های پرتکرار</span>
-          <h2 class="section-title" data-i18n="faqTitle">پاسخ‌های کوتاه و شفاف</h2>
-        </div>
-        <div class="faq-list">
-          <details class="glass-card faq-item" open>
-            <summary data-i18n="q1">آیا کیابات رایگان است؟</summary>
-            <p data-i18n="a1">بله! برای استفاده‌ی شخصی و غیرتجاری $0 است و هیچ ویژگی قفل‌شده‌ای ندارد. تنها هزینه‌ی API یا اشتراک خودت را پرداخت می‌کنی (یا رایگان با مدل محلی Unsloth).</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary data-i18n="q2">آیا سورس‌کد کیابات باز است؟</summary>
-            <p data-i18n="a2">بله، تمام سورس‌کد در مخزن GitHub قرار دارد (مجوز PolyForm Noncommercial 1.0.0) و می‌توانی دقیقاً بررسی یا سفارشی‌سازی‌اش کنی.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary data-i18n="q3">چطور هر شخصیت را رنگ‌بندی شخصی کنم؟</summary>
-            <p data-i18n="a3">در وب از استودیوی رنگ بالا (پالت آزاد، HSL، کد Hex یا ۱۸ تم)، در دسکتاپ از تنظیمات KiyaBot Hub و در اندروید از تب شخصیت‌ها می‌توانید رنگ بدنه، حلقه، فرم و نوع مدار هر شخصیت را کاملاً دلخواه ذخیره کنید.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary data-i18n="q4">چطور با کلادفلر گوشی و دسکتاپ را ریموت وصل کنم؟</summary>
-            <p data-i18n="a4">پوشه‌ی apps/relay-server را با یک دستور npx wrangler deploy روی پلن رایگان Cloudflare Workers منتشر کنید، در دسکتاپ کد جفت‌سازی بسازید و در موبایل وارد کنید.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary data-i18n="q5">اگر سقف مصرف یک مدل یا سرویس تمام شود چه می‌شود؟</summary>
-            <p data-i18n="a5">ایجنت می‌تواند بدون از دست رفتن تاریخچه و فایل‌ها روی مدل پشتیبان (مثلاً درگاه ایرانی یا مدل محلی Unsloth) سوییچ کند.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary data-i18n="q6">اطلاعات و کلیدهای API من کجا می‌روند؟</summary>
-            <p data-i18n="a6">تمام تاریخچه و کلیدها به‌صورت محلی روی دستگاه خودت ذخیره می‌شوند (در موبایل داخل SecureStore رمزنگاری‌شده). سرور رله‌ی کلادفلر هیچ پیامی را در دیتابیس ذخیره نمی‌کند.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary data-i18n="q7">چه سیستم‌عامل‌هایی پشتیبانی می‌شوند؟</summary>
-            <p data-i18n="a7">Windows 10/11 (x64)، Linux (x86_64 AppImage)، macOS 13+ (ساخت از سورس)، Android (اپ مستقل v2.2) و مرورگر وب.</p>
-          </details>
-        </div>
-      </section>
+      <!-- 8. DOWNLOAD PLATFORM CARDS (3x2 VIBRANT PASTEL GRID) -->
+      <section class="section download-section" id="download">
+        <div class="container">
+          <div class="dl-cards-grid">
+            <!-- macOS -->
+            <article class="dl-card dl-mac">
+              <div class="dl-card-top">
+                <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3.1 2.4-1.3 0-1.8-.8-3.3-.8-1.5 0-2 .8-3.3.8-1.3 0-2.3-1.3-3.1-2.5C4.2 17 2.9 12.4 4.7 9.4c.9-1.5 2.4-2.5 4.1-2.5 1.3 0 2.5.9 3.3.9.8 0 2.3-1.1 3.9-.9.7 0 2.6.3 3.8 2-.1.1-2.3 1.3-2.3 4 0 3.2 2.8 4.3 2.8 4.3 0 .1-.4 1.5-1.6 2.3ZM15.2 4.8c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>
+                <span class="dl-badge subtle">SOURCE</span>
+              </div>
+              <h3>macOS</h3>
+              <p>macOS 13+ · Build from source</p>
+              <a href="https://github.com/AvidKiya/KiyaHub#readme" target="_blank" rel="noopener" class="dl-link">View build steps ↗</a>
+            </article>
 
-      <!-- FINAL CTA -->
-      <section class="section container">
-        <div class="glass-card final-cta spotlight-card">
-          <h2 class="section-title" data-i18n="ctaTitle">اولین هم‌تیمی هوشمندت را همین حالا بساز</h2>
-          <p class="section-desc" data-i18n="ctaDesc">
-            رایگان، محلی، کاملاً شخصی‌سازی‌شده و آماده برای اتصال امن بین کامپیوتر و گوشی با کلادفلر.
+            <!-- Windows (DIRECT DOWNLOAD) -->
+            <article class="dl-card dl-win">
+              <div class="dl-card-top">
+                <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4v7.2H3V5.5Zm8.5-1.7L21 2.2v9H11.5V3.8ZM3 12.3h7.5v7.3L3 18.2v-5.9Zm8.5 0H21v9.5l-9.5-1.5v-8Z"/></svg>
+                <span class="dl-badge">AVAILABLE</span>
+              </div>
+              <h3>Windows</h3>
+              <p id="cardWinMeta">Windows 10+ · x64 · v0.93.0</p>
+              <a
+                href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x64.exe"
+                class="dl-link js-direct-download"
+                data-os="windows"
+              >Download for Windows ↗</a>
+            </article>
+
+            <!-- Linux (DIRECT DOWNLOAD) -->
+            <article class="dl-card dl-lin">
+              <div class="dl-card-top">
+                <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.2 0 1.3-.2 2.4-.9 3.6-1 1.7-2.2 3.8-1.9 6.3.1 1 .5 1.9 1.2 2.5-.6.4-1.2.9-1.1 1.6.1.8 1.2 1.1 2.3 1 .8-.1 1.6-.5 2.1-.5h3.4c.5 0 1.3.4 2.1.5 1.1.1 2.2-.2 2.3-1 .1-.7-.5-1.2-1.1-1.6.7-.6 1.1-1.5 1.2-2.5.3-2.5-.9-4.6-1.9-6.3-.7-1.2-.9-2.3-.9-3.6C15.4 3.9 14.2 2 12 2Z"/></svg>
+                <span class="dl-badge">AVAILABLE</span>
+              </div>
+              <h3>Linux</h3>
+              <p id="cardLinMeta">x86_64 · AppImage · v0.93.0</p>
+              <a
+                href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x86_64.AppImage"
+                class="dl-link js-direct-download"
+                data-os="linux"
+              >Download for Linux ↗</a>
+            </article>
+
+            <!-- iPhone -->
+            <article class="dl-card dl-ios">
+              <div class="dl-card-top">
+                <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3.1 2.4-1.3 0-1.8-.8-3.3-.8-1.5 0-2 .8-3.3.8-1.3 0-2.3-1.3-3.1-2.5C4.2 17 2.9 12.4 4.7 9.4c.9-1.5 2.4-2.5 4.1-2.5 1.3 0 2.5.9 3.3.9.8 0 2.3-1.1 3.9-.9.7 0 2.6.3 3.8 2-.1.1-2.3 1.3-2.3 4 0 3.2 2.8 4.3 2.8 4.3 0 .1-.4 1.5-1.6 2.3Z"/></svg>
+                <span class="dl-badge subtle">PLANNED</span>
+              </div>
+              <h3>iPhone</h3>
+              <p>Connects securely to your private Worker relay</p>
+              <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noopener" class="dl-link">Relay setup ↗</a>
+            </article>
+
+            <!-- Android -->
+            <article class="dl-card dl-android">
+              <div class="dl-card-top">
+                <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.3 6.5a.5.5 0 0 0-.86-.5L16.7 9a9.6 9.6 0 0 0-9.4 0L5.56 6a.5.5 0 0 0-.86.5l1.7 3A8.2 8.2 0 0 0 3 16h18a8.2 8.2 0 0 0-3.4-6.5ZM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+                <span class="dl-badge">v2.2.0</span>
+              </div>
+              <h3>Android</h3>
+              <p>Standalone Expo client with SecureStore &amp; GGUF downloader</p>
+              <a href="https://github.com/AvidKiya/KiyaHub/blob/main/apps/mobile/ANDROID_BUILD.md" target="_blank" rel="noopener" class="dl-link">Get Android build guide ↗</a>
+            </article>
+
+            <!-- Cloudflare Worker Relay -->
+            <article class="dl-card dl-chrome">
+              <div class="dl-card-top">
+                <svg class="os-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="dl-badge">WORKER v2.0</span>
+              </div>
+              <h3>Cloudflare Relay</h3>
+              <p>Self-hosted zero-trust WebSocket bridge for Desktop ↔ Mobile</p>
+              <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noopener" class="dl-link">Deploy your Worker ↗</a>
+            </article>
+          </div>
+
+          <p class="dl-sysreq">
+            Verify integrity:
+            <a href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/SHA256SUMS.txt" id="checksumLink" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+            ·
+            <a href="https://github.com/AvidKiya/KiyaHub/releases" target="_blank" rel="noopener">All releases</a>
           </p>
-          <div class="hero-ctas" style="justify-content:center;margin-top:20px;margin-bottom:0">
-            <a href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="heroWin">دانلود دسکتاپ (v0.93.0)</a>
-            <a href="#server" class="btn btn-glass btn-lg" data-i18n="heroServer">ساخت سرور کلادفلر</a>
+        </div>
+      </section>
+
+      <!-- 9. PLUSH HEXAGON MOSAIC CLOSING BANNER -->
+      <section class="mosaic-cta">
+        <canvas id="hexMosaic" aria-hidden="true"></canvas>
+        <div class="mosaic-scrim">
+          <h2 data-i18n="ctaTitle">Meet your first teammate</h2>
+          <p data-i18n="ctaSub">
+            Run Codex, Claude, Gemini, Grok or your own model with the plans you already pay for, each with its own workspace and context. Your work stays on your computer.
+          </p>
+          <div class="hero-cta-row">
+            <a
+              href="https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x64.exe"
+              class="btn-white-pill btn-lg js-direct-download"
+              data-os="auto"
+              data-i18n="ctaBtnDl"
+            >Download KiyaBot</a>
+            <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noopener" class="btn-hero-secondary" data-i18n="ctaBtnSec">
+              Security Docs
+            </a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer container">
-      <div class="footer-brand">
-        <img src="./logo.webp" alt="KiyaBot" width="32" height="32" class="brand-logo" />
-        <div>
-          <strong>KiyaBot v0.93</strong> · <span data-i18n="footerSub">محصول کیاهاب (KiyaHub) — ساخته‌ی AvidKiya</span>
+    <!-- 10. FOOTER -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-badge"><span class="brand-eyes"><i></i><i></i></span></span>
+            <span class="brand-name">KiyaBot</span>
+          </a>
+          <p>
+            Persistent AI teammates on your own computer. Run Codex, Claude, Gemini, Grok, Iranian providers and local Unsloth models.
+          </p>
+          <p class="footer-copy">© 2026 KiyaHub · AvidKiya</p>
         </div>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/AvidKiya/KiyaHub" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/AvidKiya/KiyaHub/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noopener">Cloudflare Relay</a>
-        <a href="https://github.com/AvidKiya/KiyaHub/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+
+        <div class="footer-col">
+          <h4>PRODUCT</h4>
+          <a href="#download">Download</a>
+          <a href="#features">Features</a>
+          <a href="#machine">Agent Machine</a>
+          <a href="#teams">For Teams</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>RESOURCES</h4>
+          <a href="https://github.com/AvidKiya/KiyaHub#readme" target="_blank" rel="noopener">Documentation</a>
+          <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noopener">Cloudflare Worker</a>
+          <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/local-models-unsloth.md" target="_blank" rel="noopener">Unsloth GGUF</a>
+          <a href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/iranian-providers.md" target="_blank" rel="noopener">Iranian Providers</a>
+          <a href="https://github.com/AvidKiya/KiyaHub/releases" target="_blank" rel="noopener">Releases</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>PROVIDERS</h4>
+          <a href="#features">Claude Code</a>
+          <a href="#features">Codex</a>
+          <a href="#features">Gemini</a>
+          <a href="#features">AvalAI</a>
+          <a href="#features">GapGPT</a>
+          <a href="#features">Ollama / Unsloth</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>COMPARE</h4>
+          <a href="#compare">KiyaBot vs Grok Bot</a>
+          <a href="#compare">KiyaBot vs Hermes Agent</a>
+          <a href="#compare">KiyaBot vs Muse</a>
+          <a href="#compare">KiyaBot vs OpenClaw</a>
+          <a href="#compare">KiyaBot vs Devin</a>
+        </div>
       </div>
     </footer>
 
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="./kiyabot-3d.js"></script>
-    <script src="./app.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>

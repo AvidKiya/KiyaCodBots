@@ -1,658 +1,735 @@
 (() => {
-  const STORAGE_KEY = "kiyabot_character_overrides_v1";
-
-  const CHARACTERS = [
-    { id: "kiya", name: "Kiya", nameFa: "کیا", role: "Chief Orchestrator", roleFa: "فرمانده‌ی مداری", shape: "squircle", color: "#14f1c6", secondary: "#00d4ff", orbit: "dual", desc: "Coordinates your AI team, turns ambitious goals into clear plans, and ships results.", descFa: "تیم زنده‌ی ایجنت‌ها را هماهنگ می‌کند، هدف‌های بزرگ را به گام‌های دقیق می‌شکند و کار را به نتیجه می‌رساند.", prompt: "You are Kiya, the Chief Orchestrator of KiyaBot by KiyaHub." },
-    { id: "nova", name: "Nova", nameFa: "نووا", role: "Principal Engineer", roleFa: "معمار کد", shape: "hexagone", color: "#00d4ff", secondary: "#6366f1", orbit: "diamond", desc: "Architects clean systems, hunts tough bugs, and ships production-grade code.", descFa: "معماری تمیز طراحی می‌کند، باگ‌های پیچیده را شکار می‌کند و کد آماده تولید می‌نویسد.", prompt: "You are Nova, the Principal Software Engineer of KiyaBot by KiyaHub." },
-    { id: "sayeh", name: "Sayeh", nameFa: "سایه", role: "Deep Researcher", roleFa: "تحلیلگر عمیق", shape: "galet", color: "#9b7bff", secondary: "#e879f9", orbit: "aurora", desc: "Turns dense papers, docs, and markets into crisp, grounded briefings.", descFa: "مقالات، اسناد و بازارها را به گزارش‌های شفاف، دقیق و قابل استناد تبدیل می‌کند.", prompt: "You are Sayeh, the Deep Research Analyst of KiyaBot by KiyaHub." },
-    { id: "artin", name: "Artin", nameFa: "آرتین", role: "Creative Director", roleFa: "طراح و نویسنده", shape: "nuage", color: "#f472b6", secondary: "#fbbf24", orbit: "halo", desc: "Crafts bold brand voices, glass-grade UI concepts, and polished Persian copy.", descFa: "لحن برند، ایده‌های UI/UX مدرن و داستان‌نویسی فارسی حرفه‌ای خلق می‌کند.", prompt: "You are Artin, the Creative Director of KiyaBot by KiyaHub." },
-    { id: "radar", name: "Radar", nameFa: "رادار", role: "Security & QA Sentinel", roleFa: "امنیت و کنترل کیفیت", shape: "losange", color: "#fbbf24", secondary: "#fb7185", orbit: "radar", desc: "Audits edge cases, leaks, and regressions before anything ships.", descFa: "پیش از انتشار، آسیب‌پذیری‌ها، نشت داده و حالت‌های مرزی را با دقت رادار کشف می‌کند.", prompt: "You are Radar, the Security & QA Sentinel of KiyaBot by KiyaHub." },
-    { id: "soroush", name: "Soroush", nameFa: "سروش", role: "Automation & Ops", roleFa: "خودکارسازی و مدل محلی", shape: "capsule", color: "#34d399", secondary: "#00d4ff", orbit: "satellite", desc: "Builds Cloudflare pipelines, CI/CD, and offline Unsloth / Ollama runners.", descFa: "استقرار کلادفلر، پایپ‌لاین‌های خودکار و اجرای مدل‌های محلی Unsloth را راه‌اندازی می‌کند.", prompt: "You are Soroush, the Automation & Local AI Ops Architect of KiyaBot by KiyaHub." },
-  ];
-
-  const SHAPES = [
-    { id: "squircle", fa: "مربع‌نرم", en: "Squircle" },
-    { id: "hexagone", fa: "شش‌ضلعی", en: "Hex" },
-    { id: "galet", fa: "سنگ‌ریزه", en: "Pebble" },
-    { id: "nuage", fa: "ابر پفی", en: "Cloud" },
-    { id: "losange", fa: "الماس", en: "Diamond" },
-    { id: "capsule", fa: "کپسول", en: "Capsule" },
-  ];
-
-  const SWATCHES = [
-    { name: "Mint Aurora", color: "#14f1c6", secondary: "#00d4ff" },
-    { name: "Cyber Cyan", color: "#00d4ff", secondary: "#6366f1" },
-    { name: "Nova Violet", color: "#9b7bff", secondary: "#e879f9" },
-    { name: "Sakura Rose", color: "#f472b6", secondary: "#fbbf24" },
-    { name: "Solar Amber", color: "#fbbf24", secondary: "#fb7185" },
-    { name: "Emerald Ops", color: "#34d399", secondary: "#00d4ff" },
-    { name: "Crimson Ruby", color: "#f43f5e", secondary: "#fb923c" },
-    { name: "Arctic Ice", color: "#7dd3fc", secondary: "#e0f2fe" },
-    { name: "Royal Gold", color: "#facc15", secondary: "#fde68a" },
-    { name: "Electric Indigo", color: "#6366f1", secondary: "#22d3ee" },
-    { name: "Sunset Coral", color: "#fb7185", secondary: "#a78bfa" },
-    { name: "Obsidian Pearl", color: "#cbd5e1", secondary: "#38bdf8" },
-    { name: "Jade Dragon", color: "#10b981", secondary: "#facc15" },
-    { name: "Lavender Mist", color: "#c084fc", secondary: "#60a5fa" },
-    { name: "Lime Volt", color: "#a3e635", secondary: "#14f1c6" },
-    { name: "Ocean Teal", color: "#0ea5e9", secondary: "#14b8a6" },
-    { name: "Copper Ember", color: "#f97316", secondary: "#f43f5e" },
-    { name: "Plasma Magenta", color: "#e879f9", secondary: "#14f1c6" },
-  ];
-
-  const ORBITS = [
-    { id: "dual", fa: "مدار دوتایی", en: "Dual" },
-    { id: "diamond", fa: "مورب نوری", en: "Tilted" },
-    { id: "aurora", fa: "هاله شفق", en: "Aurora" },
-    { id: "halo", fa: "هاله نرم", en: "Halo" },
-    { id: "radar", fa: "رادار", en: "Radar" },
-    { id: "satellite", fa: "ماهواره", en: "Satellite" },
-  ];
-
-  const MOODS = [
-    { id: "idle", fa: "عادی", en: "Idle" },
-    { id: "thinking", fa: "در حال فکر", en: "Thinking" },
-    { id: "happy", fa: "خوشحال", en: "Happy" },
-    { id: "wink", fa: "چشمک", en: "Wink" },
-    { id: "wide", fa: "متعجب", en: "Wide" },
-    { id: "asleep", fa: "خواب‌آلود", en: "Asleep" },
-  ];
-
-  const MODELS = [
-    { name: "Gemma 3 270M QAT", repo: "unsloth/gemma-3-270m-it-qat-GGUF", quant: "Q4_K_M", sizeGb: 0.28, minRam: 2, noteFa: "فوق‌سبک برای اندروید و CPU", noteEn: "Ultra-compact for Android & CPU" },
-    { name: "Qwen3 4B Instruct (Dynamic 2.0)", repo: "unsloth/Qwen3-4B-Instruct-2507-GGUF", quant: "UD-Q4_K_XL", sizeGb: 2.7, minRam: 6, noteFa: "بهترین فارسی و کدنویسی سبک", noteEn: "Best lightweight Persian & coding" },
-    { name: "Qwen3 4B Thinking", repo: "unsloth/Qwen3-4B-Thinking-2507-GGUF", quant: "UD-Q4_K_XL", sizeGb: 2.8, minRam: 6, noteFa: "استدلال مرحله‌به‌مرحله در حجم کم", noteEn: "Step-by-step reasoning, compact" },
-    { name: "DeepSeek R1-0528 Qwen3 8B", repo: "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF", quant: "UD-Q4_K_XL", sizeGb: 5.2, minRam: 10, noteFa: "قدرت استدلالی بالا برای ۱۶GB RAM", noteEn: "Strong reasoning for 16 GB RAM" },
-    { name: "Qwen3 30B-A3B MoE", repo: "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF", quant: "UD-Q4_K_XL", sizeGb: 18.6, minRam: 24, noteFa: "فوق‌سریع MoE برای سیستم‌های ۳۲GB+", noteEn: "Fast MoE for 32 GB+" },
-    { name: "Qwen3 235B-A22B Thinking", repo: "unsloth/Qwen3-235B-A22B-Thinking-2507-GGUF", quant: "UD-IQ1_S", sizeGb: 59, minRam: 96, noteFa: "پرچم‌دار ورک‌استیشن ۹۶–۱۲۸GB", noteEn: "Flagship 96–128 GB workstation" },
-  ];
-
-  const PROVIDERS = [
-    { name: "اول‌ای‌آی (AvalAI)", badge: "ایران · ریالی", url: "https://api.avalai.ir/v1", descFa: "۴۵۰+ مدل OpenAI / Anthropic / Gemini با پرداخت ریالی", descEn: "450+ models with Iranian Rial billing" },
-    { name: "گپ‌جی‌پی‌تی — داخلی", badge: "ایران · ریالی", url: "https://api.gapgpt.ir/v1", descFa: "درگاه سریع داخلی با مستندات فارسی", descEn: "Domestic Iranian gateway" },
-    { name: "گپ‌جی‌پی‌تی — CDN خارجی", badge: "ایران · CDN", url: "https://api.gapapi.com/v1", descFa: "مسیر بین‌المللی برای سرورهای خارج", descEn: "Global CDN mirror" },
-    { name: "لیارا (Liara AI)", badge: "ایران · فضای کاری", url: "https://ai.liara.ir/api/WORKSPACE_ID/v1", descFa: "شناسه workspace را جایگزین کنید", descEn: "Replace WORKSPACE_ID" },
-    { name: "متیس ای‌آی (Metis AI)", badge: "ایران · ریالی", url: "https://api.metisai.ir/api/v1/wrapper/openai_chat_completion", descFa: "درگاه ریالی (خارج: api.tapsage.com)", descEn: "Rial gateway" },
-    { name: "آروان‌کلود (ArvanCloud AI)", badge: "ایران · ابری", url: "https://www.arvancloud.ir/fa/products/aiaas/api/openai", descFa: "endpoint اختصاصی پنل آروان‌کلود", descEn: "Enterprise AIaaS endpoint" },
-    { name: "Hugging Face Router", badge: "جهانی · متن‌باز", url: "https://router.huggingface.co/v1", descFa: "مدل‌های متن‌باز با HF_TOKEN", descEn: "Open-weights router" },
-    { name: "Unsloth Local (llama.cpp)", badge: "محلی · آفلاین", url: "http://127.0.0.1:8080/v1", descFa: "اجرای ۱۰۰٪ آفلاین GGUF", descEn: "100% offline GGUF server" },
-  ];
-
-  const I18N_EN = {
-    brandSub: "by KiyaHub",
-    navStudio: "Color Studio",
-    navChars: "Personas",
-    navServer: "Cloudflare Server",
-    navUnsloth: "Local Models",
-    navIran: "Iranian APIs",
-    navDownload: "Download",
-    navFaq: "FAQ",
-    navCta: "Download",
-    heroBadge: "v0.93.0 · Available on Windows · Linux · macOS · Android · Web",
-    heroTitle: 'Meet <span class="text-aurora">KiyaBot</span>.<br />Your own AI team.',
-    heroDesc: "Run <strong>Codex, Claude, Gemini, Grok</strong>, local <strong>Unsloth × Hugging Face</strong> models, and <strong>Iranian AI providers</strong> in one live 3D workspace. Customize every character to any color and link your phone & desktop with your own <strong>Cloudflare Relay Server</strong>. Free for personal use.",
-    heroWin: "Download Desktop (v0.93.0)",
-    heroStudio: "Customize 3D Colors",
-    heroServer: "Build Cloudflare Server",
-    meta1: "$0 Free for personal use",
-    meta2: "Persian RTL + English",
-    meta3: "Local-First Privacy",
-    stageHint: "Move cursor or click any bot!",
-    mIdle: "Idle", mThink: "Thinking", mHappy: "Happy", mWink: "Wink", mWide: "Wide", mSleep: "Asleep",
-    previewEyebrow: "Interactive App Preview",
-    previewTitle: "Your KiyaBot command center",
-    previewDesc: "Switch providers, local models, Iranian gateways, or your Cloudflare relay — every agent keeps its context and workspace.",
-    tabTeam: "Team Chat", tabUnsloth: "Local Unsloth", tabIran: "Iranian APIs", tabRelay: "Cloudflare Relay",
-    studioEyebrow: "Unlimited 3D Color Studio",
-    studioTitle: "Give every character any color you imagine",
-    studioDesc: "Pick freeform body & orbit ring colors via color wheel, HSL sliders, Hex codes, or 18 jewel presets — Apply saves across the entire site.",
-    boopBtn: "✨ Boop", randomBtn: "🎲 Random Color",
-    stPrimary: "Body Color (Custom)", stSecondary: "Orbit Ring Color (Custom)",
-    stHsl: "Fine-tune HSL (Every Spectrum)", stPresets: "18 Jewel Presets",
-    stShape: "3D Body Silhouette", stOrbit: "Orbit Ring & Mood", stName: "Custom Name",
-    applyPersona: "Apply to Character ✓", copyPersona: "Copy JSON", resetPersona: "Reset",
-    charsEyebrow: "6 Smart Teammates", charsTitle: "Live 3D characters in your custom colors",
-    charsDesc: "Click any character to edit its colors in the studio above or copy its system prompt.",
-    featEyebrow: "What KiyaBot does", featTitle: "One app for your team of AI agents",
-    featDesc: "Runs on your computer, phone, or self-hosted Cloudflare relay — no extra subscription.",
-    f1Title: "Agents work as a team", f1Desc: "Each agent has its own name, instructions, and workspace. Agents hand off tasks and share files.",
-    f2Title: "Use any AI plan or model", f2Desc: "Codex, Claude, Gemini, Grok, OpenCode, Iranian APIs, Ollama, LM Studio, and Unsloth Dynamic GGUF.",
-    f3Title: "Stored on your device", f3Desc: "Chats, files, custom colors, and browser data stay on your machine — not on our servers.",
-    f4Title: "Workflows", f4Desc: "Combine agents, models, and approval steps into reusable multi-step pipelines.",
-    f5Title: "Self-hosted Cloudflare Relay", f5Desc: "Deploy your own ephemeral WebSocket relay on Cloudflare in 2 minutes to pair phone & desktop.",
-    f6Title: "Switch models, keep context", f6Desc: "Jump between providers or configure backup fallbacks without losing a single message.",
-    srvEyebrow: "Self-Hosted Cloudflare Server (Phone ↔ Desktop)",
-    srvTitle: "Deploy your own remote server on Cloudflare in 2 minutes",
-    srvDesc: "<code>apps/relay-server</code> is a zero-database Cloudflare Workers + Durable Objects WebSocket relay connecting your phone and desktop worldwide.",
-    srvNameLabel: "Your Cloudflare Worker name",
-    srvS1: "Sign in to Cloudflare: <code>npx wrangler login</code>",
-    srvS2: "Deploy in 2 seconds with the generated command",
-    srvS3: "Create a pairing code in Desktop and paste it in Mobile",
-    srvCopyCmd: "Copy Deploy Command", srvCopyCfg: "Copy wrangler.jsonc", srvGuide: "Full Guide",
-    srvTestLabel: "Live relay health check (/health)", srvTestBtn: "Check Server Status",
-    srvPrivacy: "Zero database: only a SHA-256 room hash is held transiently to relay frames between paired devices.",
-    freeEyebrow: "Free for personal use",
-    fr1: "Every feature unlocked", fr2: "Runs on your own computer & phone", fr3: "Uses your own API keys or local Unsloth", fr4: "Free-tier Cloudflare relay ready",
-    freeLic: "View License",
-    teamEyebrow: "KiyaBot for Teams & Self-Hosters", teamTitle: "AI coworkers on your own infrastructure",
-    tm1: "Always-on relay", tm1d: "Cloudflare Workers + Docker without keeping a laptop open",
-    tm2: "Shared or personal rooms", tm2d: "Isolated rooms with unique pairing tokens",
-    tm3: "Your own tools", tm3d: "Iranian APIs, local LLMs, MCP & webhooks",
-    tm4: "Full source ownership", tm4d: "100% inspectable and customizable on GitHub",
-    unslothTitle: "Hardware-Aware Local Model Picker", unslothDesc: "Select RAM & VRAM to highlight the best Unsloth Dynamic 2.0 GGUF models.",
-    ramLabel: "System RAM", vramLabel: "GPU VRAM",
-    iranEyebrow: "Iranian & Global Gateways", iranTitle: "Ready with Rial billing & OpenAI compatibility",
-    iranDesc: "Copy any Base URL in one click and paste it into Desktop or Android.",
-    dlEyebrow: "Download KiyaBot", dlTitle: "Choose your platform", dlDesc: "Desktop, standalone Android, Cloudflare relay server & web — all in one repo.",
-    badgeReady: "Ready", badgeSource: "APK Source", badgeCloud: "Cloudflare Edge",
-    dlWinBtn: "Download Windows", dlLinuxBtn: "Download Linux",
-    dlAndroidDesc: "Standalone + custom colors + GGUF + relay", dlAndroidBtn: "Android Guide",
-    dlRelayDesc: "Self-hosted server linking phone & desktop", dlRelayBtn: "Build Relay Server",
-    faqEyebrow: "FAQ", faqTitle: "Short, straight answers",
-    q1: "Is KiyaBot free?", a1: "Yes — $0 for personal and noncommercial use with no locked features.",
-    q2: "Is the source code open?", a2: "Yes, all source code is on GitHub under PolyForm Noncommercial 1.0.0.",
-    q3: "How do I customize character colors?", a3: "Use the Color Studio above on web, KiyaBot Hub settings on desktop, or the Personas tab on Android — every color hex and preset is supported.",
-    q4: "How do I connect my phone to my desktop via Cloudflare?", a4: "Deploy apps/relay-server with one npx wrangler deploy command, generate a pairing code on desktop, and paste it in mobile.",
-    q5: "What happens if my provider hits a limit?", a5: "Agents switch to a backup model (such as an Iranian gateway or local Unsloth) while preserving chat history.",
-    q6: "Where does my data go?", a6: "All chats and keys stay local (encrypted in SecureStore on mobile). The Cloudflare relay stores zero message history.",
-    q7: "Which platforms are supported?", a7: "Windows 10/11 x64, Linux x86_64 AppImage, macOS 13+ (from source), Android v2.2 standalone, and web.",
-    ctaTitle: "Meet your first teammate today", ctaDesc: "Free, local-first, infinitely customizable colors, and Cloudflare-ready remote pairing.",
-    footerSub: "by KiyaHub — built by AvidKiya",
+  const REPO = "AvidKiya/KiyaHub";
+  const DEFAULT_RELEASE = {
+    tag: "v0.93.0",
+    windowsUrl: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x64.exe",
+    windowsSize: "258 MB",
+    linuxUrl: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/KiyaBot-0.93.0-x86_64.AppImage",
+    linuxSize: "272 MB",
+    checksumUrl: "https://github.com/AvidKiya/KiyaHub/releases/download/v0.93.0/SHA256SUMS.txt",
+    androidGuide: "https://github.com/AvidKiya/KiyaHub/blob/main/apps/mobile/ANDROID_BUILD.md",
   };
 
-  let lang = "fa";
-  let ram = 16;
-  let vram = 8;
-  let activeTab = "team";
-  let heroMood = "idle";
-  let overrides = loadOverrides();
-  let studioTargetId = "kiya";
-  let studio = buildStudioFromChar(studioTargetId);
+  let release = { ...DEFAULT_RELEASE };
+  let lang = "en";
 
-  const faBackup = {};
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    faBackup[el.getAttribute("data-i18n")] = el.innerHTML;
-  });
+  const I18N = {
+    en: {
+      navMachine: "Machine",
+      navFeatures: "Features",
+      navCompare: "Compare",
+      navTeams: "For Teams",
+      navPricing: "Pricing",
+      navFaq: "FAQ",
+      navDownload: "Download",
+      navServer: "Relay →",
+      heroNew: "NEW",
+      heroAvail: "Available on <b>macOS</b> · <b>Windows</b> · <b>Linux</b> · <b>iOS</b> · <b>Android</b>",
+      heroMeet: "Meet",
+      heroSub:
+        "Run <b>Codex</b>, <b>Claude</b>, <b>Gemini</b>, <b>Grok</b>, Iranian gateways and local <b>Unsloth</b> models in one persistent workspace. Agents hand off work, use tools and collaborate with your real teammates. Free for personal use.",
+      heroWorkerBtn: "Cloudflare Worker",
+      machineTitle: "Meet the agent machine.",
+      machineSub:
+        "Press a key to switch providers. Your agent keeps its work. Switch a channel cable or turn the voice dial.",
+      featHeading: "What KiyaBot does",
+      featSub:
+        "One app for a team of AI agents that work on your computer or a private Cloudflare Worker. Running on the plans and models you already have.",
+      f1Title: "Agents work as a team",
+      f1Desc:
+        "Each agent has its own name, instructions and workspace. Agents send each other messages, hand off tasks and share files.",
+      f2Title: "Use the AI plan you have",
+      f2Desc:
+        "Run Codex, Claude Code, Gemini, Grok, AvalAI, GapGPT, Liara AI, Metis AI, ArvanCloud, Ollama or LM Studio with zero lock-in.",
+      f3Title: "Stored on your computer",
+      f3Desc:
+        "Workspaces, conversations, files and browser data stay on your machine — never persisted on our servers.",
+      f4Title: "Multiplayer mode",
+      f4Desc:
+        "Pair your desktop and Android phone privately through your own locked Cloudflare Worker relay.",
+      f5Title: "Workflows",
+      f5Desc:
+        "Combine agents, models and approval steps into clear multi-step pipelines you can reuse anytime.",
+      f6Title: "Change the provider, keep the agent",
+      f6Desc:
+        "An agent keeps its workspace and history when you restart or switch to a backup model.",
+      priceEye: "Free for personal use",
+      pCheck1: "✓ Every feature",
+      pCheck2: "✓ Runs on your own computer",
+      pCheck3: "✓ Uses the AI plans you already pay for",
+      pBtnDl: "Download",
+      pBtnTeam: "Cloudflare Worker →",
+      teamsTitle: "KiyaBot for Teams",
+      teamsSub:
+        "Private Cloudflare Worker relay with zero-trust authentication. Nobody enters your room without cryptographic keys.",
+      teamsDeploy: "Deploy Worker",
+      teamsSrc: "Source code →",
+      faqTitle: "Questions",
+      faqSub: "Short answers about downloads, security, providers and your data.",
+      faqMore: "Ask us something else →",
+      cmpTitle: "Compare KiyaBot",
+      ctaTitle: "Meet your first teammate",
+      ctaSub:
+        "Run Codex, Claude, Gemini, Grok or your own model with the plans you already pay for, each with its own workspace and context. Your work stays on your computer.",
+      ctaBtnDl: "Download KiyaBot",
+      ctaBtnSec: "Security Docs",
+      dlWin: "Download for Windows",
+      dlLin: "Download for Linux",
+      dlMac: "Build for macOS",
+      dlAnd: "Get Android Guide",
+      mockSearch: "Search",
+      mockAll: "All",
+      mockUnread: "Unread",
+      mockLaunch: "Launch",
+      mockResearch: "Research",
+      mockPrompt: "Is the Cloudflare Worker locked so nobody unauthorized can join?",
+      mockComposer: "Message Sayeh...",
+    },
+    fa: {
+      navMachine: "ماشین ایجنت",
+      navFeatures: "امکانات",
+      navCompare: "مقایسه",
+      navTeams: "تیم‌ها و سرور",
+      navPricing: "قیمت",
+      navFaq: "سوالات",
+      navDownload: "دانلود",
+      navServer: "سرور ورکر ←",
+      heroNew: "جدید",
+      heroAvail: "موجود برای <b>macOS</b> · <b>Windows</b> · <b>Linux</b> · <b>iOS</b> · <b>Android</b>",
+      heroMeet: "آشنا شو با",
+      heroSub:
+        "اجرای <b>Codex</b>، <b>Claude</b>، <b>Gemini</b>، <b>Grok</b>، ارائه‌دهندگان ایرانی و مدل‌های محلی <b>Unsloth</b> در یک فضای کاری دائمی. ایجنت‌ها کار را به هم می‌سپارند و کنار شما کار می‌کنند. کاملاً رایگان برای استفاده شخصی.",
+      heroWorkerBtn: "سرور امن کلادفلر",
+      machineTitle: "با ماشین ایجنت آشنا شو.",
+      machineSub:
+        "با یک دکمه ارائه‌دهنده را عوض کن؛ ایجنت کارش را حفظ می‌کند. کابل کانال را جابه‌جا کن یا ولوم صدا را بچرخان.",
+      featHeading: "کیابات چه کاری انجام می‌دهد",
+      featSub:
+        "یک برنامه برای تیمی از ایجنت‌های هوش مصنوعی روی سیستم شما یا روی سرور خصوصی Cloudflare Worker.",
+      f1Title: "ایجنت‌ها تیمی کار می‌کنند",
+      f1Desc:
+        "هر ایجنت نام، دستورالعمل و فضای کاری خودش را دارد؛ پیام می‌دهند، تسک تحویل می‌دهند و فایل به اشتراک می‌گذارند.",
+      f2Title: "از اشتراکی که دارید استفاده کنید",
+      f2Desc:
+        "پشتیبانی از Claude Code، Codex، Gemini، Grok، آوال‌ای‌آی، گپ‌جی‌پی‌تی، لیارا، متیس، ابرآروان، Ollama و LM Studio.",
+      f3Title: "ذخیره روی سیستم خودتان",
+      f3Desc:
+        "فضای کاری، گفتگوها، فایل‌ها و داده‌های مرورگر روی کامپیوتر شما می‌مانند — هیچ‌چیز روی سرور ذخیره نمی‌شود.",
+      f4Title: "حالت چندنفره و موبایل",
+      f4Desc:
+        "دسکتاپ و گوشی اندروید خود را با سرور امن و قفل‌شده‌ی Cloudflare Worker به هم متصل کنید.",
+      f5Title: "گردش‌کارها (Workflows)",
+      f5Desc:
+        "ایجنت‌ها، مدل‌ها و مراحل تایید انسانی را به یک پایپ‌لاین چندمرحله‌ای قابل تکرار تبدیل کنید.",
+      f6Title: "تغییر مدل بدون از دست دادن ایجنت",
+      f6Desc:
+        "با تغییر ارائه‌دهنده یا ری‌استارت برنامه، حافظه و فضای کاری ایجنت دست‌نخورده باقی می‌ماند.",
+      priceEye: "رایگان برای استفاده‌ی شخصی",
+      pCheck1: "✓ دسترسی به همه‌ی امکانات",
+      pCheck2: "✓ اجرا روی سیستم خودتان",
+      pCheck3: "✓ اتصال به اشتراک‌ها و مدل‌های محلی خودتان",
+      pBtnDl: "دانلود مستقیم",
+      pBtnTeam: "سرور Cloudflare Worker ←",
+      teamsTitle: "کیابات برای تیم‌ها",
+      teamsSub:
+        "سرور اختصاصی Cloudflare Worker با امنیت Zero-Trust. هیچ‌کس بدون کلید رمزنگاری‌شده نمی‌تواند وارد اتاق شما شود.",
+      teamsDeploy: "راه‌اندازی ورکر",
+      teamsSrc: "سورس‌کد سرور ←",
+      faqTitle: "سوالات متداول",
+      faqSub: "پاسخ‌های کوتاه درباره دانلود، امنیت سرور، ارائه‌دهندگان و داده‌های شما.",
+      faqMore: "سوال دیگری دارید؟ ←",
+      cmpTitle: "مقایسه‌ی کیابات",
+      ctaTitle: "با اولین هم‌تیمی‌ات آشنا شو",
+      ctaSub:
+        "مدل‌های ابری و محلی خود را در یک محیط پایدار اجرا کن. فایل‌ها و کارهایت همیشه روی سیستم خودت می‌مانند.",
+      ctaBtnDl: "دانلود مستقیم کیابات",
+      ctaBtnSec: "مستندات امنیتی",
+      dlWin: "دانلود مستقیم ویندوز",
+      dlLin: "دانلود مستقیم لینوکس",
+      dlMac: "ساخت نسخه macOS",
+      dlAnd: "راهنمای اندروید",
+      mockSearch: "جستجو",
+      mockAll: "همه",
+      mockUnread: "خوانده‌نشده",
+      mockLaunch: "لانچ",
+      mockResearch: "پژوهش",
+      mockPrompt: "آیا سرور کلادفلر قفل شده که کسی بدون اجازه وارد نشه؟",
+      mockComposer: "پیام به سایه...",
+    },
+  };
 
-  function loadOverrides() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
-    } catch {
-      return {};
+  const FAQS = {
+    en: [
+      {
+        q: "Is KiyaBot free?",
+        a: "Yes — KiyaBot is completely free for personal use under PolyForm Noncommercial 1.0.0. You get every desktop, local model, and self-hosted Worker relay feature with zero subscription fee.",
+      },
+      {
+        q: "How does the direct download work?",
+        a: "This site checks your operating system and pulls the latest verified installer straight from GitHub Releases (Windows .exe or Linux .AppImage). You can also switch platforms from the dropdown or verify SHA256SUMS.txt.",
+      },
+      {
+        q: "Can anyone enter my Cloudflare Worker relay server?",
+        a: "No. Relay Worker v2.0.0 is fail-closed: pairing returns HTTP 503 until you set a strong RELAY_ADMIN_KEY secret (min 16 chars). Rooms use separate 256-bit SHA-256 hashed tokens for desktop and mobile, lock each role to 1 device (409 on hijack), rate-limit brute force (5 fails → 15 min lockout), require auth for /status, and wipe expired rooms automatically via Durable Object alarm().",
+      },
+      {
+        q: "Which AI models and Iranian providers are supported?",
+        a: "Connect Claude Code, Codex, Gemini, Grok, OpenRouter, Hugging Face Router, AvalAI, GapGPT, Liara AI, Metis AI, ArvanCloud AI, Ollama, LM Studio, or local Unsloth Dynamic 2.0 GGUF models.",
+      },
+      {
+        q: "Where does my data go?",
+        a: "Your workspaces, conversations, browser data, and API keys stay locally on your device. The Cloudflare Worker relay is ephemeral and stores zero messages in any database.",
+      },
+      {
+        q: "Can I use KiyaBot on Android?",
+        a: "Yes. The standalone Android client (apps/mobile, v2.2.0) connects directly to APIs with SecureStore encryption, downloads local GGUF models, and pairs securely with your hardened Worker relay.",
+      },
+      {
+        q: "What systems can run KiyaBot?",
+        a: "Prebuilt installers ship for Windows 10+ (x64) and Linux (x86_64 AppImage). macOS 13+ can be built from source, and Android runs via Expo / EAS APK.",
+      },
+    ],
+    fa: [
+      {
+        q: "آیا کیابات رایگان است؟",
+        a: "بله — کیابات برای استفاده‌ی شخصی تحت لایسنس PolyForm Noncommercial 1.0.0 کاملاً رایگان است و تمامی امکانات دسکتاپ، مدل‌های محلی و سرور ورکر کلادفلر در دسترس شماست.",
+      },
+      {
+        q: "دانلود مستقیم از سایت چطور کار می‌کند؟",
+        a: "سایت به‌صورت خودکار سیستم‌عامل شما را تشخیص می‌دهد و آخرین نسخه‌ی رسمی را مستقیم از GitHub Releases دانلود می‌کند (فایل .exe برای ویندوز و .AppImage برای لینوکس). همچنین می‌توانید از منوی کشویی پلتفرم را عوض کنید.",
+      },
+      {
+        q: "آیا کسی می‌تواند بدون اجازه وارد سرور Cloudflare Worker من شود؟",
+        a: "خیر. نسخه‌ی ۲.۰ سرور رله به‌صورت fail-closed طراحی شده: تا زمانی که سکرت RELAY_ADMIN_KEY (حداقل ۱۶ کاراکتر) ست نشود ساخت اتاق با ۵۰۳ قفل است. توکن دسکتاپ و موبایل مجزا و ۲۵۶ بیتی هستند و فقط هش SHA-256 آن‌ها نگهداری می‌شود. هر نقش فقط به ۱ دستگاه قفل می‌شود (۴۰۹ در صورت تلاش برای نفوذ)، بعد از ۵ خطا اتاق ۱۵ دقیقه قفل می‌شود (۴۲۹) و پس از انقضا کل داده‌های اتاق با alarm() پاک می‌شود.",
+      },
+      {
+        q: "چه مدل‌ها و ارائه‌دهندگان ایرانی پشتیبانی می‌شوند؟",
+        a: "Claude Code، Codex، Gemini، Grok، OpenRouter، Hugging Face و همچنین درگاه‌های ایرانی AvalAI، GapGPT، Liara AI، Metis AI، ArvanCloud AI به‌علاوه Ollama، LM Studio و مدل‌های محلی Unsloth GGUF.",
+      },
+      {
+        q: "اطلاعات و پیام‌های من کجا ذخیره می‌شوند؟",
+        a: "فایل‌ها، گفتگوها و کلیدهای API فقط روی سیستم خودتان ذخیره می‌شوند. سرور ورکر کلادفلر هیچ پیامی را در دیتابیس ذخیره نمی‌کند.",
+      },
+      {
+        q: "آیا نسخه‌ی اندروید هم موجود است؟",
+        a: "بله. اپلیکیشن مستقل اندروید (v2.2.0) با ذخیره‌سازی رمزنگاری‌شده در SecureStore، دانلودر مدل‌های GGUF و اتصال امن به سرور ورکر کلادفلر آماده است.",
+      },
+      {
+        q: "روی چه سیستم‌هایی اجرا می‌شود؟",
+        a: "نصاب مستقیم برای ویندوز ۱۰+ (x64) و لینوکس (x86_64 AppImage) منتشر می‌شود. macOS 13+ از سورس قابل ساخت است و اندروید با Expo / EAS.",
+      },
+    ],
+  };
+
+  const COMPARISONS = [
+    { name: "Grok Bot", badge: "Ø", grad: "radial-gradient(circle at 20% 20%, #d946ef 0%, #6d28d9 42%, #111827 95%)" },
+    { name: "Hermes Agent", badge: "H", grad: "radial-gradient(circle at 80% 30%, #38bdf8 0%, #1d4ed8 46%, #0f172a 95%)" },
+    { name: "Muse", badge: "M", grad: "radial-gradient(circle at 30% 80%, #fb7185 0%, #be123c 45%, #1f2937 95%)" },
+    { name: "OpenClaw", badge: "O", grad: "radial-gradient(circle at 70% 20%, #0ea5e9 0%, #1e3a8a 50%, #111827 95%)" },
+    { name: "Claude Cowork", badge: "✳", grad: "radial-gradient(circle at 25% 25%, #fb923c 0%, #c2410c 46%, #18181b 95%)" },
+    { name: "ChatGPT dots", badge: "◎", grad: "radial-gradient(circle at 75% 75%, #4ade80 0%, #0f766e 48%, #0c4a6e 95%)" },
+    { name: "Manus", badge: "m", grad: "radial-gradient(circle at 20% 70%, #22d3ee 0%, #0284c7 48%, #1e1b4b 95%)" },
+    { name: "Devin", badge: "D", grad: "radial-gradient(circle at 80% 20%, #34d399 0%, #047857 52%, #064e3b 95%)" },
+    { name: "Paperclip", badge: "P", grad: "radial-gradient(circle at 25% 25%, #a78bfa 0%, #6366f1 48%, #1e1b4b 95%)" },
+    { name: "Viktor", badge: "V", grad: "radial-gradient(circle at 75% 30%, #fbbf24 0%, #b45309 48%, #1f2937 95%)" },
+    { name: "Instinct", badge: "I", grad: "radial-gradient(circle at 30% 30%, #e5e7eb 0%, #6b7280 48%, #18181b 95%)" },
+  ];
+
+  // OS icons
+  const OS_ICONS = {
+    windows: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4v7.2H3V5.5Zm8.5-1.7L21 2.2v9H11.5V3.8ZM3 12.3h7.5v7.3L3 18.2v-5.9Zm8.5 0H21v9.5l-9.5-1.5v-8Z"/></svg>',
+    linux: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.2 0 1.3-.2 2.4-.9 3.6-1 1.7-2.2 3.8-1.9 6.3.1 1 .5 1.9 1.2 2.5-.6.4-1.2.9-1.1 1.6.1.8 1.2 1.1 2.3 1 .8-.1 1.6-.5 2.1-.5h3.4c.5 0 1.3.4 2.1.5 1.1.1 2.2-.2 2.3-1 .1-.7-.5-1.2-1.1-1.6.7-.6 1.1-1.5 1.2-2.5.3-2.5-.9-4.6-1.9-6.3-.7-1.2-.9-2.3-.9-3.6C15.4 3.9 14.2 2 12 2Z"/></svg>',
+    macos: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3.1 2.4-1.3 0-1.8-.8-3.3-.8-1.5 0-2 .8-3.3.8-1.3 0-2.3-1.3-3.1-2.5C4.2 17 2.9 12.4 4.7 9.4c.9-1.5 2.4-2.5 4.1-2.5 1.3 0 2.5.9 3.3.9.8 0 2.3-1.1 3.9-.9.7 0 2.6.3 3.8 2-.1.1-2.3 1.3-2.3 4 0 3.2 2.8 4.3 2.8 4.3 0 .1-.4 1.5-1.6 2.3Z"/></svg>',
+    android: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.3 6.5a.5.5 0 0 0-.86-.5L16.7 9a9.6 9.6 0 0 0-9.4 0L5.56 6a.5.5 0 0 0-.86.5l1.7 3A8.2 8.2 0 0 0 3 16h18a8.2 8.2 0 0 0-3.4-6.5Z"/></svg>',
+  };
+
+  function detectOS() {
+    const ua = (navigator.userAgentData?.platform || navigator.userAgent || "").toLowerCase();
+    if (ua.includes("android")) return "android";
+    if (ua.includes("linux")) return "linux";
+    if (ua.includes("mac")) return "macos";
+    return "windows";
+  }
+
+  function resolveDownloadUrl(os) {
+    const target = os === "auto" ? detectOS() : os;
+    if (target === "linux") return release.linuxUrl;
+    if (target === "android") return release.androidGuide;
+    if (target === "macos") return release.windowsUrl.includes("releases") ? "https://github.com/AvidKiya/KiyaHub#readme" : release.windowsUrl;
+    return release.windowsUrl;
+  }
+
+  function formatMb(bytes) {
+    return `${Math.round(bytes / (1024 * 1024))} MB`;
+  }
+
+  function applyDownloadUI() {
+    const os = detectOS();
+    const t = I18N[lang];
+    const heroBtn = document.getElementById("heroPrimaryDl");
+    const heroIcon = document.getElementById("heroOsIcon");
+    const heroText = document.getElementById("heroDlText");
+
+    if (heroIcon) heroIcon.innerHTML = OS_ICONS[os] || OS_ICONS.windows;
+    if (heroText) {
+      heroText.textContent =
+        os === "linux" ? t.dlLin : os === "android" ? t.dlAnd : os === "macos" ? t.dlMac : t.dlWin;
     }
-  }
+    if (heroBtn) heroBtn.href = resolveDownloadUrl(os);
 
-  function saveOverrides() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
-    } catch {}
-  }
-
-  function resolvedChar(id) {
-    const base = CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
-    const ov = overrides[id] || {};
-    return {
-      ...base,
-      name: ov.customName || base.name,
-      color: ov.plushColor || base.color,
-      secondary: ov.orbitSecondary || base.secondary,
-      shape: ov.plushShape || base.shape,
-      orbit: ov.orbitStyle || base.orbit,
-    };
-  }
-
-  function buildStudioFromChar(id) {
-    const c = resolvedChar(id);
-    return { id: c.id, name: c.name, color: c.color, secondary: c.secondary, shape: c.shape, orbit: c.orbit, mood: "idle" };
-  }
-
-  function isValidHex(v) {
-    return /^#[0-9a-fA-F]{6}$/.test((v || "").trim());
-  }
-
-  function hslToHex(h, s, l) {
-    const S = s / 100;
-    const L = l / 100;
-    const k = (n) => (n + h / 30) % 12;
-    const a = S * Math.min(L, 1 - L);
-    const f = (n) => Math.round(255 * (L - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
-    return `#${[f(0), f(8), f(4)].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
-  }
-
-  function hexToHsl(hex) {
-    const clean = hex.replace("#", "");
-    const r = parseInt(clean.slice(0, 2), 16) / 255;
-    const g = parseInt(clean.slice(2, 4), 16) / 255;
-    const b = parseInt(clean.slice(4, 6), 16) / 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h = 0;
-    let s = 0;
-    const l = (max + min) / 2;
-    if (max !== min) {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-      else if (max === g) h = ((b - r) / d + 2) / 6;
-      else h = ((r - g) / d + 4) / 6;
-    }
-    return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(window.__kbToast);
-    window.__kbToast = setTimeout(() => el.classList.remove("show"), 2000);
-  }
-
-  function copy(text, label) {
-    navigator.clipboard?.writeText(text).then(
-      () => showToast(label || (lang === "fa" ? "کپی شد ✓" : "Copied ✓")),
-      () => showToast(text),
-    );
-  }
-
-  function bindSpotlight() {
-    document.querySelectorAll(".spotlight-card").forEach((card) => {
-      if (card.dataset.spotBound) return;
-      card.dataset.spotBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--spot-x", `${e.clientX - r.left}px`);
-        card.style.setProperty("--spot-y", `${e.clientY - r.top}px`);
-      });
+    document.querySelectorAll(".js-direct-download").forEach((el) => {
+      const targetOs = el.dataset.os || "auto";
+      el.href = resolveDownloadUrl(targetOs);
     });
+
+    const relTag = document.getElementById("releaseTagLabel");
+    if (relTag) relTag.textContent = release.tag;
+    const metaVer = document.getElementById("metaVersion");
+    if (metaVer) metaVer.textContent = release.tag;
+    const metaWin = document.getElementById("metaWin");
+    if (metaWin) metaWin.textContent = `${release.tag} · .exe · ${release.windowsSize}`;
+    const metaLin = document.getElementById("metaLin");
+    if (metaLin) metaLin.textContent = `${release.tag} · .AppImage · ${release.linuxSize}`;
+    const cardWin = document.getElementById("cardWinMeta");
+    if (cardWin) cardWin.textContent = `Windows 10+ · x64 · ${release.tag} (${release.windowsSize})`;
+    const cardLin = document.getElementById("cardLinMeta");
+    if (cardLin) cardLin.textContent = `x86_64 · AppImage · ${release.tag} (${release.linuxSize})`;
+    const cs = document.getElementById("checksumLink");
+    if (cs) cs.href = release.checksumUrl;
   }
 
-  function syncHeroCanvases() {
-    document.querySelectorAll(".hero-orbit-stage canvas[data-char-id]").forEach((cvs) => {
-      const c = resolvedChar(cvs.dataset.charId);
-      window.KiyaBot3D?.mount(cvs, { shape: c.shape, color: c.color, secondary: c.secondary, orbitStyle: c.orbit, mood: heroMood });
-    });
-  }
-
-  function syncHslSlidersFromPrimary() {
-    if (!isValidHex(studio.color)) return;
-    const { h, s, l } = hexToHsl(studio.color);
-    document.getElementById("hslH").value = h;
-    document.getElementById("hslS").value = Math.max(15, s);
-    document.getElementById("hslL").value = Math.max(28, Math.min(84, l));
-    document.getElementById("hslHVal").textContent = `${h}°`;
-    document.getElementById("hslSVal").textContent = `${s}%`;
-    document.getElementById("hslLVal").textContent = `${l}%`;
-  }
-
-  function renderStudio() {
-    const botCanvas = document.getElementById("studioBot");
-    window.KiyaBot3D?.mount(botCanvas, {
-      shape: studio.shape,
-      color: studio.color,
-      secondary: studio.secondary,
-      orbitStyle: studio.orbit,
-      mood: studio.mood,
-    });
-    const base = CHARACTERS.find((c) => c.id === studioTargetId) || CHARACTERS[0];
-    document.getElementById("studioNameLabel").textContent = `${base.nameFa} · ${studio.name}`;
-    document.getElementById("studioPrimaryPicker").value = studio.color;
-    document.getElementById("studioPrimaryHex").value = studio.color;
-    document.getElementById("studioSecondaryPicker").value = studio.secondary;
-    document.getElementById("studioSecondaryHex").value = studio.secondary;
-    document.getElementById("studioNameInput").value = studio.name;
-    syncHslSlidersFromPrimary();
-
-    const targetWrap = document.getElementById("studioTargetChars");
-    targetWrap.innerHTML = CHARACTERS.map((c) => {
-      const rc = resolvedChar(c.id);
-      return `<button class="chip ${c.id === studioTargetId ? "active" : ""}" data-target="${c.id}" type="button" style="border-color:${rc.color}66">${lang === "fa" ? c.nameFa : rc.name}</button>`;
-    }).join("");
-    targetWrap.querySelectorAll(".chip").forEach((b) =>
-      b.addEventListener("click", () => {
-        studioTargetId = b.dataset.target;
-        studio = buildStudioFromChar(studioTargetId);
-        renderStudio();
-      }),
-    );
-
-    const colorsWrap = document.getElementById("studioColors");
-    colorsWrap.innerHTML = SWATCHES.map(
-      (sw) => `<button class="swatch ${sw.color.toLowerCase() === studio.color.toLowerCase() ? "active" : ""}" title="${sw.name}" style="background: linear-gradient(135deg, ${sw.color}, ${sw.secondary}); --swatch-glow:${sw.color}" data-c="${sw.color}" data-s="${sw.secondary}" type="button" aria-label="${sw.name}"></button>`,
-    ).join("");
-    colorsWrap.querySelectorAll(".swatch").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        studio.color = btn.dataset.c;
-        studio.secondary = btn.dataset.s;
-        renderStudio();
-      }),
-    );
-
-    const shapesWrap = document.getElementById("studioShapes");
-    shapesWrap.innerHTML = SHAPES.map(
-      (s) => `<button class="chip ${s.id === studio.shape ? "active" : ""}" data-shape="${s.id}" type="button">${lang === "fa" ? s.fa : s.en}</button>`,
-    ).join("");
-    shapesWrap.querySelectorAll(".chip").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        studio.shape = btn.dataset.shape;
-        renderStudio();
-      }),
-    );
-
-    const orbitsWrap = document.getElementById("studioOrbits");
-    orbitsWrap.innerHTML = ORBITS.map(
-      (o) => `<button class="chip ${o.id === studio.orbit ? "active" : ""}" data-orbit="${o.id}" type="button">${lang === "fa" ? o.fa : o.en}</button>`,
-    ).join("");
-    orbitsWrap.querySelectorAll(".chip").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        studio.orbit = btn.dataset.orbit;
-        renderStudio();
-      }),
-    );
-
-    const moodsWrap = document.getElementById("studioMoods");
-    moodsWrap.innerHTML = MOODS.map(
-      (m) => `<button class="chip ${m.id === studio.mood ? "active" : ""}" data-mood="${m.id}" type="button">${lang === "fa" ? m.fa : m.en}</button>`,
-    ).join("");
-    moodsWrap.querySelectorAll(".chip").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        studio.mood = btn.dataset.mood;
-        renderStudio();
-      }),
-    );
-  }
-
-  function renderCharacters() {
-    const grid = document.getElementById("charactersGrid");
-    grid.innerHTML = CHARACTERS.map((base) => {
-      const c = resolvedChar(base.id);
-      return `
-      <article class="glass-card spotlight-card char-card" style="--card-glow: ${c.color}40" data-id="${base.id}">
-        <div class="char-stage">
-          <canvas class="char-canvas" data-kiyabot-3d data-shape="${c.shape}" data-color="${c.color}" data-secondary="${c.secondary}" data-orbit="${c.orbit}" data-mood="${heroMood}" width="152" height="152" aria-label="${c.name}"></canvas>
-        </div>
-        <h3 class="char-name">${lang === "fa" ? `${base.nameFa} (${c.name})` : c.name}</h3>
-        <span class="char-role" style="color:${c.color};border-color:${c.color}55">${lang === "fa" ? base.roleFa : base.role}</span>
-        <p class="char-desc">${lang === "fa" ? base.descFa : base.desc}</p>
-        <div class="hero-ctas" style="margin:4px 0 0;gap:6px">
-          <button class="btn btn-glass btn-sm" data-edit="${base.id}" type="button">${lang === "fa" ? "🎨 رنگ شخصی" : "🎨 Customize"}</button>
-          <button class="btn btn-ghost btn-sm" data-prompt="${base.prompt}" type="button">${lang === "fa" ? "کپی پرامپت" : "Copy prompt"}</button>
-        </div>
-      </article>`;
-    }).join("");
-
-    window.KiyaBot3D?.mountAll(grid);
-    bindSpotlight();
-    grid.querySelectorAll("[data-edit]").forEach((btn) =>
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        studioTargetId = btn.dataset.edit;
-        studio = buildStudioFromChar(studioTargetId);
-        renderStudio();
-        document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
-      }),
-    );
-    grid.querySelectorAll("[data-prompt]").forEach((btn) =>
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        copy(btn.dataset.prompt, lang === "fa" ? "پرامپت شخصیت کپی شد ✨" : "Prompt copied ✨");
-      }),
-    );
-  }
-
-  function renderMockSidebar() {
-    const sb = document.getElementById("mockSidebar");
-    sb.innerHTML = CHARACTERS.map((base, i) => {
-      const c = resolvedChar(base.id);
-      return `
-      <div class="mock-agent ${i === 0 ? "active" : ""}" data-char="${base.id}">
-        <canvas data-kiyabot-3d data-shape="${c.shape}" data-color="${c.color}" data-secondary="${c.secondary}" data-orbit="${c.orbit}" data-mood="${i === 0 ? "thinking" : "idle"}" width="48" height="48"></canvas>
-        <div><strong>${lang === "fa" ? base.nameFa : c.name}</strong><span>${lang === "fa" ? base.roleFa : base.role}</span></div>
-      </div>`;
-    }).join("");
-    window.KiyaBot3D?.mountAll(sb);
-    sb.querySelectorAll(".mock-agent").forEach((row) =>
-      row.addEventListener("click", () => {
-        sb.querySelectorAll(".mock-agent").forEach((r) => r.classList.remove("active"));
-        row.classList.add("active");
-        window.KiyaBot3D?.registry.get(row.querySelector("canvas"))?.boop();
-      }),
-    );
-  }
-
-  function renderPreview() {
-    const target = document.getElementById("mockChatContent");
-    if (activeTab === "team") {
-      target.innerHTML = lang === "fa"
-        ? `<div class="bubble user"><strong>شما:</strong> رنگ «کیا» رو دلخواه کن، سرور ریموت کلادفلر رو راه بنداز و گوشی‌مو وصل کن!</div>
-           <div class="bubble agent"><strong>کیا:</strong> انجام شد! رنگ شخصی روی دسکتاپ، وب و موبایل ذخیره شد و سرور رله‌ی کلادفلر آماده‌ی اتصال <code>wss://</code> است.</div>`
-        : `<div class="bubble user"><strong>You:</strong> Set custom colors for Kiya and pair my phone over my own Cloudflare relay!</div>
-           <div class="bubble agent"><strong>Kiya:</strong> Done! Custom palette synced everywhere and your ephemeral <code>wss://</code> relay is online.</div>`;
-    } else if (activeTab === "unsloth") {
-      target.innerHTML = lang === "fa"
-        ? `<div class="bubble user"><strong>تشخیص سخت‌افزار:</strong> ${ram}GB RAM · ${vram}GB VRAM</div>
-           <div class="bubble agent"><code>ollama run hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:UD-Q4_K_XL</code></div>`
-        : `<div class="bubble user"><strong>Hardware Probe:</strong> ${ram}GB RAM · ${vram}GB VRAM</div>
-           <div class="bubble agent"><code>ollama run hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:UD-Q4_K_XL</code></div>`;
-    } else if (activeTab === "iran") {
-      target.innerHTML = lang === "fa"
-        ? `<div class="bubble user"><strong>درگاه ایرانی:</strong> AvalAI / GapGPT / Liara / Metis</div>
-           <div class="bubble agent"><code>https://api.avalai.ir/v1</code> — سازگار کامل با OpenAI و پرداخت ریالی.</div>`
-        : `<div class="bubble user"><strong>Iranian Gateway:</strong> AvalAI / GapGPT / Liara / Metis</div>
-           <div class="bubble agent"><code>https://api.avalai.ir/v1</code> — OpenAI-compatible with Rial billing.</div>`;
-    } else {
-      target.innerHTML = lang === "fa"
-        ? `<div class="bubble user"><strong>سرور ریموت کلادفلر:</strong> <code>POST /api/pair</code></div>
-           <div class="bubble agent">اتاق امن ساخته شد ✓ <code>kiyabot://pair?relay=https://my-kiyabot-relay.workers.dev&room=kb_9x2a</code></div>`
-        : `<div class="bubble user"><strong>Cloudflare Relay:</strong> <code>POST /api/pair</code></div>
-           <div class="bubble agent">Room paired ✓ <code>kiyabot://pair?relay=https://my-kiyabot-relay.workers.dev&room=kb_9x2a</code></div>`;
-    }
-  }
-
-  function renderModels() {
-    const ramRow = document.getElementById("ramChips");
-    ramRow.innerHTML = [8, 16, 32, 64, 128].map((val) => `<button class="chip ${ram === val ? "active" : ""}" data-ram="${val}" type="button">${val} GB</button>`).join("");
-    ramRow.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { ram = Number(b.dataset.ram); renderModels(); renderPreview(); }));
-
-    const vramRow = document.getElementById("vramChips");
-    vramRow.innerHTML = [0, 4, 8, 16, 24].map((val) => `<button class="chip ${vram === val ? "active" : ""}" data-vram="${val}" type="button">${val === 0 ? (lang === "fa" ? "فقط CPU" : "CPU only") : `${val} GB`}</button>`).join("");
-    vramRow.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { vram = Number(b.dataset.vram); renderModels(); renderPreview(); }));
-
-    const effective = Math.max(ram, vram * 1.4);
-    const grid = document.getElementById("modelsGrid");
-    grid.innerHTML = MODELS.map((m) => {
-      const fit = effective >= m.minRam;
-      const cmd = `ollama run hf.co/${m.repo}:${m.quant}`;
-      return `<article class="model-card ${fit ? "fit" : ""}">
-        <div class="card-head"><h3>${m.name}</h3><span class="badge ${fit ? "badge-ok" : "badge-warn"}">${fit ? (lang === "fa" ? "مناسب" : "Fits") : `${m.minRam}GB+`}</span></div>
-        <p class="card-note">${lang === "fa" ? m.noteFa : m.noteEn} · ${m.sizeGb} GB</p>
-        <div class="code-box">${cmd}</div>
-        <button class="btn btn-glass btn-sm" data-copy="${cmd}" type="button">${lang === "fa" ? "کپی دستور" : "Copy"}</button>
-      </article>`;
-    }).join("");
-    grid.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => copy(btn.dataset.copy)));
-  }
-
-  function renderProviders() {
-    const grid = document.getElementById("providersGrid");
-    grid.innerHTML = PROVIDERS.map(
-      (p) => `<article class="provider-card">
-        <div class="card-head"><h3>${p.name}</h3><span class="badge badge-ok">${p.badge}</span></div>
-        <p class="card-note">${lang === "fa" ? p.descFa : p.descEn}</p>
-        <div class="code-box">${p.url}</div>
-        <button class="btn btn-outline btn-sm" data-copy="${p.url}" type="button">${lang === "fa" ? "کپی Base URL" : "Copy Base URL"}</button>
-      </article>`,
-    ).join("");
-    grid.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => copy(btn.dataset.copy)));
-  }
-
-  function toggleLang() {
-    lang = lang === "fa" ? "en" : "fa";
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-    document.getElementById("langToggle").textContent = lang === "fa" ? "EN" : "فا";
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const k = el.getAttribute("data-i18n");
-      el.innerHTML = lang === "fa" ? faBackup[k] : I18N_EN[k] || faBackup[k];
-    });
-    renderStudio();
-    renderCharacters();
-    renderMockSidebar();
-    renderPreview();
-    renderModels();
-    renderProviders();
-  }
-
-  // Color wheel, Hex & HSL studio controls
-  document.getElementById("studioPrimaryPicker").addEventListener("input", (e) => {
-    studio.color = e.target.value;
-    renderStudio();
-  });
-  document.getElementById("studioPrimaryHex").addEventListener("input", (e) => {
-    if (isValidHex(e.target.value)) {
-      studio.color = e.target.value;
-      renderStudio();
-    }
-  });
-  document.getElementById("studioSecondaryPicker").addEventListener("input", (e) => {
-    studio.secondary = e.target.value;
-    renderStudio();
-  });
-  document.getElementById("studioSecondaryHex").addEventListener("input", (e) => {
-    if (isValidHex(e.target.value)) {
-      studio.secondary = e.target.value;
-      renderStudio();
-    }
-  });
-  ["hslH", "hslS", "hslL"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", () => {
-      const h = Number(document.getElementById("hslH").value);
-      const s = Number(document.getElementById("hslS").value);
-      const l = Number(document.getElementById("hslL").value);
-      studio.color = hslToHex(h, s, l);
-      document.getElementById("hslHVal").textContent = `${h}°`;
-      document.getElementById("hslSVal").textContent = `${s}%`;
-      document.getElementById("hslLVal").textContent = `${l}%`;
-      document.getElementById("studioPrimaryPicker").value = studio.color;
-      document.getElementById("studioPrimaryHex").value = studio.color;
-      window.KiyaBot3D?.mount(document.getElementById("studioBot"), {
-        shape: studio.shape, color: studio.color, secondary: studio.secondary, orbitStyle: studio.orbit, mood: studio.mood,
-      });
-    });
-  });
-
-  document.getElementById("studioNameInput").addEventListener("input", (e) => {
-    studio.name = e.target.value;
-    document.getElementById("studioNameLabel").textContent = studio.name || "KiyaBot";
-  });
-  document.getElementById("studioBoopBtn").addEventListener("click", () => {
-    window.KiyaBot3D?.registry.get(document.getElementById("studioBot"))?.boop();
-  });
-  document.getElementById("studioRandomBtn").addEventListener("click", () => {
-    const h1 = Math.floor(Math.random() * 360);
-    const h2 = (h1 + 45 + Math.floor(Math.random() * 140)) % 360;
-    studio.color = hslToHex(h1, 86, 58);
-    studio.secondary = hslToHex(h2, 88, 62);
-    studio.shape = SHAPES[Math.floor(Math.random() * SHAPES.length)].id;
-    studio.orbit = ORBITS[Math.floor(Math.random() * ORBITS.length)].id;
-    renderStudio();
-    window.KiyaBot3D?.registry.get(document.getElementById("studioBot"))?.boop();
-  });
-  document.getElementById("studioApplyBtn").addEventListener("click", () => {
-    overrides[studioTargetId] = {
-      plushColor: studio.color,
-      orbitSecondary: studio.secondary,
-      plushShape: studio.shape,
-      orbitStyle: studio.orbit,
-      customName: studio.name.trim() || undefined,
-    };
-    saveOverrides();
-    syncHeroCanvases();
-    renderCharacters();
-    renderMockSidebar();
-    showToast(lang === "fa" ? "رنگ شخصی روی شخصیت اعمال و ذخیره شد ✨" : "Custom palette saved & applied ✨");
-  });
-  document.getElementById("studioCopyBtn").addEventListener("click", () => {
-    copy(JSON.stringify(studio, null, 2), lang === "fa" ? "مشخصات JSON کپی شد ✓" : "JSON copied ✓");
-  });
-  document.getElementById("studioResetBtn").addEventListener("click", () => {
-    delete overrides[studioTargetId];
-    saveOverrides();
-    studio = buildStudioFromChar(studioTargetId);
-    renderStudio();
-    syncHeroCanvases();
-    renderCharacters();
-    renderMockSidebar();
-    showToast(lang === "fa" ? "به رنگ پیش‌فرض برگشت" : "Reset to default");
-  });
-
-  // Cloudflare Relay Builder
-  const workerInput = document.getElementById("relayWorkerName");
-  function relayWorkerSlug() {
-    return (workerInput.value || "my-kiyabot-relay").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "my-kiyabot-relay";
-  }
-  function syncRelaySnippet() {
-    const slug = relayWorkerSlug();
-    document.getElementById("relayCmdBox").textContent = `npx wrangler deploy --config apps/relay-server/wrangler.jsonc --name ${slug}`;
-  }
-  workerInput.addEventListener("input", syncRelaySnippet);
-  document.getElementById("copyRelayCmd").addEventListener("click", () => copy(document.getElementById("relayCmdBox").textContent));
-  document.getElementById("copyRelayConfig").addEventListener("click", () => {
-    const cfg = JSON.stringify({
-      name: relayWorkerSlug(),
-      main: "src/index.ts",
-      compatibility_date: "2026-12-01",
-      workers_dev: true,
-      durable_objects: { bindings: [{ name: "RELAY_ROOMS", class_name: "RelayRoom" }] },
-      migrations: [{ tag: "v1", new_sqlite_classes: ["RelayRoom"] }],
-    }, null, 2);
-    copy(cfg, lang === "fa" ? "فایل wrangler.jsonc کپی شد ✓" : "wrangler.jsonc copied ✓");
-  });
-  document.getElementById("relayTestBtn").addEventListener("click", async () => {
-    const base = document.getElementById("relayTestUrl").value.trim().replace(/\/+$/, "");
-    const out = document.getElementById("relayTestResult");
-    if (!base.startsWith("http")) {
-      out.textContent = "Please enter an https://*.workers.dev URL";
+  function triggerDirectDownload(url) {
+    if (!url) return;
+    const isBinary = /\.(exe|AppImage|dmg|apk|zip)$/i.test(url);
+    if (isBinary) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.setAttribute("download", "");
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       return;
     }
-    out.textContent = `GET ${base}/health → checking...`;
+    window.open(url, "_blank", "noopener");
+  }
+
+  async function hydrateGitHubMeta() {
     try {
-      const res = await fetch(`${base}/health`);
-      const text = await res.text();
-      out.textContent = `HTTP ${res.status} → ${text}`;
-    } catch (err) {
-      out.textContent = `ERROR → ${err instanceof Error ? err.message : "Failed to reach server"}`;
+      const [relRes, repoRes] = await Promise.all([
+        fetch(`https://api.github.com/repos/${REPO}/releases/latest`),
+        fetch(`https://api.github.com/repos/${REPO}`),
+      ]);
+      if (relRes.ok) {
+        const data = await relRes.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const winAsset = assets.find((a) => /\.exe$/i.test(a.name));
+        const linAsset = assets.find((a) => /\.AppImage$/i.test(a.name));
+        const sumAsset = assets.find((a) => /SHA256SUMS\.txt$/i.test(a.name));
+        if (data.tag_name) release.tag = data.tag_name;
+        if (winAsset?.browser_download_url) {
+          release.windowsUrl = winAsset.browser_download_url;
+          release.windowsSize = formatMb(winAsset.size);
+        }
+        if (linAsset?.browser_download_url) {
+          release.linuxUrl = linAsset.browser_download_url;
+          release.linuxSize = formatMb(linAsset.size);
+        }
+        if (sumAsset?.browser_download_url) {
+          release.checksumUrl = sumAsset.browser_download_url;
+        }
+        applyDownloadUI();
+      }
+      if (repoRes.ok) {
+        const repo = await repoRes.json();
+        const countEl = document.getElementById("ghStarCount");
+        if (countEl && typeof repo.stargazers_count === "number" && repo.stargazers_count > 0) {
+          countEl.textContent = repo.stargazers_count >= 1000
+            ? `${(repo.stargazers_count / 1000).toFixed(1)}k`
+            : String(repo.stargazers_count);
+        }
+      }
+    } catch {
+      // Silently keep verified v0.93.0 fallback URLs.
     }
-  });
+  }
 
-  // Hero mood bar & Mock tabs & language
-  document.querySelectorAll(".mood-bar .mood-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      document.querySelectorAll(".mood-bar .mood-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      heroMood = pill.dataset.mood;
-      window.KiyaBot3D?.setGlobalMood(heroMood, document.querySelector(".hero-orbit-stage"));
-      window.KiyaBot3D?.setGlobalMood(heroMood, document.getElementById("charactersGrid"));
+  // ==================== BILINGUAL RENDERING ====================
+  function renderFaqs() {
+    const wrap = document.getElementById("faqList");
+    if (!wrap) return;
+    wrap.innerHTML = FAQS[lang]
+      .map(
+        (item, idx) => `
+        <div class="faq-item ${idx === 0 ? "open" : ""}">
+          <button type="button" class="faq-q">
+            <span>${item.q}</span>
+            <span class="faq-chev">▾</span>
+          </button>
+          <div class="faq-a"><p>${item.a}</p></div>
+        </div>`,
+      )
+      .join("");
+    wrap.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement?.classList.toggle("open");
+      });
+    });
+  }
+
+  function renderComparisons() {
+    const wrap = document.getElementById("compareGrid");
+    if (!wrap) return;
+    wrap.innerHTML = COMPARISONS.map(
+      (c) => `
+      <a href="#features" class="cmp-card" style="background:${c.grad}">
+        <div class="cmp-icons">
+          <span class="cmp-orb kiya">K</span>
+          <span class="cmp-orb rival">${c.badge}</span>
+        </div>
+        <div class="cmp-foot">
+          <span>KiyaBot vs ${c.name}</span>
+          <span>→</span>
+        </div>
+      </a>`,
+    ).join("");
+  }
+
+  function applyLanguage(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
+    const lbl = document.getElementById("langLabel");
+    if (lbl) lbl.textContent = next === "fa" ? "EN" : "FA";
+
+    const dict = I18N[next];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    renderFaqs();
+    applyDownloadUI();
+  }
+
+  // ==================== INTERACTIVE AGENT MACHINE ====================
+  function initAgentMachine() {
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const voiceCanvas = document.getElementById("voiceGrill");
+    if (!matrixCanvas || !voiceCanvas) return;
+
+    const mCtx = matrixCanvas.getContext("2d");
+    const vCtx = voiceCanvas.getContext("2d");
+    let activeProvider = "Claude";
+    let activeAgent = "Kiya";
+    let matrixColor = "#b79bff";
+    let knobLevel = 0.65;
+    let playing = true;
+    let routineOn = true;
+    let blinkTimer = 0;
+
+    const captionEl = document.getElementById("machCaption");
+    const updateCaption = () => {
+      if (captionEl) {
+        captionEl.innerHTML = `<b>${activeAgent}</b> is working with <b>${activeProvider}</b>.`;
+      }
+    };
+
+    document.querySelectorAll(".keycap").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".keycap").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProvider = btn.dataset.provider || "Claude";
+        matrixColor =
+          activeProvider === "Claude" ? "#ff8a5b" : activeProvider === "Codex" ? "#e4e4e7" : "#c0a3ff";
+        updateCaption();
+      });
+    });
+
+    const knob = document.getElementById("voiceKnob");
+    const ptr = document.getElementById("knobPointer");
+    knob?.addEventListener("click", () => {
+      knobLevel = knobLevel >= 1 ? 0.25 : +(knobLevel + 0.25).toFixed(2);
+      const deg = (knobLevel - 0.5) * 180;
+      knob.style.transform = `rotate(${deg}deg)`;
+      if (ptr) ptr.style.opacity = "1";
+    });
+
+    document.querySelectorAll(".patch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".patch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeAgent = btn.dataset.agent || "Kiya";
+        const ca = document.getElementById("cableA");
+        const cb = document.getElementById("cableB");
+        const cc = document.getElementById("cableC");
+        if (activeAgent === "Kiya") {
+          ca?.setAttribute("stroke", "#a68cff");
+          cb?.setAttribute("stroke", "#f46c3a");
+          cc?.setAttribute("stroke", "#47474e");
+        } else if (activeAgent === "Nova") {
+          ca?.setAttribute("stroke", "#47474e");
+          cb?.setAttribute("stroke", "#38bdf8");
+          cc?.setAttribute("stroke", "#a68cff");
+        } else {
+          ca?.setAttribute("stroke", "#67dfa0");
+          cb?.setAttribute("stroke", "#47474e");
+          cc?.setAttribute("stroke", "#f46c3a");
+        }
+        updateCaption();
+      });
+    });
+
+    const routineBtn = document.getElementById("routineToggle");
+    routineBtn?.addEventListener("click", () => {
+      routineOn = !routineOn;
+      routineBtn.classList.toggle("on", routineOn);
+      const clock = document.getElementById("flipClock");
+      if (clock) clock.style.opacity = routineOn ? "1" : "0.4";
+    });
+
+    const playBtn = document.getElementById("machPlayBtn");
+    playBtn?.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "❚❚" : "▶";
+    });
+
+    function drawFrame(now) {
+      // CRT pixel dot-matrix face
+      mCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      const cols = 18;
+      const rows = 14;
+      const cw = matrixCanvas.width / cols;
+      const ch = matrixCanvas.height / rows;
+      if (playing) blinkTimer = (now * 0.001) % 4.2;
+      const isBlink = blinkTimer > 3.92;
+
+      for (let y = 0; y < rows; y += 1) {
+        for (let x = 0; x < cols; x += 1) {
+          const leftEye = x >= 3 && x <= 5 && (isBlink ? y === 6 : y >= 4 && y <= 8);
+          const rightEye = x >= 12 && x <= 14 && (isBlink ? y === 6 : y >= 4 && y <= 8);
+          const cheek = (x === 2 || x === 3 || x === 14 || x === 15) && y === 9;
+          const smile =
+            (x >= 7 && x <= 10 && y === 10) || ((x === 6 || x === 11) && y === 9);
+          const corner = (x === 0 || x === cols - 1) && (y === 0 || y === rows - 1);
+
+          let fill = "rgba(255,255,255,0.04)";
+          if (leftEye || rightEye || smile) fill = matrixColor;
+          else if (cheek) fill = "#fb7185";
+          else if (corner) fill = "rgba(255,107,53,0.4)";
+
+          mCtx.fillStyle = fill;
+          mCtx.fillRect(x * cw + 2, y * ch + 2, cw - 4, ch - 4);
+        }
+      }
+
+      // Live Voice perforated grill + EQ wave
+      vCtx.clearRect(0, 0, voiceCanvas.width, voiceCanvas.height);
+      const gCols = 11;
+      const gRows = 8;
+      const gx = voiceCanvas.width / gCols;
+      const gy = voiceCanvas.height / gRows;
+      for (let r = 0; r < gRows; r += 1) {
+        for (let c = 0; c < gCols; c += 1) {
+          const cx = c * gx + gx * 0.5;
+          const cy = r * gy + gy * 0.5;
+          const distCenter = Math.hypot((c - 5) / 4.2, (r - 3.5) / 3.2);
+          const wave = playing
+            ? 0.55 + 0.45 * Math.sin(now * 0.008 + c * 0.8 + Math.abs(r - 3.5))
+            : 0.2;
+          const active = distCenter < wave * (0.65 + knobLevel * 0.7);
+          vCtx.fillStyle = active ? "#fef08a" : "rgba(25, 10, 4, 0.55)";
+          vCtx.beginPath();
+          vCtx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+          vCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+    requestAnimationFrame(drawFrame);
+  }
+
+  // ==================== PLUSH HEXAGON MOSAIC BANNER ====================
+  function initHexMosaic() {
+    const canvas = document.getElementById("hexMosaic");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const PALETTE = [
+      "#e05252", "#47a8ff", "#48cc7b", "#f1bc4b", "#a98bff",
+      "#ee6fa8", "#3fd0b5", "#f4834b", "#7885f6", "#5bd38a",
+    ];
+
+    let tiles = [];
+    function build() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(320, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(360, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      const r = 46;
+      const dx = r * 1.72;
+      const dy = r * 1.5;
+      tiles = [];
+      let row = 0;
+      for (let y = -r; y < h + r; y += dy) {
+        const offset = row % 2 === 1 ? dx / 2 : 0;
+        for (let x = -r; x < w + r; x += dx) {
+          const seed = Math.abs(Math.sin((x + 13) * 12.9898 + (y + 7) * 78.233));
+          tiles.push({
+            x: x + offset,
+            y,
+            color: PALETTE[Math.floor(seed * PALETTE.length)],
+            mood: seed > 0.72 ? "happy" : seed > 0.42 ? "wide" : "flat",
+            blinkPhase: seed * 10,
+            lookX: (seed - 0.5) * 8,
+          });
+        }
+        row += 1;
+      }
+    }
+
+    function hexPath(cx, cy, radius) {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i += 1) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        const px = cx + Math.cos(a) * radius;
+        const py = cy + Math.sin(a) * radius;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    }
+
+    function draw(now) {
+      const t = now * 0.001;
+      ctx.fillStyle = "#111113";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const tile of tiles) {
+        const r = 42;
+        hexPath(tile.x, tile.y, r);
+        const grad = ctx.createRadialGradient(
+          tile.x - r * 0.25,
+          tile.y - r * 0.3,
+          r * 0.12,
+          tile.x,
+          tile.y,
+          r * 1.1,
+        );
+        grad.addColorStop(0, "rgba(255,255,255,0.28)");
+        grad.addColorStop(0.28, tile.color);
+        grad.addColorStop(1, "rgba(0,0,0,0.45)");
+        ctx.fillStyle = tile.color;
+        ctx.fill();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0,0,0,0.55)";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Blinking paired cute plush eyes
+        const blink = ((t + tile.blinkPhase) % 4.5) > 4.25;
+        ctx.fillStyle = "#fff8ef";
+        const ex = tile.x + tile.lookX * 0.6;
+        const ey = tile.y;
+        const eh = blink ? 2.5 : tile.mood === "wide" ? 16 : tile.mood === "flat" ? 5 : 13;
+        const ew = tile.mood === "flat" ? 11 : 7;
+
+        ctx.beginPath();
+        ctx.roundRect(ex - 11 - ew / 2, ey - eh / 2, ew, eh, 6);
+        ctx.roundRect(ex + 11 - ew / 2, ey - eh / 2, ew, eh, 6);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    build();
+    window.addEventListener("resize", build);
+    requestAnimationFrame(draw);
+  }
+
+  // ==================== INTERACTIVE UI WIRING ====================
+  document.addEventListener("DOMContentLoaded", () => {
+    renderComparisons();
+    applyLanguage("en");
+    hydrateGitHubMeta();
+    initAgentMachine();
+    initHexMosaic();
+
+    // Language toggle
+    document.getElementById("langToggle")?.addEventListener("click", () => {
+      applyLanguage(lang === "en" ? "fa" : "en");
+    });
+
+    // Split download dropdown
+    const caret = document.getElementById("heroDlCaret");
+    const menu = document.getElementById("heroDlMenu");
+    caret?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = menu?.hidden ?? false;
+      if (menu) menu.hidden = !willOpen;
+      caret.setAttribute("aria-expanded", String(willOpen));
+    });
+    document.addEventListener("click", () => {
+      if (menu) menu.hidden = true;
+      caret?.setAttribute("aria-expanded", "false");
+    });
+
+    // Direct binary downloads
+    document.querySelectorAll(".js-direct-download").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const os = el.dataset.os || "auto";
+        const target = resolveDownloadUrl(os);
+        if (/\.(exe|AppImage)$/i.test(target)) {
+          e.preventDefault();
+          triggerDirectDownload(target);
+        }
+      });
+    });
+
+    // Workflow approve button
+    const approveBtn = document.getElementById("wfApproveBtn");
+    approveBtn?.addEventListener("click", () => {
+      approveBtn.classList.add("done");
+      approveBtn.textContent = "Approved ✓";
+    });
+
+    // Provider switch preview
+    const switchSel = document.getElementById("providerSwitchMock");
+    switchSel?.addEventListener("change", () => {
+      const p = switchSel.value;
+      const t1 = document.getElementById("switchProvTag");
+      const t2 = document.getElementById("switchProvTag2");
+      if (t1) t1.textContent = `${p} · 9:58`;
+      if (t2) t2.textContent = `${p} · 10:04`;
+    });
+
+    // Teams stacked cards index
+    document.querySelectorAll(".t-idx").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const step = btn.dataset.step;
+        document.querySelectorAll(".t-idx").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".pastel-card").forEach((card) => {
+          card.classList.toggle("active", card.dataset.step === step);
+        });
+      });
+    });
+
+    // Copy Worker deploy command
+    const copyBtn = document.getElementById("copyWorkerBtn");
+    copyBtn?.addEventListener("click", async () => {
+      const cmd = document.getElementById("workerCmdText")?.textContent || "";
+      try {
+        await navigator.clipboard.writeText(cmd);
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+      } catch {
+        copyBtn.textContent = "Ready";
+      }
     });
   });
-  document.querySelectorAll(".mock-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".mock-tab").forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      activeTab = tab.dataset.tab;
-      renderPreview();
-    });
-  });
-  document.getElementById("langToggle").addEventListener("click", toggleLang);
-
-  // Boot
-  window.KiyaBot3D?.initStarfield(document.getElementById("starfield"));
-  syncHeroCanvases();
-  renderStudio();
-  renderCharacters();
-  renderMockSidebar();
-  renderPreview();
-  renderModels();
-  renderProviders();
-  syncRelaySnippet();
-  bindSpotlight();
 })();
