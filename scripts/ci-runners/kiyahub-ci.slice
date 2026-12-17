@@ -1,5 +1,0 @@
-[Unit]
-Description=KiyaHub CI runner VMs
-
-[Slice]
-CPUWeight=50

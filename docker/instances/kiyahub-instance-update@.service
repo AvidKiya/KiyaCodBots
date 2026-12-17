@@ -1,8 +1,0 @@
-[Unit]
-Description=Update KiyaHub instance %i
-After=docker.service
-
-[Service]
-Type=oneshot
-ExecStart=/opt/kiyahub-docker/instances/kiyahub-instance update-request %i
-TimeoutStartSec=45min

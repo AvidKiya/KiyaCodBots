@@ -1,7 +1,0 @@
-[Unit]
-Description=Rebuild the KiyaHub CI base image
-
-[Service]
-Type=oneshot
-ExecStart=/opt/kiyahub-ci/build-image.sh
-Nice=10

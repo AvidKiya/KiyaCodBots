@@ -1,6 +1,0 @@
-[Unit]
-Description=Rotate the container logs of the KiyaHub instances
-
-[Service]
-Type=oneshot
-ExecStart=/usr/sbin/logrotate --state /var/lib/logrotate/kiyahub-docker.status /etc/kiyahub-docker/logrotate.conf

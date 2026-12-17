@@ -1,9 +1,0 @@
-[Unit]
-Description=Update KiyaHub on request
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=/opt/KiyaHub/hosted/kiyahub-hosted-update request
-TimeoutStartSec=45min
