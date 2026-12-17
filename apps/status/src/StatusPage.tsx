@@ -49,7 +49,7 @@ function StateDot(props: { state: StatusState | null }) {
 function StateLabel(props: { state: StatusState | null }) {
   return (
     <span class="status-state" data-state={props.state ?? "none"}>
-      {props.state ? STATE_LABELS[props.state] : "No data"}
+      {props.state ? STATE_LABELS[props.state] : "بدون داده"}
     </span>
   );
 }
@@ -64,7 +64,7 @@ function RangeToggle(props: { range: Range; onChange: (range: Range) => void }) 
             aria-pressed={props.range === range ? "true" : "false"}
             onClick={() => props.onChange(range)}
           >
-            {range} days
+            {range} روز
           </button>
         )}
       </For>
@@ -94,7 +94,7 @@ function UpdateList(props: { updates: readonly IncidentUpdate[]; state: StatusSt
 
 function ServiceTags(props: { ids: readonly ServiceId[] }) {
   return (
-    <ul class="status-tags" aria-label="Affected">
+    <ul class="status-tags" aria-label="بخش‌های تحت تأثیر">
       <For each={props.ids}>{(id) => <li class="status-tag">{serviceName(id)}</li>}</For>
     </ul>
   );
@@ -102,15 +102,15 @@ function ServiceTags(props: { ids: readonly ServiceId[] }) {
 
 function incidentWhen(incident: Incident, now: string) {
   if (incident.kind === "maintenance" && Date.parse(incident.startedAt) > Date.parse(now)) {
-    return `Scheduled ${formatDayTime(incident.startedAt)}${incident.resolvedAt ? ` – ${formatTime(incident.resolvedAt)}` : ""}`;
+    return `زمان‌بندی‌شده برای ${formatDayTime(incident.startedAt)}${incident.resolvedAt ? ` تا ${formatTime(incident.resolvedAt)}` : ""}`;
   }
   if (incident.resolvedAt === null || Date.parse(incident.resolvedAt) > Date.parse(now)) {
-    return `Started ${formatDayTime(incident.startedAt)} · ${formatDuration(incident.startedAt, now)} so far`;
+    return `شروع: ${formatDayTime(incident.startedAt)} · ${formatDuration(incident.startedAt, now)} تاکنون`;
   }
   const sameDay = incident.startedAt.slice(0, 10) === incident.resolvedAt.slice(0, 10);
   const range = sameDay
-    ? `${formatDay(incident.startedAt)}, ${formatClock(incident.startedAt)} – ${formatTime(incident.resolvedAt)}`
-    : `${formatDayTime(incident.startedAt)} – ${formatDayTime(incident.resolvedAt)}`;
+    ? `${formatDay(incident.startedAt)}، ${formatClock(incident.startedAt)} تا ${formatTime(incident.resolvedAt)}`
+    : `${formatDayTime(incident.startedAt)} تا ${formatDayTime(incident.resolvedAt)}`;
   return `${range} · ${formatDuration(incident.startedAt, incident.resolvedAt)}`;
 }
 
@@ -126,10 +126,10 @@ function byMonth(incidents: readonly Incident[]) {
 }
 
 function checkedText(checkedAt: string | null, now: string) {
-  if (checkedAt === null) return "Not checked yet";
+  if (checkedAt === null) return "هنوز بررسی نشده است";
   const sameDay = checkedAt.slice(0, 10) === now.slice(0, 10);
-  const text = `Checked ${sameDay ? formatTime(checkedAt) : formatDayTime(checkedAt)}`;
-  return Date.parse(now) - Date.parse(checkedAt) > LATE_CHECK_MS ? `${text} · Checks are late` : text;
+  const text = `آخرین بررسی: ${sameDay ? formatTime(checkedAt) : formatDayTime(checkedAt)}`;
+  return Date.parse(now) - Date.parse(checkedAt) > LATE_CHECK_MS ? `${text} · بررسی با تأخیر انجام می‌شود` : text;
 }
 
 export function StatusPage(props: StatusPageProps) {
@@ -161,9 +161,9 @@ export function StatusPage(props: StatusPageProps) {
   );
 
   return (
-    <div class="status-page">
+    <div class="status-page" dir="rtl">
       <header class="status-header">
-        <a class="status-brand" href={SITE_URL} aria-label="OpenBot home">
+        <a class="status-brand" href={SITE_URL} aria-label="صفحه اصلی OpenBot">
           <AppLogo variant="production" class="status-brand-logo" />
           <span>OpenBot</span>
         </a>
@@ -171,26 +171,26 @@ export function StatusPage(props: StatusPageProps) {
 
       <main class="status-main">
         <header class="status-hero">
-          <h1 class="status-title">OpenBot status</h1>
+          <h1 class="status-title">وضعیت سرویس‌های OpenBot</h1>
           <div class="status-hero-actions">
             <a class="status-button" href="feed.xml" type="application/atom+xml">
               <Rss class="status-button-icon" aria-hidden="true" />
-              RSS feed
+              فید RSS
             </a>
             <a class="status-button" data-icon="github" href={ISSUES_URL}>
-              Watch incidents
+              پیگیری اختلال‌ها
             </a>
           </div>
         </header>
 
-        <section class="status-card status-banner" data-state={overall() ?? "none"} aria-label="Current status">
+        <section class="status-card status-banner" data-state={overall() ?? "none"} aria-label="وضعیت فعلی">
           <StateDot state={overall()} />
           <h2 class="status-banner-title">
             {overall() === null
-              ? "Waiting for the first check"
+              ? "در انتظار نخستین بررسی"
               : overall() === "operational"
-                ? "All systems operational"
-                : `${affected()} of ${SERVICES.length} services affected`}
+                ? "همه سرویس‌ها فعال و پایدار هستند"
+                : `${affected()} از ${SERVICES.length} سرویس تحت تأثیر است`}
           </h2>
           <span class="status-muted">{checkedText(props.status.checkedAt, props.now)}</span>
         </section>
@@ -220,7 +220,7 @@ export function StatusPage(props: StatusPageProps) {
         <section class="status-section" aria-labelledby="status-services">
           <div class="status-section-head">
             <h2 id="status-services" class="status-section-title">
-              Services
+              سرویس‌ها
             </h2>
             <RangeToggle range={range()} onChange={setRange} />
           </div>
@@ -237,9 +237,9 @@ export function StatusPage(props: StatusPageProps) {
                   </div>
                   <DayBars days={row.days} name={row.info.name} range={range()} />
                   <div class="status-bars-foot">
-                    <span>{range()} days ago</span>
-                    <strong>{formatUptime(uptimePercent(row.days))} uptime</strong>
-                    <span>Today</span>
+                    <span>{range()} روز گذشته</span>
+                    <strong>{formatUptime(uptimePercent(row.days))} پایداری</strong>
+                    <span>امروز</span>
                   </div>
                 </li>
               )}
@@ -250,12 +250,12 @@ export function StatusPage(props: StatusPageProps) {
         <section class="status-section" aria-labelledby="status-history">
           <div class="status-section-head">
             <h2 id="status-history" class="status-section-title">
-              Past incidents
+              اختلال‌های گذشته
             </h2>
           </div>
           <Show
             when={history().length > 0}
-            fallback={<p class="status-card status-empty status-muted">No incidents in the last 90 days.</p>}
+            fallback={<p class="status-card status-empty status-muted">در ۹۰ روز گذشته اختلالی ثبت نشده است.</p>}
           >
             <For each={history()}>
               {(month) => (
@@ -275,17 +275,17 @@ export function StatusPage(props: StatusPageProps) {
         <a class="status-link" href={SITE_URL}>
           openbot.run
         </a>
-        <span class="status-muted">Times are in UTC. The page updates every minute.</span>
+        <span class="status-muted">زمان‌ها بر اساس UTC هستند. این صفحه هر دقیقه به‌روزرسانی می‌شود.</span>
       </footer>
     </div>
   );
 }
 
 function dayText(day: StatusDay) {
-  if (day.check === null || day.check.checks === 0) return "No data";
-  if (day.check.failedMinutes > 0) return `Not available for ${formatMinutes(day.check.failedMinutes)}`;
-  if (day.check.degradedMinutes > 0) return `Slow for ${formatMinutes(day.check.degradedMinutes)}`;
-  return "No problems";
+  if (day.check === null || day.check.checks === 0) return "بدون داده";
+  if (day.check.failedMinutes > 0) return `عدم دسترسی به مدت ${formatMinutes(day.check.failedMinutes)}`;
+  if (day.check.degradedMinutes > 0) return `کندی به مدت ${formatMinutes(day.check.degradedMinutes)}`;
+  return "بدون مشکل";
 }
 
 function DayBars(props: { days: readonly StatusDay[]; name: string; range: Range }) {
@@ -301,7 +301,7 @@ function DayBars(props: { days: readonly StatusDay[]; name: string; range: Range
     <div
       class="status-bars"
       role="img"
-      aria-label={`${props.name}: ${formatUptime(uptimePercent(props.days))} uptime in the last ${props.range} days, ${incidentCount()} incidents`}
+      aria-label={`${props.name}: ${formatUptime(uptimePercent(props.days))} پایداری در ${props.range} روز گذشته، ${incidentCount()} اختلال`}
       onPointerLeave={() => setHover(null)}
     >
       <For each={props.days}>
@@ -361,7 +361,7 @@ function HistoryRow(props: { incident: Incident; now: string }) {
         <div id={bodyId} class="status-incident-body">
           <UpdateList updates={props.incident.updates} state={props.incident.impact} />
           <a class="status-link" href={props.incident.url}>
-            Open the issue
+            مشاهده گزارش
           </a>
         </div>
       </Show>

@@ -8,6 +8,7 @@ export const SITE_OPEN_GRAPH_LOCALES: Record<SiteLocale, string> = {
   ar: "ar_AR",
   de: "de_DE",
   es: "es_ES",
+  fa: "fa_IR",
   fr: "fr_FR",
   he: "he_IL",
   it: "it_IT",

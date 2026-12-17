@@ -182,6 +182,13 @@ function LanguageFlag(props: { locale: SiteLocale }) {
             <polygon points="10,9.6 12.2,5.8 7.8,5.8" fill="none" stroke="#0038b8" stroke-width="0.6" />
           </svg>
         </Match>
+        <Match when={props.locale === "fa"}>
+          <svg viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="20" height="4.67" fill="#239f40" />
+            <rect y="4.67" width="20" height="4.67" fill="#fff" />
+            <rect y="9.33" width="20" height="4.67" fill="#da0000" />
+          </svg>
+        </Match>
         <Match when={props.locale === "ar"}>
           <LandingIcon name="globe" />
         </Match>

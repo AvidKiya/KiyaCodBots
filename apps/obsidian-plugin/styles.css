@@ -5,6 +5,7 @@
   padding: var(--size-4-3);
   overflow: hidden;
   font-size: var(--font-ui-small);
+  font-family: "Vazirmatn Variable", "Vazirmatn", var(--font-interface);
   overflow-wrap: anywhere;
 }
 

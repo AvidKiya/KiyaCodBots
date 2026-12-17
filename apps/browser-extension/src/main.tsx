@@ -1,5 +1,5 @@
 import "./extension.css";
-import { formatLocale, loadLocale, localeDirection, resolveLocale } from "@openbot/i18n";
+import { DEFAULT_APP_LANGUAGE, formatLocale, loadLocale, localeDirection, resolveLocale } from "@openbot/i18n";
 import { TextProvider } from "@openbot/ui/text";
 import { render } from "@solidjs/web";
 import { App } from "./App";
@@ -9,7 +9,7 @@ import { MicrophonePage } from "./MicrophonePage";
 const root = document.getElementById("root");
 if (!root) throw new Error("The side panel has no root element.");
 const microphonePage = document.body.dataset.page === "microphone";
-const locale = resolveLocale("system", navigator.language);
+const locale = resolveLocale(DEFAULT_APP_LANGUAGE, navigator.language);
 document.documentElement.lang = locale;
 document.documentElement.dir = localeDirection(locale);
 
@@ -25,7 +25,7 @@ light.addEventListener("change", applyScheme);
 await loadLocale(locale).catch(() => undefined);
 render(
   () => (
-    <TextProvider locale={locale} formatLocale={formatLocale("system", navigator.language)}>
+    <TextProvider locale={locale} formatLocale={formatLocale(DEFAULT_APP_LANGUAGE, navigator.language)}>
       {microphonePage ? <MicrophonePage /> : <App />}
     </TextProvider>
   ),

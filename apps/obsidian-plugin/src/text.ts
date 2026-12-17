@@ -1,3 +1,4 @@
+import { DEFAULT_APP_LANGUAGE } from "@openbot/contracts/app-language";
 import type { AppTranslate, MessageCatalog, TranslatedLocale } from "@openbot/i18n";
 import { localeDirection, resolveLocale } from "@openbot/i18n/locale";
 import { createTranslate } from "@openbot/i18n/message";
@@ -5,7 +6,7 @@ import { getLanguage } from "obsidian";
 
 declare const OPENBOT_CATALOGS: Record<TranslatedLocale, MessageCatalog>;
 
-const locale = resolveLocale("system", getLanguage());
+const locale = resolveLocale(DEFAULT_APP_LANGUAGE, getLanguage());
 export const direction = localeDirection(locale);
 export const t: AppTranslate = createTranslate({
   locale,

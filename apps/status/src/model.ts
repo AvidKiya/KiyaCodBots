@@ -11,15 +11,15 @@ export interface ServiceInfo {
 }
 
 export const SERVICES: readonly ServiceInfo[] = [
-  { id: "accounts", name: "Accounts and sign-in", description: "Sign-in, profiles, server plans and invitations" },
+  { id: "accounts", name: "حساب کاربری و ورود", description: "ورود، پروفایل‌ها، پلن‌های سرور و دعوت‌نامه‌ها" },
   {
     id: "connections",
-    name: "Connections",
-    description: "Phones, browsers and teammates that connect to your computer",
+    name: "اتصال‌ها",
+    description: "گوشی‌ها، مرورگرها و هم‌تیمی‌هایی که به رایانه شما متصل می‌شوند",
   },
-  { id: "hosted", name: "Hosted servers", description: "Cloud servers that OpenBot runs for you" },
-  { id: "updates", name: "App updates", description: "Desktop update downloads" },
-  { id: "marketplace", name: "Marketplace", description: "Agents, skills and plugins" },
+  { id: "hosted", name: "سرورهای میزبانی‌شده", description: "سرورهای ابری که OpenBot برای شما اجرا می‌کند" },
+  { id: "updates", name: "به‌روزرسانی برنامه", description: "دانلود به‌روزرسانی‌های دسکتاپ" },
+  { id: "marketplace", name: "مارکت‌پلیس", description: "عامل‌ها، مهارت‌ها و افزونه‌ها" },
 ];
 
 export const serviceName = (id: ServiceId) => SERVICES.find((service) => service.id === id)?.name ?? id;

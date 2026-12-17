@@ -58,6 +58,7 @@ export function siteText(t: AppTranslate) {
         ar: currentLanguage("ar"),
         de: currentLanguage("de"),
         es: currentLanguage("es"),
+        fa: currentLanguage("fa"),
         fr: currentLanguage("fr"),
         he: currentLanguage("he"),
         it: currentLanguage("it"),

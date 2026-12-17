@@ -14,15 +14,15 @@
       "supportsTablet": true,
       "associatedDomains": ["applinks:openbot.run"],
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Allow OpenBot to connect to your desktop during local development.",
+        "NSLocalNetworkUsageDescription": "اجازه دهید OpenBot در طول توسعه محلی به رایانه شما متصل شود.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["fetch", "audio"],
         "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"],
-        "NSHealthShareUsageDescription": "Allow OpenBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
-        "NSHealthUpdateUsageDescription": "Allow OpenBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
+        "NSHealthShareUsageDescription": "اجازه دهید OpenBot با تأیید شما داده‌های Apple Health درخواستی عامل را بخواند و نتیجه را برای همان عامل ارسال کند.",
+        "NSHealthUpdateUsageDescription": "اجازه دهید OpenBot با تأیید شما مواردی مانند وزن، وعده غذایی یا تمرین ورزشی را در Apple Health ثبت کند."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true
@@ -80,8 +80,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
+          "cameraPermission": "اجازه دهید OpenBot از دوربین برای اسکن کد QR استفاده کند.",
+          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -89,16 +89,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "cameraPermission": "Allow OpenBot to use your camera to add photos.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "photosPermission": "اجازه دهید OpenBot به عکس‌هایی که برای اشتراک‌گذاری انتخاب می‌کنید دسترسی داشته باشد.",
+          "cameraPermission": "اجازه دهید OpenBot از دوربین برای افزودن عکس استفاده کند.",
+          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "savePhotosPermission": "Allow OpenBot to save images and videos you download from a chat to your photo library.",
+          "photosPermission": "اجازه دهید OpenBot به عکس‌هایی که برای اشتراک‌گذاری انتخاب می‌کنید دسترسی داشته باشد.",
+          "savePhotosPermission": "اجازه دهید OpenBot تصاویر و ویدیوهای دانلودشده از گفتگو را در گالری شما ذخیره کند.",
           "granularPermissions": ["photo"]
         }
       ],
@@ -125,13 +125,13 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow OpenBot to use Face ID to unlock the app."
+          "faceIDPermission": "اجازه دهید OpenBot از Face ID برای باز کردن قفل برنامه استفاده کند."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow OpenBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
+          "locationWhenInUsePermission": "اجازه دهید OpenBot وقتی یک‌بار روی اشتراک‌گذاری می‌زنید موقعیت فعلی شما را برای عامل ارسال کند تا درباره مکان‌های اطراف پاسخ دهد.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -186,6 +186,10 @@
               "./assets/fonts/inter/Inter-Bold.ttf",
               "./assets/fonts/inter/Inter-BoldItalic.ttf",
               "./assets/fonts/inter/Inter-ExtraBold.ttf",
+              "./assets/fonts/vazirmatn/Vazirmatn-Regular.ttf",
+              "./assets/fonts/vazirmatn/Vazirmatn-Medium.ttf",
+              "./assets/fonts/vazirmatn/Vazirmatn-SemiBold.ttf",
+              "./assets/fonts/vazirmatn/Vazirmatn-Bold.ttf",
               "katex/dist/fonts/KaTeX_AMS-Regular.ttf",
               "katex/dist/fonts/KaTeX_Caligraphic-Regular.ttf",
               "katex/dist/fonts/KaTeX_Fraktur-Regular.ttf",
@@ -214,6 +218,15 @@
                   { "path": "./assets/fonts/inter/Inter-ExtraBold.ttf", "weight": 800 }
                 ]
               },
+              {
+                "fontFamily": "Vazirmatn",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/vazirmatn/Vazirmatn-Regular.ttf", "weight": 400 },
+                  { "path": "./assets/fonts/vazirmatn/Vazirmatn-Medium.ttf", "weight": 500 },
+                  { "path": "./assets/fonts/vazirmatn/Vazirmatn-SemiBold.ttf", "weight": 600 },
+                  { "path": "./assets/fonts/vazirmatn/Vazirmatn-Bold.ttf", "weight": 700 }
+                ]
+              },
               "katex/dist/fonts/KaTeX_AMS-Regular.ttf",
               "katex/dist/fonts/KaTeX_Caligraphic-Regular.ttf",
               "katex/dist/fonts/KaTeX_Fraktur-Regular.ttf",
@@ -234,15 +247,15 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
-          "speechRecognitionPermission": "Allow OpenBot to turn your speech into message text."
+          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند.",
+          "speechRecognitionPermission": "اجازه دهید OpenBot گفتار شما را به متن پیام تبدیل کند."
         }
       ],
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "cameraPermission": "اجازه دهید OpenBot از دوربین برای اسکن کد QR استفاده کند.",
+          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند."
         }
       ],
       "./plugins/with-widget-intents",

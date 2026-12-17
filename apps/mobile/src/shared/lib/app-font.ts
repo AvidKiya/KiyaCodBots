@@ -1,7 +1,8 @@
 import type { DefaultTheme } from "expo-router/react-navigation";
+import { I18nManager } from "react-native";
 import { isIOS } from "@/shared/lib/platform";
 
-export const APP_FONT = "Inter";
+export const APP_FONT = I18nManager.isRTL ? "Vazirmatn" : "Inter";
 
 export const navigationFonts = {
   regular: { fontFamily: APP_FONT, fontWeight: "400" },
