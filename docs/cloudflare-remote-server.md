@@ -1,91 +1,68 @@
-# سرور ریموت کلادفلر (Cloudflare Remote Relay Server)
+# سرور ریموت امن کلادفلر (Cloudflare Worker Relay v2.0.0)
 
-با استفاده از پکیج **`apps/relay-server`** می‌توانید در کمتر از ۲ دقیقه سرور ریموت اختصاصی خودتان را روی **Cloudflare Workers + Durable Objects** بسازید و گوشی اندروید و دسکتاپ کیابات را بدون نیاز به IP ثابت یا ذخیره‌ی پیام‌ها در دیتابیس، به هم متصل کنید.
-
----
-
-## معماری و حریم خصوصی
-
-- **Zero Database / Ephemeral Relay:** هیچ پیامی روی سرور ذخیره نمی‌شود؛ Worker فقط فریم‌های WebSocket را بین `desktop` و `mobile` داخل یک اتاق ایزوله منتقل می‌کند.
-- **توکن اختصاصی اتاق:** هر بار با `POST /api/pair` یک `roomId` و `token` تصادفی ساخته می‌شود و فقط هش `SHA-256` توکن داخل Durable Object نگهداری می‌شود.
-- **سازگار با Free Tier کلادفلر:** برای استفاده‌ی شخصی هزینه‌ی اضافه ندارد.
+با استفاده از پکیج **`apps/relay-server`** می‌توانید سرور ریموت اختصاصی و کاملاً قفل‌شده‌ی خودتان را روی **Cloudflare Workers + Durable Objects** بسازید تا دسکتاپ و موبایل کیابات بدون نیاز به IP ثابت یا ذخیره‌ی پیام‌ها در دیتابیس، به هم متصل شوند.
 
 ---
 
-## راه‌اندازی ۲ دقیقه‌ای (از طریق Wrangler CLI)
+## مدل امنیتی Zero-Trust (چرا هیچ‌کس نمی‌تواند وارد شود؟)
+
+| لایه‌ی امنیتی | رفتار |
+| :--- | :--- |
+| **Fail-Closed Pairing** | تا زمانی که سکرت `RELAY_ADMIN_KEY` (حداقل ۱۶ کاراکتر) ثبت نشود، `POST /api/pair` با کد **`503`** قفل است. |
+| **توکن‌های مستقل ۲۵۶ بیتی** | `desktopToken` و `mobileToken` کاملاً جدا تولید می‌شوند و فقط هش **`SHA-256`** آن‌ها در Durable Object ذخیره می‌شود. |
+| **قفل تک‌دستگاهی (`409`)** | در هر اتاق حداکثر **۱ دسکتاپ** و **۱ موبایل** اجازه اتصال دارند؛ تلاش برای تصاحب نقش فعال رد می‌شود. |
+| **ضد Brute-Force (`429`)** | پس از **۵ تلاش ناموفق** روی یک اتاق، آن اتاق **۱۵ دقیقه** قفل می‌شود. ساخت اتاق هم روی هر IP محدود به ۱۰ درخواست/دقیقه است. |
+| **حذف خودکار (TTL Alarm)** | پس از پایان عمر اتاق (پیش‌فرض ۲۴ ساعت)، `alarm()` تمام سوکت‌ها را می‌بندد و `storage.deleteAll()` اجرا می‌کند. |
+| **بدون لو دادن اطلاعات** | `GET /api/rooms/:id/status` نیازمند احراز هویت است؛ بدون توکن معتبر فقط `401` برمی‌گردد. |
+| **احراز هویت خارج از URL** | پشتیبانی کامل از `Authorization: Bearer` و `Sec-WebSocket-Protocol: kiyabot-v1, kiyabot-auth.<token>` (بدون نیاز به قرار دادن توکن در Query String). |
+| **ابطال و چرخش فوری** | پشتیبانی از `DELETE /api/rooms/:id` (لغو فوری اتاق) و `POST /api/rooms/:id/rotate` (تعویض توکن‌ها و قطع اتصال قبلی). |
+
+---
+
+## راه‌اندازی امن (۳ دستور)
 
 ```bash
 # ۱. ورود به حساب کلادفلر
 npx wrangler login
 
-# ۲. انتشار سرور رله
+# ۲. ثبت کلید ادمین تصادفی و قوی (حداقل ۱۶ کاراکتر — بدون این کلید سرور قفل می‌ماند)
+npx wrangler secret put RELAY_ADMIN_KEY --config apps/relay-server/wrangler.jsonc
+
+# ۳. انتشار ورکر اختصاصی شما
 npx wrangler deploy --config apps/relay-server/wrangler.jsonc
 ```
 
-اگر می‌خواهید نام دلخواه داشته باشد:
+### محدود کردن Origin مرورگر (اختیاری و توصیه‌شده)
 
-```bash
-npx wrangler deploy --config apps/relay-server/wrangler.jsonc --name my-kiyabot-relay
-```
-
-پس از انتشار، آدرس اختصاصی شما چاپ می‌شود، مثلاً:
+در `wrangler.jsonc` یا از طریق `wrangler secret put`:
 
 ```text
-https://my-kiyabot-relay.<your-subdomain>.workers.dev
+ALLOWED_ORIGINS = https://kiyahub.pages.dev
+ROOM_TTL_HOURS = 24
 ```
-
-### (اختیاری) قفل کردن ساخت اتاق با کلید ادمین
-
-برای اینکه فقط خودتان بتوانید اتاق جفت‌سازی بسازید:
-
-```bash
-npx wrangler secret put RELAY_ADMIN_KEY --config apps/relay-server/wrangler.jsonc
-```
-
----
-
-## راه‌اندازی خودکار با GitHub Actions
-
-فایل `.github/workflows/deploy-relay.yml` آماده است. اگر `CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID` در **GitHub Repository Secrets** ثبت شده باشند، هر تغییر در `apps/relay-server/**` به‌طور خودکار منتشر می‌شود.
-
----
-
-## اتصال دسکتاپ و موبایل
-
-1. در **دسکتاپ** → Settings → **KiyaBot Hub** → بخش **سرور ریموت کلادفلر**:
-   - آدرس `https://my-kiyabot-relay.<subdomain>.workers.dev` را وارد کنید.
-   - روی **تست اتصال (/health)** بزنید تا وضعیت آنلاین تایید شود.
-   - روی **ساخت کد جفت‌سازی موبایل** بزنید.
-2. در **موبایل اندروید** → تب **سرویس‌ها** → بخش **سرور ریموت کلادفلر**:
-   - همان آدرس سرور، `Room ID` و `Token` را وارد و ذخیره کنید (توکن به‌صورت رمزنگاری‌شده در `SecureStore` نگهداری می‌شود).
 
 ---
 
 ## API Endpoints
 
-| متد | مسیر | کاربرد |
-| :--- | :--- | :--- |
-| `GET` | `/` | صفحه‌ی وضعیت سرور |
-| `GET` | `/health` | بررسی آنلاین بودن (`{ ok: true, service, version, mode }`) |
-| `POST` | `/api/pair` | ساخت اتاق جدید و دریافت `roomId`, `token`, `pairUri` |
-| `GET` | `/api/rooms/:roomId/status` | تعداد دستگاه‌های متصل (`desktop` / `mobile`) |
-| `WS` | `/ws/:roomId?role=desktop\|mobile&token=...` | کانال زنده‌ی WebSocket |
+| متد | مسیر | احراز هویت | کاربرد |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/` | عمومی (بدون اطلاعات حساس) | صفحه‌ی وضعیت قفل‌شده |
+| `GET` | `/health` | عمومی | `{ ok, service, version, authRequired }` |
+| `POST` | `/api/pair` | `x-relay-key` | ساخت اتاق امن با دو توکن مجزا و `expiresAt` |
+| `GET` | `/api/rooms/:roomId/status` | Bearer / `x-relay-key` | وضعیت همتایان متصل |
+| `POST` | `/api/rooms/:roomId/rotate` | `x-relay-key` | تعویض فوری توکن‌ها و قطع سوکت‌های قبلی |
+| `DELETE` | `/api/rooms/:roomId` | `desktopToken` / `x-relay-key` | ابطال کامل اتاق و پاک‌سازی حافظه |
+| `WSS` | `/ws/:roomId?role=desktop\|mobile` | `Sec-WebSocket-Protocol` / Bearer | کانال زنده‌ی WebSocket |
 
 ---
 
 ## English Quick Summary
 
-Deploy your private ephemeral WebSocket relay on Cloudflare Workers + Durable Objects:
-
 ```bash
 npx wrangler login
+npx wrangler secret put RELAY_ADMIN_KEY --config apps/relay-server/wrangler.jsonc
 npx wrangler deploy --config apps/relay-server/wrangler.jsonc
 ```
 
-Optionally lock room creation with `RELAY_ADMIN_KEY`:
-
-```bash
-npx wrangler secret put RELAY_ADMIN_KEY --config apps/relay-server/wrangler.jsonc
-```
-
-Then enter your Worker URL in KiyaBot Desktop (**Settings → KiyaBot Hub**), click **Generate Pairing Code**, and paste the `roomId` and `token` into KiyaBot Mobile (**Providers → Cloudflare Relay**).
+Pairing is **fail-closed** (`HTTP 503`) unless `RELAY_ADMIN_KEY` (16+ chars) is configured. Each room issues separate 256-bit desktop/mobile tokens (stored only as SHA-256 hashes), enforces 1-device-per-role locks (`409`), applies 5-failure 15-min lockout (`429`), authenticates `/status`, supports instant revocation (`DELETE`) and rotation (`POST /rotate`), and auto-wipes expired rooms via Durable Object `alarm()`.

@@ -42,6 +42,9 @@ interface KiyaBotLocalHubPanelProps {
 interface PairingResult {
   readonly roomId: string;
   readonly token: string;
+  readonly desktopToken?: string | undefined;
+  readonly mobileToken?: string | undefined;
+  readonly expiresAt?: number | undefined;
   readonly pairUri: string;
 }
 
@@ -162,11 +165,19 @@ export function KiyaBotLocalHubPanel(props: KiyaBotLocalHubPanelProps) {
       if (relayKey().trim()) headers["x-relay-key"] = relayKey().trim();
       const res = await fetch(`${base}/api/pair`, { method: "POST", headers });
       const data = (await res.json()) as Partial<PairingResult> & { error?: string; ok?: boolean };
-      if (!res.ok || !data.roomId || !data.token || !data.pairUri) {
+      const mobileTok = data.mobileToken ?? data.token;
+      if (!res.ok || !data.roomId || !mobileTok || !data.pairUri) {
         throw new Error(data.error ?? `HTTP ${res.status}`);
       }
-      setPairing({ roomId: data.roomId, token: data.token, pairUri: data.pairUri });
-      setRelayStatus("کد جفت‌سازی اختصاصی ساخته شد ✓");
+      setPairing({
+        roomId: data.roomId,
+        token: mobileTok,
+        desktopToken: data.desktopToken,
+        mobileToken: mobileTok,
+        expiresAt: data.expiresAt,
+        pairUri: data.pairUri,
+      });
+      setRelayStatus("اتاق امن با توکن‌های مجزای دسکتاپ و موبایل ساخته شد ✓");
     } catch (error) {
       setRelayStatus(error instanceof Error ? `خطای ساخت اتاق: ${error.message}` : "ساخت اتاق ناموفق بود");
     } finally {

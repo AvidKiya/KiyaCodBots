@@ -1,8 +1,8 @@
 {
   "name": "@kiyahub/relay-server",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Self-hosted Cloudflare Workers + Durable Objects WebSocket relay for pairing KiyaBot Desktop and Mobile.",
+  "description": "Zero-trust self-hosted Cloudflare Workers + Durable Objects WebSocket relay for pairing KiyaBot Desktop and Mobile.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

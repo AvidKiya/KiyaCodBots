@@ -1,11 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kiyabot-website",
-  "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  "assets": {
-    "directory": "./public",
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "single-page-application"
-  }
+  "name": "kiyahub",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-01"
 }

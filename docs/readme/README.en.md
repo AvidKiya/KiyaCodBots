@@ -7,14 +7,14 @@
 ### Live 3D Multi-Agent AI Workspace — by **KiyaHub** (`AvidKiya`)
 
 <p>
-  <a href="https://kiyabot-website.avidkiya.workers.dev"><img alt="Website" src="https://img.shields.io/badge/Website-Live%203D-14f1c6?style=flat-square&labelColor=020608" /></a>
+  <a href="https://kiyahub.pages.dev"><img alt="Website" src="https://img.shields.io/badge/Website-kiyahub.pages.dev-14f1c6?style=flat-square&labelColor=020608" /></a>
   <a href="https://github.com/AvidKiya/KiyaHub/releases/latest"><img alt="Release" src="https://img.shields.io/badge/Release-v0.93.0-00d4ff?style=flat-square&labelColor=020608" /></a>
   <img alt="Android" src="https://img.shields.io/badge/Android-v2.2.0-8b5cf6?style=flat-square&labelColor=020608" />
-  <img alt="Relay" src="https://img.shields.io/badge/Cloudflare%20Relay-v1.0.0-f472b6?style=flat-square&labelColor=020608" />
+  <img alt="Relay" src="https://img.shields.io/badge/Cloudflare%20Worker-v2.0.0-f472b6?style=flat-square&labelColor=020608" />
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-PolyForm%20Noncommercial-0b1714?style=flat-square&labelColor=020608" /></a>
 </p>
 
-**[Live Website](https://kiyabot-website.avidkiya.workers.dev)** · **[Latest Release](https://github.com/AvidKiya/KiyaHub/releases/latest)** · **[Cloudflare Relay Guide](../cloudflare-remote-server.md)** · **[Custom Characters](../custom-characters.md)**
+**[Live Website](https://kiyahub.pages.dev)** · **[Latest Release](https://github.com/AvidKiya/KiyaHub/releases/latest)** · **[Cloudflare Worker Relay Guide](../cloudflare-remote-server.md)** · **[In-App Custom Characters](../custom-characters.md)**
 
 </div>
 
