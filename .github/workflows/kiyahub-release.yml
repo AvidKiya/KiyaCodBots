@@ -248,15 +248,35 @@ jobs:
           artifacts=(release-assets/*)
           ls -lh "${artifacts[@]}"
 
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" "${artifacts[@]}" --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit "$tag" --notes-file /tmp/release-notes.md --draft=false --latest --repo "$GITHUB_REPOSITORY"
-          else
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" \
-              "${artifacts[@]}" \
               --target "$GITHUB_SHA" \
               --title "KiyaBot ${tag} (KiyaHub)" \
               --notes-file /tmp/release-notes.md \
               --latest \
               --repo "$GITHUB_REPOSITORY"
+          else
+            gh release edit "$tag" --notes-file /tmp/release-notes.md --draft=false --latest --repo "$GITHUB_REPOSITORY"
           fi
+
+          for file in "${artifacts[@]}"; do
+            uploaded="false"
+            for attempt in 1 2 3; do
+              echo "Uploading $(basename "$file") (attempt $attempt/3)..."
+              if gh release upload "$tag" "$file" --clobber --repo "$GITHUB_REPOSITORY" 2>/tmp/upload_err.log; then
+                uploaded="true"
+                break
+              fi
+              ERR_MSG=$(tr '\n' ' ' < /tmp/upload_err.log | tail -c 300)
+              echo "::warning title=Upload retry $(basename "$file")::$ERR_MSG"
+              sleep 5
+            done
+            if [ "$uploaded" != "true" ]; then
+              ERR_MSG=$(tr '\n' ' ' < /tmp/upload_err.log | tail -c 400)
+              echo "::error title=Failed to upload $(basename "$file")::$ERR_MSG"
+              exit 1
+            fi
+          done
+
+          echo "=== Verified Release Assets for $tag ==="
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) (\(.size) B)"'

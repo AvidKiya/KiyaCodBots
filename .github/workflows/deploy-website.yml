@@ -122,15 +122,12 @@ jobs:
           [ -n "${LIVE_URL:-}" ] && echo "- Deployment URL: $LIVE_URL" >> "$GITHUB_STEP_SUMMARY" || true
           echo "- Deployed branch: ${DEPLOY_BRANCH:-main}" >> "$GITHUB_STEP_SUMMARY"
           if [ "$STATUS" != "200" ]; then
-            echo "::warning title=kiyahub.pages.dev HTTP $STATUS::Check Cloudflare Pages Custom/Production branch settings and recent deployments."
             API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/kiyahub"
-            curl -sS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$API" | node -e "
+            DIAG=$(curl -sS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$API" | node -e "
               const d = JSON.parse(require('fs').readFileSync(0,'utf8'));
-              console.log('project.name:', d?.result?.name);
-              console.log('project.subdomain:', d?.result?.subdomain);
-              console.log('project.production_branch:', d?.result?.production_branch);
-              console.log('project.canonical_deployment:', d?.result?.canonical_deployment?.url, d?.result?.canonical_deployment?.environment, d?.result?.canonical_deployment?.deployment_trigger?.metadata?.branch);
-              console.log('project.latest_deployment:', d?.result?.latest_deployment?.url, d?.result?.latest_deployment?.environment, d?.result?.latest_deployment?.deployment_trigger?.metadata?.branch);
-            " || true
+              const r = d?.result || {};
+              console.log('sub=' + r.subdomain + ' prod_branch=' + r.production_branch + ' canon=' + r.canonical_deployment?.url + '(' + r.canonical_deployment?.environment + '/' + r.canonical_deployment?.deployment_trigger?.metadata?.branch + ') latest=' + r.latest_deployment?.url + '(' + r.latest_deployment?.environment + '/' + r.latest_deployment?.deployment_trigger?.metadata?.branch + ') ok=' + d?.success + ' errs=' + JSON.stringify(d?.errors || []));
+            " 2>&1 || true)
+            echo "::warning title=kiyahub.pages.dev HTTP $STATUS::$DIAG"
             exit 1
           fi
