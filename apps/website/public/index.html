@@ -27,6 +27,7 @@
       <div class="orb orb-cyan"></div>
       <div class="orb orb-violet"></div>
       <div class="star-grid"></div>
+      <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
     </div>
 
     <!-- Floating Orbital Glass Navbar -->
@@ -146,7 +147,7 @@
           </p>
         </div>
 
-        <!-- Hero Live Orbital Stage with Official New Logo + All 6 Real Robot Agents -->
+        <!-- Hero Live Orbital Stage with Official New Logo + All 6 LIVE 3D Googly Plush Agents -->
         <div class="hero-stage" aria-label="KiyaBot orbital agent constellation">
           <div class="ring-track ring-outer"></div>
           <div class="ring-track ring-inner"></div>
@@ -154,27 +155,27 @@
           <img src="logo.png" alt="KiyaBot official logo" class="hero-core-logo" />
 
           <button type="button" class="orbit-node n1" data-jump-agent="kiya" title="Kiya — Chief Orchestrator">
-            <img src="characters/kiya-orchestrator.webp" alt="Kiya" />
+            <canvas class="orbit-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="squircle" data-color="#14f1c6" data-secondary="#00d4ff" data-orbit="dual" data-mood="idle"></canvas>
             <span>Kiya</span>
           </button>
           <button type="button" class="orbit-node n2" data-jump-agent="nova" title="Nova — Principal Engineer">
-            <img src="characters/nova-coder.webp" alt="Nova" />
+            <canvas class="orbit-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="hexagone" data-color="#00d4ff" data-secondary="#6366f1" data-orbit="diamond" data-mood="idle"></canvas>
             <span>Nova</span>
           </button>
           <button type="button" class="orbit-node n3" data-jump-agent="sayeh" title="Sayeh — Deep Researcher">
-            <img src="characters/sayeh-research.webp" alt="Sayeh" />
+            <canvas class="orbit-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="galet" data-color="#9b7bff" data-secondary="#e879f9" data-orbit="aurora" data-mood="thinking"></canvas>
             <span>Sayeh</span>
           </button>
           <button type="button" class="orbit-node n4" data-jump-agent="artin" title="Artin — Creative Director">
-            <img src="characters/artin-creative.webp" alt="Artin" />
+            <canvas class="orbit-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="nuage" data-color="#f472b6" data-secondary="#fbbf24" data-orbit="halo" data-mood="happy"></canvas>
             <span>Artin</span>
           </button>
           <button type="button" class="orbit-node n5" data-jump-agent="radar" title="Radar — Security & QA">
-            <img src="characters/radar-security.webp" alt="Radar" />
+            <canvas class="orbit-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="losange" data-color="#fbbf24" data-secondary="#fb7185" data-orbit="radar" data-mood="idle"></canvas>
             <span>Radar</span>
           </button>
           <button type="button" class="orbit-node n6" data-jump-agent="soroush" title="Soroush — Automation & Ops">
-            <img src="characters/soroush-automation.webp" alt="Soroush" />
+            <canvas class="orbit-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="capsule" data-color="#34d399" data-secondary="#00d4ff" data-orbit="satellite" data-mood="happy"></canvas>
             <span>Soroush</span>
           </button>
         </div>
@@ -196,7 +197,7 @@
             <span id="simLabel" data-i18n="simPlay">Live Simulation</span>
           </button>
           <div class="demo-activity" id="demoTicker">
-            <img src="characters/kiya-orchestrator.webp" alt="" />
+            <canvas class="ticker-bot-canvas" width="32" height="32" data-kiyabot-3d data-shape="squircle" data-color="#14f1c6" data-secondary="#00d4ff" data-orbit="dual" data-mood="thinking"></canvas>
             <span><b>Kiya</b> coordinating release checks across #launch...</span>
           </div>
         </div>
@@ -255,7 +256,7 @@
                 <div class="chat-pane">
                   <div class="chat-header">
                     <div class="ch-left">
-                      <img id="activeAgentImg" src="characters/kiya-orchestrator.webp" alt="" class="ch-ava" />
+                      <canvas id="activeAgentCanvas" class="ch-bot-canvas" width="44" height="44" data-kiyabot-3d data-shape="squircle" data-color="#14f1c6" data-secondary="#00d4ff" data-orbit="dual" data-mood="idle"></canvas>
                       <div>
                         <b id="activeAgentName">Kiya</b>
                         <small id="activeAgentRole">Chief Orchestrator</small>
@@ -347,13 +348,23 @@
         </div>
       </section>
 
-      <!-- 3. MEET ALL 6 ORBITAL AGENTS -->
+      <!-- 3. MEET ALL 6 LIVE 3D GOOGLY AGENTS -->
       <section class="section container" id="squad">
-        <div class="sec-head">
-          <h2 class="sec-title" data-i18n="squadTitle">Six specialized orbital minds</h2>
-          <p class="sec-sub" data-i18n="squadSub">
-            Each agent carries its own portrait, instructions, workspace, and memory — handing off work seamlessly without losing context.
-          </p>
+        <div class="sec-head squad-head-flex">
+          <div>
+            <h2 class="sec-title" data-i18n="squadTitle">Six specialized orbital minds</h2>
+            <p class="sec-sub" data-i18n="squadSub">
+              Each agent is a live 3D companion with cursor-tracking eyes, blinking, moods, and orbital halos — hover to wink, click to boop!
+            </p>
+          </div>
+          <div class="mood-bar" id="globalMoodBar" role="group" aria-label="Preview agent moods">
+            <button type="button" class="mood-pill active" data-mood="idle">Idle</button>
+            <button type="button" class="mood-pill" data-mood="thinking">Thinking</button>
+            <button type="button" class="mood-pill" data-mood="happy">Happy</button>
+            <button type="button" class="mood-pill" data-mood="wink">Wink</button>
+            <button type="button" class="mood-pill" data-mood="asleep">Sleep</button>
+            <button type="button" class="mood-pill" data-mood="failed">Oops</button>
+          </div>
         </div>
         <div class="agents-grid" id="agentsShowcaseGrid"></div>
       </section>
@@ -471,7 +482,11 @@
       <!-- 8. CLOSING ORBITAL CTA -->
       <section class="section container">
         <div class="closing-card">
-          <img src="logo.png" alt="KiyaBot" class="closing-logo" width="88" height="88" />
+          <div class="closing-trio">
+            <canvas class="closing-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="hexagone" data-color="#00d4ff" data-secondary="#6366f1" data-orbit="diamond" data-mood="happy"></canvas>
+            <img src="logo.png" alt="KiyaBot" class="closing-logo" width="88" height="88" />
+            <canvas class="closing-bot-canvas" width="76" height="76" data-kiyabot-3d data-shape="nuage" data-color="#f472b6" data-secondary="#fbbf24" data-orbit="halo" data-mood="wink"></canvas>
+          </div>
           <h2 data-i18n="ctaTitle">Launch your orbital AI team</h2>
           <p data-i18n="ctaSub">Free for personal use. Private by design. Ready on Windows, Linux, Android, and your own Cloudflare Worker.</p>
           <div class="hero-actions center-actions">
@@ -498,6 +513,7 @@
       </div>
     </footer>
 
+    <script src="kiyabot-3d.js"></script>
     <script src="i18n.js"></script>
     <script src="app.js"></script>
   </body>
