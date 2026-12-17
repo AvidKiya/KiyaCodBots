@@ -26,7 +26,7 @@ Nginx keeps `proxy_pass http://127.0.0.1:8081`. The capacity report reads the me
 (`SIGNAL_METRICS_URL` is a comma list) and uses the first that answers.
 
 A home moves from single to slots with one cold restart, with developer approval. The
-[signal-deploy skill](../../.agents/skills/signal-deploy/SKILL.md) step 6 gives the commands.
+The signal-deploy procedure (optional upstream `.agents/skills/signal-deploy/SKILL.md`) step 6 gives the commands.
 
 ## Handoff sequence
 

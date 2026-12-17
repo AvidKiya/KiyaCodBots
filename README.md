@@ -119,6 +119,21 @@ npx wrangler deploy --config apps/relay-server/wrangler.jsonc
 
 ---
 
+## Commands
+
+```bash
+bun install
+bun run dev
+bun run build
+bun run typecheck:node
+bun run typecheck:renderer
+bun run check:ui
+bun run check:assets
+bun run check:doc-links
+bun run i18n:check
+bun run test:desktop
+```
+
 ## License
 
 Licensed under [PolyForm Noncommercial 1.0.0](LICENSE). Attribution notices are preserved in [NOTICE](NOTICE).

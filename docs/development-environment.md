@@ -2,7 +2,7 @@
 
 Fixes for problems of the local dev stack and of local probes. Read this before you report a
 product bug from a dev run. The commands are in [README.md — Commands](../README.md#commands), and
-the smoke test rules are in the [smoke skill](../.agents/skills/smoke/SKILL.md).
+the smoke test rules are in the smoke checklist (optional upstream `.agents/skills/smoke/SKILL.md`).
 
 ## The dev app does not start
 

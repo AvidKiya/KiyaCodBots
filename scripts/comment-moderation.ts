@@ -10,6 +10,7 @@ const REPORT_PATH = ".kiyahub-build/comment-moderation/report.json";
 
 const TRUSTED_HOSTS = [
   "kiyahub.app",
+  "kiyahub.pages.dev",
   "claude.ai",
   "bun.sh",
   "bun.com",
@@ -22,7 +23,7 @@ const TRUSTED_HOSTS = [
   "get.pnpm.io",
   "nodejs.org",
 ];
-const TRUSTED_GITHUB_OWNERS = ["KiyaHub", "nightly-labs"];
+const TRUSTED_GITHUB_OWNERS = ["kiyahub", "avidkiya", "nightly-labs"];
 
 const URL_PATTERN = /https?:\/\/[^\s<>()[\]"'`|]+/giu;
 const INSTALL_COMMAND =
