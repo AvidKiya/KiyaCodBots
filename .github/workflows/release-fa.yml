@@ -195,12 +195,6 @@ jobs:
             "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
 
-      - name: Prefer Windows System32 tar and utilities
-        if: steps.check.outputs.skip != 'true'
-        shell: pwsh
-        run: |
-          Add-Content -Path $env:GITHUB_PATH -Value "$env:SystemRoot\System32"
-
       - name: Set up Bun and Node
         if: steps.check.outputs.skip != 'true'
         uses: ./.github/actions/setup-bun
@@ -209,7 +203,9 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         shell: pwsh
         run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:PATH"
           Get-Command tar | Select-Object Source
+          tar --version
           for ($i = 1; $i -le 3; $i++) {
             bun scripts/install-remote-desktop-runtime.ts win32 x64
             if ($LASTEXITCODE -eq 0) {
@@ -224,6 +220,7 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         shell: pwsh
         run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:PATH"
           bun scripts/install-codex-runtime.ts win32 x64
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun scripts/install-claude-runtime.ts win32 x64
@@ -235,6 +232,7 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         shell: pwsh
         run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:PATH"
           bun run dist:win
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
