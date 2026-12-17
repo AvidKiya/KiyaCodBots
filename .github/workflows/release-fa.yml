@@ -36,12 +36,30 @@ jobs:
           ref: ${{ env.TAG }}
           persist-credentials: false
 
+      - name: Check if companion assets already exist
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          EXISTING=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name] | join("\n")' 2>/dev/null || true)
+          if grep -qx "openbot-browser-extension-${TAG}.zip" <<< "$EXISTING" \
+            && grep -qx "openbot-obsidian-plugin-${TAG}.zip" <<< "$EXISTING" \
+            && grep -qx "openbot-status-page-${TAG}.tar.gz" <<< "$EXISTING" \
+            && grep -qx "openbot-web-app-${TAG}.tar.gz" <<< "$EXISTING"; then
+            echo "Companion assets already uploaded; skipping rebuild."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Bun and Node
+        if: steps.check.outputs.skip != 'true'
         uses: ./.github/actions/setup-bun
         with:
           install: ignore-scripts
 
       - name: Build companion apps
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -51,6 +69,7 @@ jobs:
           bun run --cwd apps/auth-api build:web
 
       - name: Package companion archives
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -62,11 +81,12 @@ jobs:
           ls -lh release-assets
 
       - name: Ensure release exists and upload companion assets
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
-          gh release view "$TAG" >/dev/null
-          gh release upload "$TAG" release-assets/* --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release upload "$TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
 
   linux:
     name: Build & upload Linux ${{ matrix.arch }} AppImage
@@ -79,9 +99,11 @@ jobs:
           - arch: x64
             runner: ubuntu-latest
             suffix: linux
+            appimage_arch: x86_64
           - arch: arm64
             runner: ubuntu-24.04-arm
             suffix: linux-arm64
+            appimage_arch: arm64
     permissions:
       contents: write
     env:
@@ -95,10 +117,27 @@ jobs:
           ref: ${{ env.TAG }}
           persist-credentials: false
 
+      - name: Check if Linux ${{ matrix.arch }} assets already exist
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${TAG#fa-v}"
+          EXISTING=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name] | join("\n")' 2>/dev/null || true)
+          if grep -qx "latest-${{ matrix.suffix }}.yml" <<< "$EXISTING" \
+            && grep -qx "OpenBot-${VER}-${{ matrix.appimage_arch }}.AppImage" <<< "$EXISTING"; then
+            echo "Linux ${{ matrix.arch }} assets already uploaded; skipping rebuild."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Bun and Node
+        if: steps.check.outputs.skip != 'true'
         uses: ./.github/actions/setup-bun
 
       - name: Install provider control artifacts
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -107,10 +146,12 @@ jobs:
           bun scripts/install-grok-runtime.ts linux "${{ matrix.arch }}"
 
       - name: Build Linux AppImage
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: bun run ${{ matrix.arch == 'arm64' && 'dist:linux:arm64' || 'dist:linux' }}
 
       - name: Upload Linux release files
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -121,7 +162,7 @@ jobs:
             exit 1
           fi
           ls -lh "${files[@]}"
-          gh release upload "$TAG" "${files[@]}" --clobber
+          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
   windows:
     name: Build & upload Windows x64 installer
@@ -141,28 +182,64 @@ jobs:
           ref: ${{ env.TAG }}
           persist-credentials: false
 
+      - name: Check if Windows x64 assets already exist
+        id: check
+        shell: pwsh
+        run: |
+          $ver = $env:TAG -replace '^fa-v', ''
+          $existing = (gh release view $env:TAG --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' 2>$null) -split "`n"
+          if (($existing -contains "OpenBot-$ver-x64.exe") -and ($existing -contains "latest.yml")) {
+            Write-Host "Windows x64 assets already uploaded; skipping rebuild."
+            "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
+      - name: Prefer Windows System32 tar and utilities
+        if: steps.check.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:SystemRoot\System32"
+
       - name: Set up Bun and Node
+        if: steps.check.outputs.skip != 'true'
         uses: ./.github/actions/setup-bun
 
       - name: Install and verify remote desktop runtime
-        shell: bash
-        run: bun scripts/install-remote-desktop-runtime.ts win32 x64 && bun run verify:remote-desktop-runtime --windows
+        if: steps.check.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          Get-Command tar | Select-Object Source
+          for ($i = 1; $i -le 3; $i++) {
+            bun scripts/install-remote-desktop-runtime.ts win32 x64
+            if ($LASTEXITCODE -eq 0) {
+              bun run verify:remote-desktop-runtime --windows
+              if ($LASTEXITCODE -eq 0) { break }
+            }
+            if ($i -eq 3) { exit 1 }
+            Start-Sleep -Seconds 5
+          }
 
       - name: Install provider control artifacts
-        shell: bash
+        if: steps.check.outputs.skip != 'true'
+        shell: pwsh
         run: |
-          set -euo pipefail
           bun scripts/install-codex-runtime.ts win32 x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun scripts/install-claude-runtime.ts win32 x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun scripts/install-grok-runtime.ts win32 x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build Windows NSIS installer (unsigned)
+        if: steps.check.outputs.skip != 'true'
         shell: pwsh
         run: |
           bun run dist:win
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload Windows release files
+        if: steps.check.outputs.skip != 'true'
         shell: pwsh
         run: |
           $files = @()
@@ -171,7 +248,7 @@ jobs:
           if (Test-Path "dist/latest.yml") { $files += (Resolve-Path "dist/latest.yml").Path }
           if ($files.Count -eq 0) { throw "No Windows artifacts found in dist/." }
           $files | ForEach-Object { Get-Item $_ | Select-Object Name, Length }
-          gh release upload $env:TAG @files --clobber
+          gh release upload $env:TAG @files --repo $env:GITHUB_REPOSITORY --clobber
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   macos:
@@ -202,10 +279,28 @@ jobs:
           ref: ${{ env.TAG }}
           persist-credentials: false
 
+      - name: Check if macOS ${{ matrix.arch }} assets already exist
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${TAG#fa-v}"
+          EXISTING=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name] | join("\n")' 2>/dev/null || true)
+          if grep -qx "OpenBot-${VER}-${{ matrix.arch }}.dmg" <<< "$EXISTING" \
+            && grep -qx "OpenBot-${VER}-${{ matrix.arch }}.zip" <<< "$EXISTING" \
+            && grep -qx "latest-mac-${{ matrix.arch }}.yml" <<< "$EXISTING"; then
+            echo "macOS ${{ matrix.arch }} assets already uploaded; skipping rebuild."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Bun and Node
+        if: steps.check.outputs.skip != 'true'
         uses: ./.github/actions/setup-bun
 
       - name: Install native runtimes
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -218,6 +313,7 @@ jobs:
           bun run voice:prepare-runtime
 
       - name: Build macOS DMG and ZIP (ad-hoc unsigned)
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -240,6 +336,7 @@ jobs:
           exit 1
 
       - name: Upload macOS release files
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -254,7 +351,7 @@ jobs:
             files+=("dist/latest-mac-${{ matrix.arch }}.yml")
           fi
           ls -lh "${files[@]}"
-          gh release upload "$TAG" "${files[@]}" --clobber
+          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
   checksums:
     name: Generate & upload SHA256SUMS.txt
@@ -273,8 +370,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p sums
-          gh release download "$TAG" --dir sums --clobber
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir sums --clobber
           rm -f sums/SHA256SUMS.txt
           (cd sums && sha256sum * > SHA256SUMS.txt)
           cat sums/SHA256SUMS.txt
-          gh release upload "$TAG" sums/SHA256SUMS.txt --clobber
+          gh release upload "$TAG" sums/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
