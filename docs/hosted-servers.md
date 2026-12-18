@@ -396,7 +396,7 @@ self-hosted host that has a plan.
 value that you set by hand for these four is replaced. Set `DOTENV_PRIVATE_KEY_DEV` and
 `DOTENV_PRIVATE_KEY_PRODUCTION` in the shell: the deploy also reads `apps/auth-api/.env.production`,
 and stops with "Cannot decrypt production inputs" without its key.
-`bun run hosting:setup --target=test` makes the two webhooks and writes their secrets to that file. `api:deploy:test` also sets the allow list from
+`api:deploy:test` sets the allow list from
 `HOSTED_SERVERS_TEST_ALLOW_LIST` in that file. Set the template with
 `wrangler secret put HOSTED_SERVER_TEMPLATE --env test` from `apps/auth-api`:
 
@@ -405,8 +405,7 @@ and stops with "Cannot decrypt production inputs" without its key.
 | `HOSTED_SERVER_TEMPLATE` | The named snapshot from the template build, such as `openbot-server-0-9-0`. It must exist at boat: boat keeps a small number of named snapshots. |
 | `HOSTED_SERVERS_ALLOWED_USER_IDS` | Comma-separated account IDs or emails that can create servers. `api:deploy:test` sets it from `HOSTED_SERVERS_TEST_ALLOW_LIST` and refuses `*`: the test Worker is public, and it shares its boat account with production. |
 
-The `BOAT_API_KEY` in `.env.dev` is the development key of the boat test account. It also has
-command access, because the e2e script (`scripts/stripe-flows-e2e.ts`) reads the VM with it. Use it
+The `BOAT_API_KEY` in `.env.dev` is the development key of the boat test account. Use it
 only with test data. The production key must be a boat key limited to sandbox create, get, list,
 update, stop, resume and delete. The Worker uses update (`PATCH`) for the lease and the name. Do not
 give it file, command, prompt or desktop access: this key must not read user data.
@@ -434,17 +433,19 @@ temporary 0600 dotenvx key file containing the matching development key, remove 
 and run:
 
 ```bash
-bun run hosting:setup --target=test
 bun run api:deploy:test
 ```
 
-`HOSTED_SERVERS_TEST_ALLOW_LIST` has the account IDs of
-`bun scripts/stripe-flows-e2e.ts --print-user-ids`, so the e2e scenarios, which send no key, can
-create servers. The test and production Workers use one paid boat account (plan `box_20`), so
+`HOSTED_SERVERS_TEST_ALLOW_LIST` has the account IDs that may create test servers without a
+developer key. The test and production Workers use one paid boat account (plan `box_20`), so
 they share its limits: 100 active sandboxes, 200 starts each day, and 2,000,000 compute seconds
 each month (about 555 hours).
 
 ## Production
+
+> **Note (fa-v0.96.0):** the Stripe-dependent steps in this section (plan and storage Prices,
+> webhooks, VAT metadata, self-serve plan change, `scripts/stripe-*`) describe purchase flows that
+> were removed from the auth API. Hosted server lifecycle management itself is unchanged.
 
 The production Worker has `HOSTED_SERVERS_ENABLED=true` in `wrangler.jsonc`. Nothing starts until
 the secrets below are set. Set `HOSTED_SERVERS_ENABLED` to `false` to stop new servers; existing
@@ -460,26 +461,12 @@ servers, their webhooks and the cron continue.
 2. **Template.** Configure the [hosted release job](RELEASING.md#hosted-server-snapshots).
    Each stable desktop release builds and selects a production snapshot. Existing servers keep
    their data and use their own [update process](#updates).
-3. **Webhooks and secrets.** Put the live Stripe key and the Worker boat key in the shell, so they
-   are not in the history, and run the setup with `gh` signed in:
-
-   ```sh
-   read -rs STRIPE_SECRET_KEY && read -rs BOAT_API_KEY && export STRIPE_SECRET_KEY BOAT_API_KEY
-   bun run hosting:setup --target=production
-   ```
-
-   It makes the six Prices, the Customer Portal settings, the Stripe webhook endpoint and the boat
-   webhook. It writes the two keys and the two webhook signing secrets to the `cloudflare-production` GitHub Environment. Run it again at any time: it keeps
-   a secret that the Environment has. `--replace-webhooks` makes new signing secrets.
-   Run it again after a deploy that adds an event to `BILLING_WEBHOOK_EVENTS`
-   (`scripts/stripe-bootstrap.ts`), not before: an older Worker records an event that it does not
-   know as received, and Stripe does not send it again.
-4. **Stripe Dashboard.** In live mode, in the failed-payment settings for subscriptions (Revenue
-   recovery → Retries), set "If all retries for a payment fail" to cancel the subscription or to
-   mark it unpaid. Both stop the server.
-5. **OpenPanel.** In the production project, make a server client. Its ID and secret send the
+3. **Webhooks and secrets.** The Stripe catalog, Customer Portal and Stripe webhook setup was
+   removed with the purchase surface (fa-v0.96.0); `hosting:setup` no longer exists. Set the
+   remaining Worker secrets by hand with `wrangler secret put`.
+4. **OpenPanel.** In the production project, make a server client. Its ID and secret send the
    billing and server events in [ANALYTICS.md](../ANALYTICS.md). Only production gets them.
-6. **Secrets.** The `Deploy Cloudflare production` job in `.github/workflows/ci.yml` sends these
+5. **Secrets.** The `Deploy Cloudflare production` job in `.github/workflows/ci.yml` sends these
    from the `cloudflare-production` GitHub Environment. It refuses a set with only some values and a
    Stripe key that is not live. OpenPanel credentials are required before any remote change.
    An optional value that is not set keeps the value that the Worker has; to turn

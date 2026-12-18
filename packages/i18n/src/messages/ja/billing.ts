@@ -270,7 +270,6 @@ export const messages = {
   "billing.order.unit.free": "無期限",
   "billing.order.cta.server": "サーバーを作成",
   "billing.order.cta.license": "ライセンスを購入",
-  "billing.order.cta.download": "ダウンロード",
   "billing.order.cta.keepComputer": "このコンピューターで続ける",
   "billing.license.invite.title": "ライセンスにユーザーを追加しますか？",
   "billing.license.invite.description": "この招待でライセンスにユーザーが 1 人追加され、月額が {price} 増えます。",

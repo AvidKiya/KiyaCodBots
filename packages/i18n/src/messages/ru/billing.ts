@@ -305,7 +305,6 @@ export const messages = {
   "billing.order.unit.free": "навсегда",
   "billing.order.cta.server": "Создать сервер",
   "billing.order.cta.license": "Купить лицензию",
-  "billing.order.cta.download": "Скачать",
   "billing.order.cta.keepComputer": "Остаться на этом компьютере",
   "billing.license.invite.title": "Добавить пользователя в лицензию?",
   "billing.license.invite.description": "Это приглашение добавит в лицензию 1 пользователя: на {price} больше в месяц.",

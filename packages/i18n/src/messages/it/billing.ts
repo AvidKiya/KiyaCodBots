@@ -278,7 +278,6 @@ export const messages = {
   "billing.order.unit.free": "per sempre",
   "billing.order.cta.server": "Crea un server",
   "billing.order.cta.license": "Acquista una licenza",
-  "billing.order.cta.download": "Scarica",
   "billing.order.cta.keepComputer": "Resta su questo computer",
   "billing.license.invite.title": "Aggiungere un utente alla licenza?",
   "billing.license.invite.description": "Questo invito aggiunge 1 utente alla tua licenza: {price} in più al mese.",

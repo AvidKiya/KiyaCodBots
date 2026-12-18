@@ -142,14 +142,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "Der Eigentümer hat es gelöscht, es ist abgelaufen oder KiyaCodBots hat es gesperrt.",
   "sitePage.artifact.missingBody": "Der Link ist nicht korrekt. Bitte den Eigentümer um einen neuen Link.",
   "sitePage.artifact.home": "Zur Startseite",
-  "sitePage.pricing.title": "KiyaCodBots-Preise",
-  "sitePage.pricing.description":
-    "Gehostete Server und eine Lizenz für Teams. KiyaCodBots ist für die private Nutzung auf deinem eigenen Computer kostenlos.",
-  "sitePage.pricing.imageAlt": "„Small team. Bright ideas.“ Drei KiyaCodBots-Agenten unter einer Glaskuppel",
   "sitePage.pricing.heading": "Preise",
-  "sitePage.pricing.personal.title": "Private Nutzung ist kostenlos",
-  "sitePage.pricing.personal.body":
-    "Alle Funktionen, auf deinem eigenen Computer, mit den KI-Abos, die du schon bezahlst. Kein Server und keine Lizenz.",
   "sitePage.pricing.enterprise.title": "Enterprise",
   "sitePage.pricing.enterprise.body":
     "Größere Server, mehr als {count} Mitglieder oder alles andere, was du brauchst. Mit Enterprise-Support.",

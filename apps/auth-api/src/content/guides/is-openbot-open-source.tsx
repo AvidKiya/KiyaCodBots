@@ -91,7 +91,7 @@ export function IsKiyaCodBotsOpenSource() {
       <p>
         For this use, you buy seats. One seat is for one person, and AI agents do not count as seats. The full terms are
         in the <Link to="/commercial-license">KiyaCodBots Commercial License Agreement</Link>, and the current prices
-        are on the <Link to="/pricing">Pricing</Link> page.
+        are on the <a href="https://openbot.run/pricing">Pricing</a> page.
       </p>
 
       <h2>Why the code is public</h2>

@@ -1,27 +1,11 @@
 import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
-import {
-  parseBillingPlanChangeRequest,
-  parseBillingPlanMoveRequest,
-  parseBillingPortalRequest,
-  parseBillingStorageRequest,
-} from "@openbot/contracts/billing";
-import { parseBillingDetailsRequest } from "@openbot/contracts/billing-details";
 import { WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@openbot/contracts/company-sign-in";
 import {
   CREDITS_UNAVAILABLE_STATE,
   EMPTY_CREDIT_ACTIVITY,
-  parseCreditCheckoutRequest,
-  parseCreditRedeemRequest,
   parseCreditTransferRequest,
 } from "@openbot/contracts/credits";
 import { parseHostedServerLifecycleInput } from "@openbot/contracts/hosted-servers";
-import {
-  LICENSE_UNAVAILABLE_STATE,
-  parseLicenseCheckoutRequest,
-  parseLicensePlanRequest,
-  parseLicenseRenewalRequest,
-  parseLicenseUsersRequest,
-} from "@openbot/contracts/license";
 import { parsePromotionCode } from "@openbot/contracts/promotion-code";
 import { isReferralCode } from "@openbot/contracts/referral";
 import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
@@ -39,8 +23,7 @@ import {
   readChatColor,
 } from "./auth-service";
 import { AvatarUploadError, readAvatarUpload, removeAccountAvatar, storeAccountAvatar } from "./avatar-storage";
-import { BILLING_UNAVAILABLE_STATE, BillingError, type BillingService } from "./billing-service";
-import { withSuggestedCountry } from "./billing-tax";
+import { BillingError, type BillingService } from "./billing-service";
 import { companySignInApiOrigin, inviteLinkOrigin } from "./canonical-redirect";
 import { CompanySignInError, type CompanySignInService, WEB_RETURN_PATH } from "./company-sign-in";
 import { randomToken, sha256 } from "./crypto";
@@ -124,20 +107,7 @@ export interface BrowserApiServices {
   ownerTransferEmailDelivery: () => OwnerTransferEmailDelivery | null;
   schedule: (work: Effect.Effect<void>) => void;
   attribution: () => Pick<AccountAttribution, "recordCheckout">;
-  billing: () => Pick<
-    BillingService,
-    | "getState"
-    | "createPortal"
-    | "buyStorage"
-    | "previewPlanChange"
-    | "changePlan"
-    | "requestPlanMove"
-    | "getBillingDetails"
-    | "setBillingDetails"
-    | "license"
-    | "credits"
-    | "referralCredit"
-  > | null;
+  billing: () => Pick<BillingService, "credits" | "referralCredit"> | null;
   referrals: () => Pick<Referrals, "page">;
   accountDeletion: () => AccountDeletion;
   avatarBucket: () => R2Bucket;
@@ -546,8 +516,6 @@ const handleAccount = Effect.fn("BrowserApi.handleAccount")(function* (
   }
   if (path === "v2/server-claims" && request.method === "POST")
     return json(yield* services.auth.createServerClaimForUser(user.id));
-  if (path.startsWith("v1/me/billing") || path.startsWith("v1/me/license"))
-    return yield* handleBilling(request, path, user, services);
   if (path === "v1/me/credits" || path.startsWith("v1/me/credits/"))
     return yield* handleCredits(request, path, user, services);
   if (path === "v1/me/referrals" && request.method === "GET") {
@@ -571,80 +539,6 @@ const handleAccount = Effect.fn("BrowserApi.handleAccount")(function* (
   return null;
 });
 
-const handleBilling = Effect.fn("BrowserApi.handleBilling")(function* (
-  request: Request,
-  path: string,
-  user: AuthUser,
-  services: BrowserApiServices,
-) {
-  const origin = new URL(request.url).origin;
-  const billing = services.billing();
-  if (path === "v1/me/billing" && request.method === "GET")
-    return json(billing ? yield* billing.getState(user.id) : BILLING_UNAVAILABLE_STATE);
-  if (path === "v1/me/billing/details" && (request.method === "GET" || request.method === "PUT")) {
-    if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
-    if (request.method === "GET") return json(withSuggestedCountry(yield* billing.getBillingDetails(user.id), request));
-    const input = parseBillingDetailsRequest(yield* readJsonObject(request));
-    if (!input) return failure(400, "invalid_billing_details", sourceText("error.billing.detailsInvalid"));
-    return json(yield* billing.setBillingDetails(user, input));
-  }
-  if (path === "v1/me/billing/portal" && request.method === "POST") {
-    if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
-    const input = parseBillingPortalRequest(yield* readJsonObject(request));
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json({ url: yield* billing.createPortal(user.id, input, "web", origin) });
-  }
-  if (path === "v1/me/billing/storage" && request.method === "POST") {
-    if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
-    const input = parseBillingStorageRequest(yield* readJsonObject(request));
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(yield* billing.buyStorage(user.id, input));
-  }
-  if (path === "v1/me/billing/plan/move" && request.method === "POST") {
-    if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
-    const input = parseBillingPlanMoveRequest(yield* readJsonObject(request));
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(yield* billing.requestPlanMove(user.id, input));
-  }
-  if ((path === "v1/me/billing/plan" || path === "v1/me/billing/plan/preview") && request.method === "POST") {
-    if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
-    const input = parseBillingPlanChangeRequest(yield* readJsonObject(request));
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(
-      path === "v1/me/billing/plan"
-        ? yield* billing.changePlan(user.id, input)
-        : yield* billing.previewPlanChange(user.id, input),
-    );
-  }
-  if (path === "v1/me/license" && request.method === "GET")
-    return json(billing ? yield* billing.license.getState(user.id) : LICENSE_UNAVAILABLE_STATE);
-  if (!path.startsWith("v1/me/license/") || request.method !== "POST") return null;
-  if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
-  const body = yield* readJsonObject(request);
-  if (path === "v1/me/license/checkout") {
-    const input = parseLicenseCheckoutRequest(body);
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    const promotionCode = parsePromotionCode(body.promotionCode);
-    return json({ url: yield* billing.license.createCheckout(user, input, "web", origin, promotionCode) });
-  }
-  if (path === "v1/me/license/users") {
-    const input = parseLicenseUsersRequest(body);
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(yield* billing.license.setUsers(user.id, input.users));
-  }
-  if (path === "v1/me/license/plan") {
-    const input = parseLicensePlanRequest(body);
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(yield* billing.license.changePlan(user.id, input));
-  }
-  if (path === "v1/me/license/renewal") {
-    const input = parseLicenseRenewalRequest(body);
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(yield* billing.license.setRenewal(user.id, input.cancel));
-  }
-  return null;
-}, refuseWith(BillingError));
-
 const handleCredits = Effect.fn("BrowserApi.handleCredits")(function* (
   request: Request,
   path: string,
@@ -659,21 +553,10 @@ const handleCredits = Effect.fn("BrowserApi.handleCredits")(function* (
   if (request.method !== "POST") return null;
   if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
   const body = yield* readJsonObject(request);
-  if (path === "v1/me/credits/checkout") {
-    const input = parseCreditCheckoutRequest(body);
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    const origin = new URL(request.url).origin;
-    return json(yield* billing.credits.createCheckout({ user, request: input, target: "web", origin }));
-  }
   if (path === "v1/me/credits/transfer") {
     const input = parseCreditTransferRequest(body);
     if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
     return json(yield* billing.credits.transfer(user.id, input));
-  }
-  if (path === "v1/me/credits/redeem") {
-    const input = parseCreditRedeemRequest(body);
-    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
-    return json(yield* billing.credits.redeem(user.id, input, services.sourceIp(request)));
   }
   return null;
 }, refuseWith(BillingError));

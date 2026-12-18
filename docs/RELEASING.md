@@ -127,8 +127,7 @@ Before the first release with this job, configure the `cloudflare-production` Gi
 `release:preflight` checks these settings. The hosted job and production Worker deployment share
 one concurrency group. The job checks GitHub's latest stable release before building and again
 before selection. It writes only the Worker's `HOSTED_SERVER_TEMPLATE` secret. Normal CI and local
-production deployments preserve it; the old GitHub variable is ignored. `hosting:setup` now sets
-up billing and webhooks only and no longer accepts `--template`.
+production deployments preserve it; the old GitHub variable is ignored.
 
 A failed hosted job leaves the GitHub Release published and the previous template selected.
 Run the failed job again after correcting the cause. A ready snapshot is reused; a save in progress

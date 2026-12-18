@@ -157,13 +157,7 @@ export const messages = defineMessages("sitePage", {
   "sitePage.credits.soon": "Soon",
   "sitePage.credits.empty": "No models match “{query}”.",
   "sitePage.credits.credits": "Credits",
-  "sitePage.pricing.title": "KiyaCodBots pricing",
-  "sitePage.pricing.description": "Everything is free. Hosted servers, teams, and every feature — for everyone.",
-  "sitePage.pricing.imageAlt": "Small team. Bright ideas. Three KiyaCodBots agents under a glass dome",
   "sitePage.pricing.heading": "Free for everyone",
-  "sitePage.pricing.personal.title": "Free for everyone",
-  "sitePage.pricing.personal.body":
-    "Every feature, on your own computer or on your own server, with the AI plans you already pay for. No charges of any kind.",
   "sitePage.pricing.enterprise.title": "Self-hosted",
   "sitePage.pricing.enterprise.body":
     "Run your own server — for example on your personal Cloudflare — completely free, from 1 member up to {count}.",

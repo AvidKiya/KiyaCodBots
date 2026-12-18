@@ -141,14 +141,7 @@ export const messages = {
     "De eigenaar heeft het verwijderd, het is verlopen of KiyaCodBots heeft het geblokkeerd.",
   "sitePage.artifact.missingBody": "De link is niet juist. Vraag de eigenaar om een nieuwe link.",
   "sitePage.artifact.home": "Naar de startpagina",
-  "sitePage.pricing.title": "KiyaCodBots-prijzen",
-  "sitePage.pricing.description":
-    "Gehoste servers en een licentie voor teams. Voor persoonlijk gebruik op je eigen computer is KiyaCodBots gratis.",
-  "sitePage.pricing.imageAlt": "‘Small team. Bright ideas.’ Drie KiyaCodBots-agents onder een glazen stolp",
   "sitePage.pricing.heading": "Prijzen",
-  "sitePage.pricing.personal.title": "Persoonlijk gebruik is gratis",
-  "sitePage.pricing.personal.body":
-    "Alle functies, op je eigen computer, met de AI-abonnementen die je al betaalt. Geen server en geen licentie nodig.",
   "sitePage.pricing.enterprise.title": "Enterprise",
   "sitePage.pricing.enterprise.body":
     "Grotere servers, meer dan {count} leden of iets anders wat je nodig hebt. Met enterprise-ondersteuning.",

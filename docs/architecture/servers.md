@@ -2278,6 +2278,13 @@ settings are not synchronized between devices.
 
 ## Billing
 
+> **Removed (fa-v0.96.0):** the purchase surface is gone — checkout, Customer Portal, plan
+> purchases and changes, storage and credit purchases, VAT handling, Stripe webhooks, the
+> `/pricing` pages and the Stripe bootstrap/VAT/e2e scripts. What remains are the non-payment
+> internals this service still uses: wallets and credit reads, credit media, Google Apps credits,
+> referral credit, hosted entitlement reads and the billing D1 plumbing. The paragraphs below are
+> historical context for those internals.
+
 Billing is per server. One account can pay for several servers; each server has its own Stripe
 subscription. The Account Worker (`apps/auth-api/src/server/billing-service.ts`) talks to the Stripe
 REST API with `fetch`; there is no Stripe SDK. The plan catalog in `packages/contracts/src/billing.ts`

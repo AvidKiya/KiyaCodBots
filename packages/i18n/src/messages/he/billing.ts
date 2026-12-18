@@ -283,7 +283,6 @@ export const messages = {
   "billing.order.unit.free": "לתמיד",
   "billing.order.cta.server": "יצירת שרת",
   "billing.order.cta.license": "רכישת רישיון",
-  "billing.order.cta.download": "הורדה",
   "billing.order.cta.keepComputer": "להמשיך במחשב הזה",
   "billing.license.invite.title": "להוסיף משתמש לרישיון?",
   "billing.license.invite.description": "ההזמנה הזו מוסיפה משתמש אחד לרישיון שלך: {price} נוספים לחודש.",

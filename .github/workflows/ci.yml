@@ -807,7 +807,7 @@ jobs:
 
       - name: Check API
         run: |
-          for name in typecheck:api test:api test:billing-snapshot test:credits test:account-deletion test:access-token-revoke test:session-ticket-replica api:build:check; do
+          for name in typecheck:api test:api test:credits test:account-deletion test:access-token-revoke test:session-ticket-replica api:build:check; do
             bun run "$name"
           done
 

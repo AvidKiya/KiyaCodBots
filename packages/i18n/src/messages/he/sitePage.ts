@@ -132,13 +132,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "הבעלים מחק אותו, תוקפו פג, או ש-KiyaCodBots חסם אותו.",
   "sitePage.artifact.missingBody": "הקישור אינו נכון. בקשו מהבעלים קישור חדש.",
   "sitePage.artifact.home": "מעבר לדף הבית",
-  "sitePage.pricing.title": "תמחור KiyaCodBots",
-  "sitePage.pricing.description": "שרתים מתארחים ורישיון לצוותים. KiyaCodBots חינמי לשימוש אישי במחשב שלך.",
-  "sitePage.pricing.imageAlt": "צוות קטן. רעיונות מבריקים. שלושה סוכני KiyaCodBots מתחת לכיפת זכוכית",
   "sitePage.pricing.heading": "תמחור",
-  "sitePage.pricing.personal.title": "שימוש אישי הוא חינמי",
-  "sitePage.pricing.personal.body":
-    "כל התכונות, במחשב שלך, עם תוכניות ה-AI שאתם כבר משלמים עליהן. בלי שרת ובלי רישיון.",
   "sitePage.pricing.enterprise.title": "Enterprise",
   "sitePage.pricing.enterprise.body":
     "שרתים גדולים יותר, יותר מ-{count} חברים, או כל דבר אחר שאתם צריכים. עם תמיכת Enterprise.",

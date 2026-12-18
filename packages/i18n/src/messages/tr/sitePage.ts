@@ -138,14 +138,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "Sahibi sildi, süresi doldu veya KiyaCodBots engelledi.",
   "sitePage.artifact.missingBody": "Bağlantı doğru değil. Sahibinden yeni bir bağlantı isteyin.",
   "sitePage.artifact.home": "Ana sayfaya git",
-  "sitePage.pricing.title": "KiyaCodBots fiyatlandırması",
-  "sitePage.pricing.description":
-    "Barındırılan sunucular ve ekipler için lisans. KiyaCodBots, kendi bilgisayarınızda kişisel kullanım için ücretsizdir.",
-  "sitePage.pricing.imageAlt": "Küçük ekip. Parlak fikirler. Cam bir fanusun altında üç KiyaCodBots ajanı",
   "sitePage.pricing.heading": "Fiyatlandırma",
-  "sitePage.pricing.personal.title": "Kişisel kullanım ücretsizdir",
-  "sitePage.pricing.personal.body":
-    "Tüm özellikler, kendi bilgisayarınızda, zaten ödediğiniz yapay zekâ planlarıyla. Sunucu ve lisans gerekmez.",
   "sitePage.pricing.enterprise.title": "Kurumsal",
   "sitePage.pricing.enterprise.body":
     "Daha büyük sunucular, {count} üyeden fazlası veya ihtiyacınız olan her şey. Kurumsal destekle.",

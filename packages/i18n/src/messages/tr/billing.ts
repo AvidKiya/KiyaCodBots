@@ -276,7 +276,6 @@ export const messages = {
   "billing.order.unit.free": "süresiz",
   "billing.order.cta.server": "Sunucu oluştur",
   "billing.order.cta.license": "Lisans satın al",
-  "billing.order.cta.download": "İndir",
   "billing.order.cta.keepComputer": "Bu bilgisayarda devam et",
   "billing.license.invite.title": "Lisansa kullanıcı eklensin mi?",
   "billing.license.invite.description": "Bu davet lisansınıza 1 kullanıcı ekler: ayda {price} daha fazla.",

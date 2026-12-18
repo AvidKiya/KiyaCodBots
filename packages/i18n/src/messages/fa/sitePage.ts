@@ -145,13 +145,7 @@ export const messages = {
   "sitePage.credits.soon": "به‌زودی",
   "sitePage.credits.empty": "مدلی برای «{query}» یافت نشد.",
   "sitePage.credits.credits": "اعتبار",
-  "sitePage.pricing.title": "قیمت‌گذاری KiyaCodBots",
-  "sitePage.pricing.description": "همه‌چیز رایگان است — سرورهای میزبانی‌شده، تیم‌ها و همهٔ قابلیت‌ها، برای همه.",
-  "sitePage.pricing.imageAlt": "تیم کوچک، ایده‌های بزرگ؛ سه عامل KiyaCodBots",
   "sitePage.pricing.heading": "رایگان برای همه",
-  "sitePage.pricing.personal.title": "رایگان برای همه",
-  "sitePage.pricing.personal.body":
-    "تمامی قابلیت‌ها، روی رایانه یا سرور خودتان و با اشتراک هوش مصنوعی فعلی‌تان؛ بدون هیچ هزینه‌ای.",
   "sitePage.pricing.enterprise.title": "میزبانی شخصی",
   "sitePage.pricing.enterprise.body":
     "سرور خودتان را برپا کنید — برای نمونه روی کلادفلر شخصی‌تان — کاملاً رایگان، از ۱ عضو تا {count} عضو.",
