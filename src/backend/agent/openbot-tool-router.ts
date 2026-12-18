@@ -1986,7 +1986,7 @@ export class KiyaCodBotsToolRouter {
     if (!feedback) return openBotToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an KiyaCodBots issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/AvidKiya/openbot-Fa/issues/new/choose.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an KiyaCodBots issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/AvidKiya/KiyaCodBots/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const searchKey = `${senderAgentId}\n${params.threadId}\n${params.turnId}\n${feedback.kind}\n${feedbackFingerprint(title)}`;
@@ -2175,15 +2175,15 @@ export class KiyaCodBotsToolRouter {
         );
       case "notYours":
         return openBotToolFailure(
-          "This account did not send a report on that issue, or the report was sent before KiyaCodBots could remove reports. Tell the user that only the KiyaCodBots team can remove it now, at https://github.com/AvidKiya/openbot-Fa/discussions.",
+          "This account did not send a report on that issue, or the report was sent before KiyaCodBots could remove reports. Tell the user that only the KiyaCodBots team can remove it now, at https://github.com/AvidKiya/KiyaCodBots/discussions.",
         );
       case "unavailable":
         return openBotToolFailure(
-          "KiyaCodBots cannot remove a whole issue now. Tell the user to try again later, or to ask the KiyaCodBots team at https://github.com/AvidKiya/openbot-Fa/discussions.",
+          "KiyaCodBots cannot remove a whole issue now. Tell the user to try again later, or to ask the KiyaCodBots team at https://github.com/AvidKiya/KiyaCodBots/discussions.",
         );
       case "moved":
         return openBotToolFailure(
-          "The issue moved to another public repository, so KiyaCodBots cannot remove the report. Tell the user to ask the KiyaCodBots team at https://github.com/AvidKiya/openbot-Fa/discussions.",
+          "The issue moved to another public repository, so KiyaCodBots cannot remove the report. Tell the user to ask the KiyaCodBots team at https://github.com/AvidKiya/KiyaCodBots/discussions.",
         );
       case "limited":
         return openBotToolFailure("Too many tries. Wait one minute, then try again once.");

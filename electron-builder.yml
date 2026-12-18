@@ -22,7 +22,7 @@ electronFuses:
 publish:
   provider: github
   owner: AvidKiya
-  repo: openbot-Fa
+  repo: KiyaCodBots
 files:
   - out/**/*
   - package.json

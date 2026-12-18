@@ -1,5 +1,5 @@
 import { faqStructuredData, type LandingQuestion } from "./landing-faq";
-import { OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_DOWNLOAD_LINKS, OPENBOT_LINKS } from "./landing-links";
+import { OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_DOWNLOAD_LINKS } from "./landing-links";
 
 export const OPENBOT_SITE_URL = "https://openbot.run/";
 export const OPENBOT_SITE_TITLE = "KiyaCodBots: Run a team of AI agents on your computer";
@@ -7,9 +7,8 @@ export const OPENBOT_SITE_DESCRIPTION =
   "A free desktop app that runs AI agents as a team on your own computer, with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or your own model.";
 export const OPENBOT_SOCIAL_IMAGE_URL = `${OPENBOT_SITE_URL}openbot-social.png`;
 export const OPENBOT_X_HANDLE = "@KiyaCodBots_";
-const OPENBOT_X_URL = "https://x.com/KiyaCodBots_";
-const OPENBOT_REPOSITORY_URL = "https://github.com/openbot-hub/openbot";
-const OPENBOT_PRODUCT_HUNT_URL = "https://www.producthunt.com/products/openbot-3";
+const OPENBOT_TELEGRAM_URL = "https://t.me/Avid_Kiya";
+const OPENBOT_REPOSITORY_URL = "https://github.com/AvidKiya/KiyaCodBots";
 const OPENBOT_LICENSE_URL = "https://polyformproject.org/licenses/noncommercial/1.0.0/";
 const OPENBOT_ORGANIZATION_ID = `${OPENBOT_SITE_URL}#organization`;
 const OPENBOT_WEBSITE_ID = `${OPENBOT_SITE_URL}#website`;
@@ -113,7 +112,7 @@ export function openBotSoftwareApplication(facts: KiyaCodBotsApplicationFacts) {
     screenshot: facts.screenshot,
     license: OPENBOT_LICENSE_URL,
     publisher: { "@id": OPENBOT_ORGANIZATION_ID },
-    sameAs: [OPENBOT_REPOSITORY_URL, OPENBOT_PRODUCT_HUNT_URL],
+    sameAs: [OPENBOT_REPOSITORY_URL, OPENBOT_TELEGRAM_URL],
   } as const;
 }
 
@@ -126,17 +125,7 @@ const OPENBOT_ORGANIZATION = {
   name: "KiyaCodBots",
   url: OPENBOT_SITE_URL,
   logo: OPENBOT_LOGO_URL,
-  sameAs: [
-    OPENBOT_REPOSITORY_URL,
-    OPENBOT_X_URL,
-    OPENBOT_LINKS.threads,
-    OPENBOT_LINKS.linkedin,
-    OPENBOT_LINKS.reddit,
-    OPENBOT_LINKS.instagram,
-    OPENBOT_LINKS.tiktok,
-    OPENBOT_LINKS.facebook,
-    OPENBOT_PRODUCT_HUNT_URL,
-  ],
+  sameAs: [OPENBOT_REPOSITORY_URL, OPENBOT_TELEGRAM_URL],
 } as const;
 
 const OPENBOT_WEBSITE = {

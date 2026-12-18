@@ -105,6 +105,7 @@ const LANDING_PLACEMENTS = [
 ] as const satisfies readonly LandingPlacement[];
 type LandingDownloadPlatform = "linux" | "macos" | "windows" | "ios" | "android" | "chrome";
 type LandingDestination =
+  | "telegram"
   | "download_page"
   | "download_section"
   | "news"
@@ -236,14 +237,7 @@ const LINK_DESTINATIONS = new Map<string, LandingDestination>([
     [localizedPagePath(locale, "/teams"), "teams"] as const,
     [localizedPagePath(locale, "/pricing"), "pricing"] as const,
   ]),
-  [OPENBOT_LINKS.x, "x"],
-  [OPENBOT_LINKS.threads, "threads"],
-  [OPENBOT_LINKS.linkedin, "linkedin"],
-  [OPENBOT_LINKS.reddit, "reddit"],
-  [OPENBOT_LINKS.instagram, "instagram"],
-  [OPENBOT_LINKS.tiktok, "tiktok"],
-  [OPENBOT_LINKS.facebook, "facebook"],
-  [OPENBOT_LINKS.discord, "discord"],
+  [OPENBOT_LINKS.telegram, "telegram"],
   [OPENBOT_LINKS.repository, "repository"],
   [OPENBOT_LINKS.releases, "releases"],
   [OPENBOT_LINKS.changelog, "releases"],

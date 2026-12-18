@@ -231,7 +231,7 @@ export const messages = defineMessages("sitePage", {
   "sitePage.contact.intro": "Tell us what you need. A person on the KiyaCodBots team reads each message.",
   "sitePage.contact.channel.discord": "Community and help",
   "sitePage.contact.channel.github": "Bugs and source code",
-  "sitePage.contact.channel.x": "News",
+  "sitePage.contact.channel.x": "Releases and news",
   "sitePage.contact.name": "Name",
   "sitePage.contact.email": "Email",
   "sitePage.contact.company": "Company",

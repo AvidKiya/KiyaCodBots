@@ -10,9 +10,9 @@ import { SiteHeader } from "../landing/SiteHeader";
 import type { ContactPageText } from "./contact-page-text";
 
 const CONTACT_CHANNELS = [
-  { id: "discord", label: "Discord", href: OPENBOT_LINKS.discord },
+  { id: "discord", label: "Telegram", href: OPENBOT_LINKS.telegram },
   { id: "github", label: "GitHub", href: `${OPENBOT_LINKS.repository}/issues/new/choose` },
-  { id: "x", label: "X", href: OPENBOT_LINKS.x },
+  { id: "x", label: "GitHub Releases", href: OPENBOT_LINKS.releases },
 ] as const;
 
 type ContactStatus = "idle" | "sending" | "sent" | "failed" | "limited";

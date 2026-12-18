@@ -190,8 +190,8 @@ export const messages = {
   "sidebar.machine.details": "مشاهده جزئیات",
   "sidebar.machine.dismiss": "پنهان کردن تا هشدار بعدی",
   "sidebar.community.title": "همراه ما شوید.",
-  "sidebar.community.body": "به جامعه KiyaCodBots در Discord و X بپیوندید.",
-  "sidebar.community.joinDiscord": "پیوستن به Discord",
-  "sidebar.community.followX": "دنبال کردن KiyaCodBots در X",
+  "sidebar.community.body": "به‌روزرسانی‌ها در تلگرام، کد در گیت‌هاب.",
+  "sidebar.community.joinDiscord": "پیوستن به تلگرام",
+  "sidebar.community.followX": "مشاهدهٔ KiyaCodBots در گیت‌هاب",
   "sidebar.community.dismiss": "بستن دعوت جامعه",
 } as const satisfies PartialTranslation<typeof source>;
