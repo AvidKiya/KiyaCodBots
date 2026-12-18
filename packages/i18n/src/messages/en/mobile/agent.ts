@@ -29,6 +29,8 @@ export const messages = defineMessages("mobile.agent", {
   "mobile.agent.appearance.shapeOption": "Shape {number}",
   "mobile.agent.appearance.eyes": "Eyes",
   "mobile.agent.appearance.eyesOption": "Eyes {number}",
+  "mobile.agent.appearance.emoji": "Emoji",
+  "mobile.agent.appearance.emojiOption": "{emoji} avatar",
   "mobile.agent.appearance.colorHeading": "Color",
   "mobile.agent.appearance.randomFace": "Random face",
   "mobile.agent.appearance.resetFace": "Reset to ID",
