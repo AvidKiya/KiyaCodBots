@@ -207,7 +207,7 @@ export const messages = {
   "sitePage.contact.intro": "نیاز خود را بگویید؛ یکی از اعضای تیم پیام شما را می‌خواند.",
   "sitePage.contact.channel.discord": "انجمن و راهنما",
   "sitePage.contact.channel.github": "باگ‌ها و کد منبع",
-  "sitePage.contact.channel.x": "اخبار",
+  "sitePage.contact.channel.x": "انتشارها و اخبار",
   "sitePage.contact.name": "نام",
   "sitePage.contact.email": "ایمیل",
   "sitePage.contact.company": "شرکت",
