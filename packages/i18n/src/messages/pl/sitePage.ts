@@ -136,14 +136,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "Właściciel go usunął, wygasł lub KiyaCodBots go zablokował.",
   "sitePage.artifact.missingBody": "Link jest nieprawidłowy. Poproś właściciela o nowy link.",
   "sitePage.artifact.home": "Przejdź do strony głównej",
-  "sitePage.pricing.title": "Cennik KiyaCodBots",
-  "sitePage.pricing.description":
-    "Hostowane serwery i licencja dla zespołów. KiyaCodBots jest darmowy do użytku osobistego na własnym komputerze.",
-  "sitePage.pricing.imageAlt": "„Small team. Bright ideas.” Trzej agenci KiyaCodBots pod szklaną kopułą",
   "sitePage.pricing.heading": "Cennik",
-  "sitePage.pricing.personal.title": "Użytek osobisty jest darmowy",
-  "sitePage.pricing.personal.body":
-    "Wszystkie funkcje, na własnym komputerze, z planami AI, za które już płacisz. Bez serwera i bez licencji.",
   "sitePage.pricing.enterprise.title": "Enterprise",
   "sitePage.pricing.enterprise.body":
     "Większe serwery, ponad {count} członków lub cokolwiek innego, czego potrzebujesz. Ze wsparciem dla firm.",

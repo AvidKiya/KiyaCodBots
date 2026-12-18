@@ -27,7 +27,6 @@ import {
 } from "./landing-links";
 import { MARKETPLACE_TAB_ROUTES } from "./marketplace-routes";
 import { MOBILE_APPS } from "./mobile-apps";
-import { PRICING_ROUTE } from "./pricing-page";
 import { PRIVACY_POLICY_ROUTE } from "./privacy-policy";
 import { localizedPagePath, TRANSLATED_SITE_LOCALES } from "./site-paths";
 import { TEAMS_ROUTE } from "./teams-page";
@@ -141,7 +140,6 @@ export type LandingScreenPath =
   | "/contact"
   | "/billing/return"
   | typeof TEAMS_ROUTE
-  | typeof PRICING_ROUTE
   | typeof BRAND_ROUTE
   | typeof PRIVACY_POLICY_ROUTE
   | typeof TERMS_ROUTE
@@ -158,7 +156,6 @@ const FIXED_SCREEN_PATHS = [
   "/join",
   "/contact",
   TEAMS_ROUTE,
-  PRICING_ROUTE,
   BRAND_ROUTE,
   PRIVACY_POLICY_ROUTE,
   TERMS_ROUTE,
@@ -231,11 +228,9 @@ const LINK_DESTINATIONS = new Map<string, LandingDestination>([
   [OPENBOT_LINKS.guides, "guides"],
   [OPENBOT_LINKS.contact, "contact"],
   [TEAMS_ROUTE, "teams"],
-  [PRICING_ROUTE, "pricing"],
   ...TRANSLATED_SITE_LOCALES.flatMap((locale) => [
     [localizedPagePath(locale, "/contact"), "contact"] as const,
     [localizedPagePath(locale, "/teams"), "teams"] as const,
-    [localizedPagePath(locale, "/pricing"), "pricing"] as const,
   ]),
   [OPENBOT_LINKS.telegram, "telegram"],
   [OPENBOT_LINKS.repository, "repository"],

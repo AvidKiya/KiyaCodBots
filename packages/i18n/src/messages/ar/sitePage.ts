@@ -132,13 +132,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "حذفه المالك، أو انتهت صلاحيته، أو حظره KiyaCodBots.",
   "sitePage.artifact.missingBody": "الرابط غير صحيح. اطلب من المالك رابطًا جديدًا.",
   "sitePage.artifact.home": "الانتقال إلى الصفحة الرئيسية",
-  "sitePage.pricing.title": "أسعار KiyaCodBots",
-  "sitePage.pricing.description": "خوادم مستضافة وترخيص للفرق. KiyaCodBots مجاني للاستخدام الشخصي على حاسوبك.",
-  "sitePage.pricing.imageAlt": "فريق صغير. أفكار لامعة. ثلاثة وكلاء من KiyaCodBots تحت قبة زجاجية",
   "sitePage.pricing.heading": "الأسعار",
-  "sitePage.pricing.personal.title": "الاستخدام الشخصي مجاني",
-  "sitePage.pricing.personal.body":
-    "كل الميزات، على حاسوبك، مع خطط الذكاء الاصطناعي التي تدفع لها من قبل. بلا خادم وبلا ترخيص.",
   "sitePage.pricing.enterprise.title": "المؤسسات",
   "sitePage.pricing.enterprise.body": "خوادم أكبر، أو أكثر من {count} عضو، أو أي شيء آخر تحتاجه. مع دعم المؤسسات.",
   "sitePage.pricing.enterprise.contact": "التواصل مع المبيعات",

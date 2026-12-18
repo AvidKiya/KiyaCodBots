@@ -254,7 +254,6 @@ export const messages = {
   "billing.order.unit.free": "همیشه رایگان",
   "billing.order.cta.server": "ساخت سرور",
   "billing.order.cta.license": "خرید مجوز",
-  "billing.order.cta.download": "دانلود",
   "billing.order.cta.keepComputer": "ادامه روی همین رایانه",
   "billing.license.invite.title": "یک کاربر به مجوز اضافه شود؟",
   "billing.license.invite.description": "این دعوت ۱ کاربر اضافه می‌کند ({price} در ماه بیشتر).",

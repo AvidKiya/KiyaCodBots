@@ -265,7 +265,6 @@ export const messages = {
   "billing.order.unit.free": "평생",
   "billing.order.cta.server": "서버 만들기",
   "billing.order.cta.license": "라이선스 구매",
-  "billing.order.cta.download": "다운로드",
   "billing.order.cta.keepComputer": "이 컴퓨터에서 계속",
   "billing.license.invite.title": "라이선스에 사용자를 추가할까요?",
   "billing.license.invite.description": "이 초대로 라이선스에 사용자 1명이 추가돼요. 월 {price}가 더 들어요.",

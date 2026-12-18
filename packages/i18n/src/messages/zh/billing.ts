@@ -261,7 +261,6 @@ export const messages = {
   "billing.order.unit.free": "永久免费",
   "billing.order.cta.server": "创建服务器",
   "billing.order.cta.license": "购买许可证",
-  "billing.order.cta.download": "下载",
   "billing.order.cta.keepComputer": "继续用这台电脑",
   "billing.license.invite.title": "将一名用户添加到许可证？",
   "billing.license.invite.description": "此邀请会为你的许可证增加 1 个用户：每月多支付 {price}。",

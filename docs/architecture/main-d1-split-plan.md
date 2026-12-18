@@ -202,8 +202,7 @@ The same pattern as [Billing D1](billing-d1.md). `off` in production until each 
   `users`, `apps_user_profiles`, `apps_d1_state` (truth, fence, epoch, `synced_at`, hold),
   `apps_d1_reverse_changes` and its triggers, compare counts.
 - Copy engine: make `billing-d1-copy.ts` generic over a table list (`APPS_D1_TABLES`, as
-  `BILLING_D1_TABLES`). The billing E2E (`bun run test:billing-d1-dual-write`) must pass with no
-  change, so the billing behavior stays the same.
+  `BILLING_D1_TABLES`), with no change to the billing behavior.
 - Routed handle (as `billing-d1-route.ts`): sends each apps statement to the truth, retries on
   `apps_d1_moved` (8 tries, 100 ms to 2 s, jitter), and refuses a batch that mixes apps and main
   statements (`apps_d1_mixed_batch`).

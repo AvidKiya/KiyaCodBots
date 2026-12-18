@@ -31,175 +31,12 @@ Without this key, the Worker starts with generated local defaults and no Stripe 
 values override shared values. Development commands do not read the root `.env.keys`; production
 commands continue to use that file.
 
-### Stripe sandbox
+### Billing and Stripe (removed)
 
-`bun run api:stripe:bootstrap` creates the six plan Prices (lookup keys `openbot_{plan}_{month|year}`),
-the twelve storage add-on Prices (`openbot_storage_{plan}_{1|2}_{month|year}`, one Product for each
-plan), the license Prices, the Polish VAT Tax Rate and the Customer Portal settings in the Stripe account of
-`STRIPE_SECRET_KEY`.
-It is safe to run again: a changed amount makes a new Price and moves the lookup key to it. The Portal
-has no plan change (`subscription_update` is off); it cancels plans and updates payment methods.
-`POST /v1/me/billing/storage` (and `/api/browser/v1/me/billing/storage`) with
-`{subscriptionId, tier}` buys a storage tier for a server on a VPS of the operator. See
-[Hosted servers](../../docs/hosted-servers.md#storage-tiers).
-The bootstrap also creates the `openbot_credits` Product and one Price for each credit amount
-(`openbot_credits_<n>`). `GET /v1/me/credits` returns the balance of the account and of its servers,
-`POST /v1/me/credits/checkout` with `{credits, currency, serverId?}` opens a Checkout, and
-`POST /v1/me/credits/transfer` with `{serverId, direction, credits}` moves credits between the account
-and a server that it owns. `POST /v1/me/credits/redeem` with `{code, serverId?}` redeems a credit code
-for the account or for a server that the account is a member of. The web client uses the same routes
-under `/api/browser`. `bun run test:credits` checks them.
-
-Make credit codes with `bun apps/auth-api/scripts/credit-codes.ts`:
-
-```sh
-bun apps/auth-api/scripts/credit-codes.ts create --credits 500 --count 200 --expires 2027-03-31 --campaign launch-week --note "Launch" --out ~/launch-codes.csv --production --confirm-production --apply
-bun apps/auth-api/scripts/credit-codes.ts list --campaign launch-week --production
-bun apps/auth-api/scripts/credit-codes.ts disable <code id> --production --confirm-production --apply
-```
-
-A code has 16 random characters from a 32-character alphabet (80 bits), for example
-`7KQ2-M9XD-4TPA-HW3C`. The script shows each code one time. D1 keeps only the SHA-256 hash of the
-code, so nobody can read a code back from the database. `--max-redemptions <m>` lets up to `<m>`
-accounts redeem the same code, one time each (default 1). The credits are free credits that end
-`--grant-days` days after the redemption (default 365). An account can redeem each code one time and
-any number of different codes. `--count` makes up to 1000 codes in one run. `--campaign` (lower-case
-letters, digits and dashes) groups codes in `list` and in the OpenPanel Credits dashboard. `--out`
-writes the codes to a new CSV file with mode 0600 instead of the terminal. `disable` stops a code;
-credits that accounts already redeemed stay.
-
-Redemptions have hourly limits (`CREDIT_CODE_LIMITS` in `src/server/credit-codes.ts`): 30 tries and 10
-wrong codes for each account, 120 tries and 30 wrong codes for each network address (IPv6 to its /64),
-and 20 redemptions of one code from one network. Only a code that does not exist or is disabled is a
-wrong code; a used, expired or already redeemed code counts only as a try. A try over a limit gets
-`429 credit_code_attempts`.
-D1 keeps only SHA-256 hashes of the counted keys in `credit_code_limits`, and the retention job deletes
-old hours.
-Without `--apply` the script makes no change. `--local` (the default) and `--test` work the same way.
-
-Each account gets 10 welcome credits once, with no end date. They pay only for the models that the
-media gateway gives a welcome route. The Worker reaches the media generation processor only through
-the private Worker `openbot-media-gateway` (service binding `MEDIA_GATEWAY`, production only). D1 keeps
-the models, prices, holds and ledger; the gateway keeps the adapters, routes and keys. Its source is
-in the private repository [`openbot-hub/openbot-media-gateway`](https://github.com/openbot-hub/openbot-media-gateway):
-change processors, routes and welcome routes there, then deploy that Worker. Without the
-binding, as in local development, every credits model is unavailable. `bun run test:credit-media`
-checks the service against a fake gateway.
-
-Each request uses one balance. The service tries the server balance first. If it is too low,
-a model with a welcome route can use the owner's welcome credits. The host does not send the
-member who asked, so each active member can use these credits.
-
-For media and Google Apps, the server can also use the original owner's paid credits if the owner
-has only one active membership and is the only active member of that server. A server that changed
-owners cannot use paid personal credits. The service checks the host database before each new hold. It never uses the cached server list to approve a payment.
-An owner charge keeps the server ID in `credit_holds.via_server_id`. Retries use the original
-hold. No transfer occurs.
-
-The optional Worker variable `VIES_REQUESTER_VAT_ID` is the seller's EU VAT ID (for example
-`PL1234567890`). With it, the EU VIES check of a buyer's VAT ID returns a consultation number, which the
-Stripe customer keeps as proof of the check. Without it, the check works and has no number.
-When VIES does not answer, the buyer gets reverse charge at once, the ID stays pending
-(`openbot_vat_pending`), and the operators get an alert. The Worker adds the ID to the Stripe customer
-again, so that Stripe checks it again. Each Checkout checks a pending ID in VIES again for at most 5
-seconds, and the `customer.tax_id.updated` webhook applies Stripe's own VIES check when it finishes. When
-one of them confirms the ID, the pending mark goes. When one of them says the ID is not valid, the Worker
-removes the ID, the customer and its open subscriptions go back to Polish VAT, and the operators get an
-alert. An ID that VIES calls not valid at the save is refused.
-A buyer with a VAT ID also gives the company name and address in the billing form. The Worker saves them
-on the Stripe customer with `openbot_business_saved=true`. When the customer has this mark, a VAT ID of
-its country, a name and a full address, Checkout
-does not ask for the address (`billing_address_collection=auto`, no `customer_update`), so the buyer
-cannot change the country there. The page has `openbot_address_locked=true`, and the country check of a
-paid Checkout page skips it. An old app that sends no address gets the address fields in Checkout as before.
-`bun scripts/stripe-vat-migrate.ts` moves the subscriptions that used Stripe Tax to the Tax Rate; it is
-a dry run unless you give `--apply`.
-The Worker variable `BILLING_COUNTRY_REQUIRED=true` refuses a Checkout of an account with no billing
-country (409 `billing_country_required`). `wrangler.jsonc` sets it, so production and local development
-refuse. With `false`, such an account gets a Stripe Tax Checkout, so that a desktop app older than 0.72.0
-can still buy. Set `BILLING_COUNTRY_REQUIRED=false` in the shell to try that path locally.
-
-For a local Worker, forward the webhooks and set the secret that `stripe listen` prints in your
-shell as `STRIPE_WEBHOOK_SECRET`:
-
-```bash
-stripe listen --forward-to http://127.0.0.1:3100/v1/stripe/webhook
-```
-
-For the `test` Worker, `bun run hosting:setup --target=test` makes or updates its Stripe and boat
-webhooks and writes their signing secrets to `.env.dev`. Run it with `DOTENV_PRIVATE_KEY_DEV`
-set in the shell. Then run `bun run api:deploy:test`. It
-also sets the allow list from `HOSTED_SERVERS_TEST_ALLOW_LIST` and the developer key
-`HOSTED_SERVERS_DEVELOPER_KEY` from `.env.dev`.
-
-`scripts/stripe-flows-e2e.ts` checks the plan flows against the sandbox and a local Worker: renewal,
-failed renewal, cancel at the period end, plan change, self-serve plan change (`plan-change-self-serve`), renew, delete, another account's server, a
-deleted customer, a refund, a dispute, the welcome email of a first plan, and the storage tiers
-(`storage-tier`, which needs the storage Prices of the bootstrap). The `license-*`
-scenarios check the license: buy, Checkout, one open Checkout page, change users, the user count,
-renewal, failed renewal, currency, isolation from the server plans, and the user limit at a join. The `credits`
-scenario buys the smallest credit pack and checks the invoice: Polish VAT for PL and DE, the OSS amount for DE, and no VAT
-for US. Each scenario uses a Stripe
-test clock and deletes it at the end. Start the Worker
-with `HOSTED_SERVERS_ENABLED=true`, `HOSTED_SERVERS_ALLOWED_USER_IDS` set to the output of
-`bun scripts/stripe-flows-e2e.ts --print-user-ids`, `HOSTED_SERVER_TEMPLATE=e2e-template`, and
-`BOAT_API_KEY=e2e-invalid-key`, and forward the webhooks to it. Without a template, hosting is off and
-each server scenario fails with `hosting_unavailable`. A value in the shell overrides `.env.dev`; without the fake key, each paid
-scenario creates a real boat VM. Then, from the
-repository root:
-
-```bash
-bun scripts/stripe-flows-e2e.ts --api http://127.0.0.1:<port> [scenario ...]
-```
-
-The `promotion-link` scenario makes a coupon with two promotion codes in the sandbox and checks the
-Checkout pages of a discount link (`?promo=CODE`): an active code is applied, and a code that does not
-fit the order or does not exist gives the code field. A copy of the Brazil partner code (BRL server plans only)
-gives a discount on a BRL server page and the code field on a EUR server page and a license page. It deletes the
-coupons and turns off the codes at the end.
-
-The `invite` scenario checks the invite rewards: a referred friend gets the first-payment coupon only on the
-first purchase, the coupon goes after the first paid invoice, a yearly payment gives 12 credit parts 30 days
-apart, the cron (`/cdn-cgi/handler/scheduled`) sends the due parts, and a refund takes the newest unsent parts
-first and then the sent credit. The scenario moves `ready_at` in D1, because the parts use the Worker clock,
-not the Stripe test clock.
-
-The `portal` scenario prints a Customer Portal cancel page and waits until you use it. Then it checks
-that the plan change flow of an old app opens the Portal home, and that the Portal has no plan change. The report goes to `.openbot-build/stripe-flows-e2e.json`.
-
-The `boat` scenario runs only when you name it. It pays for a server, waits until KiyaCodBots in the VM
-signs in and publishes the host, restarts the service to check the stored session, and deletes the
-server. It needs the real `BOAT_API_KEY`, a template from `bun run hosting:template` whose
-`--auth-api-url` reaches your Worker (for example a `cloudflared tunnel --url` to its port), and
-`HOSTED_SERVER_TEMPLATE` set to that template. Start the Worker with
-`__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.trycloudflare.com`, or Vite refuses the tunnel host. A boat
-trial account allows only `small` and `default`, so use a Starter or Standard plan there.
-
-`bun run api:deploy:test` loads the `.env.dev` values before `.env.production`. Shell
-values still win, so the test Worker gets the sandbox keys and never live keys.
-
-`.env.production` is the encrypted production file, and its private key stays in the ignored root
-`.env.keys`. Production commands decrypt it only in process memory. Development commands use the
-shell key described above and never read the root key file. New worktrees do not copy root
-`.env.keys`; run production commands from a checkout that has the existing production key file.
-
-```bash
-bun run api:migrate:local
-bun run dev:api
-```
-
-The local address is `http://127.0.0.1:3100`. The explicit development flag
-returns the sign-in code in the API response. It never writes the code to logs.
-
-Update and validate the encrypted production file with these commands:
-
-```bash
-printf '%s' '<APP_PASSWORD>' | bun run env:set:smtp
-bun run env:validate:prod
-```
-
-Commit the encrypted `.env.production` and `.env.dev` files. Never commit `.env.keys` or local
-state from `.openbot/`.
+Payment, checkout, plan, portal, credit-pack, VAT and Stripe webhook flows were removed from this
+service; `STRIPE_SECRET_KEY` is no longer used. The remaining wallet, credit, media and entitlement
+internals power the non-payment features (credits, credit media, Google Apps credits, referrals and
+hosted entitlement reads) and stay in place. See [Billing](../../docs/architecture/servers.md#billing).
 
 ## Article artwork
 
@@ -506,6 +343,72 @@ window, so the form cannot spend the quota that sign-in codes need. A Cloudflare
 counts in each location separately, so it cannot hold a total. Without SMTP the route answers 503
 `email_delivery_not_configured`, and the form tells the visitor to write to `hello@openbot.run`.
 
+## Personal Cloudflare deploy (free tier)
+
+`wrangler.personal.jsonc` deploys this Worker to your own Cloudflare account on
+`*.workers.dev`. It has no `openbot.run` zone routes, no upstream service bindings and no
+test/production environments; Workers, D1, R2 and crons all fit the free tier.
+
+1. `wrangler login`
+2. Create the five D1 databases and paste each `database_id` into
+   `wrangler.personal.jsonc`, replacing the `REPLACE-WITH-...` placeholders:
+
+   ```bash
+   wrangler d1 create kiyacodbots-auth
+   wrangler d1 create kiyacodbots-billing
+   wrangler d1 create kiyacodbots-apps
+   wrangler d1 create kiyacodbots-hosts
+   wrangler d1 create kiyacodbots-signin
+   ```
+
+3. Create the R2 buckets (the config already uses these names):
+
+   ```bash
+   wrangler r2 bucket create kiyacodbots-avatars
+   wrangler r2 bucket create kiyacodbots-skills
+   wrangler r2 bucket create kiyacodbots-sites
+   ```
+
+4. Apply the migrations to every database (the `migrations_dir` of each binding is already
+   wired in the config):
+
+   ```bash
+   wrangler d1 migrations apply kiyacodbots-auth --remote --config wrangler.personal.jsonc
+   wrangler d1 migrations apply kiyacodbots-billing --remote --config wrangler.personal.jsonc
+   wrangler d1 migrations apply kiyacodbots-apps --remote --config wrangler.personal.jsonc
+   wrangler d1 migrations apply kiyacodbots-hosts --remote --config wrangler.personal.jsonc
+   wrangler d1 migrations apply kiyacodbots-signin --remote --config wrangler.personal.jsonc
+   ```
+
+5. Set the required secrets (the two `REMOTE_TICKET_*` values are an ES256 JWK key pair):
+
+   ```bash
+   wrangler secret put EMAIL_SMTP_PASSWORD --config wrangler.personal.jsonc
+   wrangler secret put SKILLS_ADMIN_TOKEN --config wrangler.personal.jsonc
+   wrangler secret put SITE_REPORT_HASH_SECRET --config wrangler.personal.jsonc
+   wrangler secret put REMOTE_TICKET_PRIVATE_JWK --config wrangler.personal.jsonc
+   wrangler secret put REMOTE_TICKET_PUBLIC_JWKS --config wrangler.personal.jsonc
+   wrangler secret put REMOTE_AUTH_WEBHOOK_SECRET --config wrangler.personal.jsonc
+   ```
+
+6. Build and deploy:
+
+   ```bash
+   bun run deploy:personal
+   ```
+
+   The Worker answers at `https://openbot-auth-api.<your-subdomain>.workers.dev`.
+
+Notes:
+
+- Replace or remove the infra `vars` you do not use (`REMOTE_SIGNAL_*`,
+  `REMOTE_AUTH_WEBHOOK_URL*`, `CF_ACCESS_*`, SMTP hosts, `GITHUB_APP_*`, APNs/FCM). The Worker
+  starts either way; only the matching features degrade.
+- The `LANDING`, `EMAIL_RELAY` and `MEDIA_GATEWAY` service bindings are not in this config:
+  proxied site pages, outbound email relay and the media gateway need those Workers (deploy
+  them yourself and re-add the bindings if you want them).
+- `STRIPE_SECRET_KEY` is no longer read anywhere; billing was removed.
+
 ## Cloudflare deployment
 
 Production uses three deployments. They share the repository and the `openbot.run` origin.
@@ -514,7 +417,7 @@ Production uses three deployments. They share the repository and the `openbot.ru
 | --- | --- | --- |
 | `openbot-web` | `/app`, `/app-assets/*` and the Apple touch icon | `apps/web/dist` |
 | `openbot-landing` | Public pages, `/app-preview`, `/assets/*`, article images and feeds | `apps/landing/dist` |
-| `openbot-auth-api` | `/api/*`, `/v1/*`, `/v2/*`, OAuth, SCIM, health, `/.well-known/*` and checkout returns | `apps/auth-api/dist` |
+| `openbot-auth-api` | `/api/*`, `/v1/*`, `/v2/*`, OAuth, SCIM, health, `/.well-known/*` | `apps/auth-api/dist` |
 
 The account Worker keeps the original wildcard route and custom domains. It sends other page requests
 to `LANDING`. The more specific Cloudflare routes serve static files directly. The `/app-preview*`

@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ContactRouteImport } from './routes/_contact'
 import { Route as HomeRouteImport } from './routes/_home'
-import { Route as PricingRouteImport } from './routes/_pricing'
 import { Route as TeamsRouteImport } from './routes/_teams'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AppPreviewRouteImport } from './routes/app-preview'
@@ -51,11 +50,9 @@ import { Route as HomeRuRouteImport } from './routes/_home/ru'
 import { Route as HomeThRouteImport } from './routes/_home/th'
 import { Route as HomeTrRouteImport } from './routes/_home/tr'
 import { Route as HomeZhRouteImport } from './routes/_home/zh'
-import { Route as PricingPricingRouteImport } from './routes/_pricing/pricing'
 import { Route as TeamsTeamsRouteImport } from './routes/_teams/teams'
 import { Route as AgentsTemplateIdRouteImport } from './routes/agents/$templateId'
 import { Route as ArtifactsLabelRouteImport } from './routes/artifacts/$label'
-import { Route as BillingReturnRouteImport } from './routes/billing/return'
 import { Route as BrandIndexRouteImport } from './routes/brand/index'
 import { Route as BrandFileRouteImport } from './routes/brand/$file'
 import { Route as CompareIndexRouteImport } from './routes/compare/index'
@@ -107,22 +104,6 @@ import { Route as ContactRuContactRouteImport } from './routes/_contact/ru/conta
 import { Route as ContactThContactRouteImport } from './routes/_contact/th/contact'
 import { Route as ContactTrContactRouteImport } from './routes/_contact/tr/contact'
 import { Route as ContactZhContactRouteImport } from './routes/_contact/zh/contact'
-import { Route as PricingArPricingRouteImport } from './routes/_pricing/ar/pricing'
-import { Route as PricingDePricingRouteImport } from './routes/_pricing/de/pricing'
-import { Route as PricingEsPricingRouteImport } from './routes/_pricing/es/pricing'
-import { Route as PricingFaPricingRouteImport } from './routes/_pricing/fa/pricing'
-import { Route as PricingFrPricingRouteImport } from './routes/_pricing/fr/pricing'
-import { Route as PricingHePricingRouteImport } from './routes/_pricing/he/pricing'
-import { Route as PricingItPricingRouteImport } from './routes/_pricing/it/pricing'
-import { Route as PricingJaPricingRouteImport } from './routes/_pricing/ja/pricing'
-import { Route as PricingKoPricingRouteImport } from './routes/_pricing/ko/pricing'
-import { Route as PricingNlPricingRouteImport } from './routes/_pricing/nl/pricing'
-import { Route as PricingPlPricingRouteImport } from './routes/_pricing/pl/pricing'
-import { Route as PricingPtPricingRouteImport } from './routes/_pricing/pt/pricing'
-import { Route as PricingRuPricingRouteImport } from './routes/_pricing/ru/pricing'
-import { Route as PricingThPricingRouteImport } from './routes/_pricing/th/pricing'
-import { Route as PricingTrPricingRouteImport } from './routes/_pricing/tr/pricing'
-import { Route as PricingZhPricingRouteImport } from './routes/_pricing/zh/pricing'
 import { Route as TeamsArTeamsRouteImport } from './routes/_teams/ar/teams'
 import { Route as TeamsDeTeamsRouteImport } from './routes/_teams/de/teams'
 import { Route as TeamsEsTeamsRouteImport } from './routes/_teams/es/teams'
@@ -190,7 +171,6 @@ import { Route as V1SitesReportsRouteImport } from './routes/v1/sites/reports'
 import { Route as V1SkillsIndexRouteImport } from './routes/v1/skills/index'
 import { Route as V1SkillsSkillIdRouteImport } from './routes/v1/skills/$skillId'
 import { Route as V1SkillsMineRouteImport } from './routes/v1/skills/mine'
-import { Route as V1StripeWebhookRouteImport } from './routes/v1/stripe/webhook'
 import { Route as V1TeamAuthRedeemRouteImport } from './routes/v1/team-auth/redeem'
 import { Route as V1TeamAuthTicketRouteImport } from './routes/v1/team-auth/ticket'
 import { Route as V1TeamHostsIceServersRouteImport } from './routes/v1/team-hosts/ice-servers'
@@ -223,19 +203,11 @@ import { Route as V1ExtensionSignInRequestsIndexRouteImport } from './routes/v1/
 import { Route as V1MarketplaceAgentsIndexRouteImport } from './routes/v1/marketplace/agents/index'
 import { Route as V1MarketplaceAgentsAgentIdRouteImport } from './routes/v1/marketplace/agents/$agentId'
 import { Route as V1MarketplaceAgentsMineRouteImport } from './routes/v1/marketplace/agents/mine'
-import { Route as V1MeBillingIndexRouteImport } from './routes/v1/me/billing/index'
-import { Route as V1MeBillingDetailsRouteImport } from './routes/v1/me/billing/details'
-import { Route as V1MeBillingPortalRouteImport } from './routes/v1/me/billing/portal'
-import { Route as V1MeBillingStorageRouteImport } from './routes/v1/me/billing/storage'
 import { Route as V1MeCreditsIndexRouteImport } from './routes/v1/me/credits/index'
 import { Route as V1MeCreditsActivityRouteImport } from './routes/v1/me/credits/activity'
-import { Route as V1MeCreditsCheckoutRouteImport } from './routes/v1/me/credits/checkout'
-import { Route as V1MeCreditsRedeemRouteImport } from './routes/v1/me/credits/redeem'
 import { Route as V1MeCreditsTransferRouteImport } from './routes/v1/me/credits/transfer'
 import { Route as V1MeLicenseIndexRouteImport } from './routes/v1/me/license/index'
-import { Route as V1MeLicenseCheckoutRouteImport } from './routes/v1/me/license/checkout'
 import { Route as V1MeLicensePlanRouteImport } from './routes/v1/me/license/plan'
-import { Route as V1MeLicenseRenewalRouteImport } from './routes/v1/me/license/renewal'
 import { Route as V1MeLicenseUsersRouteImport } from './routes/v1/me/license/users'
 import { Route as V1MediaJobsIndexRouteImport } from './routes/v1/media/jobs/index'
 import { Route as V1MobileAuthCompanyExchangeRouteImport } from './routes/v1/mobile-auth/company/exchange'
@@ -277,9 +249,6 @@ import { Route as V1MarketplaceAgentsAgentIdCardRouteImport } from './routes/v1/
 import { Route as V1MarketplaceAgentsAgentIdInstallRouteImport } from './routes/v1/marketplace/agents/$agentId/install'
 import { Route as V1MarketplaceAgentsAgentIdListingRouteImport } from './routes/v1/marketplace/agents/$agentId/listing'
 import { Route as V1MarketplaceAgentsAdminSubmissionsRouteImport } from './routes/v1/marketplace/agents/admin/submissions'
-import { Route as V1MeBillingPlanIndexRouteImport } from './routes/v1/me/billing/plan/index'
-import { Route as V1MeBillingPlanMoveRouteImport } from './routes/v1/me/billing/plan/move'
-import { Route as V1MeBillingPlanPreviewRouteImport } from './routes/v1/me/billing/plan/preview'
 import { Route as V1MediaJobsJobIdIndexRouteImport } from './routes/v1/media/jobs/$jobId/index'
 import { Route as V1SitesAdminSiteIdBlockRouteImport } from './routes/v1/sites/admin/$siteId/block'
 import { Route as V1SitesUploadsUploadIdActivateRouteImport } from './routes/v1/sites/uploads/$uploadId/activate'
@@ -350,10 +319,6 @@ const ContactRoute = ContactRouteImport.update({
 } as any)
 const HomeRoute = HomeRouteImport.update({
   id: '/_home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/_pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamsRoute = TeamsRouteImport.update({
@@ -551,11 +516,6 @@ const HomeZhRoute = HomeZhRouteImport.update({
   path: '/zh',
   getParentRoute: () => HomeRoute,
 } as any)
-const PricingPricingRoute = PricingPricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
 const TeamsTeamsRoute = TeamsTeamsRouteImport.update({
   id: '/teams',
   path: '/teams',
@@ -569,11 +529,6 @@ const AgentsTemplateIdRoute = AgentsTemplateIdRouteImport.update({
 const ArtifactsLabelRoute = ArtifactsLabelRouteImport.update({
   id: '/artifacts/$label',
   path: '/artifacts/$label',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BillingReturnRoute = BillingReturnRouteImport.update({
-  id: '/billing/return',
-  path: '/billing/return',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandIndexRoute = BrandIndexRouteImport.update({
@@ -830,86 +785,6 @@ const ContactZhContactRoute = ContactZhContactRouteImport.update({
   id: '/zh/contact',
   path: '/zh/contact',
   getParentRoute: () => ContactRoute,
-} as any)
-const PricingArPricingRoute = PricingArPricingRouteImport.update({
-  id: '/ar/pricing',
-  path: '/ar/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingDePricingRoute = PricingDePricingRouteImport.update({
-  id: '/de/pricing',
-  path: '/de/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingEsPricingRoute = PricingEsPricingRouteImport.update({
-  id: '/es/pricing',
-  path: '/es/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingFaPricingRoute = PricingFaPricingRouteImport.update({
-  id: '/fa/pricing',
-  path: '/fa/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingFrPricingRoute = PricingFrPricingRouteImport.update({
-  id: '/fr/pricing',
-  path: '/fr/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingHePricingRoute = PricingHePricingRouteImport.update({
-  id: '/he/pricing',
-  path: '/he/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingItPricingRoute = PricingItPricingRouteImport.update({
-  id: '/it/pricing',
-  path: '/it/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingJaPricingRoute = PricingJaPricingRouteImport.update({
-  id: '/ja/pricing',
-  path: '/ja/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingKoPricingRoute = PricingKoPricingRouteImport.update({
-  id: '/ko/pricing',
-  path: '/ko/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingNlPricingRoute = PricingNlPricingRouteImport.update({
-  id: '/nl/pricing',
-  path: '/nl/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingPlPricingRoute = PricingPlPricingRouteImport.update({
-  id: '/pl/pricing',
-  path: '/pl/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingPtPricingRoute = PricingPtPricingRouteImport.update({
-  id: '/pt/pricing',
-  path: '/pt/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingRuPricingRoute = PricingRuPricingRouteImport.update({
-  id: '/ru/pricing',
-  path: '/ru/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingThPricingRoute = PricingThPricingRouteImport.update({
-  id: '/th/pricing',
-  path: '/th/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingTrPricingRoute = PricingTrPricingRouteImport.update({
-  id: '/tr/pricing',
-  path: '/tr/pricing',
-  getParentRoute: () => PricingRoute,
-} as any)
-const PricingZhPricingRoute = PricingZhPricingRouteImport.update({
-  id: '/zh/pricing',
-  path: '/zh/pricing',
-  getParentRoute: () => PricingRoute,
 } as any)
 const TeamsArTeamsRoute = TeamsArTeamsRouteImport.update({
   id: '/ar/teams',
@@ -1252,11 +1127,6 @@ const V1SkillsMineRoute = V1SkillsMineRouteImport.update({
   path: '/v1/skills/mine',
   getParentRoute: () => rootRouteImport,
 } as any)
-const V1StripeWebhookRoute = V1StripeWebhookRouteImport.update({
-  id: '/v1/stripe/webhook',
-  path: '/v1/stripe/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const V1TeamAuthRedeemRoute = V1TeamAuthRedeemRouteImport.update({
   id: '/v1/team-auth/redeem',
   path: '/v1/team-auth/redeem',
@@ -1422,26 +1292,6 @@ const V1MarketplaceAgentsMineRoute = V1MarketplaceAgentsMineRouteImport.update({
   path: '/v1/marketplace/agents/mine',
   getParentRoute: () => rootRouteImport,
 } as any)
-const V1MeBillingIndexRoute = V1MeBillingIndexRouteImport.update({
-  id: '/billing/',
-  path: '/billing/',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeBillingDetailsRoute = V1MeBillingDetailsRouteImport.update({
-  id: '/billing/details',
-  path: '/billing/details',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeBillingPortalRoute = V1MeBillingPortalRouteImport.update({
-  id: '/billing/portal',
-  path: '/billing/portal',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeBillingStorageRoute = V1MeBillingStorageRouteImport.update({
-  id: '/billing/storage',
-  path: '/billing/storage',
-  getParentRoute: () => V1MeRoute,
-} as any)
 const V1MeCreditsIndexRoute = V1MeCreditsIndexRouteImport.update({
   id: '/credits/',
   path: '/credits/',
@@ -1450,16 +1300,6 @@ const V1MeCreditsIndexRoute = V1MeCreditsIndexRouteImport.update({
 const V1MeCreditsActivityRoute = V1MeCreditsActivityRouteImport.update({
   id: '/credits/activity',
   path: '/credits/activity',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeCreditsCheckoutRoute = V1MeCreditsCheckoutRouteImport.update({
-  id: '/credits/checkout',
-  path: '/credits/checkout',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeCreditsRedeemRoute = V1MeCreditsRedeemRouteImport.update({
-  id: '/credits/redeem',
-  path: '/credits/redeem',
   getParentRoute: () => V1MeRoute,
 } as any)
 const V1MeCreditsTransferRoute = V1MeCreditsTransferRouteImport.update({
@@ -1472,19 +1312,9 @@ const V1MeLicenseIndexRoute = V1MeLicenseIndexRouteImport.update({
   path: '/license/',
   getParentRoute: () => V1MeRoute,
 } as any)
-const V1MeLicenseCheckoutRoute = V1MeLicenseCheckoutRouteImport.update({
-  id: '/license/checkout',
-  path: '/license/checkout',
-  getParentRoute: () => V1MeRoute,
-} as any)
 const V1MeLicensePlanRoute = V1MeLicensePlanRouteImport.update({
   id: '/license/plan',
   path: '/license/plan',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeLicenseRenewalRoute = V1MeLicenseRenewalRouteImport.update({
-  id: '/license/renewal',
-  path: '/license/renewal',
   getParentRoute: () => V1MeRoute,
 } as any)
 const V1MeLicenseUsersRoute = V1MeLicenseUsersRouteImport.update({
@@ -1713,21 +1543,6 @@ const V1MarketplaceAgentsAdminSubmissionsRoute =
     path: '/v1/marketplace/agents/admin/submissions',
     getParentRoute: () => rootRouteImport,
   } as any)
-const V1MeBillingPlanIndexRoute = V1MeBillingPlanIndexRouteImport.update({
-  id: '/billing/plan/',
-  path: '/billing/plan/',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeBillingPlanMoveRoute = V1MeBillingPlanMoveRouteImport.update({
-  id: '/billing/plan/move',
-  path: '/billing/plan/move',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeBillingPlanPreviewRoute = V1MeBillingPlanPreviewRouteImport.update({
-  id: '/billing/plan/preview',
-  path: '/billing/plan/preview',
-  getParentRoute: () => V1MeRoute,
-} as any)
 const V1MediaJobsJobIdIndexRoute = V1MediaJobsJobIdIndexRouteImport.update({
   id: '/v1/media/jobs/$jobId/',
   path: '/v1/media/jobs/$jobId/',
@@ -2143,11 +1958,9 @@ export interface FileRoutesByFullPath {
   '/th': typeof HomeThRoute
   '/tr': typeof HomeTrRoute
   '/zh': typeof HomeZhRoute
-  '/pricing': typeof PricingPricingRoute
   '/teams': typeof TeamsTeamsRoute
   '/agents/$templateId': typeof AgentsTemplateIdRoute
   '/artifacts/$label': typeof ArtifactsLabelRoute
-  '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/rss.xml': typeof CompareRssDotxmlRoute
@@ -2199,22 +2012,6 @@ export interface FileRoutesByFullPath {
   '/th/contact': typeof ContactThContactRoute
   '/tr/contact': typeof ContactTrContactRoute
   '/zh/contact': typeof ContactZhContactRoute
-  '/ar/pricing': typeof PricingArPricingRoute
-  '/de/pricing': typeof PricingDePricingRoute
-  '/es/pricing': typeof PricingEsPricingRoute
-  '/fa/pricing': typeof PricingFaPricingRoute
-  '/fr/pricing': typeof PricingFrPricingRoute
-  '/he/pricing': typeof PricingHePricingRoute
-  '/it/pricing': typeof PricingItPricingRoute
-  '/ja/pricing': typeof PricingJaPricingRoute
-  '/ko/pricing': typeof PricingKoPricingRoute
-  '/nl/pricing': typeof PricingNlPricingRoute
-  '/pl/pricing': typeof PricingPlPricingRoute
-  '/pt/pricing': typeof PricingPtPricingRoute
-  '/ru/pricing': typeof PricingRuPricingRoute
-  '/th/pricing': typeof PricingThPricingRoute
-  '/tr/pricing': typeof PricingTrPricingRoute
-  '/zh/pricing': typeof PricingZhPricingRoute
   '/ar/teams': typeof TeamsArTeamsRoute
   '/de/teams': typeof TeamsDeTeamsRoute
   '/es/teams': typeof TeamsEsTeamsRoute
@@ -2278,7 +2075,6 @@ export interface FileRoutesByFullPath {
   '/v1/sites/reports': typeof V1SitesReportsRoute
   '/v1/skills/$skillId': typeof V1SkillsSkillIdRouteWithChildren
   '/v1/skills/mine': typeof V1SkillsMineRoute
-  '/v1/stripe/webhook': typeof V1StripeWebhookRoute
   '/v1/team-auth/redeem': typeof V1TeamAuthRedeemRoute
   '/v1/team-auth/ticket': typeof V1TeamAuthTicketRoute
   '/v1/team-hosts/ice-servers': typeof V1TeamHostsIceServersRoute
@@ -2312,16 +2108,9 @@ export interface FileRoutesByFullPath {
   '/v1/email/ses/webhook': typeof V1EmailSesWebhookRoute
   '/v1/marketplace/agents/$agentId': typeof V1MarketplaceAgentsAgentIdRouteWithChildren
   '/v1/marketplace/agents/mine': typeof V1MarketplaceAgentsMineRoute
-  '/v1/me/billing/details': typeof V1MeBillingDetailsRoute
-  '/v1/me/billing/portal': typeof V1MeBillingPortalRoute
-  '/v1/me/billing/storage': typeof V1MeBillingStorageRoute
   '/v1/me/credits/activity': typeof V1MeCreditsActivityRoute
-  '/v1/me/credits/checkout': typeof V1MeCreditsCheckoutRoute
-  '/v1/me/credits/redeem': typeof V1MeCreditsRedeemRoute
   '/v1/me/credits/transfer': typeof V1MeCreditsTransferRoute
-  '/v1/me/license/checkout': typeof V1MeLicenseCheckoutRoute
   '/v1/me/license/plan': typeof V1MeLicensePlanRoute
-  '/v1/me/license/renewal': typeof V1MeLicenseRenewalRoute
   '/v1/me/license/users': typeof V1MeLicenseUsersRoute
   '/v1/mobile-auth/company/exchange': typeof V1MobileAuthCompanyExchangeRoute
   '/v1/mobile-auth/devices/$sessionId': typeof V1MobileAuthDevicesSessionIdRoute
@@ -2354,7 +2143,6 @@ export interface FileRoutesByFullPath {
   '/scim/v2/Users/': typeof ScimV2UsersIndexRoute
   '/v1/extension-sign-in/requests/': typeof V1ExtensionSignInRequestsIndexRoute
   '/v1/marketplace/agents/': typeof V1MarketplaceAgentsIndexRoute
-  '/v1/me/billing/': typeof V1MeBillingIndexRoute
   '/v1/me/credits/': typeof V1MeCreditsIndexRoute
   '/v1/me/license/': typeof V1MeLicenseIndexRoute
   '/v1/media/jobs/': typeof V1MediaJobsIndexRoute
@@ -2369,8 +2157,6 @@ export interface FileRoutesByFullPath {
   '/v1/marketplace/agents/$agentId/install': typeof V1MarketplaceAgentsAgentIdInstallRoute
   '/v1/marketplace/agents/$agentId/listing': typeof V1MarketplaceAgentsAgentIdListingRoute
   '/v1/marketplace/agents/admin/submissions': typeof V1MarketplaceAgentsAdminSubmissionsRouteWithChildren
-  '/v1/me/billing/plan/move': typeof V1MeBillingPlanMoveRoute
-  '/v1/me/billing/plan/preview': typeof V1MeBillingPlanPreviewRoute
   '/v1/sites/admin/$siteId/block': typeof V1SitesAdminSiteIdBlockRoute
   '/v1/sites/uploads/$uploadId/activate': typeof V1SitesUploadsUploadIdActivateRoute
   '/v1/sites/uploads/$uploadId/file': typeof V1SitesUploadsUploadIdFileRoute
@@ -2419,7 +2205,6 @@ export interface FileRoutesByFullPath {
   '/v2/remote/sessions/$sessionId/end': typeof V2RemoteSessionsSessionIdEndRoute
   '/v2/remote/sessions/$sessionId/ticket': typeof V2RemoteSessionsSessionIdTicketRoute
   '/v2/remote/watch/sessions/$watchSessionId': typeof V2RemoteWatchSessionsWatchSessionIdRoute
-  '/v1/me/billing/plan/': typeof V1MeBillingPlanIndexRoute
   '/v1/media/jobs/$jobId/': typeof V1MediaJobsJobIdIndexRoute
   '/v2/hosting/servers/$serverId/': typeof V2HostingServersServerIdIndexRoute
   '/v2/remote/hosts/$hostId/': typeof V2RemoteHostsHostIdIndexRoute
@@ -2475,11 +2260,9 @@ export interface FileRoutesByTo {
   '/th': typeof HomeThRoute
   '/tr': typeof HomeTrRoute
   '/zh': typeof HomeZhRoute
-  '/pricing': typeof PricingPricingRoute
   '/teams': typeof TeamsTeamsRoute
   '/agents/$templateId': typeof AgentsTemplateIdRoute
   '/artifacts/$label': typeof ArtifactsLabelRoute
-  '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/rss.xml': typeof CompareRssDotxmlRoute
@@ -2531,22 +2314,6 @@ export interface FileRoutesByTo {
   '/th/contact': typeof ContactThContactRoute
   '/tr/contact': typeof ContactTrContactRoute
   '/zh/contact': typeof ContactZhContactRoute
-  '/ar/pricing': typeof PricingArPricingRoute
-  '/de/pricing': typeof PricingDePricingRoute
-  '/es/pricing': typeof PricingEsPricingRoute
-  '/fa/pricing': typeof PricingFaPricingRoute
-  '/fr/pricing': typeof PricingFrPricingRoute
-  '/he/pricing': typeof PricingHePricingRoute
-  '/it/pricing': typeof PricingItPricingRoute
-  '/ja/pricing': typeof PricingJaPricingRoute
-  '/ko/pricing': typeof PricingKoPricingRoute
-  '/nl/pricing': typeof PricingNlPricingRoute
-  '/pl/pricing': typeof PricingPlPricingRoute
-  '/pt/pricing': typeof PricingPtPricingRoute
-  '/ru/pricing': typeof PricingRuPricingRoute
-  '/th/pricing': typeof PricingThPricingRoute
-  '/tr/pricing': typeof PricingTrPricingRoute
-  '/zh/pricing': typeof PricingZhPricingRoute
   '/ar/teams': typeof TeamsArTeamsRoute
   '/de/teams': typeof TeamsDeTeamsRoute
   '/es/teams': typeof TeamsEsTeamsRoute
@@ -2610,7 +2377,6 @@ export interface FileRoutesByTo {
   '/v1/sites/reports': typeof V1SitesReportsRoute
   '/v1/skills/$skillId': typeof V1SkillsSkillIdRouteWithChildren
   '/v1/skills/mine': typeof V1SkillsMineRoute
-  '/v1/stripe/webhook': typeof V1StripeWebhookRoute
   '/v1/team-auth/redeem': typeof V1TeamAuthRedeemRoute
   '/v1/team-auth/ticket': typeof V1TeamAuthTicketRoute
   '/v1/team-hosts/ice-servers': typeof V1TeamHostsIceServersRoute
@@ -2644,16 +2410,9 @@ export interface FileRoutesByTo {
   '/v1/email/ses/webhook': typeof V1EmailSesWebhookRoute
   '/v1/marketplace/agents/$agentId': typeof V1MarketplaceAgentsAgentIdRouteWithChildren
   '/v1/marketplace/agents/mine': typeof V1MarketplaceAgentsMineRoute
-  '/v1/me/billing/details': typeof V1MeBillingDetailsRoute
-  '/v1/me/billing/portal': typeof V1MeBillingPortalRoute
-  '/v1/me/billing/storage': typeof V1MeBillingStorageRoute
   '/v1/me/credits/activity': typeof V1MeCreditsActivityRoute
-  '/v1/me/credits/checkout': typeof V1MeCreditsCheckoutRoute
-  '/v1/me/credits/redeem': typeof V1MeCreditsRedeemRoute
   '/v1/me/credits/transfer': typeof V1MeCreditsTransferRoute
-  '/v1/me/license/checkout': typeof V1MeLicenseCheckoutRoute
   '/v1/me/license/plan': typeof V1MeLicensePlanRoute
-  '/v1/me/license/renewal': typeof V1MeLicenseRenewalRoute
   '/v1/me/license/users': typeof V1MeLicenseUsersRoute
   '/v1/mobile-auth/company/exchange': typeof V1MobileAuthCompanyExchangeRoute
   '/v1/mobile-auth/devices/$sessionId': typeof V1MobileAuthDevicesSessionIdRoute
@@ -2686,7 +2445,6 @@ export interface FileRoutesByTo {
   '/scim/v2/Users': typeof ScimV2UsersIndexRoute
   '/v1/extension-sign-in/requests': typeof V1ExtensionSignInRequestsIndexRoute
   '/v1/marketplace/agents': typeof V1MarketplaceAgentsIndexRoute
-  '/v1/me/billing': typeof V1MeBillingIndexRoute
   '/v1/me/credits': typeof V1MeCreditsIndexRoute
   '/v1/me/license': typeof V1MeLicenseIndexRoute
   '/v1/media/jobs': typeof V1MediaJobsIndexRoute
@@ -2701,8 +2459,6 @@ export interface FileRoutesByTo {
   '/v1/marketplace/agents/$agentId/install': typeof V1MarketplaceAgentsAgentIdInstallRoute
   '/v1/marketplace/agents/$agentId/listing': typeof V1MarketplaceAgentsAgentIdListingRoute
   '/v1/marketplace/agents/admin/submissions': typeof V1MarketplaceAgentsAdminSubmissionsRouteWithChildren
-  '/v1/me/billing/plan/move': typeof V1MeBillingPlanMoveRoute
-  '/v1/me/billing/plan/preview': typeof V1MeBillingPlanPreviewRoute
   '/v1/sites/admin/$siteId/block': typeof V1SitesAdminSiteIdBlockRoute
   '/v1/sites/uploads/$uploadId/activate': typeof V1SitesUploadsUploadIdActivateRoute
   '/v1/sites/uploads/$uploadId/file': typeof V1SitesUploadsUploadIdFileRoute
@@ -2751,7 +2507,6 @@ export interface FileRoutesByTo {
   '/v2/remote/sessions/$sessionId/end': typeof V2RemoteSessionsSessionIdEndRoute
   '/v2/remote/sessions/$sessionId/ticket': typeof V2RemoteSessionsSessionIdTicketRoute
   '/v2/remote/watch/sessions/$watchSessionId': typeof V2RemoteWatchSessionsWatchSessionIdRoute
-  '/v1/me/billing/plan': typeof V1MeBillingPlanIndexRoute
   '/v1/media/jobs/$jobId': typeof V1MediaJobsJobIdIndexRoute
   '/v2/hosting/servers/$serverId': typeof V2HostingServersServerIdIndexRoute
   '/v2/remote/hosts/$hostId': typeof V2RemoteHostsHostIdIndexRoute
@@ -2772,7 +2527,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_contact': typeof ContactRouteWithChildren
   '/_home': typeof HomeRouteWithChildren
-  '/_pricing': typeof PricingRouteWithChildren
   '/_teams': typeof TeamsRouteWithChildren
   '/app': typeof AppRoute
   '/app-preview': typeof AppPreviewRoute
@@ -2811,11 +2565,9 @@ export interface FileRoutesById {
   '/_home/th': typeof HomeThRoute
   '/_home/tr': typeof HomeTrRoute
   '/_home/zh': typeof HomeZhRoute
-  '/_pricing/pricing': typeof PricingPricingRoute
   '/_teams/teams': typeof TeamsTeamsRoute
   '/agents/$templateId': typeof AgentsTemplateIdRoute
   '/artifacts/$label': typeof ArtifactsLabelRoute
-  '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/rss.xml': typeof CompareRssDotxmlRoute
@@ -2868,22 +2620,6 @@ export interface FileRoutesById {
   '/_contact/th/contact': typeof ContactThContactRoute
   '/_contact/tr/contact': typeof ContactTrContactRoute
   '/_contact/zh/contact': typeof ContactZhContactRoute
-  '/_pricing/ar/pricing': typeof PricingArPricingRoute
-  '/_pricing/de/pricing': typeof PricingDePricingRoute
-  '/_pricing/es/pricing': typeof PricingEsPricingRoute
-  '/_pricing/fa/pricing': typeof PricingFaPricingRoute
-  '/_pricing/fr/pricing': typeof PricingFrPricingRoute
-  '/_pricing/he/pricing': typeof PricingHePricingRoute
-  '/_pricing/it/pricing': typeof PricingItPricingRoute
-  '/_pricing/ja/pricing': typeof PricingJaPricingRoute
-  '/_pricing/ko/pricing': typeof PricingKoPricingRoute
-  '/_pricing/nl/pricing': typeof PricingNlPricingRoute
-  '/_pricing/pl/pricing': typeof PricingPlPricingRoute
-  '/_pricing/pt/pricing': typeof PricingPtPricingRoute
-  '/_pricing/ru/pricing': typeof PricingRuPricingRoute
-  '/_pricing/th/pricing': typeof PricingThPricingRoute
-  '/_pricing/tr/pricing': typeof PricingTrPricingRoute
-  '/_pricing/zh/pricing': typeof PricingZhPricingRoute
   '/_teams/ar/teams': typeof TeamsArTeamsRoute
   '/_teams/de/teams': typeof TeamsDeTeamsRoute
   '/_teams/es/teams': typeof TeamsEsTeamsRoute
@@ -2947,7 +2683,6 @@ export interface FileRoutesById {
   '/v1/sites/reports': typeof V1SitesReportsRoute
   '/v1/skills/$skillId': typeof V1SkillsSkillIdRouteWithChildren
   '/v1/skills/mine': typeof V1SkillsMineRoute
-  '/v1/stripe/webhook': typeof V1StripeWebhookRoute
   '/v1/team-auth/redeem': typeof V1TeamAuthRedeemRoute
   '/v1/team-auth/ticket': typeof V1TeamAuthTicketRoute
   '/v1/team-hosts/ice-servers': typeof V1TeamHostsIceServersRoute
@@ -2981,16 +2716,9 @@ export interface FileRoutesById {
   '/v1/email/ses/webhook': typeof V1EmailSesWebhookRoute
   '/v1/marketplace/agents/$agentId': typeof V1MarketplaceAgentsAgentIdRouteWithChildren
   '/v1/marketplace/agents/mine': typeof V1MarketplaceAgentsMineRoute
-  '/v1/me/billing/details': typeof V1MeBillingDetailsRoute
-  '/v1/me/billing/portal': typeof V1MeBillingPortalRoute
-  '/v1/me/billing/storage': typeof V1MeBillingStorageRoute
   '/v1/me/credits/activity': typeof V1MeCreditsActivityRoute
-  '/v1/me/credits/checkout': typeof V1MeCreditsCheckoutRoute
-  '/v1/me/credits/redeem': typeof V1MeCreditsRedeemRoute
   '/v1/me/credits/transfer': typeof V1MeCreditsTransferRoute
-  '/v1/me/license/checkout': typeof V1MeLicenseCheckoutRoute
   '/v1/me/license/plan': typeof V1MeLicensePlanRoute
-  '/v1/me/license/renewal': typeof V1MeLicenseRenewalRoute
   '/v1/me/license/users': typeof V1MeLicenseUsersRoute
   '/v1/mobile-auth/company/exchange': typeof V1MobileAuthCompanyExchangeRoute
   '/v1/mobile-auth/devices/$sessionId': typeof V1MobileAuthDevicesSessionIdRoute
@@ -3023,7 +2751,6 @@ export interface FileRoutesById {
   '/scim/v2/Users/': typeof ScimV2UsersIndexRoute
   '/v1/extension-sign-in/requests/': typeof V1ExtensionSignInRequestsIndexRoute
   '/v1/marketplace/agents/': typeof V1MarketplaceAgentsIndexRoute
-  '/v1/me/billing/': typeof V1MeBillingIndexRoute
   '/v1/me/credits/': typeof V1MeCreditsIndexRoute
   '/v1/me/license/': typeof V1MeLicenseIndexRoute
   '/v1/media/jobs/': typeof V1MediaJobsIndexRoute
@@ -3038,8 +2765,6 @@ export interface FileRoutesById {
   '/v1/marketplace/agents/$agentId/install': typeof V1MarketplaceAgentsAgentIdInstallRoute
   '/v1/marketplace/agents/$agentId/listing': typeof V1MarketplaceAgentsAgentIdListingRoute
   '/v1/marketplace/agents/admin/submissions': typeof V1MarketplaceAgentsAdminSubmissionsRouteWithChildren
-  '/v1/me/billing/plan/move': typeof V1MeBillingPlanMoveRoute
-  '/v1/me/billing/plan/preview': typeof V1MeBillingPlanPreviewRoute
   '/v1/sites/admin/$siteId/block': typeof V1SitesAdminSiteIdBlockRoute
   '/v1/sites/uploads/$uploadId/activate': typeof V1SitesUploadsUploadIdActivateRoute
   '/v1/sites/uploads/$uploadId/file': typeof V1SitesUploadsUploadIdFileRoute
@@ -3088,7 +2813,6 @@ export interface FileRoutesById {
   '/v2/remote/sessions/$sessionId/end': typeof V2RemoteSessionsSessionIdEndRoute
   '/v2/remote/sessions/$sessionId/ticket': typeof V2RemoteSessionsSessionIdTicketRoute
   '/v2/remote/watch/sessions/$watchSessionId': typeof V2RemoteWatchSessionsWatchSessionIdRoute
-  '/v1/me/billing/plan/': typeof V1MeBillingPlanIndexRoute
   '/v1/media/jobs/$jobId/': typeof V1MediaJobsJobIdIndexRoute
   '/v2/hosting/servers/$serverId/': typeof V2HostingServersServerIdIndexRoute
   '/v2/remote/hosts/$hostId/': typeof V2RemoteHostsHostIdIndexRoute
@@ -3146,11 +2870,9 @@ export interface FileRouteTypes {
     | '/th'
     | '/tr'
     | '/zh'
-    | '/pricing'
     | '/teams'
     | '/agents/$templateId'
     | '/artifacts/$label'
-    | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
     | '/compare/rss.xml'
@@ -3202,22 +2924,6 @@ export interface FileRouteTypes {
     | '/th/contact'
     | '/tr/contact'
     | '/zh/contact'
-    | '/ar/pricing'
-    | '/de/pricing'
-    | '/es/pricing'
-    | '/fa/pricing'
-    | '/fr/pricing'
-    | '/he/pricing'
-    | '/it/pricing'
-    | '/ja/pricing'
-    | '/ko/pricing'
-    | '/nl/pricing'
-    | '/pl/pricing'
-    | '/pt/pricing'
-    | '/ru/pricing'
-    | '/th/pricing'
-    | '/tr/pricing'
-    | '/zh/pricing'
     | '/ar/teams'
     | '/de/teams'
     | '/es/teams'
@@ -3281,7 +2987,6 @@ export interface FileRouteTypes {
     | '/v1/sites/reports'
     | '/v1/skills/$skillId'
     | '/v1/skills/mine'
-    | '/v1/stripe/webhook'
     | '/v1/team-auth/redeem'
     | '/v1/team-auth/ticket'
     | '/v1/team-hosts/ice-servers'
@@ -3315,16 +3020,9 @@ export interface FileRouteTypes {
     | '/v1/email/ses/webhook'
     | '/v1/marketplace/agents/$agentId'
     | '/v1/marketplace/agents/mine'
-    | '/v1/me/billing/details'
-    | '/v1/me/billing/portal'
-    | '/v1/me/billing/storage'
     | '/v1/me/credits/activity'
-    | '/v1/me/credits/checkout'
-    | '/v1/me/credits/redeem'
     | '/v1/me/credits/transfer'
-    | '/v1/me/license/checkout'
     | '/v1/me/license/plan'
-    | '/v1/me/license/renewal'
     | '/v1/me/license/users'
     | '/v1/mobile-auth/company/exchange'
     | '/v1/mobile-auth/devices/$sessionId'
@@ -3357,7 +3055,6 @@ export interface FileRouteTypes {
     | '/scim/v2/Users/'
     | '/v1/extension-sign-in/requests/'
     | '/v1/marketplace/agents/'
-    | '/v1/me/billing/'
     | '/v1/me/credits/'
     | '/v1/me/license/'
     | '/v1/media/jobs/'
@@ -3372,8 +3069,6 @@ export interface FileRouteTypes {
     | '/v1/marketplace/agents/$agentId/install'
     | '/v1/marketplace/agents/$agentId/listing'
     | '/v1/marketplace/agents/admin/submissions'
-    | '/v1/me/billing/plan/move'
-    | '/v1/me/billing/plan/preview'
     | '/v1/sites/admin/$siteId/block'
     | '/v1/sites/uploads/$uploadId/activate'
     | '/v1/sites/uploads/$uploadId/file'
@@ -3422,7 +3117,6 @@ export interface FileRouteTypes {
     | '/v2/remote/sessions/$sessionId/end'
     | '/v2/remote/sessions/$sessionId/ticket'
     | '/v2/remote/watch/sessions/$watchSessionId'
-    | '/v1/me/billing/plan/'
     | '/v1/media/jobs/$jobId/'
     | '/v2/hosting/servers/$serverId/'
     | '/v2/remote/hosts/$hostId/'
@@ -3478,11 +3172,9 @@ export interface FileRouteTypes {
     | '/th'
     | '/tr'
     | '/zh'
-    | '/pricing'
     | '/teams'
     | '/agents/$templateId'
     | '/artifacts/$label'
-    | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
     | '/compare/rss.xml'
@@ -3534,22 +3226,6 @@ export interface FileRouteTypes {
     | '/th/contact'
     | '/tr/contact'
     | '/zh/contact'
-    | '/ar/pricing'
-    | '/de/pricing'
-    | '/es/pricing'
-    | '/fa/pricing'
-    | '/fr/pricing'
-    | '/he/pricing'
-    | '/it/pricing'
-    | '/ja/pricing'
-    | '/ko/pricing'
-    | '/nl/pricing'
-    | '/pl/pricing'
-    | '/pt/pricing'
-    | '/ru/pricing'
-    | '/th/pricing'
-    | '/tr/pricing'
-    | '/zh/pricing'
     | '/ar/teams'
     | '/de/teams'
     | '/es/teams'
@@ -3613,7 +3289,6 @@ export interface FileRouteTypes {
     | '/v1/sites/reports'
     | '/v1/skills/$skillId'
     | '/v1/skills/mine'
-    | '/v1/stripe/webhook'
     | '/v1/team-auth/redeem'
     | '/v1/team-auth/ticket'
     | '/v1/team-hosts/ice-servers'
@@ -3647,16 +3322,9 @@ export interface FileRouteTypes {
     | '/v1/email/ses/webhook'
     | '/v1/marketplace/agents/$agentId'
     | '/v1/marketplace/agents/mine'
-    | '/v1/me/billing/details'
-    | '/v1/me/billing/portal'
-    | '/v1/me/billing/storage'
     | '/v1/me/credits/activity'
-    | '/v1/me/credits/checkout'
-    | '/v1/me/credits/redeem'
     | '/v1/me/credits/transfer'
-    | '/v1/me/license/checkout'
     | '/v1/me/license/plan'
-    | '/v1/me/license/renewal'
     | '/v1/me/license/users'
     | '/v1/mobile-auth/company/exchange'
     | '/v1/mobile-auth/devices/$sessionId'
@@ -3689,7 +3357,6 @@ export interface FileRouteTypes {
     | '/scim/v2/Users'
     | '/v1/extension-sign-in/requests'
     | '/v1/marketplace/agents'
-    | '/v1/me/billing'
     | '/v1/me/credits'
     | '/v1/me/license'
     | '/v1/media/jobs'
@@ -3704,8 +3371,6 @@ export interface FileRouteTypes {
     | '/v1/marketplace/agents/$agentId/install'
     | '/v1/marketplace/agents/$agentId/listing'
     | '/v1/marketplace/agents/admin/submissions'
-    | '/v1/me/billing/plan/move'
-    | '/v1/me/billing/plan/preview'
     | '/v1/sites/admin/$siteId/block'
     | '/v1/sites/uploads/$uploadId/activate'
     | '/v1/sites/uploads/$uploadId/file'
@@ -3754,7 +3419,6 @@ export interface FileRouteTypes {
     | '/v2/remote/sessions/$sessionId/end'
     | '/v2/remote/sessions/$sessionId/ticket'
     | '/v2/remote/watch/sessions/$watchSessionId'
-    | '/v1/me/billing/plan'
     | '/v1/media/jobs/$jobId'
     | '/v2/hosting/servers/$serverId'
     | '/v2/remote/hosts/$hostId'
@@ -3774,7 +3438,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_contact'
     | '/_home'
-    | '/_pricing'
     | '/_teams'
     | '/app'
     | '/app-preview'
@@ -3813,11 +3476,9 @@ export interface FileRouteTypes {
     | '/_home/th'
     | '/_home/tr'
     | '/_home/zh'
-    | '/_pricing/pricing'
     | '/_teams/teams'
     | '/agents/$templateId'
     | '/artifacts/$label'
-    | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
     | '/compare/rss.xml'
@@ -3870,22 +3531,6 @@ export interface FileRouteTypes {
     | '/_contact/th/contact'
     | '/_contact/tr/contact'
     | '/_contact/zh/contact'
-    | '/_pricing/ar/pricing'
-    | '/_pricing/de/pricing'
-    | '/_pricing/es/pricing'
-    | '/_pricing/fa/pricing'
-    | '/_pricing/fr/pricing'
-    | '/_pricing/he/pricing'
-    | '/_pricing/it/pricing'
-    | '/_pricing/ja/pricing'
-    | '/_pricing/ko/pricing'
-    | '/_pricing/nl/pricing'
-    | '/_pricing/pl/pricing'
-    | '/_pricing/pt/pricing'
-    | '/_pricing/ru/pricing'
-    | '/_pricing/th/pricing'
-    | '/_pricing/tr/pricing'
-    | '/_pricing/zh/pricing'
     | '/_teams/ar/teams'
     | '/_teams/de/teams'
     | '/_teams/es/teams'
@@ -3949,7 +3594,6 @@ export interface FileRouteTypes {
     | '/v1/sites/reports'
     | '/v1/skills/$skillId'
     | '/v1/skills/mine'
-    | '/v1/stripe/webhook'
     | '/v1/team-auth/redeem'
     | '/v1/team-auth/ticket'
     | '/v1/team-hosts/ice-servers'
@@ -3983,16 +3627,9 @@ export interface FileRouteTypes {
     | '/v1/email/ses/webhook'
     | '/v1/marketplace/agents/$agentId'
     | '/v1/marketplace/agents/mine'
-    | '/v1/me/billing/details'
-    | '/v1/me/billing/portal'
-    | '/v1/me/billing/storage'
     | '/v1/me/credits/activity'
-    | '/v1/me/credits/checkout'
-    | '/v1/me/credits/redeem'
     | '/v1/me/credits/transfer'
-    | '/v1/me/license/checkout'
     | '/v1/me/license/plan'
-    | '/v1/me/license/renewal'
     | '/v1/me/license/users'
     | '/v1/mobile-auth/company/exchange'
     | '/v1/mobile-auth/devices/$sessionId'
@@ -4025,7 +3662,6 @@ export interface FileRouteTypes {
     | '/scim/v2/Users/'
     | '/v1/extension-sign-in/requests/'
     | '/v1/marketplace/agents/'
-    | '/v1/me/billing/'
     | '/v1/me/credits/'
     | '/v1/me/license/'
     | '/v1/media/jobs/'
@@ -4040,8 +3676,6 @@ export interface FileRouteTypes {
     | '/v1/marketplace/agents/$agentId/install'
     | '/v1/marketplace/agents/$agentId/listing'
     | '/v1/marketplace/agents/admin/submissions'
-    | '/v1/me/billing/plan/move'
-    | '/v1/me/billing/plan/preview'
     | '/v1/sites/admin/$siteId/block'
     | '/v1/sites/uploads/$uploadId/activate'
     | '/v1/sites/uploads/$uploadId/file'
@@ -4090,7 +3724,6 @@ export interface FileRouteTypes {
     | '/v2/remote/sessions/$sessionId/end'
     | '/v2/remote/sessions/$sessionId/ticket'
     | '/v2/remote/watch/sessions/$watchSessionId'
-    | '/v1/me/billing/plan/'
     | '/v1/media/jobs/$jobId/'
     | '/v2/hosting/servers/$serverId/'
     | '/v2/remote/hosts/$hostId/'
@@ -4111,7 +3744,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   ContactRoute: typeof ContactRouteWithChildren
   HomeRoute: typeof HomeRouteWithChildren
-  PricingRoute: typeof PricingRouteWithChildren
   TeamsRoute: typeof TeamsRouteWithChildren
   AppRoute: typeof AppRoute
   AppPreviewRoute: typeof AppPreviewRoute
@@ -4135,7 +3767,6 @@ export interface RootRouteChildren {
   DotwellKnownJwksDotjsonRoute: typeof DotwellKnownJwksDotjsonRoute
   AgentsTemplateIdRoute: typeof AgentsTemplateIdRoute
   ArtifactsLabelRoute: typeof ArtifactsLabelRoute
-  BillingReturnRoute: typeof BillingReturnRoute
   BrandFileRoute: typeof BrandFileRoute
   CompareSlugRoute: typeof CompareSlugRoute
   CompareRssDotxmlRoute: typeof CompareRssDotxmlRoute
@@ -4206,7 +3837,6 @@ export interface RootRouteChildren {
   V1SitesReportsRoute: typeof V1SitesReportsRoute
   V1SkillsSkillIdRoute: typeof V1SkillsSkillIdRouteWithChildren
   V1SkillsMineRoute: typeof V1SkillsMineRoute
-  V1StripeWebhookRoute: typeof V1StripeWebhookRoute
   V1TeamAuthRedeemRoute: typeof V1TeamAuthRedeemRoute
   V1TeamAuthTicketRoute: typeof V1TeamAuthTicketRoute
   V1TeamHostsIceServersRoute: typeof V1TeamHostsIceServersRoute
@@ -4347,13 +3977,6 @@ declare module '@tanstack/solid-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof HomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_pricing': {
-      id: '/_pricing'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_teams': {
@@ -4629,13 +4252,6 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof HomeZhRouteImport
       parentRoute: typeof HomeRoute
     }
-    '/_pricing/pricing': {
-      id: '/_pricing/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
     '/_teams/teams': {
       id: '/_teams/teams'
       path: '/teams'
@@ -4655,13 +4271,6 @@ declare module '@tanstack/solid-router' {
       path: '/artifacts/$label'
       fullPath: '/artifacts/$label'
       preLoaderRoute: typeof ArtifactsLabelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/billing/return': {
-      id: '/billing/return'
-      path: '/billing/return'
-      fullPath: '/billing/return'
-      preLoaderRoute: typeof BillingReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brand/': {
@@ -5020,118 +4629,6 @@ declare module '@tanstack/solid-router' {
       fullPath: '/zh/contact'
       preLoaderRoute: typeof ContactZhContactRouteImport
       parentRoute: typeof ContactRoute
-    }
-    '/_pricing/ar/pricing': {
-      id: '/_pricing/ar/pricing'
-      path: '/ar/pricing'
-      fullPath: '/ar/pricing'
-      preLoaderRoute: typeof PricingArPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/de/pricing': {
-      id: '/_pricing/de/pricing'
-      path: '/de/pricing'
-      fullPath: '/de/pricing'
-      preLoaderRoute: typeof PricingDePricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/es/pricing': {
-      id: '/_pricing/es/pricing'
-      path: '/es/pricing'
-      fullPath: '/es/pricing'
-      preLoaderRoute: typeof PricingEsPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/fa/pricing': {
-      id: '/_pricing/fa/pricing'
-      path: '/fa/pricing'
-      fullPath: '/fa/pricing'
-      preLoaderRoute: typeof PricingFaPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/fr/pricing': {
-      id: '/_pricing/fr/pricing'
-      path: '/fr/pricing'
-      fullPath: '/fr/pricing'
-      preLoaderRoute: typeof PricingFrPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/he/pricing': {
-      id: '/_pricing/he/pricing'
-      path: '/he/pricing'
-      fullPath: '/he/pricing'
-      preLoaderRoute: typeof PricingHePricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/it/pricing': {
-      id: '/_pricing/it/pricing'
-      path: '/it/pricing'
-      fullPath: '/it/pricing'
-      preLoaderRoute: typeof PricingItPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/ja/pricing': {
-      id: '/_pricing/ja/pricing'
-      path: '/ja/pricing'
-      fullPath: '/ja/pricing'
-      preLoaderRoute: typeof PricingJaPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/ko/pricing': {
-      id: '/_pricing/ko/pricing'
-      path: '/ko/pricing'
-      fullPath: '/ko/pricing'
-      preLoaderRoute: typeof PricingKoPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/nl/pricing': {
-      id: '/_pricing/nl/pricing'
-      path: '/nl/pricing'
-      fullPath: '/nl/pricing'
-      preLoaderRoute: typeof PricingNlPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/pl/pricing': {
-      id: '/_pricing/pl/pricing'
-      path: '/pl/pricing'
-      fullPath: '/pl/pricing'
-      preLoaderRoute: typeof PricingPlPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/pt/pricing': {
-      id: '/_pricing/pt/pricing'
-      path: '/pt/pricing'
-      fullPath: '/pt/pricing'
-      preLoaderRoute: typeof PricingPtPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/ru/pricing': {
-      id: '/_pricing/ru/pricing'
-      path: '/ru/pricing'
-      fullPath: '/ru/pricing'
-      preLoaderRoute: typeof PricingRuPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/th/pricing': {
-      id: '/_pricing/th/pricing'
-      path: '/th/pricing'
-      fullPath: '/th/pricing'
-      preLoaderRoute: typeof PricingThPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/tr/pricing': {
-      id: '/_pricing/tr/pricing'
-      path: '/tr/pricing'
-      fullPath: '/tr/pricing'
-      preLoaderRoute: typeof PricingTrPricingRouteImport
-      parentRoute: typeof PricingRoute
-    }
-    '/_pricing/zh/pricing': {
-      id: '/_pricing/zh/pricing'
-      path: '/zh/pricing'
-      fullPath: '/zh/pricing'
-      preLoaderRoute: typeof PricingZhPricingRouteImport
-      parentRoute: typeof PricingRoute
     }
     '/_teams/ar/teams': {
       id: '/_teams/ar/teams'
@@ -5602,13 +5099,6 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V1SkillsMineRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/v1/stripe/webhook': {
-      id: '/v1/stripe/webhook'
-      path: '/v1/stripe/webhook'
-      fullPath: '/v1/stripe/webhook'
-      preLoaderRoute: typeof V1StripeWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/v1/team-auth/redeem': {
       id: '/v1/team-auth/redeem'
       path: '/v1/team-auth/redeem'
@@ -5833,34 +5323,6 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V1MarketplaceAgentsMineRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/v1/me/billing/': {
-      id: '/v1/me/billing/'
-      path: '/billing'
-      fullPath: '/v1/me/billing/'
-      preLoaderRoute: typeof V1MeBillingIndexRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/billing/details': {
-      id: '/v1/me/billing/details'
-      path: '/billing/details'
-      fullPath: '/v1/me/billing/details'
-      preLoaderRoute: typeof V1MeBillingDetailsRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/billing/portal': {
-      id: '/v1/me/billing/portal'
-      path: '/billing/portal'
-      fullPath: '/v1/me/billing/portal'
-      preLoaderRoute: typeof V1MeBillingPortalRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/billing/storage': {
-      id: '/v1/me/billing/storage'
-      path: '/billing/storage'
-      fullPath: '/v1/me/billing/storage'
-      preLoaderRoute: typeof V1MeBillingStorageRouteImport
-      parentRoute: typeof V1MeRoute
-    }
     '/v1/me/credits/': {
       id: '/v1/me/credits/'
       path: '/credits'
@@ -5873,20 +5335,6 @@ declare module '@tanstack/solid-router' {
       path: '/credits/activity'
       fullPath: '/v1/me/credits/activity'
       preLoaderRoute: typeof V1MeCreditsActivityRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/credits/checkout': {
-      id: '/v1/me/credits/checkout'
-      path: '/credits/checkout'
-      fullPath: '/v1/me/credits/checkout'
-      preLoaderRoute: typeof V1MeCreditsCheckoutRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/credits/redeem': {
-      id: '/v1/me/credits/redeem'
-      path: '/credits/redeem'
-      fullPath: '/v1/me/credits/redeem'
-      preLoaderRoute: typeof V1MeCreditsRedeemRouteImport
       parentRoute: typeof V1MeRoute
     }
     '/v1/me/credits/transfer': {
@@ -5903,25 +5351,11 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V1MeLicenseIndexRouteImport
       parentRoute: typeof V1MeRoute
     }
-    '/v1/me/license/checkout': {
-      id: '/v1/me/license/checkout'
-      path: '/license/checkout'
-      fullPath: '/v1/me/license/checkout'
-      preLoaderRoute: typeof V1MeLicenseCheckoutRouteImport
-      parentRoute: typeof V1MeRoute
-    }
     '/v1/me/license/plan': {
       id: '/v1/me/license/plan'
       path: '/license/plan'
       fullPath: '/v1/me/license/plan'
       preLoaderRoute: typeof V1MeLicensePlanRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/license/renewal': {
-      id: '/v1/me/license/renewal'
-      path: '/license/renewal'
-      fullPath: '/v1/me/license/renewal'
-      preLoaderRoute: typeof V1MeLicenseRenewalRouteImport
       parentRoute: typeof V1MeRoute
     }
     '/v1/me/license/users': {
@@ -6210,27 +5644,6 @@ declare module '@tanstack/solid-router' {
       fullPath: '/v1/marketplace/agents/admin/submissions'
       preLoaderRoute: typeof V1MarketplaceAgentsAdminSubmissionsRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/v1/me/billing/plan/': {
-      id: '/v1/me/billing/plan/'
-      path: '/billing/plan'
-      fullPath: '/v1/me/billing/plan/'
-      preLoaderRoute: typeof V1MeBillingPlanIndexRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/billing/plan/move': {
-      id: '/v1/me/billing/plan/move'
-      path: '/billing/plan/move'
-      fullPath: '/v1/me/billing/plan/move'
-      preLoaderRoute: typeof V1MeBillingPlanMoveRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/billing/plan/preview': {
-      id: '/v1/me/billing/plan/preview'
-      path: '/billing/plan/preview'
-      fullPath: '/v1/me/billing/plan/preview'
-      preLoaderRoute: typeof V1MeBillingPlanPreviewRouteImport
-      parentRoute: typeof V1MeRoute
     }
     '/v1/media/jobs/$jobId/': {
       id: '/v1/media/jobs/$jobId/'
@@ -6761,49 +6174,6 @@ const HomeRouteChildren: HomeRouteChildren = {
 
 const HomeRouteWithChildren = HomeRoute._addFileChildren(HomeRouteChildren)
 
-interface PricingRouteChildren {
-  PricingPricingRoute: typeof PricingPricingRoute
-  PricingArPricingRoute: typeof PricingArPricingRoute
-  PricingDePricingRoute: typeof PricingDePricingRoute
-  PricingEsPricingRoute: typeof PricingEsPricingRoute
-  PricingFaPricingRoute: typeof PricingFaPricingRoute
-  PricingFrPricingRoute: typeof PricingFrPricingRoute
-  PricingHePricingRoute: typeof PricingHePricingRoute
-  PricingItPricingRoute: typeof PricingItPricingRoute
-  PricingJaPricingRoute: typeof PricingJaPricingRoute
-  PricingKoPricingRoute: typeof PricingKoPricingRoute
-  PricingNlPricingRoute: typeof PricingNlPricingRoute
-  PricingPlPricingRoute: typeof PricingPlPricingRoute
-  PricingPtPricingRoute: typeof PricingPtPricingRoute
-  PricingRuPricingRoute: typeof PricingRuPricingRoute
-  PricingThPricingRoute: typeof PricingThPricingRoute
-  PricingTrPricingRoute: typeof PricingTrPricingRoute
-  PricingZhPricingRoute: typeof PricingZhPricingRoute
-}
-
-const PricingRouteChildren: PricingRouteChildren = {
-  PricingPricingRoute: PricingPricingRoute,
-  PricingArPricingRoute: PricingArPricingRoute,
-  PricingDePricingRoute: PricingDePricingRoute,
-  PricingEsPricingRoute: PricingEsPricingRoute,
-  PricingFaPricingRoute: PricingFaPricingRoute,
-  PricingFrPricingRoute: PricingFrPricingRoute,
-  PricingHePricingRoute: PricingHePricingRoute,
-  PricingItPricingRoute: PricingItPricingRoute,
-  PricingJaPricingRoute: PricingJaPricingRoute,
-  PricingKoPricingRoute: PricingKoPricingRoute,
-  PricingNlPricingRoute: PricingNlPricingRoute,
-  PricingPlPricingRoute: PricingPlPricingRoute,
-  PricingPtPricingRoute: PricingPtPricingRoute,
-  PricingRuPricingRoute: PricingRuPricingRoute,
-  PricingThPricingRoute: PricingThPricingRoute,
-  PricingTrPricingRoute: PricingTrPricingRoute,
-  PricingZhPricingRoute: PricingZhPricingRoute,
-}
-
-const PricingRouteWithChildren =
-  PricingRoute._addFileChildren(PricingRouteChildren)
-
 interface TeamsRouteChildren {
   TeamsTeamsRoute: typeof TeamsTeamsRoute
   TeamsArTeamsRoute: typeof TeamsArTeamsRoute
@@ -6872,23 +6242,12 @@ interface V1MeRouteChildren {
   V1MeProfileRoute: typeof V1MeProfileRoute
   V1MeReferralsRoute: typeof V1MeReferralsRoute
   V1MeServerUsageRoute: typeof V1MeServerUsageRoute
-  V1MeBillingDetailsRoute: typeof V1MeBillingDetailsRoute
-  V1MeBillingPortalRoute: typeof V1MeBillingPortalRoute
-  V1MeBillingStorageRoute: typeof V1MeBillingStorageRoute
   V1MeCreditsActivityRoute: typeof V1MeCreditsActivityRoute
-  V1MeCreditsCheckoutRoute: typeof V1MeCreditsCheckoutRoute
-  V1MeCreditsRedeemRoute: typeof V1MeCreditsRedeemRoute
   V1MeCreditsTransferRoute: typeof V1MeCreditsTransferRoute
-  V1MeLicenseCheckoutRoute: typeof V1MeLicenseCheckoutRoute
   V1MeLicensePlanRoute: typeof V1MeLicensePlanRoute
-  V1MeLicenseRenewalRoute: typeof V1MeLicenseRenewalRoute
   V1MeLicenseUsersRoute: typeof V1MeLicenseUsersRoute
-  V1MeBillingIndexRoute: typeof V1MeBillingIndexRoute
   V1MeCreditsIndexRoute: typeof V1MeCreditsIndexRoute
   V1MeLicenseIndexRoute: typeof V1MeLicenseIndexRoute
-  V1MeBillingPlanMoveRoute: typeof V1MeBillingPlanMoveRoute
-  V1MeBillingPlanPreviewRoute: typeof V1MeBillingPlanPreviewRoute
-  V1MeBillingPlanIndexRoute: typeof V1MeBillingPlanIndexRoute
 }
 
 const V1MeRouteChildren: V1MeRouteChildren = {
@@ -6901,23 +6260,12 @@ const V1MeRouteChildren: V1MeRouteChildren = {
   V1MeProfileRoute: V1MeProfileRoute,
   V1MeReferralsRoute: V1MeReferralsRoute,
   V1MeServerUsageRoute: V1MeServerUsageRoute,
-  V1MeBillingDetailsRoute: V1MeBillingDetailsRoute,
-  V1MeBillingPortalRoute: V1MeBillingPortalRoute,
-  V1MeBillingStorageRoute: V1MeBillingStorageRoute,
   V1MeCreditsActivityRoute: V1MeCreditsActivityRoute,
-  V1MeCreditsCheckoutRoute: V1MeCreditsCheckoutRoute,
-  V1MeCreditsRedeemRoute: V1MeCreditsRedeemRoute,
   V1MeCreditsTransferRoute: V1MeCreditsTransferRoute,
-  V1MeLicenseCheckoutRoute: V1MeLicenseCheckoutRoute,
   V1MeLicensePlanRoute: V1MeLicensePlanRoute,
-  V1MeLicenseRenewalRoute: V1MeLicenseRenewalRoute,
   V1MeLicenseUsersRoute: V1MeLicenseUsersRoute,
-  V1MeBillingIndexRoute: V1MeBillingIndexRoute,
   V1MeCreditsIndexRoute: V1MeCreditsIndexRoute,
   V1MeLicenseIndexRoute: V1MeLicenseIndexRoute,
-  V1MeBillingPlanMoveRoute: V1MeBillingPlanMoveRoute,
-  V1MeBillingPlanPreviewRoute: V1MeBillingPlanPreviewRoute,
-  V1MeBillingPlanIndexRoute: V1MeBillingPlanIndexRoute,
 }
 
 const V1MeRouteWithChildren = V1MeRoute._addFileChildren(V1MeRouteChildren)
@@ -7042,7 +6390,6 @@ const V1MarketplaceAgentsAdminSubmissionsRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRouteWithChildren,
   HomeRoute: HomeRouteWithChildren,
-  PricingRoute: PricingRouteWithChildren,
   TeamsRoute: TeamsRouteWithChildren,
   AppRoute: AppRoute,
   AppPreviewRoute: AppPreviewRoute,
@@ -7067,7 +6414,6 @@ const rootRouteChildren: RootRouteChildren = {
   DotwellKnownJwksDotjsonRoute: DotwellKnownJwksDotjsonRoute,
   AgentsTemplateIdRoute: AgentsTemplateIdRoute,
   ArtifactsLabelRoute: ArtifactsLabelRoute,
-  BillingReturnRoute: BillingReturnRoute,
   BrandFileRoute: BrandFileRoute,
   CompareSlugRoute: CompareSlugRoute,
   CompareRssDotxmlRoute: CompareRssDotxmlRoute,
@@ -7138,7 +6484,6 @@ const rootRouteChildren: RootRouteChildren = {
   V1SitesReportsRoute: V1SitesReportsRoute,
   V1SkillsSkillIdRoute: V1SkillsSkillIdRouteWithChildren,
   V1SkillsMineRoute: V1SkillsMineRoute,
-  V1StripeWebhookRoute: V1StripeWebhookRoute,
   V1TeamAuthRedeemRoute: V1TeamAuthRedeemRoute,
   V1TeamAuthTicketRoute: V1TeamAuthTicketRoute,
   V1TeamHostsIceServersRoute: V1TeamHostsIceServersRoute,

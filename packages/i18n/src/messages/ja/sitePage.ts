@@ -140,14 +140,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "所有者が削除したか、期限が切れたか、KiyaCodBots がブロックしました。",
   "sitePage.artifact.missingBody": "リンクが正しくありません。所有者に新しいリンクを依頼してください。",
   "sitePage.artifact.home": "ホームページへ",
-  "sitePage.pricing.title": "KiyaCodBots の料金",
-  "sitePage.pricing.description":
-    "ホスト型サーバーとチーム向けライセンス。自分のコンピューターでの個人利用なら KiyaCodBots は無料です。",
-  "sitePage.pricing.imageAlt": "「Small team. Bright ideas.」ガラスのドームの中にいる 3 体の KiyaCodBots エージェント",
   "sitePage.pricing.heading": "料金",
-  "sitePage.pricing.personal.title": "個人利用は無料",
-  "sitePage.pricing.personal.body":
-    "すべての機能を、自分のコンピューターで、すでに契約している AI プランで使えます。サーバーもライセンスも不要です。",
   "sitePage.pricing.enterprise.title": "エンタープライズ",
   "sitePage.pricing.enterprise.body":
     "より大きなサーバー、{count} 人を超えるメンバー、そのほかのご要望にも対応します。エンタープライズサポート付きです。",

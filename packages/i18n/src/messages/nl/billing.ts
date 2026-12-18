@@ -208,7 +208,6 @@ export const messages = {
   "billing.order.server.specs.storage": "NVMe-opslag",
   "billing.order.server.specs.size": "{size} GB",
   "billing.order.license.withCredits": "{detail} · {credits}",
-  "billing.order.cta.download": "Downloaden",
   "billing.license.invite.title": "Gebruiker aan de licentie toevoegen?",
   "billing.license.invite.description":
     "Deze uitnodiging voegt 1 gebruiker toe aan je licentie: {price} meer per maand.",

@@ -140,14 +140,7 @@ export const messages = {
   "sitePage.artifact.goneBody": "El propietario lo eliminó, caducó u KiyaCodBots lo bloqueó.",
   "sitePage.artifact.missingBody": "El enlace no es correcto. Pide un enlace nuevo al propietario.",
   "sitePage.artifact.home": "Ir a la página de inicio",
-  "sitePage.pricing.title": "Precios de KiyaCodBots",
-  "sitePage.pricing.description":
-    "Servidores alojados y una licencia para equipos. KiyaCodBots es gratis para uso personal en tu propio equipo.",
-  "sitePage.pricing.imageAlt": "Equipo pequeño. Grandes ideas. Tres agentes de KiyaCodBots bajo una cúpula de cristal",
   "sitePage.pricing.heading": "Precios",
-  "sitePage.pricing.personal.title": "El uso personal es gratis",
-  "sitePage.pricing.personal.body":
-    "Todas las funciones, en tu propio equipo, con los planes de IA que ya pagas. Sin servidor y sin licencia.",
   "sitePage.pricing.enterprise.title": "Empresas",
   "sitePage.pricing.enterprise.body":
     "Servidores más grandes, más de {count} miembros o cualquier otra cosa que necesites. Con soporte empresarial.",

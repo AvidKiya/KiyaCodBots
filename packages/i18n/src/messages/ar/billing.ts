@@ -317,7 +317,6 @@ export const messages = {
   "billing.order.unit.free": "إلى الأبد",
   "billing.order.cta.server": "إنشاء خادم",
   "billing.order.cta.license": "شراء ترخيص",
-  "billing.order.cta.download": "تنزيل",
   "billing.order.cta.keepComputer": "واصل على هذا الحاسوب",
   "billing.license.invite.title": "إضافة مستخدم إلى الترخيص؟",
   "billing.license.invite.description": "تضيف هذه الدعوة مستخدمًا واحدًا إلى ترخيصك: {price} إضافية شهريًا.",

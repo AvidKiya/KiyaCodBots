@@ -150,13 +150,7 @@ export const messages = {
   "sitePage.credits.soon": "เร็ว ๆ นี้",
   "sitePage.credits.empty": "ไม่มีโมเดลที่ตรงกับ “{query}”",
   "sitePage.credits.credits": "เครดิต",
-  "sitePage.pricing.title": "ราคา KiyaCodBots",
-  "sitePage.pricing.description": "เซิร์ฟเวอร์โฮสต์และไลเซนส์สำหรับทีม ใช้ KiyaCodBots ส่วนตัวบนคอมพิวเตอร์ของคุณเองได้ฟรี",
-  "sitePage.pricing.imageAlt": "ทีมเล็ก ไอเดียสดใส เอเจนต์ KiyaCodBots สามตัวใต้โดมแก้ว",
   "sitePage.pricing.heading": "ราคา",
-  "sitePage.pricing.personal.title": "ใช้ส่วนตัวฟรี",
-  "sitePage.pricing.personal.body":
-    "ได้ทุกฟีเจอร์บนคอมพิวเตอร์ของคุณเอง ใช้ร่วมกับแพ็กเกจ AI ที่คุณจ่ายอยู่แล้ว ไม่ต้องมีเซิร์ฟเวอร์และไม่ต้องซื้อไลเซนส์",
   "sitePage.pricing.enterprise.title": "องค์กร",
   "sitePage.pricing.enterprise.body": "เซิร์ฟเวอร์ที่ใหญ่ขึ้น สมาชิกมากกว่า {count} คน หรือสิ่งอื่นที่คุณต้องการ พร้อมการสนับสนุนระดับองค์กร",
   "sitePage.pricing.enterprise.contact": "ติดต่อฝ่ายขาย",

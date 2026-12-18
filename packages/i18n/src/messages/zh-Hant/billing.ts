@@ -263,7 +263,6 @@ export const messages = {
   "billing.order.unit.free": "永久免費",
   "billing.order.cta.server": "建立伺服器",
   "billing.order.cta.license": "購買許可證",
-  "billing.order.cta.download": "下載",
   "billing.order.cta.keepComputer": "繼續用這台電腦",
   "billing.license.invite.title": "將一名使用者新增到許可證？",
   "billing.license.invite.description": "此邀請會為你的許可證增加 1 個使用者：每月多支付 {price}。",

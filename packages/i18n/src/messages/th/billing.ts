@@ -254,7 +254,6 @@ export const messages = {
   "billing.order.unit.free": "ตลอดไป",
   "billing.order.cta.server": "สร้างเซิร์ฟเวอร์",
   "billing.order.cta.license": "ซื้อไลเซนส์",
-  "billing.order.cta.download": "ดาวน์โหลด",
   "billing.order.cta.keepComputer": "ใช้คอมพิวเตอร์เครื่องนี้ต่อไป",
   "billing.license.invite.title": "เพิ่มผู้ใช้ในไลเซนส์ไหม",
   "billing.license.invite.description": "คำเชิญนี้จะเพิ่มผู้ใช้ 1 คนในไลเซนส์ของคุณ: เพิ่มขึ้น {price} ต่อเดือน",
