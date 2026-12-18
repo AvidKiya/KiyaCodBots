@@ -188,14 +188,22 @@ jobs:
         id: check
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Continue'
           $ver = $env:TAG -replace '^fa-v', ''
-          $existing = (gh release view $env:TAG --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' 2>$null) -split "`n"
+          $existing = @()
+          try {
+            $out = gh release view $env:TAG --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' 2>$null
+            if ($LASTEXITCODE -eq 0 -and $out) { $existing = @($out -split "`n") }
+          } catch {
+            Write-Host "No release for $env:TAG yet; treating as fresh build."
+          }
           if (($existing -contains "KiyaCodBots-$ver-x64.exe") -and ($existing -contains "latest.yml")) {
             Write-Host "Windows x64 assets already uploaded; skipping rebuild."
             "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           } else {
             "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
+          exit 0
 
       - name: Set up Bun and Node
         if: steps.check.outputs.skip != 'true'
