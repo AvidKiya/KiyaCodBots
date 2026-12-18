@@ -1,10 +1,10 @@
-import { avatarEmojiForSeed, avatarHeadColor, avatarStyleForSeed } from "@openbot/brand/bloub-avatar";
+import { avatarHeadColor, avatarStyleForSeed } from "@openbot/brand/bloub-avatar";
 import { type AvatarMood, avatarMoodIsBusy, avatarMoodPresentation } from "@openbot/brand/bloub-avatar-motion";
 import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
 import { Canvas, Picture } from "@shopify/react-native-skia";
 import { Image } from "expo-image";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PixelRatio, StyleSheet, Text, View } from "react-native";
+import { PixelRatio, StyleSheet, View } from "react-native";
 import Animated, {
   convertToRGBA,
   type DerivedValue,
@@ -119,36 +119,24 @@ export const BloubAvatarPreview = memo(function BloubAvatarPreview(
   props: Omit<BloubAvatarProps, "agentId"> & AgentPhotoProps & AvatarPreviewOptions,
 ) {
   const size = props.size ?? 54;
-  const emoji = avatarEmojiForSeed(props.seed);
   return (
     <AgentPhoto
       {...props}
       size={size}
       rings={props.rings ? !props.disconnected && avatarMoodPresentation(props.mood ?? "idle").rings : undefined}
     >
-      {emoji ? (
-        <EmojiAvatar
-          emoji={emoji}
-          seed={props.seed}
-          hue={props.hue}
-          color={props.color ?? null}
-          size={size}
-          disconnected={props.disconnected === true}
-        />
-      ) : (
-        <PlushAvatar
-          seed={props.seed}
-          hue={props.hue}
-          color={props.color ?? null}
-          size={size}
-          mood={props.mood}
-          thinkingDots={props.thinkingDots}
-          animateIdle={props.animateIdle}
-          paused={props.paused}
-          disconnected={props.disconnected}
-          transition={props.transition}
-        />
-      )}
+      <PlushAvatar
+        seed={props.seed}
+        hue={props.hue}
+        color={props.color ?? null}
+        size={size}
+        mood={props.mood}
+        thinkingDots={props.thinkingDots}
+        animateIdle={props.animateIdle}
+        paused={props.paused}
+        disconnected={props.disconnected}
+        transition={props.transition}
+      />
     </AgentPhoto>
   );
 });
@@ -406,57 +394,12 @@ function PlushPicture({
   );
 }
 
-const EmojiAvatar = memo(function EmojiAvatar({
-  emoji,
-  seed,
-  hue,
-  color,
-  size,
-  disconnected = false,
-}: {
-  emoji: string;
-  seed: string;
-  hue: AvatarHue | null;
-  color: AvatarColor | null;
-  size: number;
-  disconnected?: boolean;
-}) {
-  return (
-    <View
-      pointerEvents="none"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size / 2,
-        backgroundColor: avatarHeadColor(seed, hue, color),
-        alignItems: "center",
-        justifyContent: "center",
-        opacity: disconnected ? DISCONNECTED_APPEARANCE.opacity : 1,
-      }}
-    >
-      <Text style={{ fontSize: Math.round(size * 0.52), lineHeight: Math.round(size * 0.58) }}>{emoji}</Text>
-    </View>
-  );
-});
-
 export const BloubAvatarThumbnail = memo(function BloubAvatarThumbnail(
   props: Omit<BloubAvatarProps, "agentId"> & AgentPhotoProps & { disconnected?: boolean },
 ) {
-  const emoji = avatarEmojiForSeed(props.seed);
   return (
     <AgentPhoto {...props} size={props.size ?? 48}>
-      {emoji ? (
-        <EmojiAvatar
-          emoji={emoji}
-          seed={props.seed}
-          hue={props.hue}
-          color={props.color ?? null}
-          size={props.size ?? 48}
-          disconnected={props.disconnected === true}
-        />
-      ) : (
-        <AvatarThumbnail {...props} />
-      )}
+      <AvatarThumbnail {...props} />
     </AgentPhoto>
   );
 });

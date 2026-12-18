@@ -1,16 +1,15 @@
 import type { ExpressionId } from "@norbert_bodziony/bloub";
 import {
   AVATAR_COLOR_CHOICES,
-  AVATAR_EMOJI_CHOICES,
   AVATAR_EXPRESSIONS,
+  type AvatarCharacterPreset,
   type AvatarColorChoice,
   type AvatarColorPresetId,
   type AvatarStyle,
+  avatarCharacterPresets,
   avatarDefaultSeed,
-  avatarEmojiForSeed,
   avatarHeadColor,
   avatarHueForColor,
-  avatarSeedForEmoji,
   avatarStyleForSeed,
   bloubAvatarProfile,
   isAvatarColorChoice,
@@ -22,7 +21,7 @@ import type { MobileTextKey } from "@openbot/i18n/mobile";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { memo, type ReactNode, useCallback, useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { AgentColorGlow } from "@/features/agents/components/agent-color-glow";
 import { AvatarThumbnail, BloubAvatarPreview } from "@/features/agents/components/bloub-avatar";
 import { UsageSegments } from "@/features/agents/components/usage-segments";
@@ -109,7 +108,6 @@ export function AgentAppearancePicker({
   const style = avatarStyleForSeed(seed);
   const { shape, expression } = bloubAvatarProfile(seed, null);
   const resetSeed = useMemo(() => avatarDefaultSeed(faceKey, style), [faceKey, style]);
-  const emojiActive = avatarEmojiForSeed(seed) !== null;
 
   const selectSeed = useCallback(
     (next: string) => {
@@ -123,6 +121,14 @@ export function AgentAppearancePicker({
       onSeedChange(next);
     },
     [color, faceKey, hue, onColorChange, onSeedChange, seed, targetColor],
+  );
+  const selectCharacter = useCallback(
+    (preset: AvatarCharacterPreset) => {
+      if (preset.seed === seed && preset.hue === hue && color === null) return;
+      onColorChange({ hue: preset.hue, color: null });
+      onSeedChange(preset.seed);
+    },
+    [color, hue, onColorChange, onSeedChange, seed],
   );
   const selectFace = useCallback(
     (change: Partial<AvatarFace> & { style?: AvatarStyle }) => {
@@ -167,7 +173,7 @@ export function AgentAppearancePicker({
       ) : null}
       {showFaces ? (
         <>
-          <AvatarEmojiOptions seed={seed} disabled={disabled} onSelect={selectSeed} />
+          <AvatarCharacterOptions seed={seed} hue={hue} color={color} disabled={disabled} onSelect={selectCharacter} />
           <AvatarStyleOptions style={style} disabled={disabled} onStyleChange={selectStyle} />
           <AvatarShapeOptions
             faceKey={faceKey}
@@ -178,7 +184,6 @@ export function AgentAppearancePicker({
             color={color}
             shownColor={targetColor}
             disabled={disabled}
-            faceInactive={emojiActive}
             onSelect={selectFace}
             canReset={seed !== resetSeed}
             onReset={resetFace}
@@ -193,7 +198,6 @@ export function AgentAppearancePicker({
             color={color}
             shownColor={targetColor}
             disabled={disabled}
-            faceInactive={emojiActive}
             onSelect={selectFace}
           />
           <AvatarColorOptions hue={hue} color={color} disabled={disabled} onColorChange={onColorChange} />
@@ -257,36 +261,40 @@ export function HeadingAction({
   );
 }
 
-const EMOJI_COLUMNS = 6;
+const CHARACTER_COLUMNS = 6;
 
-const AvatarEmojiOptions = memo(function AvatarEmojiOptions({
+const AvatarCharacterOptions = memo(function AvatarCharacterOptions({
   seed,
+  hue,
+  color,
   disabled,
   onSelect,
 }: {
   seed: string;
+  hue: AvatarHue | null;
+  color: AvatarColor | null;
   disabled: boolean;
-  onSelect: (seed: string) => void;
+  onSelect: (preset: AvatarCharacterPreset) => void;
 }) {
   const { t } = useText();
-  const active = avatarEmojiForSeed(seed);
+  const presets = avatarCharacterPresets();
   return (
-    <AppearanceSection title={t("mobile.agent.appearance.emoji")}>
+    <AppearanceSection title={t("mobile.agent.appearance.characters")}>
       <View
         className="flex-row flex-wrap"
         accessibilityRole="radiogroup"
-        accessibilityLabel={t("mobile.agent.appearance.emoji")}
+        accessibilityLabel={t("mobile.agent.appearance.characters")}
       >
-        {AVATAR_EMOJI_CHOICES.map((glyph) => (
+        {presets.map((preset, index) => (
           <ChoiceCell
-            key={glyph}
-            columns={EMOJI_COLUMNS}
-            label={t("mobile.agent.appearance.emojiOption", { emoji: glyph })}
-            checked={active === glyph}
+            key={preset.id}
+            columns={CHARACTER_COLUMNS}
+            label={t("mobile.agent.appearance.characterOption", { number: index + 1 })}
+            checked={seed === preset.seed && hue === preset.hue && color === null}
             disabled={disabled}
-            onPress={() => onSelect(avatarSeedForEmoji(glyph))}
+            onPress={() => onSelect(preset)}
           >
-            <Text style={{ fontSize: 22, lineHeight: 26 }}>{glyph}</Text>
+            <AvatarThumbnail seed={preset.seed} hue={preset.hue} color={null} size={40} animateColor={!isAndroid} />
           </ChoiceCell>
         ))}
       </View>
@@ -374,7 +382,6 @@ interface FaceOptionsProps {
   color: AvatarColor | null;
   shownColor: string;
   disabled: boolean;
-  faceInactive?: boolean;
   onSelect: (face: Partial<AvatarFace>) => void;
 }
 
@@ -391,7 +398,6 @@ const AvatarShapeOptions = memo(function AvatarShapeOptions({
   color,
   shownColor,
   disabled,
-  faceInactive = false,
   onSelect,
   canReset,
   onReset,
@@ -436,7 +442,7 @@ const AvatarShapeOptions = memo(function AvatarShapeOptions({
             key={option}
             columns={SHAPE_COLUMNS}
             label={t("mobile.agent.appearance.shapeOption", { number: index + 1 })}
-            checked={!faceInactive && option === shape}
+            checked={option === shape}
             disabled={disabled}
             onPress={() => onSelect({ shape: option })}
           >
@@ -463,7 +469,6 @@ const AvatarEyesOptions = memo(function AvatarEyesOptions({
   color,
   shownColor,
   disabled,
-  faceInactive = false,
   onSelect,
 }: FaceOptionsProps) {
   const { t } = useText();
@@ -484,7 +489,7 @@ const AvatarEyesOptions = memo(function AvatarEyesOptions({
             key={option}
             columns={EYES_COLUMNS}
             label={t("mobile.agent.appearance.eyesOption", { number: index + 1 })}
-            checked={!faceInactive && option === expression}
+            checked={option === expression}
             disabled={disabled}
             onPress={() => onSelect({ expression: option })}
           >

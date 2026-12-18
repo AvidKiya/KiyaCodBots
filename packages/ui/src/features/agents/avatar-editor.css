@@ -207,13 +207,8 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.avatar-emoji-grid {
+.avatar-character-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.avatar-emoji-choice-glyph {
-  font-size: 22px;
-  line-height: 1;
 }
 
 .avatar-face-choice,

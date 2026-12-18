@@ -1,5 +1,5 @@
 import { BloubBot } from "@norbert_bodziony/bloub";
-import { avatarEmojiForSeed, avatarHeadColor, bloubAvatarProfile } from "@openbot/brand/bloub-avatar";
+import { bloubAvatarProfile } from "@openbot/brand/bloub-avatar";
 import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
@@ -7,19 +7,17 @@ import { flush } from "solid-js";
 export type AvatarMotion = "hover" | "always" | "idle";
 export {
   AVATAR_COLOR_CHOICES,
-  AVATAR_EMOJI_CHOICES,
   AVATAR_EXPRESSIONS,
   AVATAR_HUE_CHOICES,
   AVATAR_STYLES,
+  type AvatarCharacterPreset,
   type AvatarColorChoice,
-  type AvatarEmojiChoice,
   type AvatarStyle,
+  avatarCharacterPresets,
   avatarDefaultSeed,
-  avatarEmojiForSeed,
   avatarHeadColor,
   avatarHueForColor,
   avatarHueSwatch,
-  avatarSeedForEmoji,
   avatarSeedForFace,
   avatarStyleForSeed,
   type BloubAvatarProfile,
@@ -41,8 +39,6 @@ export function createStaticAvatarSvg(
   hue: AvatarHue | null,
   color: AvatarColor | null = null,
 ): SVGSVGElement {
-  const emoji = avatarEmojiForSeed(seed);
-  if (emoji) return createEmojiAvatarSvg(emoji, avatarHeadColor(seed, hue, color));
   const host = document.createElement("span");
   const dispose = mountStaticAvatar(host, seed, hue, color);
   const svg = host.querySelector("svg");
@@ -57,27 +53,6 @@ export function createStaticAvatarSvg(
   }
   dispose();
   return result;
-}
-
-function createEmojiAvatarSvg(emoji: string, tint: string): SVGSVGElement {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 128 128");
-  svg.setAttribute("aria-hidden", "true");
-  const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  circle.setAttribute("cx", "64");
-  circle.setAttribute("cy", "64");
-  circle.setAttribute("r", "50");
-  circle.setAttribute("fill", tint);
-  const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-  text.setAttribute("x", "64");
-  text.setAttribute("y", "66");
-  text.setAttribute("text-anchor", "middle");
-  text.setAttribute("dominant-baseline", "central");
-  text.setAttribute("font-size", "46");
-  text.textContent = emoji;
-  svg.appendChild(circle);
-  svg.appendChild(text);
-  return svg;
 }
 
 function mountStaticAvatar(
