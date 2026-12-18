@@ -80,7 +80,7 @@ class BrowserKeysView(context: Context, appContext: AppContext) : ExpoView(conte
 
 class BrowserKeysModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("OpenBotBrowserKeys")
+    Name("KiyaCodBotsBrowserKeys")
 
     View(BrowserKeysView::class) {
       Events("onKey")

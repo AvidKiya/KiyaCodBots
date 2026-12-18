@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotComposerPaste'
+  s.name           = 'KiyaCodBotsPushKeys'
   s.version        = '1.0.0'
-  s.summary        = 'File paste for the OpenBot chat composer'
-  s.description    = 'Gives photos, videos and other files pasted in the chat composer to JavaScript as files.'
+  s.summary        = 'Atomic writes of the KiyaCodBots notification keys'
+  s.description    = 'Replaces the notification keys file in one step, so the notification extension never reads a part of it.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

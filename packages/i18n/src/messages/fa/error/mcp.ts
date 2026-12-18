@@ -3,16 +3,16 @@ import type { messages as source } from "../../en/error/mcp";
 
 export const messages = {
   "error.mcp.managementFailed":
-    "OpenBot نتوانست دسترسی MCP را به‌روزرسانی کند. نام اتصال، مجوزها و محدودیت‌ها را بررسی و دوباره تلاش کنید.",
+    "KiyaCodBots نتوانست دسترسی MCP را به‌روزرسانی کند. نام اتصال، مجوزها و محدودیت‌ها را بررسی و دوباره تلاش کنید.",
   "error.mcp.linkUnavailable": "این سرور نمی‌تواند با سرورهای دیگر پیوند بخورد. ابتدا آن را در حساب خود منتشر کنید.",
   "error.mcp.redirectByName": "این نشانی از طریق نام قابل دسترس نیست.",
   "error.mcp.redirectNotSignIn": "این نشانی بخشی از فرآیند ورود نیست.",
-  "error.mcp.redirectRefused": "ورود رد شد؛ به OpenBot بازگردید و دوباره تلاش کنید.",
+  "error.mcp.redirectRefused": "ورود رد شد؛ به KiyaCodBots بازگردید و دوباره تلاش کنید.",
   "error.mcp.redirectNoSignIn": "این ورود دیگر فعال نیست؛ دوباره شروعش کنید.",
   "error.mcp.redirectNotWaiting":
-    "این نسخه OpenBot منتظر این ورود نیست؛ اگر از وب یا موبایل شروع کرده‌اید نشانی کامل صفحه را در آن پنجره بچسبانید.",
-  "error.mcp.redirectSignedIn": "ورود در OpenBot انجام شد؛ می‌توانید این پنجره را ببندید.",
-  "error.mcp.redirectNotSaved": "ورود کامل نشد؛ برای دیدن دلیل به OpenBot بازگردید.",
+    "این نسخه KiyaCodBots منتظر این ورود نیست؛ اگر از وب یا موبایل شروع کرده‌اید نشانی کامل صفحه را در آن پنجره بچسبانید.",
+  "error.mcp.redirectSignedIn": "ورود در KiyaCodBots انجام شد؛ می‌توانید این پنجره را ببندید.",
+  "error.mcp.redirectNotSaved": "ورود کامل نشد؛ برای دیدن دلیل به KiyaCodBots بازگردید.",
   "error.mcp.signInFileUnreadable": "فایل ورود MCP خواندنی نیست.",
   "error.mcp.signInFileTooLarge": "فایل ورود MCP بیش از حد بزرگ است.",
   "error.mcp.unsupported": "سرورهای MCP توسط این سرور پشتیبانی نمی‌شوند.",

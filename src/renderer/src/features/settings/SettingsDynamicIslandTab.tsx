@@ -24,9 +24,9 @@ import {
   SwitchField,
 } from "@openbot/ui";
 import {
-  OpenBotDynamicIsland,
+  KiyaCodBotsDynamicIsland,
   openBotIdleCompactWidth,
-} from "@openbot/ui/features/dynamic-island/OpenBotDynamicIsland";
+} from "@openbot/ui/features/dynamic-island/KiyaCodBotsDynamicIsland";
 import { ServerMark, serverStatusLabels } from "@openbot/ui/features/servers/ServerRail";
 import type { GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
 import type { JSX } from "@solidjs/web";
@@ -186,7 +186,7 @@ export function SettingsDynamicIslandTab(props: SettingsDynamicIslandTabProps) {
             <Show when={isMac()}>
               <figure class="settings-dynamic-island-preview-display">
                 <PreviewFit widestWidth={widestBuiltInWidth()}>
-                  <OpenBotDynamicIsland
+                  <KiyaCodBotsDynamicIsland
                     presentation={IDLE_DYNAMIC_ISLAND_PRESENTATION}
                     state="compact"
                     displayMode="notch"
@@ -205,7 +205,7 @@ export function SettingsDynamicIslandTab(props: SettingsDynamicIslandTabProps) {
             </Show>
             <figure class="settings-dynamic-island-preview-display">
               <PreviewFit widestWidth={widestExternalWidth}>
-                <OpenBotDynamicIsland
+                <KiyaCodBotsDynamicIsland
                   presentation={IDLE_DYNAMIC_ISLAND_PRESENTATION}
                   state="compact"
                   displayMode="island"

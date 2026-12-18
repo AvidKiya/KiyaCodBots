@@ -76,14 +76,14 @@ import {
 import { type DynamicRecord, isBoolean, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { isGeneratedAgentId, isUuidV4, legacyAgentId } from "@openbot/contracts/validation";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Result, Semaphore, Stream } from "effect";
 import { ProfileCreationRecovery } from "./agent/profile-creation-recovery";
 import { isEmptyStoredFile, isHeldTargetError, parseStoredJson, writeFileAtomically } from "./atomic-json-file";
 import { automationRoot } from "./automation-command";
 import type { AgentModelChange } from "./database/agent-roster";
 import { fsPromisesWithoutAsarArchives } from "./fs-without-asar-archives";
-import { type OpenBotDatabase, type ProviderSession, stableThreadId } from "./openbot-database";
+import { type KiyaCodBotsDatabase, type ProviderSession, stableThreadId } from "./openbot-database";
 import { isPathInside } from "./path-containment";
 import { isRecord } from "./protocol";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
@@ -156,7 +156,7 @@ const LEGACY_AGENTS_STATE_KEY = "bots";
 const LEGACY_AGENTS_IMPORT_COMMAND_ID = "legacy-import:bots:v1";
 const CLAUDE_FAST_MODE_RESET_COMMAND_ID = "agent-fast-mode:claude-reset:v1";
 
-const logger = createOpenBotLogger("agent-store");
+const logger = createKiyaCodBotsLogger("agent-store");
 
 const { rm } = fsPromisesWithoutAsarArchives;
 
@@ -212,7 +212,7 @@ export class AgentStore {
   readonly #automationRoot: string;
   readonly mcpRoot: string;
   readonly #profileCreationRecovery: ProfileCreationRecovery;
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   #state: StoredState = { version: 2, examplesInitialized: false, agents: [] };
   readonly #avatarUpdateQueue = Semaphore.makeUnsafe(1);
   readonly #creationQueue = Semaphore.makeUnsafe(1);
@@ -223,9 +223,9 @@ export class AgentStore {
   constructor(
     userDataPath: string,
     homePath: string,
-    database: OpenBotDatabase,
+    database: KiyaCodBotsDatabase,
     agentDefaults: () => AgentDefaults = () => DEFAULT_AGENT_DEFAULTS,
-    openbotRoot = join(homePath, "OpenBot"),
+    openbotRoot = join(homePath, "KiyaCodBots"),
     agentLimit: () => number = () => HOST_AGENT_LIMIT_DEFAULT,
   ) {
     this.#statePath = join(userDataPath, LEGACY_AGENTS_STATE_FILE);
@@ -264,7 +264,7 @@ export class AgentStore {
     if (this.agentCount() >= limit) throw new AgentHostLimitError(limit);
   }
 
-  get database(): OpenBotDatabase {
+  get database(): KiyaCodBotsDatabase {
     return this.#database;
   }
 
@@ -1497,7 +1497,7 @@ export class AgentStore {
 
   bindProviderSession(id: string, provider: AgentProviderId, externalSessionId: string): ProviderSession {
     const agent = this.#requireAgent(id);
-    if (!agent.threadId) throw new Error(`Agent ${id} does not have an OpenBot thread.`);
+    if (!agent.threadId) throw new Error(`Agent ${id} does not have an KiyaCodBots thread.`);
     return this.#database.bindProviderSession({
       threadId: agent.threadId,
       provider,

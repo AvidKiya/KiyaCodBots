@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import type { OpenBotDesktopApi, StoredFileRow } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { KiyaCodBotsDesktopApi, StoredFileRow } from "@openbot/contracts/ipc";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { ANALYTICS_GENERATIONS } from "@openbot/telemetry";
 import type { Page } from "playwright-core";
 import { z } from "zod";
@@ -12,7 +12,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: KiyaCodBotsDesktopApi;
     voiceConversationE2E?: { arm: (streams?: number) => void; calls: () => number; liveTracks: () => number };
   }
 }
@@ -44,7 +44,7 @@ for (const record of [hostRecord, clientRecord])
     target: record.instanceId,
   });
 
-const logger = createOpenBotLogger("voice-conversation-e2e");
+const logger = createKiyaCodBotsLogger("voice-conversation-e2e");
 const connect = (record: DevInstanceRecord) =>
   connectToDevApp(record.remoteDebuggingPort, logger, {
     expectedRendererPort: record.rendererPort,

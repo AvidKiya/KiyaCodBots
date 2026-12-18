@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { migrateKiyaCodBotsDatabase } from "./openbot-database-schema";
 
 const NEW_INDEXES = [
   "channel_messages_unread",
@@ -62,7 +62,7 @@ function databaseAt(version: number): DatabaseSync {
   db.exec(`CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
     CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateKiyaCodBotsDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
   return db;
 }
@@ -192,7 +192,7 @@ describe("query indexes migration", () => {
     seed(db);
     const before = rows(db);
     const answersBefore = answers(db);
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(rows(db)).toEqual(keptRows(before));
     expect(answers(db)).toEqual(answersBefore);
     expect(answersBefore.latestDone).toEqual({ ask: "step-3", write: "step-5" });
@@ -207,7 +207,7 @@ describe("query indexes migration", () => {
 
   it("lets the planner use the new indexes", () => {
     const db = databaseAt(80);
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(plan(db, OPEN_RUNS)).toContain("workflow_runs_open_by_workflow");
     expect(plan(db, OPEN_RUN_COUNT)).toContain("USING COVERING INDEX workflow_runs_open_by_workflow");
     expect(plan(db, LATEST_DONE_AFTER)).toContain("workflow_steps_node_latest");
@@ -223,13 +223,13 @@ describe("query indexes migration", () => {
     const before = rows(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version = 81
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 81 failed");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("migration to version 81 failed");
     expect(indexes(db, NEW_INDEXES)).toEqual([]);
     expect(indexes(db, DROPPED_INDEXES)).toEqual(DROPPED_INDEXES);
     expect(rows(db)).toEqual(before);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version = 81").all()).toEqual([]);
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(rows(db)).toEqual(before);
     expect(indexes(db, NEW_INDEXES)).toEqual(NEW_INDEXES);
     expect(indexes(db, DROPPED_INDEXES)).toEqual([]);
@@ -241,13 +241,13 @@ describe("query indexes migration", () => {
     seed(db);
     const before = rows(db);
     db.exec("CREATE TABLE channel_messages_unread (conflict TEXT)");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 81 failed");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("migration to version 81 failed");
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version = 81").all()).toEqual([]);
     expect(indexes(db, NEW_INDEXES)).toEqual([]);
     expect(indexes(db, DROPPED_INDEXES)).toEqual(DROPPED_INDEXES);
     expect(rows(db)).toEqual(before);
     db.exec("DROP TABLE channel_messages_unread");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(rows(db)).toEqual(before);
     expect(indexes(db, NEW_INDEXES)).toEqual(NEW_INDEXES);
     expectHealthy(db);
@@ -258,9 +258,9 @@ describe("query indexes migration", () => {
     seed(db);
     const before = rows(db);
     db.exec("INSERT INTO schema_migrations VALUES(85, 'now')");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("newer than this application supports");
     db.exec("DELETE FROM schema_migrations WHERE version = 85; DELETE FROM schema_migrations WHERE version = 62");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 62");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("missing version 62");
     expect(rows(db)).toEqual(before);
     expect(indexes(db, NEW_INDEXES)).toEqual([]);
     expect(indexes(db, DROPPED_INDEXES)).toEqual(DROPPED_INDEXES);

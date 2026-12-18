@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { APPS_D1_DATABASE, readAppsD1Truth } from "./apps-d1-truth";
 import { buildProductionCatalog } from "./build-production-catalog";
 import { cloudflareAccessHeaders } from "./cloudflare-access-headers";
 
-const logger = createOpenBotLogger("publish-production-catalog");
+const logger = createKiyaCodBotsLogger("publish-production-catalog");
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const authApiRoot = join(projectRoot, "apps", "auth-api");
@@ -22,7 +22,7 @@ const owner = {
   id: "openbot-production-catalog",
   identityKey: "openbot-production-catalog",
   email: "catalog@openbot.run",
-  name: "OpenBot",
+  name: "KiyaCodBots",
   avatarUrl: "https://openbot.run/icon-192x192.png",
 } as const;
 

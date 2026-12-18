@@ -1,4 +1,4 @@
-import type { HostAgentMemoryLimit, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { HostAgentMemoryLimit, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -14,7 +14,10 @@ import {
 import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
-export type HostMemoryLimitCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getAgentMemoryLimit" | "setAgentMemoryLimit">;
+export type HostMemoryLimitCalls = Pick<
+  KiyaCodBotsDesktopApi["hostAdmin"],
+  "getAgentMemoryLimit" | "setAgentMemoryLimit"
+>;
 
 export interface ServerMemoryLimitOptions {
   calls?: HostMemoryLimitCalls;

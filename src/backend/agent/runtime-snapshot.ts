@@ -15,7 +15,7 @@ import {
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
 } from "@openbot/contracts/ipc";
 import type { MailboxStore } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { perfTimed } from "../perf-probe-hooks";
 import type { AttentionRegistry } from "./attention-registry";
 import type { ConversationRuntime } from "./conversation-runtime";
@@ -148,7 +148,7 @@ export interface RuntimeSnapshotSources {
   threadContextStates?: AgentRuntimeSnapshot["threadContextStates"];
   agents: AgentSummary[];
   conversation: Pick<ConversationRuntime, "loadedSnapshot">;
-  database: Pick<OpenBotDatabase, "readConversationRuntime">;
+  database: Pick<KiyaCodBotsDatabase, "readConversationRuntime">;
   mailbox: Pick<MailboxStore, "listRuntimeWork">;
   turn: Pick<TurnLifecycle, "failedTurns" | "subagentTurns" | "backgroundWork">;
   attention: Pick<AttentionRegistry, "runtimeAttention">;

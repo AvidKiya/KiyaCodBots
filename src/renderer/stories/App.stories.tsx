@@ -4,8 +4,8 @@ import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY, SERVER_VIEW_STORAGE_KEY } from "../src/layout-constants";
-import { createMockOpenBot, type MockOpenBotOptions } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { KiyaCodBotsPlayground } from "../src/preview/KiyaCodBotsPlayground";
+import { createMockKiyaCodBots, type MockKiyaCodBotsOptions } from "../src/preview/mock-openbot";
 import { STORY_AGENT_STATUS, STORY_AGENT_SUMMARIES, STORY_APP_INFO, STORY_SERVERS } from "./fixtures";
 
 const [storyLocalServer, storyRemoteServer] = STORY_SERVERS;
@@ -31,14 +31,18 @@ function useStoredLayoutValue(key: string, value: string): void {
   });
 }
 
-function SidebarStatePlayground(props: { compact: boolean; serverView?: ServerView; options?: MockOpenBotOptions }) {
+function SidebarStatePlayground(props: {
+  compact: boolean;
+  serverView?: ServerView;
+  options?: MockKiyaCodBotsOptions;
+}) {
   useStoredLayoutValue(LEFT_PANEL_COLLAPSED_STORAGE_KEY, props.compact ? "true" : "false");
   if (props.serverView) useStoredLayoutValue(SERVER_VIEW_STORAGE_KEY, props.serverView);
-  return <OpenBotPlayground options={props.options} />;
+  return <KiyaCodBotsPlayground options={props.options} />;
 }
 
 export const Playground: Story = {
-  render: () => <OpenBotPlayground />,
+  render: () => <KiyaCodBotsPlayground />,
 };
 
 export const ExpandedSidebar: Story = {
@@ -128,10 +132,10 @@ function SlowRemotePlayground() {
   useStoredLayoutValue(LEFT_PANEL_COLLAPSED_STORAGE_KEY, "false");
   useStoredLayoutValue(SERVER_VIEW_STORAGE_KEY, "rail");
   return (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockKiyaCodBots(options);
           const listAgents = mock.api.agent.listAgents;
           mock.api.agent.listAgents = async (serverId) => {
             if (serverId === storyRemoteServer?.id)
@@ -224,7 +228,7 @@ export const CanvasMediaSteps: Story = {
 
 export const EmptyWorkspace: Story = {
   render: () => (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={{
         agents: [],
         servers: STORY_SERVERS.filter((server) => server.kind === "local"),
@@ -240,7 +244,7 @@ export const EmptyWorkspace: Story = {
 
 export const IncompatibleRemoteHost: Story = {
   render: () => (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={{
         servers: [
           { ...storyLocalServer, active: false },
@@ -258,7 +262,7 @@ export const IncompatibleRemoteHost: Story = {
             },
             issue: {
               code: "host_update_required",
-              message: "Update OpenBot on the host.",
+              message: "Update KiyaCodBots on the host.",
               retryable: true,
             },
           },
@@ -270,7 +274,7 @@ export const IncompatibleRemoteHost: Story = {
 
 export const DifferentRemoteVersions: Story = {
   render: () => (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={{
         servers: [
           { ...storyLocalServer, active: false },
@@ -302,7 +306,7 @@ export const DifferentRemoteVersions: Story = {
 
 export const RemoteHostUpdate: Story = {
   render: () => (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={{
         servers: [
           storyLocalServer,
@@ -327,17 +331,19 @@ export const RemoteHostUpdate: Story = {
 
 export const Onboarding: Story = {
   render: () => (
-    <OpenBotPlayground options={{ setupState: { completed: false, preferredProvider: null, preferredModel: null } }} />
+    <KiyaCodBotsPlayground
+      options={{ setupState: { completed: false, preferredProvider: null, preferredModel: null } }}
+    />
   ),
 };
 
 export const SignedOut: Story = {
-  render: () => <OpenBotPlayground options={{ authState: { status: "signed_out" } }} />,
+  render: () => <KiyaCodBotsPlayground options={{ authState: { status: "signed_out" } }} />,
 };
 
 export const AgentStarting: Story = {
   render: () => (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={{
         agentStatus: {
           ...STORY_AGENT_STATUS,
@@ -352,7 +358,7 @@ export const AgentStarting: Story = {
 
 export const ProviderSignInRequired: Story = {
   render: () => (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={{
         agentStatus: {
           ...STORY_AGENT_STATUS,
@@ -423,10 +429,10 @@ const STORY_WAITING_EVENTS: AgentEvent[] = [
 function WaitingForInputPlayground(props: { compact: boolean }) {
   useStoredLayoutValue(LEFT_PANEL_COLLAPSED_STORAGE_KEY, props.compact ? "true" : "false");
   return (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockKiyaCodBots(options);
           const subscribe = mock.api.agent.onEvent;
           mock.api.agent.onEvent = (listener) => {
             const unsubscribe = subscribe(listener);
@@ -451,7 +457,7 @@ export const CompactAgentsWaitingForInput: Story = {
   render: () => <WaitingForInputPlayground compact />,
 };
 
-function paywallServers(role: "owner" | "member"): MockOpenBotOptions {
+function paywallServers(role: "owner" | "member"): MockKiyaCodBotsOptions {
   if (!storyLocalServer || !storyRemoteServer) return {};
   return {
     servers: [

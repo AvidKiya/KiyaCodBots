@@ -4,14 +4,14 @@ import { Effect } from "effect";
 import { z } from "zod";
 import type { DynamicToolCallParams } from "../protocol";
 import type { ToolApprovalDecision } from "./attention-registry";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 import { ToolOperationFailed, toToolOperationFailed } from "./tool-operation";
 
 export const setCommitCoAuthorToolSchema = z.strictObject({
   enabled: z.boolean(),
 });
 
-const SETTING_PLACE = "Server settings > Agent defaults > Git commits > Credit OpenBot in commits";
+const SETTING_PLACE = "Server settings > Agent defaults > Git commits > Credit KiyaCodBots in commits";
 
 export type SetCommitCoAuthor = (enabled: boolean) => Effect.Effect<unknown, { readonly cause: unknown }>;
 
@@ -26,12 +26,12 @@ export const handleSetCommitCoAuthorTool = Effect.fn("SetCommitCoAuthorTool.hand
   function* (
     params: DynamicToolCallParams,
     options: SetCommitCoAuthorToolOptions,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
     const { enabled } = setCommitCoAuthorToolSchema.parse(params.arguments, { reportInput: true });
     if (options.current() === enabled) return openBotToolResult({ status: "unchanged", enabled });
     if (!options.requestedByPerson)
       return openBotToolFailure(
-        `Only a message from the owner of this OpenBot, in your chat or a thread they opened, can change this setting. When a person asked for it, tell them that the owner can change it in ${SETTING_PLACE}.`,
+        `Only a message from the owner of this KiyaCodBots, in your chat or a thread they opened, can change this setting. When a person asked for it, tell them that the owner can change it in ${SETTING_PLACE}.`,
       );
     const decision = yield* options.approve(
       sourceText(enabled ? "status.agent.commitCoAuthorOn" : "status.agent.commitCoAuthorOff"),

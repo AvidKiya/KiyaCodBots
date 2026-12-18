@@ -1,1 +1,1 @@
-export { ServerOpenBotMcpCreatedScreen as default } from "@/features/servers/screens/server-openbot-mcp-new-screens";
+export { ServerKiyaCodBotsMcpCreatedScreen as default } from "@/features/servers/screens/server-openbot-mcp-new-screens";

@@ -17,8 +17,8 @@ import {
 } from "../backend/agent/mcp-task-access";
 import { writeFileAtomically } from "../backend/atomic-json-file";
 import { mcpCall, mcpFailure, mcpSync, toMcpOperationError } from "../backend/mcp-effects";
-import { OpenBotMcpRemote, redeemOpenBotMcpInvite } from "./openbot-mcp-remote";
-import type { OpenBotMcpOptions } from "./openbot-mcp-tools";
+import { KiyaCodBotsMcpRemote, redeemKiyaCodBotsMcpInvite } from "./openbot-mcp-remote";
+import type { KiyaCodBotsMcpOptions } from "./openbot-mcp-tools";
 
 export const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 
@@ -46,7 +46,7 @@ const mcpLinkGrantName = (hostId: string) => `link-${digest(hostId).slice(0, 24)
 
 function linkServerName(name: string): string {
   const trimmed = name.trim().slice(0, 80);
-  return trimmed.toLowerCase() === "openbot" || !trimmed ? "OpenBot server" : trimmed;
+  return trimmed.toLowerCase() === "openbot" || !trimmed ? "KiyaCodBots server" : trimmed;
 }
 const privateFile = { mode: 0o600, flag: "wx" };
 const invalid = () => mcpFailure(new Error("MCP access denied"));
@@ -69,16 +69,16 @@ function grantAddress(url: string | null, config: string | null) {
 export class McpAccess {
   readonly writes = Semaphore.makeUnsafe(1);
   readonly #logWrites = Semaphore.makeUnsafe(1);
-  readonly remote: OpenBotMcpRemote | undefined;
+  readonly remote: KiyaCodBotsMcpRemote | undefined;
   readonly root: string;
-  readonly options: OpenBotMcpOptions;
+  readonly options: KiyaCodBotsMcpOptions;
 
-  constructor(root: string, options: OpenBotMcpOptions) {
+  constructor(root: string, options: KiyaCodBotsMcpOptions) {
     this.root = root;
     this.options = options;
     const origin = options.publicOrigin;
     if (origin)
-      this.remote = OpenBotMcpRemote.configure(origin, (grant, current) =>
+      this.remote = KiyaCodBotsMcpRemote.configure(origin, (grant, current) =>
         this.writes.withPermit(Effect.suspend(() => (current() ? this.#exchange(grant) : Effect.fail(invalid())))),
       );
   }
@@ -356,7 +356,7 @@ export class McpAccess {
       if (!redirectUri && !remoteKey) state.config = this.#stdioConfig(grant.name);
     } else if (input.action === "redeem") {
       if (!this.options.savePeer) return yield* invalid();
-      const config = yield* redeemOpenBotMcpInvite(input.invite, `peer-${randomUUID().slice(0, 8)}`);
+      const config = yield* redeemKiyaCodBotsMcpInvite(input.invite, `peer-${randomUUID().slice(0, 8)}`);
       yield* this.options.savePeer(config);
     } else if (input.action === "link" || input.action === "unlink") {
       yield* this.#setLink(input, start);

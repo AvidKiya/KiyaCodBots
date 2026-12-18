@@ -124,7 +124,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const unused = () => Effect.die(new Error("Not used by this check."));
 const browser: AgentBrowserHost = {
@@ -171,7 +171,7 @@ await writeFile(
   }),
   { mode: 0o600 },
 );
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -224,7 +224,7 @@ async function runCase(name: string, text: string, expectedMessage = VERIFY_MESS
   report.cases.push(result);
   assert.equal(status, "failed", `${name}: the message fails`);
   assert.ok(result.error?.message.includes(expectedMessage), `${name}: the error says "${expectedMessage}"`);
-  assert.equal(result.googleRequests, 0, `${name}: OpenBot sends nothing to Google`);
+  assert.equal(result.googleRequests, 0, `${name}: KiyaCodBots sends nothing to Google`);
   return result;
 }
 

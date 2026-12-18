@@ -27,14 +27,14 @@ import {
 } from "@openbot/contracts/google-apps-usage";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import type { GoogleAppsUsageReport } from "@openbot/contracts/signal-protocol/google-oauth";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Semaphore } from "effect";
 import type { GoogleAppsMeter, GoogleAppsRefusal } from "../backend/google-mcp-usage";
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import { authApiErrorCode } from "./central-auth-manager";
 import { type PreferenceFileFailure, PreferenceStore } from "./preference-file";
 
-const logger = createOpenBotLogger("google-apps-allowance");
+const logger = createKiyaCodBotsLogger("google-apps-allowance");
 
 const NO_CREDITS_RETRY_MS = 30_000;
 const RECEIPT_RETRY_MS = 60_000;
@@ -211,7 +211,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
   readonly take = (app: GoogleApp, calls: number): Effect.Effect<GoogleAppsRefusal | null> =>
     this.#take(app, calls).pipe(
       Effect.catch((error) => {
-        logger.warn("OpenBot could not count a Google app call.", toLogValue(error));
+        logger.warn("KiyaCodBots could not count a Google app call.", toLogValue(error));
         return Effect.succeed<GoogleAppsRefusal>("unavailable");
       }),
     );
@@ -225,7 +225,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
       .pipe(
         Effect.asVoid,
         Effect.catch((error) =>
-          Effect.sync(() => logger.warn("OpenBot could not give back a Google app call.", toLogValue(error))),
+          Effect.sync(() => logger.warn("KiyaCodBots could not give back a Google app call.", toLogValue(error))),
         ),
       );
 
@@ -301,7 +301,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
       Effect.flatMap((credits) => this.#savePaid(month, credits)),
       Effect.asVoid,
       Effect.catch((error) =>
-        Effect.sync(() => logger.warn("OpenBot could not read the Google apps receipt.", toLogValue(error))),
+        Effect.sync(() => logger.warn("KiyaCodBots could not read the Google apps receipt.", toLogValue(error))),
       ),
     );
   }

@@ -8,7 +8,7 @@ import {
   parseChatChart,
 } from "@openbot/contracts/chat-chart";
 import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Schema } from "effect";
 import type { Tokens } from "marked";
 import type { Locator, Page } from "playwright-core";
@@ -167,9 +167,9 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new KiyaCodBotsDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const agent = database.listAgents()[0];
@@ -333,7 +333,7 @@ async function run(): Promise<void> {
     instanceNamed: true,
     target: instance.instanceId,
   });
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("chat-chart-e2e"), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createKiyaCodBotsLogger("chat-chart-e2e"), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });

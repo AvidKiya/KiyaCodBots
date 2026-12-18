@@ -11,7 +11,7 @@ export const messages = {
     "هنوز جدولی وجود ندارد. وقتی کاری بین نوبت‌ها نیاز به ذخیره رکورد داشته باشد، عامل یک جدول می‌سازد و همه عامل‌ها می‌توانند از آن استفاده کنند.",
   "sharedTable.loadFailed": "بارگذاری جدول‌ها ممکن نشد.",
   "sharedTable.deleteFailed": "حذف این مورد ممکن نشد.",
-  "sharedTable.madeOutside": "ساخته‌شده خارج از OpenBot · هر عاملی می‌تواند آن را حذف کند",
+  "sharedTable.madeOutside": "ساخته‌شده خارج از KiyaCodBots · هر عاملی می‌تواند آن را حذف کند",
   "sharedTable.keptBy": "نگهداری‌شده توسط {name}",
   "sharedTable.keptByDeleted": "نگهداری‌شده توسط عاملی که دیگر وجود ندارد",
   "sharedTable.deleteName": "حذف {name}",

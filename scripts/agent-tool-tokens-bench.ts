@@ -12,7 +12,7 @@ import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { OPENBOT_BROWSER_NAMESPACE } from "../src/backend/browser-tools";
-import { claudeBrowserTools, claudeOpenBotTools } from "../src/backend/claude-client";
+import { claudeBrowserTools, claudeKiyaCodBotsTools } from "../src/backend/claude-client";
 import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
@@ -185,7 +185,7 @@ async function codexRequest(root: string) {
         client.request(
           "initialize",
           {
-            clientInfo: { name: "openbot_bench", title: "OpenBot Bench", version: "0.0.0" },
+            clientInfo: { name: "openbot_bench", title: "KiyaCodBots Bench", version: "0.0.0" },
             capabilities: { experimentalApi: true },
           },
           decodeRecordResponse,
@@ -221,8 +221,8 @@ async function codexRequest(root: string) {
     assert(request, "Codex sent no model request.");
     const openbotTools = request.tools.filter((tool) => OPENBOT_NAMES.has(tool.name ?? ""));
     assert(openbotTools.length > 0, "Codex sent no openbot tools.");
-    const ownInstructions = request.developer.filter((part) => part.includes("persistent local OpenBot teammate"));
-    assert(ownInstructions.length > 0, "Codex sent no OpenBot instructions.");
+    const ownInstructions = request.developer.filter((part) => part.includes("persistent local KiyaCodBots teammate"));
+    assert(ownInstructions.length > 0, "Codex sent no KiyaCodBots instructions.");
     await writeFile(join(OUT, "codex-openbot-tools.json"), `${JSON.stringify(openbotTools, null, 2)}${NL}`);
     return {
       codexVersion: cli.version,
@@ -239,7 +239,7 @@ async function claudeTools() {
   const empty = async () => ({ content: [] });
   const listed = [];
   for (const [name, tools] of [
-    ["openbot", claudeOpenBotTools(empty)],
+    ["openbot", claudeKiyaCodBotsTools(empty)],
     [OPENBOT_BROWSER_NAMESPACE, claudeBrowserTools(empty)],
   ] as const) {
     const server = createSdkMcpServer({ name, version: "0.1.0", tools: [...tools] });

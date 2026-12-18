@@ -1,28 +1,28 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface ProvidersPort {
-  cancelProviderCodeLogin: OpenBotDesktopApi["cancelProviderCodeLogin"];
-  connectProvider: OpenBotDesktopApi["connectProvider"];
-  connectProviderInMainlandChina: OpenBotDesktopApi["connectProviderInMainlandChina"];
-  cancelProviderSignIn: OpenBotDesktopApi["cancelProviderSignIn"];
-  refreshAgentProviders: OpenBotDesktopApi["refreshAgentProviders"];
-  setProviderOn: OpenBotDesktopApi["setProviderOn"];
-  restartProvider: OpenBotDesktopApi["restartProvider"];
-  cancelProviderRestart: OpenBotDesktopApi["cancelProviderRestart"];
-  chooseInstalledCli: OpenBotDesktopApi["chooseInstalledCli"];
-  startProviderCodeLogin: OpenBotDesktopApi["startProviderCodeLogin"];
-  providerRuntimes: OpenBotDesktopApi["providerRuntimes"];
-  connectProviderAccount: OpenBotDesktopApi["connectProviderAccount"];
-  connectProviderAccountKey: OpenBotDesktopApi["connectProviderAccountKey"];
-  cancelProviderAccountSignIn: OpenBotDesktopApi["cancelProviderAccountSignIn"];
-  renameProviderAccount: OpenBotDesktopApi["renameProviderAccount"];
-  removeProviderAccount: OpenBotDesktopApi["removeProviderAccount"];
-  setProviderAccountPool: OpenBotDesktopApi["setProviderAccountPool"];
-  setLiveVoiceAccount: OpenBotDesktopApi["setLiveVoiceAccount"];
-  signOutProvider: OpenBotDesktopApi["signOutProvider"];
-  providerUsageResets: OpenBotDesktopApi["providerUsageResets"];
-  resetProviderUsage: OpenBotDesktopApi["resetProviderUsage"];
-  providerAdmin: OpenBotDesktopApi["providerAdmin"];
+  cancelProviderCodeLogin: KiyaCodBotsDesktopApi["cancelProviderCodeLogin"];
+  connectProvider: KiyaCodBotsDesktopApi["connectProvider"];
+  connectProviderInMainlandChina: KiyaCodBotsDesktopApi["connectProviderInMainlandChina"];
+  cancelProviderSignIn: KiyaCodBotsDesktopApi["cancelProviderSignIn"];
+  refreshAgentProviders: KiyaCodBotsDesktopApi["refreshAgentProviders"];
+  setProviderOn: KiyaCodBotsDesktopApi["setProviderOn"];
+  restartProvider: KiyaCodBotsDesktopApi["restartProvider"];
+  cancelProviderRestart: KiyaCodBotsDesktopApi["cancelProviderRestart"];
+  chooseInstalledCli: KiyaCodBotsDesktopApi["chooseInstalledCli"];
+  startProviderCodeLogin: KiyaCodBotsDesktopApi["startProviderCodeLogin"];
+  providerRuntimes: KiyaCodBotsDesktopApi["providerRuntimes"];
+  connectProviderAccount: KiyaCodBotsDesktopApi["connectProviderAccount"];
+  connectProviderAccountKey: KiyaCodBotsDesktopApi["connectProviderAccountKey"];
+  cancelProviderAccountSignIn: KiyaCodBotsDesktopApi["cancelProviderAccountSignIn"];
+  renameProviderAccount: KiyaCodBotsDesktopApi["renameProviderAccount"];
+  removeProviderAccount: KiyaCodBotsDesktopApi["removeProviderAccount"];
+  setProviderAccountPool: KiyaCodBotsDesktopApi["setProviderAccountPool"];
+  setLiveVoiceAccount: KiyaCodBotsDesktopApi["setLiveVoiceAccount"];
+  signOutProvider: KiyaCodBotsDesktopApi["signOutProvider"];
+  providerUsageResets: KiyaCodBotsDesktopApi["providerUsageResets"];
+  resetProviderUsage: KiyaCodBotsDesktopApi["resetProviderUsage"];
+  providerAdmin: KiyaCodBotsDesktopApi["providerAdmin"];
 }
 
 export function providersPort(): ProvidersPort {

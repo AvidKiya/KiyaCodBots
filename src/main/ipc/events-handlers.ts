@@ -40,7 +40,7 @@ import {
 } from "@openbot/contracts/team-protocol/webhook-sender-secret-v1";
 import { WEBHOOK_TESTS_CAPABILITY, WEBHOOK_TESTS_ROUTES } from "@openbot/contracts/team-protocol/webhook-tests-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import {
   listOnceEventRoutines,
   type RoutinesOncePost,
@@ -66,7 +66,7 @@ import type { RemoteWorkflowError } from "../remote-service-effects";
 import { handler, type IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 
-const runPlaceLogger = createOpenBotLogger("routine-run-place");
+const runPlaceLogger = createKiyaCodBotsLogger("routine-run-place");
 const WEBHOOK_DOMAIN_REQUEST_TIMEOUT_MS = 60_000;
 
 interface EventsRemoteServers {

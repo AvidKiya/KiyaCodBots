@@ -1,7 +1,7 @@
 import { sourceText } from "@openbot/i18n/source";
 import { describe, expect, it } from "vitest";
 import { chatFailureReason } from "./messaging-types";
-import { isOtherOpenBotPost } from "./whatsapp/whatsapp-loop-guard";
+import { isOtherKiyaCodBotsPost } from "./whatsapp/whatsapp-loop-guard";
 
 const stalled = sourceText("status.messaging.stalled");
 const turnStalled = (provider: string) => sourceText("error.agent.turnStalled", { provider });
@@ -24,7 +24,7 @@ describe("chatFailureReason for a stalled turn", () => {
   });
 
   it("never posts the step of a stalled turn", () => {
-    expect(chatFailureReason(stepStalled("Read /Users/ana/OpenBot/Agents/agent-1/AGENTS.md"))).toBe(stalled);
+    expect(chatFailureReason(stepStalled("Read /Users/ana/KiyaCodBots/Agents/agent-1/AGENTS.md"))).toBe(stalled);
   });
 
   it("keeps the provider's own text out of the chat", () => {
@@ -34,13 +34,13 @@ describe("chatFailureReason for a stalled turn", () => {
   });
 });
 
-describe("isOtherOpenBotPost for a stall post", () => {
-  it("finds the stall posts of another OpenBot on the same number", () => {
-    expect(isOtherOpenBotPost(turnStalled("My Lab"))).toBe(true);
-    expect(isOtherOpenBotPost(stalled)).toBe(true);
+describe("isOtherKiyaCodBotsPost for a stall post", () => {
+  it("finds the stall posts of another KiyaCodBots on the same number", () => {
+    expect(isOtherKiyaCodBotsPost(turnStalled("My Lab"))).toBe(true);
+    expect(isOtherKiyaCodBotsPost(stalled)).toBe(true);
   });
 
   it("keeps a person's own message about a stall as a request", () => {
-    expect(isOtherOpenBotPost("My Lab stopped responding again, can you check?")).toBe(false);
+    expect(isOtherKiyaCodBotsPost("My Lab stopped responding again, can you check?")).toBe(false);
   });
 });

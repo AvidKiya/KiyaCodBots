@@ -37,9 +37,9 @@ export function createProviderAwareCodec(profile: ProviderAwareProfile) {
 
 export const OPEN_PROVIDER_ID = PROVIDER_ID_PATTERN;
 
-export const TEAM_PROTOCOL_VERSION_HEADER = "OpenBot-Protocol-Version";
-export const TEAM_APP_VERSION_HEADER = "OpenBot-App-Version";
-export const TEAM_CAPABILITIES_HEADER = "OpenBot-Capabilities";
+export const TEAM_PROTOCOL_VERSION_HEADER = "KiyaCodBots-Protocol-Version";
+export const TEAM_APP_VERSION_HEADER = "KiyaCodBots-App-Version";
+export const TEAM_CAPABILITIES_HEADER = "KiyaCodBots-Capabilities";
 
 export const TEAM_PROTOCOL_ProviderAware_CAPABILITIES = [
   "agent-runtime-snapshots",

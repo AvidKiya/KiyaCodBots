@@ -220,7 +220,7 @@ class TelegramAdapter implements MessagingAdapter {
       id: postId,
       threadKey: this.#postThreadKey(target, postId),
       authorId: this.#botId,
-      authorName: "OpenBot",
+      authorName: "KiyaCodBots",
       text,
       sentAt: new Date().toISOString(),
     });

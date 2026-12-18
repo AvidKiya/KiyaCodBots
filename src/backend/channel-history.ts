@@ -12,7 +12,7 @@ import {
   settingLinkEvent,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Context, Effect, Layer } from "effect";
 import { REASONING_ID } from "./agent/handoff-tool-steps";
 import {
@@ -89,7 +89,7 @@ const HISTORY_MESSAGE_CHARACTERS = 16_000;
 const HISTORY_TASK_CHARACTERS = 2_000;
 const HISTORY_HEAD_SHARE = 0.75;
 
-const logger = createOpenBotLogger("channel-history");
+const logger = createKiyaCodBotsLogger("channel-history");
 
 function render(messages: ChannelMessage[]): string {
   return messages
@@ -384,7 +384,7 @@ export function assignmentText(
   if (isReplyTask(task) && request?.author.kind === "agent")
     return `${channelReplySender({ id: request.author.id, name: request.author.name })}\n\n${task.instruction}`;
   return sender
-    ? `Request from OpenBot teammate ${sender.name} (${sender.id.slice("agent:".length)}), sent from another conversation. It is not a message from the user.\n\n${text}`
+    ? `Request from KiyaCodBots teammate ${sender.name} (${sender.id.slice("agent:".length)}), sent from another conversation. It is not a message from the user.\n\n${text}`
     : text;
 }
 

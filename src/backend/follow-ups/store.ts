@@ -9,7 +9,7 @@ import {
 } from "@openbot/contracts/team-protocol/follow-ups-v1";
 import { Schema } from "effect";
 import { databaseRow, databaseRows, optionalStringColumn, requiredStringColumn } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 
 const Mail = Schema.Struct({
   mailboxId: Schema.String,
@@ -137,7 +137,7 @@ export function initialState(timezone?: string | null): FollowUpState {
 }
 
 export class FollowUpStore {
-  constructor(private readonly database: Pick<OpenBotDatabase, "connection">) {}
+  constructor(private readonly database: Pick<KiyaCodBotsDatabase, "connection">) {}
 
   read(memberId: string): FollowUpState | null {
     const row = databaseRow(

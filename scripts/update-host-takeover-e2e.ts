@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
 import {
@@ -13,7 +13,7 @@ import {
   UpdateService,
 } from "../src/main/update-service";
 
-const logger = createOpenBotLogger("update-host-takeover-e2e");
+const logger = createKiyaCodBotsLogger("update-host-takeover-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/update-host-takeover-e2e");
 const CURRENT = "1.0.0";
 const TENANT_RELEASE = "1.1.0";

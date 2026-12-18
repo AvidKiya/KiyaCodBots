@@ -64,12 +64,12 @@ export const messages = {
   "agent.screenAsk.cover": "Скрыть детали",
   "agent.screenAsk.shortcut": "Нажмите на клавиши, чтобы задать сочетание для всех приложений.",
   "agent.screenAsk.taken": "Сочетание {shortcut} недоступно. Попробуйте другое.",
-  "agent.screenAsk.takenNotice.title": "Сочетание {shortcut} не открывает OpenBot",
+  "agent.screenAsk.takenNotice.title": "Сочетание {shortcut} не открывает KiyaCodBots",
   "agent.screenAsk.takenNotice.description":
     "Другое приложение использует {shortcut}. Выберите другое сочетание, чтобы спрашивать об экране.",
   "agent.screenAsk.takenNotice.action": "Выбрать сочетание",
   "agent.screenAsk.permission":
-    "В системных настройках разрешите OpenBot запись экрана. Затем закройте OpenBot и откройте его снова.",
+    "В системных настройках разрешите KiyaCodBots запись экрана. Затем закройте KiyaCodBots и откройте его снова.",
   "agent.dock.label": "Док агентов",
   "agent.dock.chatWith": "Чат с {name}",
   "agent.dock.add": "Добавить в док",

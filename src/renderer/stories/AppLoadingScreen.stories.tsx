@@ -37,7 +37,7 @@ export const Loading: Story = {
 };
 
 export const QuietLoading: Story = {
-  render: () => <AppLoadingScreen scene="quiet" title="Loading OpenBot" />,
+  render: () => <AppLoadingScreen scene="quiet" title="Loading KiyaCodBots" />,
 };
 
 export const QuietStartingServer: Story = {
@@ -59,7 +59,7 @@ export const HistoryLoading: Story = {
 export const StartingServer: Story = {
   render: () => <ServerConnectionNotice name="My server" phase="waking" initial onRetry={() => {}} />,
 };
-export const StartingOpenBot: Story = {
+export const StartingKiyaCodBots: Story = {
   render: () => (
     <ServerConnectionNotice
       name="My server"

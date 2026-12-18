@@ -3,7 +3,7 @@ import {
   OPENBOT_AGENT_TEMPLATE_PATH_PREFIX,
   parseAgentTemplateUrl,
 } from "@openbot/contracts/agent-template-links";
-import { createWebAppEmailUrl, parseOpenBotEmailUrl } from "@openbot/contracts/email-links";
+import { createWebAppEmailUrl, parseKiyaCodBotsEmailUrl } from "@openbot/contracts/email-links";
 import { parseInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
 import { parseMobileConnectUrl } from "@openbot/contracts/mobile-connect";
 import { createPluginShareUrl, parsePluginUrl } from "@openbot/contracts/plugin-links";
@@ -18,7 +18,7 @@ export type IncomingLink =
 
 function parseIncomingLink(value: string): IncomingLink {
   if (isInviteLink(value)) return { kind: "invite", url: value };
-  const email = parseOpenBotEmailUrl(value);
+  const email = parseKiyaCodBotsEmailUrl(value);
   if (email) return { kind: "email", url: createWebAppEmailUrl(email) };
   try {
     const templateId = parseAgentTemplateUrl(value);

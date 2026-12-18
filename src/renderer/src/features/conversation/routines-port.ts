@@ -1,6 +1,6 @@
 import {
+  type KiyaCodBotsDesktopApi,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type RoutineFields,
   type RoutineLimitPolicy,
   type RoutineMissedPolicy,
@@ -101,10 +101,10 @@ function agentRoutineResults(agentId: string, serverId?: string | RoutineResults
 }
 
 export type AgentRoutinesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   "listRoutines" | "listRoutineRuns" | "createRoutine" | "updateRoutine" | "deleteRoutine" | "testRoutine" | "onEvent"
 > &
-  Partial<Pick<OpenBotDesktopApi["agent"], "onSyncChanged">>;
+  Partial<Pick<KiyaCodBotsDesktopApi["agent"], "onSyncChanged">>;
 
 interface AgentRoutinesOptions {
   runCommand?: ((input: TestRoutineInput) => Promise<string>) | undefined;
@@ -175,7 +175,7 @@ export function agentRoutinesPort(agentId: string, options: AgentRoutinesOptions
 }
 
 export type ChannelRoutinesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   | "listChannelRoutines"
   | "listChannelRoutineRuns"
   | "createChannelRoutine"

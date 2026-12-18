@@ -11,7 +11,7 @@ import {
   CreditCard,
   Gift,
   Hourglass,
-  type OpenBotIcon,
+  type KiyaCodBotsIcon,
   RotateCcw,
   Sparkles,
 } from "@/shared/ui/icons";
@@ -50,7 +50,7 @@ function activityDays(entries: readonly CreditActivityEntry[]): ActivityDay[] {
   return days;
 }
 
-function activityIcon(entry: CreditActivityEntry): OpenBotIcon {
+function activityIcon(entry: CreditActivityEntry): KiyaCodBotsIcon {
   switch (entry.kind) {
     case "generation":
       return Sparkles;

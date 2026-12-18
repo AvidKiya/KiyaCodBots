@@ -1,6 +1,6 @@
 import {
   EMPTY_VAULT,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
   type VaultItemSummary,
   type VaultSaveInput,
   type VaultSecretField,
@@ -23,7 +23,7 @@ function brandOf(number: string): "visa" | "mastercard" | "amex" | "discover" | 
   return null;
 }
 
-export function createMockVault(): OpenBotDesktopApi["vault"] {
+export function createMockVault(): KiyaCodBotsDesktopApi["vault"] {
   let state: VaultState = { ...EMPTY_VAULT, agentScope: true };
   const secrets = new Map<string, Partial<Record<VaultSecretField, string>>>();
   const twoStepKeys = new Map<string, string>();

@@ -126,14 +126,14 @@ try {
   await check(session, "/api/browser/session", 401);
   const logout = await account.fetch("https://openbot.run/api/browser/logout", {
     method: "POST",
-    headers: { Origin: "https://openbot.run", "X-OpenBot-Browser": "1", "Content-Type": "application/json" },
+    headers: { Origin: "https://openbot.run", "X-KiyaCodBots-Browser": "1", "Content-Type": "application/json" },
     body: "{}",
   });
   assert.match(logout.headers.get("set-cookie") ?? "", /__Host-openbot-web=;.*Max-Age=0/u);
   assert.deepEqual(JSON.parse(await check(logout, "/api/browser/logout", 200)), { signedOut: true });
   const refused = await account.fetch("https://openbot.run/api/browser/logout", {
     method: "POST",
-    headers: { Origin: "https://example.test", "X-OpenBot-Browser": "1", "Content-Type": "application/json" },
+    headers: { Origin: "https://example.test", "X-KiyaCodBots-Browser": "1", "Content-Type": "application/json" },
     body: "{}",
   });
   await check(refused, "/api/browser/logout", 403);

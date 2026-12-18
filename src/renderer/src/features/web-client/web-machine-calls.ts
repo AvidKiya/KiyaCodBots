@@ -7,8 +7,8 @@ import {
   decodeMachineAlertSettings,
   decodeMachineMetrics,
   decodeStorageDisk,
+  type KiyaCodBotsDesktopApi,
   type MachineAlertSettings,
-  type OpenBotDesktopApi,
 } from "@openbot/contracts/ipc";
 import {
   DASHBOARD_PAGES_CAPABILITY,
@@ -45,7 +45,7 @@ export function webMachineCalls(
   hasCapability: (capability: string) => boolean,
 ): SidebarCardsPort & {
   storage: Pick<
-    OpenBotDesktopApi["storage"],
+    KiyaCodBotsDesktopApi["storage"],
     | "getLibraryFolders"
     | "changeLibraryFolders"
     | "getDashboard"

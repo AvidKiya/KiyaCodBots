@@ -166,10 +166,10 @@ try {
   await machine.getByText("Ada is writing the docs with Gemini.").waitFor();
   await button("Play animation").click();
   await button("Pause animation").waitFor();
-  const demo = page.getByRole("region", { name: "Interactive OpenBot application preview" });
+  const demo = page.getByRole("region", { name: "Interactive KiyaCodBots application preview" });
   await demo.scrollIntoViewIfNeeded();
   await page
-    .frameLocator('iframe[title="Interactive OpenBot application preview"]')
+    .frameLocator('iframe[title="Interactive KiyaCodBots application preview"]')
     .getByRole("navigation", { name: "Chat list" })
     .waitFor();
   await machine.scrollIntoViewIfNeeded();

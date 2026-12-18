@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface ComputerUsePort {
-  computerUse: OpenBotDesktopApi["computerUse"];
-  remoteDesktop: Pick<OpenBotDesktopApi["remoteDesktop"], "checkSetup">;
-  update: Pick<OpenBotDesktopApi["update"], "getStatus" | "restartWhenIdle">;
+  computerUse: KiyaCodBotsDesktopApi["computerUse"];
+  remoteDesktop: Pick<KiyaCodBotsDesktopApi["remoteDesktop"], "checkSetup">;
+  update: Pick<KiyaCodBotsDesktopApi["update"], "getStatus" | "restartWhenIdle">;
 }
 
 export function computerUsePort(): ComputerUsePort {

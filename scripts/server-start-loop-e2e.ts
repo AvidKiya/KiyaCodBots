@@ -16,7 +16,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Option, Schema } from "effect";
 import { developmentUserDataName } from "../src/main/development-profile";
 import { START_HALT_FILE, START_LOOP_EXIT_CODE } from "../src/main/server-start-halt";
@@ -32,7 +32,7 @@ const NEWER_DATABASE_VERSION = 999_999;
 const MIGRATION_TRIGGER = "server_start_loop_e2e_refuse_marker";
 const HOSTING = join(ROOT, "scripts", "hosting");
 const HOUR_MS = 60 * 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const instanceId = `wt-${createHash("sha256").update(`openbot:${NAME}:${ROOT}`).digest("hex")}`;
 const profile = join(resolveDevelopmentAppDataRoot(), developmentUserDataName("app", instanceId));
@@ -337,7 +337,7 @@ function checkTimerUnits(): { timer: string; service: string } {
   const service = readFileSync(join(HOSTING, "openbot-update.service"), "utf8");
   const interval = timer.match(/^OnUnitActiveSec=(.+)$/mu)?.[1];
   assert.equal(interval, "1h", "openbot-update.timer runs each hour");
-  assert.match(service, /^ExecStart=\/opt\/OpenBot\/hosted\/openbot-hosted-update check$/mu);
+  assert.match(service, /^ExecStart=\/opt\/KiyaCodBots\/hosted\/openbot-hosted-update check$/mu);
   return { timer: interval, service: "check" };
 }
 

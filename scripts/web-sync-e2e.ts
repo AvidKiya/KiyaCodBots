@@ -19,7 +19,7 @@ import {
 } from "@openbot/contracts/team-protocol/sync-logs";
 import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { type RemoteRequestRecord, routeTemplate } from "@openbot/team-client/sync-profile";
 import { type Browser, chromium, type Locator, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
@@ -37,7 +37,7 @@ const NAME = "web-sync";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build", `${NAME}-e2e`);
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const hostCdp = argument("host-cdp");
@@ -130,7 +130,7 @@ async function hostRenderer(): Promise<Page> {
         return candidate;
       }
     }
-  throw new Error("The host app has no window with the OpenBot bridge.");
+  throw new Error("The host app has no window with the KiyaCodBots bridge.");
 }
 
 async function hostAgentId(host: Page, name: string): Promise<string> {

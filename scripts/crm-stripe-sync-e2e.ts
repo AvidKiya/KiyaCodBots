@@ -33,7 +33,7 @@ import { CrmError } from "../src/backend/crm/crm-handle";
 import { stripeSource } from "../src/backend/crm/crm-stripe";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -430,7 +430,7 @@ function nextChange(): Promise<void> {
 }
 
 interface Host {
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   agents: AgentService;
   crm: CrmHandle;
   server: InstanceType<typeof TeamApiServer>;
@@ -440,7 +440,7 @@ interface Host {
 let host: Host | null = null;
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

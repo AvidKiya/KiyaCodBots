@@ -22,19 +22,19 @@ fetch() {
 
 usage() {
   cat <<'EOF'
-Installs OpenBot as a self-hosted server on a Linux computer with no screen:
+Installs KiyaCodBots as a self-hosted server on a Linux computer with no screen:
 
   curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh | sudo bash
 
 Options (after `sudo bash -s --`):
-  --user <name>             The user that runs OpenBot and its agents. Default: the user of the
+  --user <name>             The user that runs KiyaCodBots and its agents. Default: the user of the
                             installed server, else openbot, which the install makes when it does
                             not exist.
   --auth-api-url <origin>   Another account server, for development. Default: the one of the
                             installed server, else the one in the build.
   --display-size <W>x<H>    The size of the virtual display that computer use reads, from 640x480
                             to 2576x2576. Default: the one of the installed server, else 1280x800.
-  --name <name>             The server name, with a claim. Default: OpenBot.
+  --name <name>             The server name, with a claim. Default: KiyaCodBots.
 
 The command from the app (Add server, Other options, New server on another computer) puts a line
 OPENBOT_CLAIM=<claim> before this script on standard input. The install then signs in with that
@@ -81,23 +81,23 @@ done
 
 [ "$(uname -s)" = Linux ] || fail "This install is for Linux. Download the desktop app at https://openbot.run."
 [ "$(id -u)" -eq 0 ] || fail "Run this with sudo."
-[ -d /run/systemd/system ] || fail "OpenBot needs systemd."
-command -v apt-get >/dev/null || fail "OpenBot needs Ubuntu 24.04 or a newer Ubuntu or Debian."
+[ -d /run/systemd/system ] || fail "KiyaCodBots needs systemd."
+command -v apt-get >/dev/null || fail "KiyaCodBots needs Ubuntu 24.04 or a newer Ubuntu or Debian."
 # shellcheck disable=SC1091
 . /etc/os-release
 if [ "${ID:-}" != ubuntu ] || [ "${VERSION_ID:-}" != 24.04 ]; then
-  echo "OpenBot is tested on Ubuntu 24.04. This is ${PRETTY_NAME:-an unknown system}; the install continues." >&2
+  echo "KiyaCodBots is tested on Ubuntu 24.04. This is ${PRETTY_NAME:-an unknown system}; the install continues." >&2
 fi
 case $(uname -m) in
   x86_64) architecture=x86_64 manifest=latest-linux.yml ;;
   aarch64) architecture=arm64 manifest=latest-linux-arm64.yml ;;
-  *) fail "OpenBot has no release for this machine." ;;
+  *) fail "KiyaCodBots has no release for this machine." ;;
 esac
 
 openbot_as=()
 
 use_service_user() {
-  openbot_as=(runuser -u "$(cat /opt/OpenBot/hosted/service-user 2>/dev/null || echo openbot)" --)
+  openbot_as=(runuser -u "$(cat /opt/KiyaCodBots/hosted/service-user 2>/dev/null || echo openbot)" --)
 }
 
 claim_login() {
@@ -143,20 +143,20 @@ version=$(sed -n 's/^version: *//p' <<<"$manifest" | head -n 1)
 path=$(sed -n 's/^path: *//p' <<<"$manifest" | head -n 1)
 sha512=$(sed -n 's/^sha512: *//p' <<<"$manifest" | head -n 1)
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "The release manifest has no valid version."
-[ "$path" = "OpenBot-$version-$architecture.AppImage" ] || fail "The release manifest names another file."
+[ "$path" = "KiyaCodBots-$version-$architecture.AppImage" ] || fail "The release manifest names another file."
 [[ $sha512 =~ ^[A-Za-z0-9+/]{86}==$ ]] || fail "The release manifest has no valid SHA-512."
 
-echo "Downloading OpenBot $version..."
-fetch --output "$work/OpenBot.AppImage" "$RELEASES/download/v$version/$path"
-[ "$(openssl dgst -sha512 -binary "$work/OpenBot.AppImage" | openssl base64 -A)" = "$sha512" ] ||
+echo "Downloading KiyaCodBots $version..."
+fetch --output "$work/KiyaCodBots.AppImage" "$RELEASES/download/v$version/$path"
+[ "$(openssl dgst -sha512 -binary "$work/KiyaCodBots.AppImage" | openssl base64 -A)" = "$sha512" ] ||
   fail "The download does not match the release manifest."
-chmod 0700 "$work/OpenBot.AppImage"
-(cd "$work" && ./OpenBot.AppImage --appimage-extract >/dev/null)
+chmod 0700 "$work/KiyaCodBots.AppImage"
+(cd "$work" && ./KiyaCodBots.AppImage --appimage-extract >/dev/null)
 
 setup="$work/squashfs-root/resources/hosting/openbot-server-setup"
-[ -f "$setup" ] || fail "OpenBot $version cannot install as a server. Try again after the next release."
+[ -f "$setup" ] || fail "KiyaCodBots $version cannot install as a server. Try again after the next release."
 if [ -n "$display_size" ] && ! grep -q OPENBOT_DISPLAY_SIZE "$setup"; then
-  fail "OpenBot $version has no --display-size. Install without it, or try again after the next release."
+  fail "KiyaCodBots $version has no --display-size. Install without it, or try again after the next release."
 fi
 bash "$setup" "$service_user" "$work/squashfs-root" "$auth_api_url" ${display_size:+"$display_size"}
 openbot_as=()
@@ -169,13 +169,13 @@ if [ -n "$claim" ]; then
   grep -q '^Server: \(.* (\)\{0,1\}online)\{0,1\}$' <<<"$status" ||
     fail "The server is not online. Run \"openbot status\" and \"openbot logs\" to see why."
   echo
-  echo "OpenBot is connected to your account."
+  echo "KiyaCodBots is connected to your account."
   exit 0
 fi
 
 cat <<'EOF'
 
-Next, sign in with your OpenBot account:
+Next, sign in with your KiyaCodBots account:
 
   sudo openbot login
 

@@ -3,16 +3,16 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { LOCAL_SERVER_LIMIT, type OpenBotDesktopApi, type ServerSummary } from "@openbot/contracts/ipc";
+import { type KiyaCodBotsDesktopApi, LOCAL_SERVER_LIMIT, type ServerSummary } from "@openbot/contracts/ipc";
 import { en } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: KiyaCodBotsDesktopApi;
   }
 }
 
@@ -156,7 +156,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("local-servers-e2e");
+const logger = createKiyaCodBotsLogger("local-servers-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
@@ -209,7 +209,7 @@ try {
     assert.notEqual(first.child.userData, second.child.userData);
     for (const { entryId, child } of created) {
       assert.ok(existsSync(join(child.userData, "openbot.db")), `${child.userData} has no openbot.db.`);
-      assert.ok(existsSync(join(homedir(), "OpenBot", "Servers", entryId)), `No agent folder for ${entryId}.`);
+      assert.ok(existsSync(join(homedir(), "KiyaCodBots", "Servers", entryId)), `No agent folder for ${entryId}.`);
     }
     return created.map(({ child }) => child.userData);
   });
@@ -323,7 +323,7 @@ try {
         (await servers(page)).some((item) => item.id === server.id),
         false,
       );
-      const agentRoot = join(homedir(), "OpenBot", "Servers", entryId);
+      const agentRoot = join(homedir(), "KiyaCodBots", "Servers", entryId);
       assert.equal(existsSync(child.userData), false, `${child.userData} is still in place.`);
       assert.equal(existsSync(agentRoot), false, `${agentRoot} is still in place.`);
       const trash = trashEntries();

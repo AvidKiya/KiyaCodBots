@@ -17,7 +17,7 @@ const filePreview = (
 
 const MARKDOWN = `# Release notes
 
-OpenBot keeps workspaces, conversations, and attachments on **your** computer.
+KiyaCodBots keeps workspaces, conversations, and attachments on **your** computer.
 
 ## What is new
 
@@ -27,12 +27,12 @@ OpenBot keeps workspaces, conversations, and attachments on **your** computer.
 
 ## Configuration
 
-Set the provider in \`~/OpenBot/config.json\`:
+Set the provider in \`~/KiyaCodBots/config.json\`:
 
 \`\`\`json
 {
   "provider": "claude-code",
-  "workspace": "~/OpenBot/Agents"
+  "workspace": "~/KiyaCodBots/Agents"
 }
 \`\`\`
 

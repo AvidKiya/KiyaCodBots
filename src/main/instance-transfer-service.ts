@@ -84,7 +84,7 @@ import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
 import { INSTANCE_TRANSFER_CHUNKS_V1_LIMITS } from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
 import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@openbot/contracts/team-protocol/instance-transfer-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { copyManifestBytes, copyTail, ZIP_TAIL_BYTES, zipDirectory } from "@openbot/team-client/instance-transfer-copy";
 import { Cause, Deferred, Effect, Exit, Result } from "effect";
 import { zipSync } from "fflate";
@@ -180,7 +180,7 @@ const REMOTE_ARCHIVE: ArchiveLimits = {
   expandedTooLarge: sourceText("error.import.transferRemoteTooLarge"),
   invalid: sourceText("error.import.transferNotFile"),
 };
-const logger = createOpenBotLogger("instance-transfer");
+const logger = createKiyaCodBotsLogger("instance-transfer");
 const LOCAL_OWNER = "local";
 
 export interface MemberPreferences<Id> {

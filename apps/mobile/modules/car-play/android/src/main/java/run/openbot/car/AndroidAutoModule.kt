@@ -10,7 +10,7 @@ private const val SPEECH_EVENT = "onCarPlaySpeech"
 
 class AndroidAutoModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("OpenBotAndroidAuto")
+    Name("KiyaCodBotsAndroidAuto")
 
     Events(COMMAND_EVENT, STATE_EVENT, SPEECH_EVENT)
 

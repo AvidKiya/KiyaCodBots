@@ -1,6 +1,6 @@
 import type { RoutineSchedule, WorkflowGraph } from "@openbot/contracts/ipc";
 import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import {
   collapseMissedOccurrences,
   nextValidRoutineOccurrence,
@@ -16,7 +16,7 @@ import { EXTERNAL_EVENT_END, EXTERNAL_EVENT_START } from "../webhook-trigger";
 import { nodeTimezone } from "./workflow-graph";
 import type { DueWorkflowTrigger, WorkflowStore } from "./workflow-store";
 
-const logger = createOpenBotLogger("workflow-triggers");
+const logger = createKiyaCodBotsLogger("workflow-triggers");
 
 export interface ScheduledWorkflowStart {
   workflowId: string;

@@ -1,10 +1,11 @@
-appId: app.openbot.desktop
-productName: OpenBot
-copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
+appId: app.kiyacodbots.desktop
+productName: KiyaCodBots
+copyright: Copyright © 2026 KiyaCodBots — based on KiyaCodBots by Synthetify Labs spółka z ograniczoną odpowiedzialnością
 protocols:
-  - name: OpenBot invitations
+  - name: KiyaCodBots invitations
     schemes:
       - openbot
+      - kiyacodbots
 asar: true
 artifactName: ${productName}-${version}-${arch}.${ext}
 electronUpdaterCompatibility: ">=2.16"
@@ -20,8 +21,8 @@ electronFuses:
   grantFileProtocolExtraPrivileges: false
 publish:
   provider: github
-  owner: openbot-hub
-  repo: openbot
+  owner: AvidKiya
+  repo: openbot-Fa
 files:
   - out/**/*
   - package.json
@@ -116,16 +117,16 @@ mac:
   extendInfo:
     CFBundleIconName: Icon
     ElectronTeamID: ZTRDTUL87R
-    NSMicrophoneUsageDescription: OpenBot uses the microphone to transcribe voice prompts locally on this Mac.
-    NSLocationUsageDescription: OpenBot shares the location of this Mac with a page in the OpenBot browser only when you allow it.
-    NSLocationWhenInUseUsageDescription: OpenBot shares the location of this Mac with a page in the OpenBot browser only when you allow it.
-    NSScreenCaptureUsageDescription: OpenBot captures the screen so an agent can see the app windows you ask it to control.
-    NSAppleEventsUsageDescription: OpenBot sends Automation events so an agent can control the apps you ask it to control.
-    NSCalendarsFullAccessUsageDescription: OpenBot lets the commands that an agent runs read and change your calendar events.
-    NSCalendarsWriteOnlyAccessUsageDescription: OpenBot lets the commands that an agent runs add events to your calendars.
-    NSCalendarsUsageDescription: OpenBot lets the commands that an agent runs use your calendars.
-    NSRemindersFullAccessUsageDescription: OpenBot lets the commands that an agent runs read and change your reminders.
-    NSRemindersUsageDescription: OpenBot lets the commands that an agent runs use your reminders.
+    NSMicrophoneUsageDescription: KiyaCodBots uses the microphone to transcribe voice prompts locally on this Mac.
+    NSLocationUsageDescription: KiyaCodBots shares the location of this Mac with a page in the KiyaCodBots browser only when you allow it.
+    NSLocationWhenInUseUsageDescription: KiyaCodBots shares the location of this Mac with a page in the KiyaCodBots browser only when you allow it.
+    NSScreenCaptureUsageDescription: KiyaCodBots captures the screen so an agent can see the app windows you ask it to control.
+    NSAppleEventsUsageDescription: KiyaCodBots sends Automation events so an agent can control the apps you ask it to control.
+    NSCalendarsFullAccessUsageDescription: KiyaCodBots lets the commands that an agent runs read and change your calendar events.
+    NSCalendarsWriteOnlyAccessUsageDescription: KiyaCodBots lets the commands that an agent runs add events to your calendars.
+    NSCalendarsUsageDescription: KiyaCodBots lets the commands that an agent runs use your calendars.
+    NSRemindersFullAccessUsageDescription: KiyaCodBots lets the commands that an agent runs read and change your reminders.
+    NSRemindersUsageDescription: KiyaCodBots lets the commands that an agent runs use your reminders.
     NSUserActivityTypes:
       - NSUserActivityTypeBrowsingWeb
   target:

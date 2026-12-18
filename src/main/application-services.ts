@@ -37,7 +37,7 @@ import type {
 import {
   agentAccessRank,
   agentBrowserProfile,
-  agentOpenBotMemoryActive,
+  agentKiyaCodBotsMemoryActive,
   type ChannelCommand,
   DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
   decodeChannel,
@@ -63,7 +63,7 @@ import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
 import { CLIENT_COMPUTER_USE_CAPABILITY } from "@openbot/contracts/team-protocol/client-computer-v1";
 import { OPENBOT_MCP_LINK_ROUTE } from "@openbot/contracts/team-protocol/openbot-mcp-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactSecrets, registerSecretValue, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactSecrets, registerSecretValue, toLogValue } from "@openbot/logging";
 import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client";
 import { ACCOUNT_LIVE_CHECK_INTERVAL_MS } from "@openbot/team-client/account-live";
 import { agentEventRequestThread } from "@openbot/team-client/agent-notifications";
@@ -71,7 +71,7 @@ import { installRemoteSyncProfileSink } from "@openbot/team-client/sync-profile"
 import { ANALYTICS_GENERATIONS, openPanelTransport, ReportQueue } from "@openbot/telemetry";
 import { fileReportStorage } from "@openbot/telemetry/node";
 import { makeWASocket } from "@openbot/whatsapp/baileys";
-import { makeOpenBotSignalRepository } from "@openbot/whatsapp/signal-repository";
+import { makeKiyaCodBotsSignalRepository } from "@openbot/whatsapp/signal-repository";
 import { Effect, Fiber, ManagedRuntime, Schema, Semaphore } from "effect";
 import {
   app,
@@ -134,7 +134,7 @@ import { telegramDriver } from "../backend/messaging/telegram/telegram-driver";
 import { whatsAppDriver } from "../backend/messaging/whatsapp/whatsapp-driver";
 import { WhatsAppRuntime } from "../backend/messaging/whatsapp/whatsapp-runtime";
 import { WhatsAppAgentRuntime, whatsAppAgentDriver } from "../backend/messaging/whatsapp-agent/whatsapp-agent-driver";
-import { OpenBotDatabase } from "../backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../backend/openbot-database";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/password-vault";
 import { passwordVaultRouter } from "../backend/password-vault-router";
 import { perfTime } from "../backend/perf-probe-hooks";
@@ -485,7 +485,7 @@ import { NotificationRulesStore } from "./notification-rules-store";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
 import { routeOnePasswordFetchThroughSession } from "./onepassword-fetch";
-import { OpenBotMcpServer } from "./openbot-mcp-server";
+import { KiyaCodBotsMcpServer } from "./openbot-mcp-server";
 import { EncryptedRecordStore } from "./password-managers/encrypted-record-store";
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
@@ -617,7 +617,7 @@ import {
   UpdateOperationFailure,
   UpdateService,
 } from "./update-service";
-import { listSiblingOpenBotInstances } from "./update-sibling-instances";
+import { listSiblingKiyaCodBotsInstances } from "./update-sibling-instances";
 import { VaultService } from "./vault-service";
 import { VaultStore } from "./vault-store";
 import { VideoReader } from "./video-reader";
@@ -662,7 +662,7 @@ import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflo
 import { WorkflowFoldersService } from "./workflow-folders-service";
 import { sizeWorkflowPicture } from "./workflow-picture-size";
 
-const logger = createOpenBotLogger("application-services");
+const logger = createKiyaCodBotsLogger("application-services");
 const SETUP_FILE = "openbot-setup-v2.json";
 const SHARED_COMPUTER_USE_HIGHLIGHT_ID = "shared";
 const ANALYTICS_PREFERENCE_FILE = "openbot-analytics-preference-v1.json";
@@ -929,7 +929,7 @@ export interface ApplicationServices {
   sidebarPins: SidebarPinStore;
   agentAccess: AgentAccessStore;
   mcpAccess: McpAccessControl;
-  openbotMcp: OpenBotMcpServer;
+  openbotMcp: KiyaCodBotsMcpServer;
   serverAudit: ServerAuditStore;
   serverTimezone: ServerTimezonePreferenceStore;
   hostSignalHome: HostSignalHomeService;
@@ -1061,7 +1061,7 @@ interface MessagingServicesContext {
 function resolveSessionProxy(url: string): Effect.Effect<string> {
   return Effect.tryPromise(() => session.defaultSession.resolveProxy(url)).pipe(
     Effect.tapError(() =>
-      Effect.sync(() => logger.warn("OpenBot could not read the proxy settings. It connects directly.")),
+      Effect.sync(() => logger.warn("KiyaCodBots could not read the proxy settings. It connects directly.")),
     ),
     Effect.orElseSucceed(() => "DIRECT"),
   );
@@ -1085,7 +1085,7 @@ async function createMessagingServices({
   );
   const messagingCredentialLoadError = await Effect.runPromise(messagingCredentials.load());
   if (messagingCredentialLoadError)
-    logger.warn(`OpenBot could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
+    logger.warn(`KiyaCodBots could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
   const signalIngress = new SignalIngress({
     hostId: readHostId,
     signedIn: () => {
@@ -1116,7 +1116,7 @@ async function createMessagingServices({
   const whatsapp = new WhatsAppRuntime({
     root: join(workspaceData, "whatsapp"),
     createSocket: (config) => makeWASocket(config),
-    makeSignalRepository: makeOpenBotSignalRepository,
+    makeSignalRepository: makeKiyaCodBotsSignalRepository,
   });
   const whatsappAgent = new WhatsAppAgentRuntime({
     origin: app.isPackaged ? undefined : process.env.OPENBOT_DEV_WHATSAPP_AGENT_API_URL || undefined,
@@ -1669,7 +1669,7 @@ export async function createApplicationServices({
   const store = new AgentStore(
     workspaceData,
     homedir(),
-    new OpenBotDatabase(workspaceData, (databasePath) =>
+    new KiyaCodBotsDatabase(workspaceData, (databasePath) =>
       showsStartWindows
         ? whileDatabaseCheckWindowShows(
             {
@@ -1884,7 +1884,7 @@ export async function createApplicationServices({
   const agentThreads = new AgentThreadStore(store.database);
   const agentMemoryOn = (agentId: string) => {
     const agent = store.get(agentId);
-    return agent === undefined || agentOpenBotMemoryActive(agent);
+    return agent === undefined || agentKiyaCodBotsMemoryActive(agent);
   };
   const browser = new BrowserHost(mainWindow, store.downloadsRoot, join(app.getPath("userData"), BROWSER_STATE_FILE), {
     memoryLow: () => (hostMemory?.level() ?? "ok") !== "ok",
@@ -2149,7 +2149,7 @@ export async function createApplicationServices({
     runCauseEffect(mcpAccessStore.load()),
     runCauseEffect(loadPreferences),
   ]);
-  createOpenBotLogger("main").info("Loaded the local profile.", {
+  createKiyaCodBotsLogger("main").info("Loaded the local profile.", {
     databaseAtStartup,
     setupCompleted: setupState.completed,
     hasAgents: store.agentCount() > 0,
@@ -2292,7 +2292,9 @@ export async function createApplicationServices({
   performance.mark("openbot:services.provider-detection");
   const credentialLoadError = await Effect.runPromise(providerCredentials.load());
   if (credentialLoadError) {
-    logger.warn(`OpenBot could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
+    logger.warn(
+      `KiyaCodBots could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`,
+    );
   }
   const providerEnvironmentSetting = providerEnvironmentControl(providerEnvironment, providerCredentials, (provider) =>
     service.providerSpawnSettingsChanged(provider).pipe(
@@ -2308,7 +2310,7 @@ export async function createApplicationServices({
   const mcpOAuthStore = new McpOAuthStore(join(app.getPath("userData"), MCP_OAUTH_FILE), secretCipher);
   const mcpOAuthLoadError = await Effect.runPromise(mcpOAuthStore.load());
   if (mcpOAuthLoadError) {
-    logger.warn(`OpenBot could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
+    logger.warn(`KiyaCodBots could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
   }
   const mcpOAuthProxySettings = new McpOAuthProxySettingsFile(
     join(app.getPath("userData"), MCP_OAUTH_PROXY_FILE),
@@ -2317,7 +2319,7 @@ export async function createApplicationServices({
   const mcpOAuthProxyLoadError = await Effect.runPromise(mcpOAuthProxySettings.load());
   if (mcpOAuthProxyLoadError) {
     logger.warn(
-      `OpenBot could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
+      `KiyaCodBots could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
     );
   }
   let mcpOAuthAuthority: McpOAuth | null = null;
@@ -2353,7 +2355,7 @@ export async function createApplicationServices({
     },
   }).catch((error: unknown) => {
     logger.warn(
-      "OpenBot could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
+      "KiyaCodBots could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
       toLogValue(error),
     );
     return null;
@@ -2394,7 +2396,7 @@ export async function createApplicationServices({
     openExternal: openLink,
     redirectUrl: mcpOAuthRedirect?.redirectUrl ?? MCP_OAUTH_REDIRECT_URL,
     deepLinkRedirectUrl: mcpOAuthDeepLink,
-    logger: createOpenBotLogger("mcp-oauth"),
+    logger: createKiyaCodBotsLogger("mcp-oauth"),
     ...(mcpGoogleSignIn ? { googleSignIn: mcpGoogleSignIn } : {}),
   });
   mcpOAuthAuthority = mcpOAuth;
@@ -2967,7 +2969,7 @@ export async function createApplicationServices({
       { prefix: "", name: PASSWORD_MANAGER_BRANDS.onepassword, vault: onePasswordConnector },
       { prefix: "bitwarden:", name: PASSWORD_MANAGER_BRANDS.bitwarden, vault: bitwardenConnector },
       ...passwordManagers.routes(),
-      { prefix: "openbot:", name: "the OpenBot Vault", vault: vault.logins },
+      { prefix: "openbot:", name: "the KiyaCodBots Vault", vault: vault.logins },
     ]),
     vaultItems: vault.items,
     linkWallet: linkAccount,
@@ -3170,7 +3172,7 @@ export async function createApplicationServices({
       }),
     );
   };
-  const openbotMcp = new OpenBotMcpServer(store.mcpRoot, {
+  const openbotMcp = new KiyaCodBotsMcpServer(store.mcpRoot, {
     agents: service,
     mailbox,
     turnAnswer,
@@ -3234,7 +3236,7 @@ export async function createApplicationServices({
       instructions: agentInstructions,
     }),
   });
-  teardown.push(TEARDOWN_ORDER.openbotMcp, "the OpenBot MCP server", () => Effect.runPromise(openbotMcp.stop()));
+  teardown.push(TEARDOWN_ORDER.openbotMcp, "the KiyaCodBots MCP server", () => Effect.runPromise(openbotMcp.stop()));
   const automation = new AutomationServer({
     root: store.automationRoot,
     listAgents: () => service.listAgents(),
@@ -3530,7 +3532,7 @@ export async function createApplicationServices({
     const mail = yield* email.readArrival(arrival).pipe(
       Effect.catch((failure) =>
         Effect.sync(() => {
-          logger.warn("OpenBot could not read a new email for the workflows.", { code: failure.code });
+          logger.warn("KiyaCodBots could not read a new email for the workflows.", { code: failure.code });
           return null;
         }),
       ),
@@ -5261,7 +5263,7 @@ export async function createApplicationServices({
           },
           registryPath: join(app.getPath("userData"), LOCAL_SERVERS_FILE),
           userDataRoot: join(app.getPath("userData"), "local-servers"),
-          agentRoot: join(homedir(), "OpenBot", "Servers"),
+          agentRoot: join(homedir(), "KiyaCodBots", "Servers"),
           runtimeRoot: providerRuntimesRoot,
           cipher: safeStorageCipher("error.app.macSecureStorageUnavailable"),
           remoteServers,
@@ -5605,7 +5607,9 @@ export async function createApplicationServices({
     (hostedInstaller || (supportsInstalledUpdates(process.platform) && updateMetadataAvailable)) &&
     isValidSemver(currentVersion);
   if (app.isPackaged && updateMetadataAvailable && !isValidSemver(currentVersion)) {
-    logger.warn(`OpenBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
+    logger.warn(
+      `KiyaCodBots updates are disabled because the application version is not valid SemVer: ${currentVersion}`,
+    );
   }
   let updateAdapter: UpdateAdapter = createDisabledUpdateAdapter();
   let updaterEnabled = updatesEnabled;
@@ -5642,7 +5646,7 @@ export async function createApplicationServices({
     ...(app.isPackaged
       ? {
           checkSiblingInstances: () =>
-            listSiblingOpenBotInstances({
+            listSiblingKiyaCodBotsInstances({
               executablePath: app.getPath("exe"),
               currentPid: process.pid,
               platform: process.platform,
@@ -5653,7 +5657,7 @@ export async function createApplicationServices({
                   if (siblings.length === 0) return;
                   const list = siblings.map(({ pid, uid }) => `pid ${pid} (uid ${uid})`).join(", ");
                   logger.warn(
-                    `OpenBot update install refused: other OpenBot processes run from this application: ${list}`,
+                    `KiyaCodBots update install refused: other KiyaCodBots processes run from this application: ${list}`,
                   );
                 }),
               ),
@@ -5889,7 +5893,7 @@ export async function createApplicationServices({
     const setupPagePort = serverModeEnvironment?.setupPagePort ?? null;
     let setupPage: ServerSetupPage | null = null;
     if (setupPagePort !== null && installationMode !== "container") {
-      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the OpenBot container. The setup page did not start.");
+      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the KiyaCodBots container. The setup page did not start.");
     } else if (setupPagePort !== null) {
       const page = new ServerSetupPage({
         port: setupPagePort,

@@ -199,7 +199,7 @@ class RecordingClient extends CodexAppServerClient {
 }
 
 function agentAnswer(raw: string | undefined): { status?: string; actionId?: string; messageId?: string } {
-  assert.ok(raw, "OpenBot did not answer the agent");
+  assert.ok(raw, "KiyaCodBots did not answer the agent");
   const parsed: { contentItems?: Array<{ text?: string }> } = JSON.parse(raw);
   const text = parsed.contentItems?.[0]?.text;
   assert.ok(text, "the answer has no text");

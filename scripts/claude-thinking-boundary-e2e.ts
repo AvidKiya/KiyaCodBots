@@ -60,7 +60,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { isAnswer } = await import("../src/backend/messaging/messaging-threads");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 const DESKTOP_PROJECTION_MODULE = "../src/renderer/src/app-message-projection";
@@ -356,7 +356,7 @@ const prompts = (): string[] =>
     : [];
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

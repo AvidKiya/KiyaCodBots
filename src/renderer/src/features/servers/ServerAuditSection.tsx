@@ -1,4 +1,4 @@
-import type { OpenBotDesktopApi, ServerAuditEntry } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi, ServerAuditEntry } from "@openbot/contracts/ipc";
 import { SERVER_AUDIT_CAPABILITY } from "@openbot/contracts/team-protocol/server-audit-v1";
 import { Alert, AlertContent, AlertDescription } from "@openbot/ui";
 import { ServerAuditLogPanel } from "@openbot/ui/features/servers/ServerAuditLog";
@@ -9,7 +9,7 @@ import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
-export type HostServerAuditCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getAuditLog">;
+export type HostServerAuditCalls = Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getAuditLog">;
 
 export interface ServerAuditOptions {
   calls?: HostServerAuditCalls;

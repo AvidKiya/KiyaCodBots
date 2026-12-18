@@ -41,7 +41,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -309,7 +309,7 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 }
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const standIns: ClaudeStandIn[] = [];
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
@@ -366,10 +366,10 @@ try {
   report.cliEvents = cliEvents();
   report.steerAnswers = shownTexts(agent.id, threadId).filter((text) => text === STEER_ANSWER).length;
   if (OPENBOT_STOP) {
-    assert.equal(drained.ran, 1, "A stop that OpenBot sends by itself keeps the queued message.");
+    assert.equal(drained.ran, 1, "A stop that KiyaCodBots sends by itself keeps the queued message.");
     assert.ok(
       cliEvents().some((entry) => entry.event === "interrupt" && !entry.cancelQueued),
-      "A stop that OpenBot sends by itself does not cancel queued messages.",
+      "A stop that KiyaCodBots sends by itself does not cancel queued messages.",
     );
     report.passed = true;
   } else {

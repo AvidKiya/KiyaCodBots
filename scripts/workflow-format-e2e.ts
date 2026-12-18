@@ -22,7 +22,7 @@ import { redactText } from "@openbot/logging";
 import { Effect } from "effect";
 import { decodeRemoteWorkflowDetail } from "../packages/team-client/src/workflow-decoding";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -469,13 +469,13 @@ const posts: string[] = [];
 
 interface Host {
   directory: string;
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   workflows: WorkflowsHandle;
 }
 
 async function openHost(name: string): Promise<Host> {
   const directory = await mkdtemp(join(tmpdir(), `openbot-workflow-format-${name}-`));
-  const database = new OpenBotDatabase(directory);
+  const database = new KiyaCodBotsDatabase(directory);
   await Effect.runPromise(database.initialize());
   const addedAt = new Date().toISOString();
   const addConnection = database.connection.prepare(

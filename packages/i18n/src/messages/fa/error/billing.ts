@@ -27,7 +27,7 @@ export const messages = {
   "error.billing.creditsSpendNotEnough": "اعتبار کافی برای این تولید وجود ندارد.",
   "error.billing.creditsSpendMember": "فقط می‌توانید از اعتبار سرورهایی که عضوشان هستید استفاده کنید.",
   "error.billing.creditsJobConflict": "این تولید هم‌اکنون از اعتبار دیگری استفاده می‌کند.",
-  "error.billing.googleAppsHostRequired": "فقط یک سرور OpenBot می‌تواند فراخوانی برنامه‌های Google بخرد.",
+  "error.billing.googleAppsHostRequired": "فقط یک سرور KiyaCodBots می‌تواند فراخوانی برنامه‌های Google بخرد.",
   "error.billing.googleAppsRequestInvalid": "درخواست فراخوانی برنامه‌های Google نامعتبر است.",
   "error.billing.googleAppsMonthInvalid": "خرید فراخوانی برنامه‌های Google فقط برای این ماه یا ماه قبل مجاز است.",
   "error.billing.googleAppsBlockReleased": "این خرید متوقف شد؛ با شناسه درخواست جدید دوباره ارسال کنید.",

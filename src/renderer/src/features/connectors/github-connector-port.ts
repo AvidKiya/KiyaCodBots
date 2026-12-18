@@ -1,8 +1,8 @@
-import type { GitHubConnectorStatus, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { GitHubConnectorStatus, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 
 export type GitHubConnectorPort = Pick<
-  OpenBotDesktopApi["githubConnector"],
+  KiyaCodBotsDesktopApi["githubConnector"],
   | "status"
   | "connect"
   | "cancel"
@@ -92,7 +92,7 @@ export function unavailableGitHubConnectorPort(): GitHubConnectorPort {
 export function hostGitHubConnectorPort(serverId: () => string | undefined): GitHubConnectorPort {
   const call =
     <T, Input extends unknown[] = []>(
-      method: (api: OpenBotDesktopApi["githubConnector"], serverId: string, ...input: Input) => Promise<T>,
+      method: (api: KiyaCodBotsDesktopApi["githubConnector"], serverId: string, ...input: Input) => Promise<T>,
     ) =>
     (...input: Input) => {
       const id = serverId();

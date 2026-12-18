@@ -15,7 +15,7 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { TRANSLATED_LOCALES, translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Option, Schema } from "effect";
 import { LATEST_SCHEMA_VERSION } from "../src/backend/openbot-database-schema";
 import { developmentUserDataName } from "../src/main/development-profile";
@@ -27,7 +27,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", NAME);
 const POLL_MS = 250;
 const RUN_TIMEOUT_MS = 5 * 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const instanceId = `wt-${createHash("sha256").update(`openbot:${NAME}:${ROOT}`).digest("hex")}`;
 const profile = join(resolveDevelopmentAppDataRoot(), developmentUserDataName("app", instanceId));
@@ -360,7 +360,7 @@ try {
     () => {
       const line = readFileSync(runLog, "utf8")
         .split("\n")
-        .find((candidate) => candidate.includes(`OpenBot ${LOOP_VERSION} did not start. Not installing it.`));
+        .find((candidate) => candidate.includes(`KiyaCodBots ${LOOP_VERSION} did not start. Not installing it.`));
       return line ?? null;
     },
     RUN_TIMEOUT_MS,

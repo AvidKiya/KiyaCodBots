@@ -6,7 +6,7 @@ export class SiblingScanFailed extends Schema.TaggedError<SiblingScanFailed>()("
   cause: Schema.Defect(),
 }) {}
 
-export interface OpenBotSiblingInstance {
+export interface KiyaCodBotsSiblingInstance {
   pid: number;
   uid: number;
 }
@@ -19,9 +19,9 @@ interface SiblingScanInput {
   listProcesses?: () => Effect.Effect<string, SiblingScanFailed>;
 }
 
-export function listSiblingOpenBotInstances(
+export function listSiblingKiyaCodBotsInstances(
   input: SiblingScanInput,
-): Effect.Effect<OpenBotSiblingInstance[], SiblingScanFailed> {
+): Effect.Effect<KiyaCodBotsSiblingInstance[], SiblingScanFailed> {
   return Effect.suspend(() => {
     const platform = input.platform ?? process.platform;
     if (platform !== "darwin") return Effect.succeed([]);
@@ -34,8 +34,8 @@ export function listSiblingOpenBotInstances(
 function parseSiblingInstances(
   output: string,
   input: Pick<SiblingScanInput, "executablePath" | "currentPid" | "excludedPids">,
-): OpenBotSiblingInstance[] {
-  const siblings: OpenBotSiblingInstance[] = [];
+): KiyaCodBotsSiblingInstance[] {
+  const siblings: KiyaCodBotsSiblingInstance[] = [];
   const excluded = input.excludedPids?.() ?? new Set<number>();
   if (!input.executablePath.trim()) return siblings;
   for (const line of output.split("\n")) {

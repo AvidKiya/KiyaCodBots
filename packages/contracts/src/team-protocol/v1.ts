@@ -3,9 +3,9 @@ import { TEAM_PROTOCOL_CAPABILITY_LIMITS } from "./capability-limits";
 import { teamRoutePathname } from "./route-pathname";
 
 export const TEAM_PROTOCOL_V1 = 1;
-export const TEAM_PROTOCOL_VERSION_HEADER = "OpenBot-Protocol-Version";
-export const TEAM_APP_VERSION_HEADER = "OpenBot-App-Version";
-export const TEAM_CAPABILITIES_HEADER = "OpenBot-Capabilities";
+export const TEAM_PROTOCOL_VERSION_HEADER = "KiyaCodBots-Protocol-Version";
+export const TEAM_APP_VERSION_HEADER = "KiyaCodBots-App-Version";
+export const TEAM_CAPABILITIES_HEADER = "KiyaCodBots-Capabilities";
 export const TEAM_PROTOCOL_V1_WEBSOCKET = "openbot-team-v1";
 
 export const TEAM_PROTOCOL_V1_CAPABILITIES = [

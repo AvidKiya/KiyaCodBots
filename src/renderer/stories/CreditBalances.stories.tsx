@@ -4,15 +4,15 @@ import { untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { useI18n } from "../src/i18n-context";
+import { KiyaCodBotsPlayground } from "../src/preview/KiyaCodBotsPlayground";
 import { createMockCredits } from "../src/preview/mock-credits";
-import { createMockOpenBot } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { createMockKiyaCodBots } from "../src/preview/mock-openbot";
 import { STORY_HOST_STATUS, STORY_SERVERS } from "./fixtures";
 
 const local = { serverId: "local-host", name: "Local computer", role: "owner", balance: 0 } as const;
 const servers: CreditServerWallet[] = [
   local,
-  { serverId: "team", name: "OpenBot team", role: "owner", balance: 1799.5 },
+  { serverId: "team", name: "KiyaCodBots team", role: "owner", balance: 1799.5 },
   { serverId: "design", name: "Design team", role: "member", balance: 300 },
   { serverId: "research", name: "Research server", role: "owner", balance: 0 },
   { serverId: "studio", name: "Film studio", role: "owner", balance: 925 },
@@ -28,10 +28,10 @@ const empty = servers.map((wallet) => ({ ...wallet, balance: 0 }));
 function CreditWorkspace(props: { wallets: CreditServerWallet[]; personal: number; welcome?: number }) {
   const { language } = useI18n();
   return (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       dependencies={{
         createMock: () => {
-          const mock = createMockOpenBot({
+          const mock = createMockKiyaCodBots({
             languagePreference: { language: untrack(language) },
             hostStatus: { ...STORY_HOST_STATUS, serverId: local.serverId, serverName: local.name },
             servers: (props.wallets.length ? props.wallets : [local]).map((wallet): ServerSummary => {

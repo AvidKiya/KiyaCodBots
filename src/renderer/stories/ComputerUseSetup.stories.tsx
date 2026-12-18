@@ -2,7 +2,7 @@ import type { ComputerUseState, MacPermissionId } from "@openbot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { ComputerUseSetup } from "../src/features/computer-use/ComputerUseSetup";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 
 function permissions(granted: readonly MacPermissionId[]): ComputerUseState["permissions"] {
   return (["screen-recording", "accessibility"] as const).map((id) => ({ id, granted: granted.includes(id) }));
@@ -16,7 +16,7 @@ const permissionsRequired: ComputerUseState = {
 
 function MockedSetup(props: { state?: ComputerUseState; error?: Error; loading?: boolean }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockKiyaCodBots();
   mock.api.computerUse.getState = props.loading
     ? () => new Promise(() => undefined)
     : props.error
@@ -83,7 +83,7 @@ export const DriverMissing: Story = {
       state={{
         status: "driver-missing",
         permissions: permissions([]),
-        message: "This build of OpenBot carries no Computer Use driver.",
+        message: "This build of KiyaCodBots carries no Computer Use driver.",
       }}
     />
   ),
@@ -100,12 +100,12 @@ export const ReadyWithoutInput: Story = {
         status: "ready",
         permissions: [],
         message:
-          "On this desktop, OpenBot cannot type or click in other apps. For tasks on websites, ask the agent to use the OpenBot browser.",
+          "On this desktop, KiyaCodBots cannot type or click in other apps. For tasks on websites, ask the agent to use the KiyaCodBots browser.",
       }}
     />
   ),
 };
 
 export const Failure: Story = {
-  render: () => <MockedSetup error={new Error("OpenBot could not check Computer Use.")} />,
+  render: () => <MockedSetup error={new Error("KiyaCodBots could not check Computer Use.")} />,
 };

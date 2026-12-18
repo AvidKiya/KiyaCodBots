@@ -8,7 +8,7 @@ import type {
 } from "@openbot/contracts/ipc";
 import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -36,7 +36,7 @@ interface ThreadContextBudget {
   repeatedCompactions: number;
 }
 
-const logger = createOpenBotLogger("context-compaction");
+const logger = createKiyaCodBotsLogger("context-compaction");
 
 export const CONTEXT_COMPACTION_THRESHOLD = 0.8;
 const INEFFECTIVE_COMPACTION_SHARE = CONTEXT_COMPACTION_THRESHOLD - 0.1;
@@ -672,7 +672,7 @@ export class ContextCompaction {
       const adopted = yield* adopt(agentId, client, threadId, true).pipe(
         Effect.catch((failure) =>
           Effect.sync(() => {
-            logger.warn("OpenBot could not switch to the compaction prepared beside the session.", {
+            logger.warn("KiyaCodBots could not switch to the compaction prepared beside the session.", {
               provider: client.provider,
               error: String(failure.cause),
             });

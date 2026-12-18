@@ -3,10 +3,10 @@ import { closeSync, constants, openSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type GlobalShortcutKey, type GlobalShortcutStatus, globalShortcutKeyName } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { GlobalShortcut } from "electron";
 
-const logger = createOpenBotLogger("desktop-shortcut");
+const logger = createKiyaCodBotsLogger("desktop-shortcut");
 const DARWIN_O_EXLOCK = 0x20;
 
 export interface DesktopShortcutOptions {

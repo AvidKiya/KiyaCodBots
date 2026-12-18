@@ -5,7 +5,7 @@ import { delimiter, join } from "node:path";
 import { createInterface } from "node:readline";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, registerSecretValue } from "@openbot/logging";
 import { Effect, Fiber } from "effect";
 import { cliSpawnTarget } from "./cli";
 import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./process-launch";
@@ -19,7 +19,7 @@ import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP } from "./provider-proces
 import { type ProviderTempOptions, spawnWithProviderTemp } from "./provider-temp";
 import { stopProcessTree } from "./windows-process-tree";
 
-const logger = createOpenBotLogger("acp-sign-in");
+const logger = createKiyaCodBotsLogger("acp-sign-in");
 
 type AcpMessage =
   | { id: number; method: "initialize" | "logout" | "authenticate" | AcpExtensionMethod; params: DynamicRecord }
@@ -49,7 +49,7 @@ function acpArgv(argv: AcpArgv, env: Readonly<Record<string, string | undefined>
   return typeof argv === "function" ? argv(env) : argv;
 }
 
-export function googleSignInByOpenBot(onHost: boolean): boolean {
+export function googleSignInByKiyaCodBots(onHost: boolean): boolean {
   return onHost || process.platform !== "win32";
 }
 
@@ -275,7 +275,7 @@ export const startAcpAuthentication = Effect.fnUntraced(function* (options: {
             terminal: false,
             ...(options.onSignInUrl ? { _meta: { [options.methodId]: true } } : {}),
           },
-          clientInfo: { name: "openbot", title: "OpenBot", version: "0.1.0" },
+          clientInfo: { name: "openbot", title: "KiyaCodBots", version: "0.1.0" },
         },
       });
       return Effect.sync(() => {

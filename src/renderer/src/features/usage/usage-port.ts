@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface UsagePort {
-  agent: Pick<OpenBotDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
-  servers: Pick<OpenBotDesktopApi["servers"], "onEvent">;
+  agent: Pick<KiyaCodBotsDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
+  servers: Pick<KiyaCodBotsDesktopApi["servers"], "onEvent">;
 }
 
 export function usagePort(): UsagePort {

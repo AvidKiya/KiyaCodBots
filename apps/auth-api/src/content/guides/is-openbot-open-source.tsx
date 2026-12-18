@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/solid-router";
 import { EXTERNAL_LINK_REL, OPENBOT_LINKS } from "../../lib/landing-links";
 
-export function IsOpenBotOpenSource() {
+export function IsKiyaCodBotsOpenSource() {
   return (
     <>
       <p>
-        Yes, the source code of OpenBot is public. The full code of the desktop app, the server and the mobile app is on{" "}
+        Yes, the source code of KiyaCodBots is public. The full code of the desktop app, the server and the mobile app
+        is on{" "}
         <a href={OPENBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL}>
           GitHub
         </a>
@@ -22,7 +23,7 @@ export function IsOpenBotOpenSource() {
         commercial license.
       </p>
 
-      <h2>OpenBot license at a glance</h2>
+      <h2>KiyaCodBots license at a glance</h2>
 
       <table>
         <thead>
@@ -65,7 +66,7 @@ export function IsOpenBotOpenSource() {
 
       <h2>What you can do for free</h2>
 
-      <p>The PolyForm Noncommercial License lets you use OpenBot for any noncommercial purpose. Examples are:</p>
+      <p>The PolyForm Noncommercial License lets you use KiyaCodBots for any noncommercial purpose. Examples are:</p>
 
       <ul>
         <li>Personal projects, hobby work and private use at home.</li>
@@ -83,26 +84,26 @@ export function IsOpenBotOpenSource() {
 
       <p>
         Commercial use is use by a company or another legal entity, or by a person in the course of a business. This
-        includes employees who use OpenBot for work, internal business operations, work for clients, and hosting OpenBot
-        for other people.
+        includes employees who use KiyaCodBots for work, internal business operations, work for clients, and hosting
+        KiyaCodBots for other people.
       </p>
 
       <p>
         For this use, you buy seats. One seat is for one person, and AI agents do not count as seats. The full terms are
-        in the <Link to="/commercial-license">OpenBot Commercial License Agreement</Link>, and the current prices are on
-        the <Link to="/pricing">Pricing</Link> page.
+        in the <Link to="/commercial-license">KiyaCodBots Commercial License Agreement</Link>, and the current prices
+        are on the <Link to="/pricing">Pricing</Link> page.
       </p>
 
       <h2>Why the code is public</h2>
 
       <p>
-        OpenBot runs AI agents that can open files, use a browser and run commands on your computer or server. With the
-        source code, you can check what the app does with your data and what it sends to the network. Your workspaces,
-        conversations and files stay on the computer that runs OpenBot. The AI provider that you connect gets the
-        prompts it needs to do the work.
+        KiyaCodBots runs AI agents that can open files, use a browser and run commands on your computer or server. With
+        the source code, you can check what the app does with your data and what it sends to the network. Your
+        workspaces, conversations and files stay on the computer that runs KiyaCodBots. The AI provider that you connect
+        gets the prompts it needs to do the work.
       </p>
 
-      <h2>Where to find OpenBot on GitHub</h2>
+      <h2>Where to find KiyaCodBots on GitHub</h2>
 
       <p>
         The repository is{" "}
@@ -113,9 +114,9 @@ export function IsOpenBotOpenSource() {
         <a href={OPENBOT_LINKS.releases} target="_blank" rel={EXTERNAL_LINK_REL}>
           Releases
         </a>{" "}
-        page and on the <Link to="/download">Download</Link> page. To run OpenBot on a server, read{" "}
+        page and on the <Link to="/download">Download</Link> page. To run KiyaCodBots on a server, read{" "}
         <Link to="/guides/$slug" params={{ slug: "install-openbot-vps" }}>
-          How to install OpenBot on a VPS
+          How to install KiyaCodBots on a VPS
         </Link>
         .
       </p>
@@ -124,13 +125,13 @@ export function IsOpenBotOpenSource() {
 
       <p>
         Yes. Open an issue or a pull request on GitHub. Before your first pull request is merged, you sign the{" "}
-        <Link to="/cla">OpenBot Contributor License Agreement</Link> one time. You keep the copyright in your work, and
-        you give the licensor the right to use it.
+        <Link to="/cla">KiyaCodBots Contributor License Agreement</Link> one time. You keep the copyright in your work,
+        and you give the licensor the right to use it.
       </p>
 
       <h2>Frequently asked questions</h2>
 
-      <h3>Is OpenBot an open source bot?</h3>
+      <h3>Is KiyaCodBots an open source bot?</h3>
       <p>
         Its code is open to read and change, and it is free for noncommercial use. It is not open source in the strict
         OSI meaning, because the license does not let you use it commercially without a commercial license.
@@ -142,13 +143,13 @@ export function IsOpenBotOpenSource() {
         software for any purpose that is not commercial. It also gives a patent license for the same use.
       </p>
 
-      <h3>Can I self-host OpenBot?</h3>
+      <h3>Can I self-host KiyaCodBots?</h3>
       <p>
         Yes. You can run it on your own computer or on your own server. Hosting it for a business, or as a service for
         other people, is commercial use.
       </p>
 
-      <h3>Can I fork OpenBot and sell it?</h3>
+      <h3>Can I fork KiyaCodBots and sell it?</h3>
       <p>
         No. Selling a fork, or offering it as a paid service, is commercial use and the free license does not allow it.
       </p>

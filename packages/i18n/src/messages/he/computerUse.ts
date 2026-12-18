@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "הקלטת מסך",
-  "computerUse.permission.screenRecording.description": "מאפשרת ל-OpenBot לראות חלונות של אפליקציות.",
+  "computerUse.permission.screenRecording.description": "מאפשרת ל-KiyaCodBots לראות חלונות של אפליקציות.",
   "computerUse.permission.screenRecording.stillMissing":
-    "אם המתג כבר פועל, יש להסיר את OpenBot מ״Screen & System Audio Recording״ עם − ולהוסיף אותו שוב. אחר כך יש להפעיל מחדש את OpenBot.",
+    "אם המתג כבר פועל, יש להסיר את KiyaCodBots מ״Screen & System Audio Recording״ עם − ולהוסיף אותו שוב. אחר כך יש להפעיל מחדש את KiyaCodBots.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "נגישות",
-  "computerUse.permission.accessibility.description": "מאפשרת ל-OpenBot ללחוץ ולהקליד.",
+  "computerUse.permission.accessibility.description": "מאפשרת ל-KiyaCodBots ללחוץ ולהקליד.",
   "computerUse.permission.accessibility.stillMissing":
-    "אם המתג כבר פועל, יש להסיר את OpenBot מ״נגישות״ עם − ולהוסיף אותו שוב.",
+    "אם המתג כבר פועל, יש להסיר את KiyaCodBots מ״נגישות״ עם − ולהוסיף אותו שוב.",
   "computerUse.permission.accessibility.pane": "Accessibility",
-  "computerUse.error.check": "OpenBot לא הצליח לבדוק את שליטה במחשב.",
-  "computerUse.error.openSettings": "OpenBot לא הצליח לפתוח את System Settings.",
-  "computerUse.error.startDriver": "OpenBot לא הצליח להפעיל את מנהל ההתקן של שליטה במחשב.",
+  "computerUse.error.check": "KiyaCodBots לא הצליח לבדוק את שליטה במחשב.",
+  "computerUse.error.openSettings": "KiyaCodBots לא הצליח לפתוח את System Settings.",
+  "computerUse.error.startDriver": "KiyaCodBots לא הצליח להפעיל את מנהל ההתקן של שליטה במחשב.",
   "computerUse.checkAgain": "בדיקה חוזרת",
   "computerUse.checking": "בודק את שליטה במחשב",
   "computerUse.unavailable.title": "שליטה במחשב עדיין אינה זמינה",
@@ -22,15 +22,15 @@ export const messages = {
   "computerUse.permissions.description": "ההרשאות מנוהלות על ידי macOS.",
   "computerUse.ready.title": "שליטה במחשב מוכנה",
   "computerUse.ready.description":
-    "OpenBot יכול לראות אפליקציות במחשב הזה ולפעול בהן. המערכת הזו אינה דורשת הרשאה נוספת.",
+    "KiyaCodBots יכול לראות אפליקציות במחשב הזה ולפעול בהן. המערכת הזו אינה דורשת הרשאה נוספת.",
   "computerUse.limited.title": "שליטה במחשב מוגבלת בשולחן העבודה הזה",
   "computerUse.openSettingsFailed.title": "לא ניתן היה לפתוח את System Settings",
   "computerUse.restartRequired.title": "נדרשת הפעלה מחדש",
   "computerUse.restartRequired.description":
-    "macOS עדיין חוסם לחיצות והקלדה. אם זה חוזר אחרי הפעלה מחדש, יש להסיר את OpenBot מ״נגישות״ ולהוסיף אותו שוב.",
-  "computerUse.restartRequired.action": "הפעלה מחדש של OpenBot",
+    "macOS עדיין חוסם לחיצות והקלדה. אם זה חוזר אחרי הפעלה מחדש, יש להסיר את KiyaCodBots מ״נגישות״ ולהוסיף אותו שוב.",
+  "computerUse.restartRequired.action": "הפעלה מחדש של KiyaCodBots",
   "computerUse.compact.title": "הפעלת שליטה במחשב",
-  "computerUse.compact.description": "מאפשר ל-OpenBot לראות אפליקציות במחשב הזה ולפעול בהן.",
+  "computerUse.compact.description": "מאפשר ל-KiyaCodBots לראות אפליקציות במחשב הזה ולפעול בהן.",
   "computerUse.granted": "ניתנה",
   "computerUse.opening": "פותח…",
   "computerUse.manage": "ניהול",
@@ -47,5 +47,5 @@ export const messages = {
   "computerUse.help.showInFinder": "הצגה ב-Finder",
   "computerUse.help.revealFailed": "לא ניתן היה להציג את האפליקציה ב-Finder.",
   "computerUse.help.dragFailed": "לא ניתן היה לגרור את האפליקציה.",
-  "computerUse.highlight.working": "OpenBot עובד ב-{title}",
+  "computerUse.highlight.working": "KiyaCodBots עובד ב-{title}",
 } as const satisfies PartialTranslation<typeof source>;

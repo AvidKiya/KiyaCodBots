@@ -7,7 +7,7 @@ import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
 import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { routeToServer, setLocalServerAvailable } from "../src/main/ipc/route-to-server";
 import { DefaultServer } from "../src/main/local-servers/default-server";
 import { LOCAL_SERVERS_FILE } from "../src/main/local-servers/local-server-registry";
@@ -24,7 +24,7 @@ if (process.argv[2] === "verify") {
   const directory = process.argv[3];
   assert.ok(directory && /^run-[a-zA-Z0-9]+$/u.test(directory));
   const profile = join(out, directory, "profile");
-  const restoredDb = new OpenBotDatabase(profile);
+  const restoredDb = new KiyaCodBotsDatabase(profile);
   const restoredAgents = new AgentStore(profile, join(out, directory, "home"), restoredDb);
   await runCauseEffect(restoredAgents.initialize());
   assert.equal(restoredAgents.list()[0]?.id, process.argv[4]);
@@ -36,7 +36,7 @@ const home = join(root, "home");
 const userData = join(root, "profile");
 const trash = join(root, "trash");
 await mkdir(trash);
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const agents = new AgentStore(userData, home, database);
 await runCauseEffect(agents.initialize());
 const agent = await runCauseEffect(
@@ -114,7 +114,7 @@ function localService(state: DefaultServer) {
     },
     registryPath: join(userData, LOCAL_SERVERS_FILE),
     userDataRoot: join(userData, "local-servers"),
-    agentRoot: join(home, "OpenBot", "Servers"),
+    agentRoot: join(home, "KiyaCodBots", "Servers"),
     runtimeRoot: join(userData, "provider-runtimes"),
     cipher,
     remoteServers: original,
@@ -259,7 +259,7 @@ assert.equal(recovered.recoveryAvailable(), true);
 permitted = false;
 await assert.rejects(runCauseEffect(recovered.recoverDefault("restore")), /agents/u);
 permitted = true;
-const replacement = new OpenBotDatabase(userData);
+const replacement = new KiyaCodBotsDatabase(userData);
 await runCauseEffect(replacement.initialize());
 replacement.close();
 const replacementBytes = await readFile(databasePath);

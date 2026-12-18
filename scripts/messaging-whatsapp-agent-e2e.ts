@@ -21,7 +21,7 @@ import {
   whatsAppAgentDriver,
   whatsAppAgentWorkspaceId,
 } from "../src/backend/messaging/whatsapp-agent/whatsapp-agent-driver";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { parseConnectWhatsAppAgentInput } from "../src/main/ipc/messaging-inputs";
 
@@ -339,7 +339,7 @@ interface Booted {
 }
 
 async function boot<T>(use: (services: Booted) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -506,16 +506,19 @@ try {
           ),
         "a read mark with typing",
       );
-      assert.equal(platform.textsToOwner().length, 0, "OpenBot posted a status message to the owner.");
+      assert.equal(platform.textsToOwner().length, 0, "KiyaCodBots posted a status message to the owner.");
       const request = mailbox.unresolvedMessagingDeliveries(link.linkId)[0];
       assert.ok(request, "No request waits in the owner's chat.");
       const prepared = await runCauseEffect(
         agents.messaging.prepare({ delivery: request.delivery, managedAttachments: [] }),
       );
       const prompt = prepared?.text ?? "";
-      assert.ok(prompt.includes("Message from the OpenBot user"), "The prompt does not say the user wrote it.");
+      assert.ok(prompt.includes("Message from the KiyaCodBots user"), "The prompt does not say the user wrote it.");
       assert.ok(prompt.includes("WhatsApp agent"), "The prompt does not name the WhatsApp agent chat.");
-      assert.ok(!prompt.includes("This person is not the OpenBot user"), "The prompt treats the owner as a stranger.");
+      assert.ok(
+        !prompt.includes("This person is not the KiyaCodBots user"),
+        "The prompt treats the owner as a stranger.",
+      );
       const saved = credentials.get(connectionId(agents));
       assert.equal(saved?.whatsappAgentOwnerId, OWNER, "The owner id is not saved for later posts.");
       return { agentId: link.agentId, offset: saved?.whatsappAgentOffset };
@@ -603,7 +606,7 @@ try {
         () => platform.statuses.find((status) => status.message_id === "wamid.busy-3" && status.status === "read"),
         "a read mark on the joined message",
       );
-      assert.deepEqual(platform.textsToOwner().slice(sent), [], "OpenBot posted a status message.");
+      assert.deepEqual(platform.textsToOwner().slice(sent), [], "KiyaCodBots posted a status message.");
       clearQueue(agents, mailbox);
       return { requests: open.length };
     });
@@ -629,7 +632,7 @@ try {
       );
       const texts = platform.sent.slice(sent).map((entry) => entry.text?.body ?? "");
       assert.equal(received(agents, "wamid.edit-3"), false, "The third message reached the agent.");
-      assert.deepEqual(texts, [busy], "OpenBot posted a different status message.");
+      assert.deepEqual(texts, [busy], "KiyaCodBots posted a different status message.");
       assert.ok(
         !platform.statuses.some((status) => status.message_id === "wamid.edit-3"),
         "The refused message got a read mark.",
@@ -725,7 +728,7 @@ try {
       );
       const polls = platform.polls.length;
       await new Promise((resume) => setTimeout(resume, 1_000));
-      assert.equal(platform.polls.length, polls, "OpenBot still polls after the disconnect.");
+      assert.equal(platform.polls.length, polls, "KiyaCodBots still polls after the disconnect.");
       return { polls };
     });
   });

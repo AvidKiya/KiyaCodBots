@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords, selectDevInstance } from "./dev-automation/instance-registry";
 import { ControlChannel } from "./mobile-probe-control";
@@ -13,8 +13,8 @@ const OUT = join(ROOT, ".openbot-build", "mobile-routines-lag");
 const STARTUP_TIMEOUT_MS = 120_000;
 const SCHEDULES = ["daily", "weekdays", "weekly"] as const;
 
-const logger = createOpenBotLogger("mobile-routines-lag-perf-e2e");
-const cdpLogger = createOpenBotLogger("mobile-routines-lag-perf-e2e:cdp");
+const logger = createKiyaCodBotsLogger("mobile-routines-lag-perf-e2e");
+const cdpLogger = createKiyaCodBotsLogger("mobile-routines-lag-perf-e2e:cdp");
 const run = promisify(execFile);
 
 function option(name: string): string | null {

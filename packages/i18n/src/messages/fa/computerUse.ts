@@ -3,16 +3,16 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "ضبط صفحه نمایش",
-  "computerUse.permission.screenRecording.description": "به OpenBot اجازه می‌دهد پنجره برنامه‌ها را ببیند.",
+  "computerUse.permission.screenRecording.description": "به KiyaCodBots اجازه می‌دهد پنجره برنامه‌ها را ببیند.",
   "computerUse.permission.screenRecording.stillMissing":
-    "اگر کلید از قبل روشن است، OpenBot را با − از بخش Screen & System Audio Recording حذف و دوباره اضافه کنید، سپس OpenBot را مجدداً راه‌اندازی کنید.",
+    "اگر کلید از قبل روشن است، KiyaCodBots را با − از بخش Screen & System Audio Recording حذف و دوباره اضافه کنید، سپس KiyaCodBots را مجدداً راه‌اندازی کنید.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "دسترسی‌پذیری",
-  "computerUse.permission.accessibility.description": "به OpenBot اجازه کلیک و تایپ می‌دهد.",
+  "computerUse.permission.accessibility.description": "به KiyaCodBots اجازه کلیک و تایپ می‌دهد.",
   "computerUse.permission.accessibility.stillMissing":
-    "اگر کلید از قبل روشن است، OpenBot را با − از بخش Accessibility حذف و دوباره اضافه کنید.",
+    "اگر کلید از قبل روشن است، KiyaCodBots را با − از بخش Accessibility حذف و دوباره اضافه کنید.",
   "computerUse.permission.accessibility.pane": "Accessibility",
-  "computerUse.error.check": "بررسی کنترل رایانه توسط OpenBot ممکن نشد.",
+  "computerUse.error.check": "بررسی کنترل رایانه توسط KiyaCodBots ممکن نشد.",
   "computerUse.error.openSettings": "باز کردن تنظیمات سیستم ممکن نشد.",
   "computerUse.error.startDriver": "راه‌اندازی درایور کنترل رایانه ممکن نشد.",
   "computerUse.checkAgain": "بررسی دوباره",
@@ -22,15 +22,15 @@ export const messages = {
   "computerUse.permissions.description": "دسترسی‌ها توسط macOS مدیریت می‌شوند.",
   "computerUse.ready.title": "کنترل رایانه آماده است",
   "computerUse.ready.description":
-    "OpenBot می‌تواند برنامه‌های این رایانه را ببیند و با آن‌ها کار کند. این سیستم به مجوز اضافی نیاز ندارد.",
+    "KiyaCodBots می‌تواند برنامه‌های این رایانه را ببیند و با آن‌ها کار کند. این سیستم به مجوز اضافی نیاز ندارد.",
   "computerUse.limited.title": "کنترل رایانه در این دسکتاپ محدود است",
   "computerUse.openSettingsFailed.title": "باز کردن تنظیمات سیستم ممکن نشد",
   "computerUse.restartRequired.title": "نیاز به راه‌اندازی مجدد",
   "computerUse.restartRequired.description":
-    "macOS همچنان کلیک و تایپ را مسدود می‌کند. اگر پس از راه‌اندازی مجدد ادامه داشت، OpenBot را از بخش Accessibility حذف و دوباره اضافه کنید.",
-  "computerUse.restartRequired.action": "راه‌اندازی مجدد OpenBot",
+    "macOS همچنان کلیک و تایپ را مسدود می‌کند. اگر پس از راه‌اندازی مجدد ادامه داشت، KiyaCodBots را از بخش Accessibility حذف و دوباره اضافه کنید.",
+  "computerUse.restartRequired.action": "راه‌اندازی مجدد KiyaCodBots",
   "computerUse.compact.title": "فعال‌سازی کنترل رایانه",
-  "computerUse.compact.description": "به OpenBot اجازه دهید برنامه‌های این رایانه را ببیند و با آن‌ها کار کند.",
+  "computerUse.compact.description": "به KiyaCodBots اجازه دهید برنامه‌های این رایانه را ببیند و با آن‌ها کار کند.",
   "computerUse.granted": "اعطا شده",
   "computerUse.opening": "در حال باز کردن…",
   "computerUse.manage": "مدیریت",
@@ -47,5 +47,5 @@ export const messages = {
   "computerUse.help.showInFinder": "نمایش در Finder",
   "computerUse.help.revealFailed": "نمایش برنامه در Finder ممکن نشد.",
   "computerUse.help.dragFailed": "کشیدن برنامه ممکن نشد.",
-  "computerUse.highlight.working": "OpenBot در {title} مشغول کار است",
+  "computerUse.highlight.working": "KiyaCodBots در {title} مشغول کار است",
 } as const satisfies PartialTranslation<typeof source>;

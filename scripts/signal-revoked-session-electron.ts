@@ -224,7 +224,11 @@ async function revoke(sessionId: string): Promise<number> {
   const signature = createHmac("sha256", AUTH_WEBHOOK_SECRET).update(`${timestamp}.${body}`).digest("base64url");
   const response = await fetch(`http://127.0.0.1:${signalPort}/internal/auth-events`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "OpenBot-Timestamp": timestamp, "OpenBot-Signature": signature },
+    headers: {
+      "Content-Type": "application/json",
+      "KiyaCodBots-Timestamp": timestamp,
+      "KiyaCodBots-Signature": signature,
+    },
     body,
   });
   return response.status;

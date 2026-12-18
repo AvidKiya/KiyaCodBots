@@ -26,14 +26,14 @@ const WORDS = ["kalo", "miren", "tusa", "vebor", "lanit", "quorra", "sefi", "dal
 const { AgentStore } = await import("../src/backend/agent-store");
 const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-thread-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { createConversationSearch, mainThreadConversationSearch } = await import("../src/backend/conversation-search");
 const { runMessageSearch, SEARCH_LIVE_FUNCTION } = await import("../src/backend/database/conversation-message-search");
 const { registerTextFunctions } = await import("../src/backend/database/text-functions");
 type Search = Awaited<ReturnType<typeof runCreate>>;
 type Input = Parameters<Search["messages"]>[0];
 type SearchOptions = Parameters<typeof createConversationSearch>[0];
-type MessageSearchPlan = NonNullable<ReturnType<InstanceType<typeof OpenBotDatabase>["prepareMessageSearch"]>>;
+type MessageSearchPlan = NonNullable<ReturnType<InstanceType<typeof KiyaCodBotsDatabase>["prepareMessageSearch"]>>;
 
 interface LagRun {
   name: string;
@@ -78,7 +78,7 @@ function sentence(next: () => number): string {
 }
 
 function writeMessages(
-  database: InstanceType<typeof OpenBotDatabase>,
+  database: InstanceType<typeof KiyaCodBotsDatabase>,
   agentId: string,
   threadId: string,
   prefix: string,
@@ -217,7 +217,7 @@ try {
   const home = join(dir, "h");
   mkdirSync(userData, { recursive: true });
   mkdirSync(home, { recursive: true });
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database, undefined, undefined, () => 500);
   await runCauseEffect(store.initialize());
   const threads = new AgentThreadStore(database);
@@ -283,7 +283,7 @@ try {
   );
   check("worker pages, cursors and filters equal the main-thread pages");
 
-  const planInputs: Parameters<InstanceType<typeof OpenBotDatabase>["prepareMessageSearch"]>[] = [
+  const planInputs: Parameters<InstanceType<typeof KiyaCodBotsDatabase>["prepareMessageSearch"]>[] = [
     ["quorra"],
     ["ex"],
     ["kalo miren", agentIds[1]],

@@ -37,7 +37,7 @@ import {
 import { currentConversationMessage } from "./database/legacy-conversation-message";
 import { withTransaction } from "./database/sqlite-transaction";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 import { revokeRoutineWebhooks } from "./webhook-route-store";
 
 const SHOWN_MESSAGE_SQL =
@@ -280,7 +280,7 @@ export class ChannelStore {
   #memberFolders: { connection: DatabaseSync; folders: ReadonlyMap<string, readonly string[]> } | null = null;
 
   constructor(
-    readonly database: OpenBotDatabase,
+    readonly database: KiyaCodBotsDatabase,
     private readonly memberFoldersChanged: (agentIds: readonly string[]) => void = () => {},
   ) {}
 

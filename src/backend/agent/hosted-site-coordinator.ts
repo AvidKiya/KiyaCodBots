@@ -29,7 +29,7 @@ import {
   hostedSiteEventMessageId,
   hostedSiteTool,
 } from "./hosted-site-events";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult, siteToolString } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult, siteToolString } from "./routine-tools";
 import { checkAgentFolders, workspaceWritableRoots } from "./workspace-sandbox";
 
 export interface AgentHostedSites {
@@ -76,7 +76,7 @@ interface HostedSiteApprovalDetails {
 }
 
 interface HostedSiteMutationResult {
-  response: OpenBotToolResponse;
+  response: KiyaCodBotsToolResponse;
   eventDetails: HostedSiteConversationEventDetails;
 }
 
@@ -126,7 +126,7 @@ export class HostedSiteCoordinator {
     if (!turnId || !agentId) {
       client.respondError(request.id, {
         code: -32602,
-        message: "OpenBot could not identify this hosted site request.",
+        message: "KiyaCodBots could not identify this hosted site request.",
       });
       return null;
     }
@@ -223,12 +223,12 @@ export class HostedSiteCoordinator {
     this.#pendingTerminalDeliveries.clear();
   }
 
-  #failureResult(error: unknown): OpenBotToolResponse {
+  #failureResult(error: unknown): KiyaCodBotsToolResponse {
     return openBotToolFailure(this.#redact(error instanceof Error ? error.message : String(error)));
   }
 
   #requireHostedSites(): AgentHostedSites {
-    if (!this.#hostedSites) throw new Error("OpenBot site hosting is unavailable.");
+    if (!this.#hostedSites) throw new Error("KiyaCodBots site hosting is unavailable.");
     return this.#hostedSites;
   }
 

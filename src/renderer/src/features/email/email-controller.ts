@@ -1,4 +1,4 @@
-import { createOpenBotEmailUrl, createWebAppEmailUrl } from "@openbot/contracts/email-links";
+import { createKiyaCodBotsEmailUrl, createWebAppEmailUrl } from "@openbot/contracts/email-links";
 import {
   EMAIL_EMPTY_TEMPLATE_LIBRARY,
   EMAIL_LIMITS,
@@ -1387,7 +1387,7 @@ export function createEmailController(
       }
       const link = { serverId: destination.serverId, accountId: target.accountId, messageId };
       await destination.copy(
-        form === "app" ? createOpenBotEmailUrl(link) : createWebAppEmailUrl(link, destination.webOrigin),
+        form === "app" ? createKiyaCodBotsEmailUrl(link) : createWebAppEmailUrl(link, destination.webOrigin),
       );
       if (!disposed) toast.success(t("email.link.copied"));
     } catch (error) {

@@ -24,8 +24,8 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
-const CHECK_MARKER = "OpenBot finish check";
+const NOTE_MARKER = "KiyaCodBots note, not a message from the user";
+const CHECK_MARKER = "KiyaCodBots finish check";
 const CUT_OFF = "Incomplete response returned, reason: max_messages";
 const STREAM_DROPPED = "stream disconnected before completion: Connection reset by peer (os error 54)";
 
@@ -39,7 +39,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 type StepStatus = "pending" | "inProgress" | "completed";
 
@@ -307,7 +307,7 @@ async function check(name: string, run: () => Promise<unknown>) {
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 
 function openService() {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const service = new AgentService({

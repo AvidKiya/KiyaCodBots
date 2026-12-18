@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { NO_PROVIDER_CREDENTIALS, requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 const FAKE_AGY = `#!/usr/bin/env node
@@ -149,7 +149,7 @@ const hasStopNote = (prompt: Prompt) => prompt.texts.some((text) => text.startsW
 
 const report: {
   slashCommand?: { firstBlock: string | undefined; stopNote: boolean };
-  afterOpenBotStop?: { stopNote: boolean; reason: boolean; firstBlock: string | undefined };
+  afterKiyaCodBotsStop?: { stopNote: boolean; reason: boolean; firstBlock: string | undefined };
   secondPromptStopNote?: boolean;
   afterUserStopNote?: boolean;
   noteShownInChat?: boolean;
@@ -159,7 +159,7 @@ const report: {
 
 await mkdir(join(root, "antigravity", "1.5.15", "bin"), { recursive: true });
 await writeFile(fakeAgy, FAKE_AGY, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -185,7 +185,7 @@ try {
   const agent = await runCauseEffect(
     agents.createAgent({
       name: "Stop note",
-      description: "Checks the note after OpenBot stops a turn.",
+      description: "Checks the note after KiyaCodBots stops a turn.",
       avatarSeed: "stop-note",
       avatarHue: null,
       provider: "antigravity",
@@ -196,25 +196,25 @@ try {
   await waitFor("the first turn to end", () => idle(agent.id));
 
   await send(agent.id, "LOOP on the failing tool.");
-  await send(agent.id, "/status SLASH command after the OpenBot stop.");
+  await send(agent.id, "/status SLASH command after the KiyaCodBots stop.");
   const slash = await waitFor("the slash command prompt", () => promptFor("SLASH command"));
   report.slashCommand = { firstBlock: slash.texts[0], stopNote: hasStopNote(slash) };
   assert.ok(report.slashCommand.firstBlock?.startsWith("/status"), "A slash command stays the first block.");
   assert.equal(report.slashCommand.stopNote, false, "A slash command does not carry the stop note.");
-  await send(agent.id, "FIRST message after the OpenBot stop.");
-  const afterStop = await waitFor("the prompt after the OpenBot stop", () => promptFor("FIRST message"));
-  report.afterOpenBotStop = {
+  await send(agent.id, "FIRST message after the KiyaCodBots stop.");
+  const afterStop = await waitFor("the prompt after the KiyaCodBots stop", () => promptFor("FIRST message"));
+  report.afterKiyaCodBotsStop = {
     stopNote: hasStopNote(afterStop),
     reason: afterStop.texts.some((text) => text.includes(TOOL_LOOP_REASON)),
     firstBlock: afterStop.texts[0]?.split("\n").slice(0, 2).join(" "),
   };
-  assert.ok(report.afterOpenBotStop.stopNote, "The prompt after an OpenBot stop carries the stop note.");
-  assert.ok(report.afterOpenBotStop.reason, "The stop note names the tool loop.");
+  assert.ok(report.afterKiyaCodBotsStop.stopNote, "The prompt after an KiyaCodBots stop carries the stop note.");
+  assert.ok(report.afterKiyaCodBotsStop.reason, "The stop note names the tool loop.");
 
-  await send(agent.id, "SECOND message after the OpenBot stop.");
+  await send(agent.id, "SECOND message after the KiyaCodBots stop.");
   const second = await waitFor("the second prompt", () => promptFor("SECOND message"));
   report.secondPromptStopNote = hasStopNote(second);
-  assert.equal(report.secondPromptStopNote, false, "OpenBot sends the stop note only once.");
+  assert.equal(report.secondPromptStopNote, false, "KiyaCodBots sends the stop note only once.");
 
   await runCauseEffect(agents.sendMessage({ agentId: agent.id, text: "HOLD until the user stops it." }));
   await waitFor("the held prompt", () => promptFor("HOLD"));
@@ -227,11 +227,11 @@ try {
   await send(agent.id, "THIRD message after the user stop.");
   const afterUserStop = await waitFor("the prompt after the user stop", () => promptFor("THIRD message"));
   report.afterUserStopNote = hasStopNote(afterUserStop);
-  assert.equal(report.afterUserStopNote, false, "A user stop adds no OpenBot stop note.");
+  assert.equal(report.afterUserStopNote, false, "A user stop adds no KiyaCodBots stop note.");
 
   const conversation = await runCauseEffect(agents.readConversation(agent.id));
   report.noteShownInChat = conversation.messages.some(
-    (message) => message.text.includes(STOP_NOTE_TAG) || message.text.includes("OpenBot stopped a recent turn"),
+    (message) => message.text.includes(STOP_NOTE_TAG) || message.text.includes("KiyaCodBots stopped a recent turn"),
   );
   assert.equal(report.noteShownInChat, false, "The chat does not show the stop note.");
   report.passed = true;

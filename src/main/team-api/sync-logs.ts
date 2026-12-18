@@ -35,7 +35,7 @@ import {
 } from "../../backend/database/database-rows";
 import { cachedStatement } from "../../backend/database/statement-cache";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { OpenBotDatabase } from "../../backend/openbot-database";
+import type { KiyaCodBotsDatabase } from "../../backend/openbot-database";
 import type { TeamApiAgents } from "./dependencies";
 import { markerExclusionsForCapabilities, messageTextCut } from "./request-helpers";
 import { channelReadPage, channelVisible, peerChannel, shownChannelMessage } from "./route-channels";
@@ -50,7 +50,7 @@ export interface TeamSyncLogSources {
     "listAgents" | "queuedDeliveryPositions" | "readConversationPageFor" | "readConversationMetadataFor"
   >;
   channels(): TeamSyncChannels | undefined;
-  database(): Pick<OpenBotDatabase, "connection"> | undefined;
+  database(): Pick<KiyaCodBotsDatabase, "connection"> | undefined;
   response(viewer: TeamSyncViewer, method: string, path: string, value: TeamSyncLogBody): unknown;
 }
 

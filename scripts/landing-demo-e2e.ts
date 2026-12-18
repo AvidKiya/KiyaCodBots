@@ -3,10 +3,10 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { type Browser, chromium, type FrameLocator, type Page } from "playwright-core";
 
-const logger = createOpenBotLogger("landing-demo-e2e");
+const logger = createKiyaCodBotsLogger("landing-demo-e2e");
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/landing-demo");
@@ -15,7 +15,7 @@ const browserExecutable = option("browser-executable");
 const givenOrigin = option("origin");
 
 const TIME_ZONE = "Europe/Warsaw";
-const IFRAME = 'iframe[title="Interactive OpenBot application preview"]';
+const IFRAME = 'iframe[title="Interactive KiyaCodBots application preview"]';
 const AGENTS = ["Atlas", "Scout", "Forge", "Pulse"] as const;
 const QUESTION = "Which channels should the launch use?";
 const AUTO_ANSWER = "Blog and changelog";

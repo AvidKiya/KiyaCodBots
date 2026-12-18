@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import type { AgentEvent, AgentRuntimeSnapshot } from "@openbot/contracts/ipc";
 import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
@@ -24,7 +24,7 @@ const FIRST = "fixture-agent-a";
 const SECOND = "fixture-agent-b";
 const AGENTS = [FIRST, SECOND] as const;
 const TIME = "2026-11-13T00:00:00.000Z";
-const logger = createOpenBotLogger("live-activity-priority-e2e");
+const logger = createKiyaCodBotsLogger("live-activity-priority-e2e");
 
 const events = new EventEmitter<{ event: [AgentEvent] }>();
 const secret = randomBytes(LIVE_ACTIVITY_SECRET_BYTES);

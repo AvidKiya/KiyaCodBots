@@ -31,7 +31,7 @@ import {
   MessagingAdapterError,
   type MessagingIngress,
 } from "../src/backend/messaging/messaging-types";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-discord-embeds-e2e");
@@ -118,7 +118,7 @@ const gateway = (t: string, d: unknown): Parameters<DiscordState["handle"]>[0] =
 signal.handle(
   gateway("READY", {
     v: 10,
-    user: { id: APP, username: "OpenBot", bot: true },
+    user: { id: APP, username: "KiyaCodBots", bot: true },
     application: { id: APP, flags: 0 },
     guilds: [{ id: GUILD, unavailable: true }],
     session_id: "session",
@@ -164,7 +164,7 @@ const credentials: MessagingCredentials = {
 };
 
 async function boot<T>(use: (threads: MessagingThreads) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -244,7 +244,7 @@ const embed = {
   url: "https://openbot.run/report",
   color: 0x5865f2,
   timestamp: "2026-11-09T10:00:00.000Z",
-  author: { name: "OpenBot", icon_url: "https://openbot.run/icon.png" },
+  author: { name: "KiyaCodBots", icon_url: "https://openbot.run/icon.png" },
   footer: { text: "Routine: nightly" },
   thumbnail: { url: "https://openbot.run/thumb.png" },
   image: { url: "https://openbot.run/chart.png" },

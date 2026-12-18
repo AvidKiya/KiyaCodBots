@@ -11,14 +11,14 @@ import type { McpServerConfig } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { GOOGLE_MCP_FREE_DAILY_UNITS } from "@openbot/contracts/signal-protocol/google-oauth";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type GoogleAppsRefusal, GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-google-usage-limit-e2e");
@@ -217,7 +217,7 @@ globalThis.fetch = Object.assign(
 );
 
 const folder = await mkdtemp(join(tmpdir(), "openbot-mcp-google-usage-"));
-const database = new OpenBotDatabase(folder);
+const database = new KiyaCodBotsDatabase(folder);
 const steps: Step[] = [];
 const failures: string[] = [];
 const clients: Client[] = [];
@@ -237,13 +237,13 @@ try {
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(
     database,
-    createOpenBotLogger("mcp-server-store", () => undefined),
+    createKiyaCodBotsLogger("mcp-server-store", () => undefined),
   );
   const opened = new McpGateway({
     servers: store,
     credentials: { ...NO_PROVIDER_CREDENTIALS, mcpOAuth: oauth },
     computerUseMcpServer: () => null,
-    logger: createOpenBotLogger("mcp-gateway", () => undefined),
+    logger: createKiyaCodBotsLogger("mcp-gateway", () => undefined),
     agents: () => [{ id: E2E_AGENT_ID, name: "Google apps e2e" }],
     hooks: {
       emitError: () => undefined,
@@ -281,7 +281,7 @@ try {
   const own = await connect(OWN_ROW);
   const searchesInLimit = GOOGLE_MCP_FREE_DAILY_UNITS / 10;
 
-  await step("with the OpenBot sign-in app, Gmail searches reach Google up to the daily limit", async () => {
+  await step("with the KiyaCodBots sign-in app, Gmail searches reach Google up to the daily limit", async () => {
     for (let index = 0; index < searchesInLimit; index += 1) {
       const result = await shared.callTool({ name: "search_threads", arguments: { query: `from:e2e ${index}` } });
       assert.notEqual(result.isError, true, `search ${index + 1} is not refused`);
@@ -302,14 +302,14 @@ try {
     return DAILY_LIMIT;
   });
 
-  await step("the OpenBot tool path refuses the same account over the limit", async () => {
+  await step("the KiyaCodBots tool path refuses the same account over the limit", async () => {
     const outcome = await runCauseEffect(opened.callTool(row(SHARED_ROW), "list_labels", {}));
     assert.deepEqual(outcome, { error: DAILY_LIMIT });
     assert.equal(upstream.toolCalls.length, searchesInLimit);
     return JSON.stringify(outcome);
   });
 
-  await step("an account with its own sign-in app has no OpenBot limit", async () => {
+  await step("an account with its own sign-in app has no KiyaCodBots limit", async () => {
     const before = upstream.toolCalls.length;
     for (let index = 0; index <= searchesInLimit; index += 1) {
       const result = await own.callTool({ name: "search_threads", arguments: { query: `own ${index}` } });
@@ -329,7 +329,7 @@ try {
     return text;
   });
 
-  await step("a Google quota refusal becomes the plain message on the OpenBot tool path", async () => {
+  await step("a Google quota refusal becomes the plain message on the KiyaCodBots tool path", async () => {
     const outcome = await runCauseEffect(opened.callTool(row(OWN_ROW), "get_thread", { threadId: "t-1" }));
     assert.deepEqual(outcome, { error: GOOGLE_LIMITED });
     upstream.exhausted = false;
@@ -337,7 +337,7 @@ try {
   });
 
   await step(
-    "a Google row with its own Authorization header has no OpenBot limit on the OpenBot tool path",
+    "a Google row with its own Authorization header has no KiyaCodBots limit on the KiyaCodBots tool path",
     async () => {
       const before = upstream.toolCalls.length;
       for (let index = 0; index <= searchesInLimit; index += 1) {
@@ -351,7 +351,7 @@ try {
     },
   );
 
-  await step("calls that Google refuses do not use the OpenBot limit", async () => {
+  await step("calls that Google refuses do not use the KiyaCodBots limit", async () => {
     const refund = await connect(REFUND_ROW);
     upstream.exhausted = true;
     for (let index = 0; index <= searchesInLimit; index += 1) {
@@ -363,10 +363,10 @@ try {
     upstream.exhausted = false;
     const after = await refund.callTool({ name: "search_threads", arguments: { query: "after" } });
     assert.notEqual(after.isError, true, "the search after Google's limit is not refused");
-    return `${searchesInLimit + 1} searches and one OpenBot tool call refused by Google all got the Google message; the next search passed`;
+    return `${searchesInLimit + 1} searches and one KiyaCodBots tool call refused by Google all got the Google message; the next search passed`;
   });
 
-  await step("OpenBot tool calls that fail before Google answers do not use the OpenBot limit", async () => {
+  await step("KiyaCodBots tool calls that fail before Google answers do not use the KiyaCodBots limit", async () => {
     upstream.dropsToolCalls = true;
     for (let index = 0; index <= searchesInLimit; index += 1) {
       const outcome = await runCauseEffect(
@@ -383,7 +383,7 @@ try {
     return `${searchesInLimit + 1} dropped calls got a connection error, not the limit; the next call passed`;
   });
 
-  await step("OpenBot tool calls that Google answers with an error still use the OpenBot limit", async () => {
+  await step("KiyaCodBots tool calls that Google answers with an error still use the KiyaCodBots limit", async () => {
     upstream.failsToolCalls = true;
     const before = upstream.toolCalls.length;
     for (let index = 0; index < searchesInLimit; index += 1) {

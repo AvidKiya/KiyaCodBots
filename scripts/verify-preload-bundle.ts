@@ -9,7 +9,7 @@ import {
   type IpcEndpoint,
   type IpcGroupName,
 } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 
 const HAND_WRITTEN_METHODS: ReadonlyMap<string, IpcEndpoint | null> = new Map<string, IpcEndpoint | null>([
   ["agent.onAttachmentImport", null],
@@ -45,7 +45,7 @@ interface PreloadRun {
   readonly mainWorldScripts: unknown[];
 }
 
-const logger = createOpenBotLogger("verify-preload-bundle");
+const logger = createKiyaCodBotsLogger("verify-preload-bundle");
 const failures: string[] = [];
 
 const main = runPreload("index.cjs");

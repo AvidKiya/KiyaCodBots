@@ -4,7 +4,7 @@ import { EventEmitter } from "node:events";
 import { agentProviderName } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Deferred, Effect, Fiber, Result, Schema } from "effect";
 import { isTurnContextBlock } from "./agent/developer-instructions";
 import { LOG_TIMESTAMP_PREFIX } from "./agent/provider-diagnostics";
@@ -79,7 +79,7 @@ const CODEX_PERSISTENT_TURN_STALL_MS = 25 * 60 * 60_000;
 const CODEX_STALL_CHECK_MS = 60_000;
 const OUTPUT_ITEM_TYPES: ReadonlySet<unknown> = new Set(["agentMessage", "reasoning", "userMessage", "plan"]);
 
-const logger = createOpenBotLogger("codex-app-server");
+const logger = createKiyaCodBotsLogger("codex-app-server");
 
 interface SteerInFlight {
   readonly threadId: string;
@@ -803,7 +803,7 @@ export class CodexAppServerClient extends EventEmitter<ClientEvents> {
       if ("id" in message) {
         const requestTurn = notificationTurnKey(message.params);
         if (requestTurn !== null && this.#abandonedTurns.has(requestTurn)) {
-          this.#write({ id: message.id, error: { code: -32_000, message: "OpenBot stopped this turn." } });
+          this.#write({ id: message.id, error: { code: -32_000, message: "KiyaCodBots stopped this turn." } });
           return;
         }
         const id = randomUUID();

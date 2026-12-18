@@ -15,17 +15,17 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
 import { routineTestThreads } from "./routine-test-threads";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "routine-skipped-runs-report-e2e");
 const STEP = 5 * 60_000;
-const NOTE_START = "OpenBot note, not from the user:";
+const NOTE_START = "KiyaCodBots note, not from the user:";
 const RUN_OPEN_REASON = sourceText("status.agent.routineSkippedRunOpen");
 const UNKNOWN_CAUSE_REASON =
-  "Skipped: OpenBot did not start the routine at the scheduled time. OpenBot does not know why.";
+  "Skipped: KiyaCodBots did not start the routine at the scheduled time. KiyaCodBots does not know why.";
 
 interface Fixture {
   store: AgentStore;
@@ -55,7 +55,7 @@ const cases: CaseResult[] = [];
 async function openFixture(): Promise<Fixture> {
   const root = await mkdtemp(join(tmpdir(), "openbot-routine-skipped-"));
   ownedRoots.push(root);
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
   await runCauseEffect(store.initialize());
@@ -230,7 +230,7 @@ async function skippedAtStartup(): Promise<CaseDetails> {
     assert.ok(note, "The run after the restart gets the skip note.");
     assert.ok(
       note.includes(UNKNOWN_CAUSE_REASON) && !note.includes("was closed"),
-      "The note gives no cause that OpenBot does not know.",
+      "The note gives no cause that KiyaCodBots does not know.",
     );
     assert.deepEqual(fixture.errors, []);
     return { skipped, note };

@@ -416,7 +416,7 @@ async function rawStart(client: "bearer" | "browser", body: StartRequest, creden
         })
       : await browserFetch(new URL(`/api/browser${START_PATH}`, API), {
           method: "POST",
-          headers: { "X-OpenBot-Browser": "1", "Content-Type": "application/json" },
+          headers: { "X-KiyaCodBots-Browser": "1", "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
   const decoded = Schema.decodeUnknownSync(Schema.fromJsonString(StartBody))(await response.text());

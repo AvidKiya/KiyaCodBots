@@ -35,7 +35,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -279,7 +279,7 @@ const report: {
 } = { passed: false };
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const moveSteerToTurn = mailbox.moveSteerToTurn;
@@ -388,7 +388,7 @@ try {
     () => lostTurnEvents.dropped.includes("turn/completed"),
     2,
   );
-  assert.deepEqual(report.startRecorded.droppedEvents, ["turn/completed"], "OpenBot got the start of the turn.");
+  assert.deepEqual(report.startRecorded.droppedEvents, ["turn/completed"], "KiyaCodBots got the start of the turn.");
   assert.notEqual(
     report.startRecorded.afterStop.activeTurnId,
     report.startRecorded.turnId,

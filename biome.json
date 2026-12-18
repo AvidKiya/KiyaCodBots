@@ -333,7 +333,7 @@
                 "patterns": [
                   {
                     "group": ["lucide-react-native", "lucide-react-native/**"],
-                    "message": "Import OpenBot icons and their types from @/shared/ui/icons."
+                    "message": "Import KiyaCodBots icons and their types from @/shared/ui/icons."
                   }
                 ]
               }

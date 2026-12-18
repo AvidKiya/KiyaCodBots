@@ -189,7 +189,7 @@ import {
 } from "@openbot/contracts/team-protocol/webrtc-framing";
 import { WORKFLOW_SPOT_CONTROL } from "@openbot/contracts/team-protocol/workflow-presence-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Cause, Context, Deferred, Effect, Exit, Fiber, Layer, ManagedRuntime } from "effect";
 import type * as Ws from "ws";
 import { reportOriginalFailure } from "../backend/effect-boundary";
@@ -210,7 +210,7 @@ import { rawDataBytes, sendableCloseCode } from "./ws-raw-data";
 
 const requireModule = createRequire(import.meta.url);
 const webSockets: typeof Ws = requireModule(join(dirname(requireModule.resolve("ws/package.json")), "index.js"));
-const logger = createOpenBotLogger("team-webrtc-host-peer");
+const logger = createKiyaCodBotsLogger("team-webrtc-host-peer");
 const MAXIMUM_BUFFERED_EVENTS = 2_000;
 const MAXIMUM_PENDING_SYNC_CONTROLS = 256;
 const INLINE_COMPATIBILITY_REQUEST_ID = "auth-compatibility";
@@ -1097,11 +1097,11 @@ export class TeamWebRtcHostPeer {
           headers: {
             ...(this.#localSessionToken ? { Authorization: `Bearer ${this.#localSessionToken}` } : {}),
             "Content-Type": uploaded?.mimeType ?? input.contentType ?? "application/json",
-            "OpenBot-Protocol-Version": String(protocol),
-            "OpenBot-App-Version": this.#appVersion,
-            "OpenBot-Capabilities": forwarded.capabilities.join(","),
+            "KiyaCodBots-Protocol-Version": String(protocol),
+            "KiyaCodBots-App-Version": this.#appVersion,
+            "KiyaCodBots-Capabilities": forwarded.capabilities.join(","),
             ...(forwarded.absent.length ? { [TEAM_ABSENT_CAPABILITIES_HEADER]: forwarded.absent.join(",") } : {}),
-            ...(this.#localSessionId ? { "X-OpenBot-WebRTC-Session": this.#localSessionId } : {}),
+            ...(this.#localSessionId ? { "X-KiyaCodBots-WebRTC-Session": this.#localSessionId } : {}),
             [TEAM_CLIENT_KIND_HEADER]: readTeamClientKind(input.client),
           },
           ...(requestBody === undefined ? {} : { body: requestBody }),
@@ -1521,7 +1521,7 @@ export class TeamWebRtcHostPeer {
     this.#closeDesktopSocket(streamId);
     const sessionId = this.#localSessionId ?? "";
     const socket = yield* remoteDecode(
-      () => new webSockets.WebSocket(url, { headers: { "X-OpenBot-WebRTC-Session": sessionId } }),
+      () => new webSockets.WebSocket(url, { headers: { "X-KiyaCodBots-WebRTC-Session": sessionId } }),
     );
     this.#desktopSockets.set(streamId, socket);
     socket.once("open", () => {

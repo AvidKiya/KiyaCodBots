@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotBackgroundRefresh'
+  s.name           = 'KiyaCodBotsWatch'
   s.version        = '1.0.0'
-  s.summary        = 'Background App Refresh for OpenBot'
-  s.description    = 'Schedules iOS app refresh tasks and gives each run to JavaScript, so the app reads its servers in the background.'
+  s.summary        = 'The link between the KiyaCodBots Apple Watch app and JavaScript'
+  s.description    = 'Sends the agents to the paired Apple Watch and gives the requests of the watch to JavaScript.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
@@ -12,6 +12,7 @@ Pod::Spec.new do |s|
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
+  s.frameworks = 'WatchConnectivity'
 
   s.source_files = "**/*.swift"
   s.pod_target_xcconfig = {

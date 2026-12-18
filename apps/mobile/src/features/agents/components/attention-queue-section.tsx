@@ -73,10 +73,10 @@ import { END_X } from "@/shared/lib/text-direction";
 import { typeScale } from "@/shared/lib/type-scale";
 import {
   ChevronDown,
+  type KiyaCodBotsIcon,
   MessageCircle,
   MessageCircleQuestionMark,
   MousePointer2,
-  type OpenBotIcon,
   ShieldCheck,
   TriangleAlert,
 } from "@/shared/ui/icons";
@@ -97,7 +97,7 @@ const KIND_ICON = {
   approval: ShieldCheck,
   takeover: MousePointer2,
   reply: MessageCircle,
-} as const satisfies Record<AttentionQueueKind, OpenBotIcon>;
+} as const satisfies Record<AttentionQueueKind, KiyaCodBotsIcon>;
 
 const KIND_CHIP = {
   failed: "mobile.server.threads.state.failed",

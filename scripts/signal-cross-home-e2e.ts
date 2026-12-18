@@ -13,7 +13,7 @@ import {
   type SignalServerMessage,
 } from "@openbot/contracts/signal-protocol/messages";
 import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -22,7 +22,7 @@ const WAIT_MS = 15_000;
 const RETRY_MS = 200;
 const GO_AWAY_WITHIN_MS = 1_000;
 
-const logger = createOpenBotLogger("signal-cross-home-e2e");
+const logger = createKiyaCodBotsLogger("signal-cross-home-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -620,8 +620,8 @@ async function postAuthEvent(home: Home, event: SessionEndedEvent | MembershipRe
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+      "KiyaCodBots-Timestamp": timestamp,
+      "KiyaCodBots-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
     },
     body,
   });

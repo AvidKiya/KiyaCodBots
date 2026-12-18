@@ -114,7 +114,13 @@ import {
 import { isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { isUiBlockId, normalizeUiBlockSpec } from "@openbot/contracts/ui-blocks";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, maskIdentifiers, redactText, registerSecretValue, toLogValue } from "@openbot/logging";
+import {
+  createKiyaCodBotsLogger,
+  maskIdentifiers,
+  redactText,
+  registerSecretValue,
+  toLogValue,
+} from "@openbot/logging";
 import { Duration, Effect, Fiber, Option, Result } from "effect";
 import { z } from "zod";
 import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "../agent-api-keys";
@@ -329,7 +335,7 @@ import {
 } from "./prompts";
 import { ROUTINE_NO_UPDATE_MARKER, ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 import type { RoutineScheduler } from "./routine-scheduler";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 import {
   captureScreenToolSchema,
   type ScreenCaptureFailed,
@@ -373,7 +379,7 @@ import { handleUpdateAgentsTool } from "./update-agents-tool";
 import { READ_VIDEO_DEFAULT_FRAMES, readVideoToolSchema, type VideoReaderHost } from "./video-reader";
 import { visualPageText } from "./visual-page-text";
 
-const logger = createOpenBotLogger("openbot-tool-router");
+const logger = createKiyaCodBotsLogger("openbot-tool-router");
 
 const secretKeyArgument = z.object({ key: z.string() });
 
@@ -492,9 +498,9 @@ export interface AgentServerClaims {
 }
 
 const FEEDBACK_SIGNED_OUT_NEXT =
-  "The user is not signed in to OpenBot, so OpenBot did not send it. Give the user this link to the same text on GitHub, to check and submit, or ask them to sign in and try again.";
+  "The user is not signed in to KiyaCodBots, so KiyaCodBots did not send it. Give the user this link to the same text on GitHub, to check and submit, or ask them to sign in and try again.";
 const SETTING_CARD_ANSWER_NEXT =
-  "The OpenBot phone app shows no setting card, so in one or two sentences, tell the user what the setting does, where it is (from setting.place, in a few words), and what to choose there. Do not describe the card.";
+  "The KiyaCodBots phone app shows no setting card, so in one or two sentences, tell the user what the setting does, where it is (from setting.place, in a few words), and what to choose there. Do not describe the card.";
 const FEEDBACK_PHONE_FORM_NEXT =
   " This is the form for the phone app. Tell the user to open the link on the phone, to complete the app version and the device when they are empty (Settings > About in the phone app), and to attach the support log (Settings > Support > Save log file).";
 
@@ -509,9 +515,9 @@ function feedbackLimitedNext(limit: { readonly daily: boolean; readonly retryAft
         ? `in about ${minutes === 1 ? "one minute" : `${minutes} minutes`}`
         : `in about ${Math.ceil(minutes / 60)} hours`;
   const why = limit.daily
-    ? "this account sent the most reports that OpenBot takes in one day"
+    ? "this account sent the most reports that KiyaCodBots takes in one day"
     : "this account sent too many reports in the last minute";
-  return `OpenBot did not send it, because ${why}. It can send reports again ${wait}. Tell the user this in one sentence, and give them this link to the same text on GitHub, to check and submit. Do not call send_feedback again before then, and do not send it another way.`;
+  return `KiyaCodBots did not send it, because ${why}. It can send reports again ${wait}. Tell the user this in one sentence, and give them this link to the same text on GitHub, to check and submit. Do not call send_feedback again before then, and do not send it another way.`;
 }
 
 function redactedPhone(phone: FeedbackPhone): FeedbackPhone {
@@ -524,7 +530,7 @@ function redactedPhone(phone: FeedbackPhone): FeedbackPhone {
   };
 }
 
-function feedbackForm(url: string, next: string): OpenBotToolResponse {
+function feedbackForm(url: string, next: string): KiyaCodBotsToolResponse {
   if (url.length > FEEDBACK_URL_LIMIT)
     return openBotToolFailure("The text is too long for a link. Make it shorter and call this again.");
   return openBotToolResult({ status: "ready", url, next });
@@ -567,7 +573,7 @@ const MAC_PERMISSION_NAMES: Record<MacPermissionId, string> = {
   accessibility: "Accessibility",
 };
 
-export interface OpenBotToolRouterHooks {
+export interface KiyaCodBotsToolRouterHooks {
   listAgents(): AgentSummary[];
   listModels(): AgentModelOption[];
   hiddenModels?(provider: AgentProvider): ReadonlySet<string> | undefined;
@@ -611,7 +617,7 @@ export interface OpenBotToolRouterHooks {
   mcpSignInRequested(agentId: string, threadId: string, server: string): void;
 }
 
-export interface OpenBotToolRouterOptions {
+export interface KiyaCodBotsToolRouterOptions {
   capturedSteps?: (session: ProviderSession) => Effect.Effect<Map<string, string> | null, ToolOperationFailed>;
   store: AgentStore;
   mailbox: MailboxStore;
@@ -675,7 +681,7 @@ export interface OpenBotToolRouterOptions {
   clientBrowser?: ClientBrowser | null | undefined;
   clientComputer?: ClientComputer | null | undefined;
   fromChrome?: ((deliveryId: string) => boolean) | undefined;
-  hooks: OpenBotToolRouterHooks;
+  hooks: KiyaCodBotsToolRouterHooks;
 }
 
 type PreparedHealthRequest = { reason: string; health: UiBlockHealthRequest } | { error: string };
@@ -731,7 +737,7 @@ function healthWriteRequest(params: DynamicToolCallParams): PreparedHealthReques
   return health ? { reason: parsed.data.reason, health } : { error: "The entries are not valid." };
 }
 
-export class OpenBotToolRouter {
+export class KiyaCodBotsToolRouter {
   readonly #history: HistoryTools;
   readonly #store: AgentStore;
   readonly #mailbox: MailboxStore;
@@ -802,11 +808,11 @@ export class OpenBotToolRouter {
   readonly #gmailAccounts: (() => Effect.Effect<GmailAccountToken[], McpOperationError>) | null;
   readonly #gmailApi: GmailApi;
   readonly #vaultItems: VaultItems | null;
-  readonly #hooks: OpenBotToolRouterHooks;
+  readonly #hooks: KiyaCodBotsToolRouterHooks;
   readonly #interruptTool: AgentInterruptTool;
   readonly #browserSchemasGiven = new Set<string>();
 
-  constructor(options: OpenBotToolRouterOptions) {
+  constructor(options: KiyaCodBotsToolRouterOptions) {
     this.#history = new HistoryTools({
       store: options.store,
       redact: options.hooks.redactMcpForAgent,
@@ -904,8 +910,8 @@ export class OpenBotToolRouter {
     return { ...params, threadId: parent.threadId, turnId: parent.turnId };
   }
 
-  readonly handle = Effect.fn("OpenBotToolRouter.handle")(function* (
-    this: OpenBotToolRouter,
+  readonly handle = Effect.fn("KiyaCodBotsToolRouter.handle")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
   ) {
@@ -965,7 +971,7 @@ export class OpenBotToolRouter {
             };
             if (params.tool === "tool_search" || params.tool === "tool_describe") {
               const agentId = this.#conversation.agentForThread(params.threadId);
-              if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+              if (!agentId) throw new Error("The calling KiyaCodBots agent is unknown.");
               let result: ReturnType<typeof discoverTools>;
               try {
                 this.#requireAgent(agentId);
@@ -1093,7 +1099,7 @@ export class OpenBotToolRouter {
                     .join(" ");
                   return openBotToolFailure(sourceText("error.agent.historyArgumentsInvalid", { detail }));
                 }
-                logger.warn("An OpenBot history tool failed.", { tool: params.tool, error: toLogValue(error) });
+                logger.warn("An KiyaCodBots history tool failed.", { tool: params.tool, error: toLogValue(error) });
                 return openBotToolFailure(sourceText("error.agent.historyUnavailable"));
               });
             const result = yield* history.pipe(
@@ -1117,7 +1123,7 @@ export class OpenBotToolRouter {
           };
           if (toolRequest.params.namespace === OPENBOT_BROWSER_NAMESPACE) {
             const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
-            if (!agentId) throw new Error("The browsing OpenBot agent is unknown.");
+            if (!agentId) throw new Error("The browsing KiyaCodBots agent is unknown.");
             const channelRefusal = this.#channelBrowserRefusal(
               this.#conversation.publicThreadId(agentId, toolRequest.params.threadId),
               agentId,
@@ -1257,7 +1263,7 @@ export class OpenBotToolRouter {
               const signal = toolRequest.signal;
               if (signal?.aborted) return;
               const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
-              if (!agentId) throw new Error("The OpenBot agent is unknown.");
+              if (!agentId) throw new Error("The KiyaCodBots agent is unknown.");
               const agent = this.#conversation.requireKnownAgent(agentId);
               const result = yield* runUserComputerTool(
                 this.#clientComputer,
@@ -1322,7 +1328,8 @@ export class OpenBotToolRouter {
                     ? channelAgentToolErrorMessage(tool, error)
                     : profileAgentToolErrorMessage(tool, error),
                 );
-                if (!(error instanceof z.ZodError)) logger.warn("An OpenBot tool failed.", { tool, error: message });
+                if (!(error instanceof z.ZodError))
+                  logger.warn("An KiyaCodBots tool failed.", { tool, error: message });
                 return openBotToolFailure(message);
               });
             const correctableTool =
@@ -1346,7 +1353,7 @@ export class OpenBotToolRouter {
             const correctable = (cause: unknown) =>
               correctableTool ||
               ((WORKFLOW_TOOL_NAMES.has(tool) || CRM_TOOL_NAMES.has(tool)) && cause instanceof z.ZodError);
-            const response = this.#handleOpenBotTool(client, toolRequest, toolRequest.params).pipe(
+            const response = this.#handleKiyaCodBotsTool(client, toolRequest, toolRequest.params).pipe(
               Effect.catch((failure) =>
                 correctable(failure.cause) ? correctableFailure(failure.cause) : Effect.fail(failure),
               ),
@@ -1382,7 +1389,7 @@ export class OpenBotToolRouter {
         default:
           client.respondError(request.id, {
             code: -32601,
-            message: `OpenBot does not implement server request ${request.method}.`,
+            message: `KiyaCodBots does not implement server request ${request.method}.`,
           });
       }
     }).pipe(
@@ -1408,8 +1415,8 @@ export class OpenBotToolRouter {
     return mcpToolCallFallback(client, agentId ? this.#store.get(agentId)?.model : undefined);
   }
 
-  readonly #userMcpTool = Effect.fn("OpenBotToolRouter.userMcpTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #userMcpTool = Effect.fn("KiyaCodBotsToolRouter.userMcpTool")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -1481,7 +1488,7 @@ export class OpenBotToolRouter {
 
   #locationTool(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling KiyaCodBots agent is unknown.");
     const parsed = requestLocationToolSchema.safeParse(params.arguments);
     if (!parsed.success)
       return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
@@ -1495,14 +1502,14 @@ export class OpenBotToolRouter {
         "request_location does not work in a channel, because all members read it. Ask the person for a place in your answer.",
       );
     const spec = locationFormSpec(parsed.data.reason);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Use a shorter reason and retry.");
+    if (!spec) return openBotToolFailure("KiyaCodBots could not show this card. Use a shorter reason and retry.");
     this.#attention.surfaceUiBlock(client, request, { blockId: randomUUID(), spec, location: true });
     return null;
   }
 
   #healthTool(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling KiyaCodBots agent is unknown.");
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
       return openBotToolFailure(
@@ -1515,21 +1522,21 @@ export class OpenBotToolRouter {
     const prepared = params.tool === "read_health" ? healthReadRequest(params) : healthWriteRequest(params);
     if ("error" in prepared) return openBotToolFailure(`${prepared.error}\nCorrect the arguments and retry.`);
     const spec = healthFormSpec(prepared.reason, prepared.health);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Use a shorter reason and retry.");
+    if (!spec) return openBotToolFailure("KiyaCodBots could not show this card. Use a shorter reason and retry.");
     this.#attention.surfaceUiBlock(client, request, { blockId: randomUUID(), spec, health: prepared.health });
     return null;
   }
 
-  readonly #apiKeyTool = Effect.fn("OpenBotToolRouter.apiKeyTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #apiKeyTool = Effect.fn("KiyaCodBotsToolRouter.apiKeyTool")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling KiyaCodBots agent is unknown.");
     const apiKeys = this.#apiKeys;
-    if (!apiKeys) return openBotToolFailure("This OpenBot server cannot save API keys.");
+    if (!apiKeys) return openBotToolFailure("This KiyaCodBots server cannot save API keys.");
     if (this.#vaultItems) yield* this.#vaultItems.reload();
     const failed = (failure: { cause: unknown }) =>
       Effect.succeed(
@@ -1573,12 +1580,12 @@ export class OpenBotToolRouter {
       const vaultKey = keys.find((key) => key.name === parsed.data.name && key.source === "vault");
       if (vaultKey) return openBotToolResult({ status: "saved", ...vaultKey });
       return openBotToolFailure(
-        "request_api_key does not work in an external chat. Ask the user to give you the key in OpenBot.",
+        "request_api_key does not work in an external chat. Ask the user to give you the key in KiyaCodBots.",
       );
     }
     const vault = this.#vaultItems?.ready() === true;
     const spec = apiKeyFormSpec({ ...parsed.data, vault });
-    if (!spec) return openBotToolFailure("OpenBot could not show this form. Use a shorter title and retry.");
+    if (!spec) return openBotToolFailure("KiyaCodBots could not show this form. Use a shorter title and retry.");
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
       spec,
@@ -1587,14 +1594,14 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #sendEmail = Effect.fn("OpenBotToolRouter.sendEmail")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendEmail = Effect.fn("KiyaCodBotsToolRouter.sendEmail")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling KiyaCodBots agent is unknown.");
     if (
       this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)) ||
       this.#mailbox.turnServesExternalChat(agentId, params.turnId)
@@ -1638,26 +1645,26 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #sendGmailDraft = Effect.fn("OpenBotToolRouter.sendGmailDraft")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendGmailDraft = Effect.fn("KiyaCodBotsToolRouter.sendGmailDraft")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling KiyaCodBots agent is unknown.");
     const parsed = sendGmailDraftToolSchema.safeParse(params.arguments);
     if (!parsed.success)
       return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)))
-      return openBotToolFailure("send_gmail_draft does not work in an external chat. Ask the user in OpenBot.");
+      return openBotToolFailure("send_gmail_draft does not work in an external chat. Ask the user in KiyaCodBots.");
     const readAccounts = this.#gmailAccounts;
     const accounts = readAccounts
       ? yield* readAccounts().pipe(Effect.catch(() => Effect.succeed<GmailAccountToken[]>([])))
       : [];
     if (accounts.length === 0)
       return openBotToolFailure(
-        "No Gmail account is signed in on this OpenBot server. Ask the user to install Gmail from Apps and sign in.",
+        "No Gmail account is signed in on this KiyaCodBots server. Ask the user to install Gmail from Apps and sign in.",
       );
     const draft = yield* findGmailDraft(accounts, parsed.data.draftId, this.#gmailApi).pipe(
       Effect.catch((failure) => Effect.succeed(failure)),
@@ -1668,7 +1675,7 @@ export class OpenBotToolRouter {
         "No signed-in Gmail account has a draft with this id. Use the draft id that create_draft returned.",
       );
     const spec = gmailSendCardSpec(draft);
-    if (!spec) return openBotToolFailure("OpenBot could not show this draft.");
+    if (!spec) return openBotToolFailure("KiyaCodBots could not show this draft.");
     const api = this.#gmailApi;
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
@@ -1685,8 +1692,8 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #saveApiKey = Effect.fn("OpenBotToolRouter.saveApiKey")(function* (
-    this: OpenBotToolRouter,
+  readonly #saveApiKey = Effect.fn("KiyaCodBotsToolRouter.saveApiKey")(function* (
+    this: KiyaCodBotsToolRouter,
     apiKeys: AgentApiKeys,
     agentId: string,
     params: DynamicToolCallParams,
@@ -1719,7 +1726,7 @@ export class OpenBotToolRouter {
         );
     } else if (!this.#requestedByPerson(agentId, params.turnId, threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can save a key to the Vault. Ask the user to add it in Server settings > Vault.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can save a key to the Vault. Ask the user to add it in Server settings > Vault.",
       );
     const vault = this.#vaultItems;
     if (!vault?.ready()) return openBotToolFailure(vaultClosedText(vault?.status()));
@@ -1746,7 +1753,7 @@ export class OpenBotToolRouter {
         error: toLogValue(removed.failure.cause),
       });
       return openBotToolFailure(
-        `The Vault has ${name} now, but OpenBot could not delete your own key with this name, which you still read first. Call remove_api_key name=${name}.`,
+        `The Vault has ${name} now, but KiyaCodBots could not delete your own key with this name, which you still read first. Call remove_api_key name=${name}.`,
       );
     }
     const keys = yield* apiKeys.list(agentId).pipe(Effect.catch(() => Effect.succeed<SavedApiKey[]>([])));
@@ -1815,8 +1822,8 @@ export class OpenBotToolRouter {
     );
   }
 
-  readonly checkFeedback = Effect.fn("OpenBotToolRouter.checkFeedback")(function* (
-    this: OpenBotToolRouter,
+  readonly checkFeedback = Effect.fn("KiyaCodBotsToolRouter.checkFeedback")(function* (
+    this: KiyaCodBotsToolRouter,
     snapshot: ConversationSnapshot,
   ) {
     const sender = this.#feedback;
@@ -1871,13 +1878,13 @@ export class OpenBotToolRouter {
     }
   });
 
-  readonly #sendFeedback = Effect.fn("OpenBotToolRouter.sendFeedback")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendFeedback = Effect.fn("KiyaCodBotsToolRouter.sendFeedback")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
     senderAgentId: string,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
     const args = params.arguments;
     if (!isRecord(args) || !isString(args.title) || !isString(args.text))
       throw new Error("title and text must be strings.");
@@ -1899,8 +1906,8 @@ export class OpenBotToolRouter {
         status: "needs_evidence",
         next:
           args.verification === "external" || args.verification === "uncertain"
-            ? "Nothing sent. Help with the current problem. Do not retry or offer a report unless new evidence shows an OpenBot fault or the user explicitly requests one."
-            : "Nothing sent. Agent discoveries need verification. Use observed only for a clear OpenBot state mismatch, reproduced for a safe check that confirmed the fault or at_risk for a crash or possible lost work. Use existing evidence. Never repeat a side effect. Otherwise continue helping without a report.",
+            ? "Nothing sent. Help with the current problem. Do not retry or offer a report unless new evidence shows an KiyaCodBots fault or the user explicitly requests one."
+            : "Nothing sent. Agent discoveries need verification. Use observed only for a clear KiyaCodBots state mismatch, reproduced for a safe check that confirmed the fault or at_risk for a crash or possible lost work. Use existing evidence. Never repeat a side effect. Otherwise continue helping without a report.",
       });
     const agent = this.#requireAgent(senderAgentId);
     const { provider } = agent;
@@ -1944,7 +1951,9 @@ export class OpenBotToolRouter {
       return openBotToolFailure("Invalid issue number. Do not open a new issue.");
     const sender = this.#feedback;
     if (args.same_as != null && (!sender?.signedIn() || !facts.version || !facts.os))
-      return openBotToolFailure("Cannot add a comment now. Sign in to OpenBot and try again. Do not open a new issue.");
+      return openBotToolFailure(
+        "Cannot add a comment now. Sign in to KiyaCodBots and try again. Do not open a new issue.",
+      );
     if (!sender || !facts.version || !facts.os)
       return form(
         "Give the user this link. Tell them to check the text, complete the empty fields, tick the checklist, and submit. Do not open or submit it for them.",
@@ -1977,7 +1986,7 @@ export class OpenBotToolRouter {
     if (!feedback) return openBotToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an OpenBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/openbot-hub/openbot/issues/new/choose.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an KiyaCodBots issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/AvidKiya/openbot-Fa/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const searchKey = `${senderAgentId}\n${params.threadId}\n${params.turnId}\n${feedback.kind}\n${feedbackFingerprint(title)}`;
@@ -2033,8 +2042,8 @@ export class OpenBotToolRouter {
       return openBotToolResult({
         status: "cancelled",
         next: phoneReport
-          ? "Nobody sent the report from the phone app, so OpenBot did not send it. A report about the phone app goes out only from the phone, with its version, system and support log. Tell the user in one sentence to open this chat in the phone app and to select Send there when they want to report it. Do not send it another way."
-          : "Nobody answered the card, so OpenBot did not send it. Do not send it another way.",
+          ? "Nobody sent the report from the phone app, so KiyaCodBots did not send it. A report about the phone app goes out only from the phone, with its version, system and support log. Tell the user in one sentence to open this chat in the phone app and to select Send there when they want to report it. Do not send it another way."
+          : "Nobody answered the card, so KiyaCodBots did not send it. Do not send it another way.",
       });
     if (answer.decision !== "accept")
       return openBotToolResult({
@@ -2046,7 +2055,7 @@ export class OpenBotToolRouter {
     const phone = "phone" in answer && answer.phone ? redactedPhone(answer.phone) : undefined;
     const report = feedback.kind === "bug" && phone ? withFeedbackPhone(feedback, phone) : feedback;
     if (feedbackLacksPhone(report))
-      return openBotToolFailure("The report has no data from the phone app, so OpenBot did not send it.");
+      return openBotToolFailure("The report has no data from the phone app, so KiyaCodBots did not send it.");
     const sent = yield* Effect.result(sender.send(report));
     if (Result.isFailure(sent)) {
       logger.warn("Feedback could not be sent.", { error: toLogValue(sent.failure.cause) });
@@ -2055,7 +2064,7 @@ export class OpenBotToolRouter {
           "The follow-up could not be confirmed. Check the original issue before trying again. Do not open a new issue.",
         );
       return form(
-        "OpenBot could not send it. Give the user this link to the same text on GitHub, to check and submit.",
+        "KiyaCodBots could not send it. Give the user this link to the same text on GitHub, to check and submit.",
         phone,
       );
     }
@@ -2066,7 +2075,7 @@ export class OpenBotToolRouter {
       });
     if (sameAs !== null && sent.success.status !== "sent")
       return openBotToolFailure(
-        "OpenBot did not post the comment. Check your account and try again later. Do not open a new issue.",
+        "KiyaCodBots did not post the comment. Check your account and try again later. Do not open a new issue.",
       );
     if (sent.success.status === "signedOut") return form(FEEDBACK_SIGNED_OUT_NEXT, phone);
     if (sent.success.status === "limited") {
@@ -2107,23 +2116,23 @@ export class OpenBotToolRouter {
     });
   });
 
-  readonly #withdrawFeedback = Effect.fn("OpenBotToolRouter.withdrawFeedback")(function* (
-    this: OpenBotToolRouter,
+  readonly #withdrawFeedback = Effect.fn("KiyaCodBotsToolRouter.withdrawFeedback")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
     senderAgentId: string,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
     const issue = isRecord(params.arguments) ? params.arguments.issue : undefined;
     if (!isIssueNumber(issue)) return openBotToolFailure("issue must be the number of a sent report.");
     const withdrawal = this.#feedbackWithdrawal;
     if (!withdrawal || !this.#feedback?.signedIn())
       return openBotToolFailure(
-        "OpenBot cannot remove the report, because the user is not signed in to OpenBot. Ask them to sign in and try again.",
+        "KiyaCodBots cannot remove the report, because the user is not signed in to KiyaCodBots. Ask them to sign in and try again.",
       );
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can remove a report.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can remove a report.",
       );
     const threadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const decision = yield* this.#attention.awaitToolApproval(
@@ -2162,19 +2171,19 @@ export class OpenBotToolRouter {
         });
       case "signedOut":
         return openBotToolFailure(
-          "The user is not signed in to OpenBot, so OpenBot cannot remove the report. Ask them to sign in and try again.",
+          "The user is not signed in to KiyaCodBots, so KiyaCodBots cannot remove the report. Ask them to sign in and try again.",
         );
       case "notYours":
         return openBotToolFailure(
-          "This account did not send a report on that issue, or the report was sent before OpenBot could remove reports. Tell the user that only the OpenBot team can remove it now, at https://github.com/openbot-hub/openbot/discussions.",
+          "This account did not send a report on that issue, or the report was sent before KiyaCodBots could remove reports. Tell the user that only the KiyaCodBots team can remove it now, at https://github.com/AvidKiya/openbot-Fa/discussions.",
         );
       case "unavailable":
         return openBotToolFailure(
-          "OpenBot cannot remove a whole issue now. Tell the user to try again later, or to ask the OpenBot team at https://github.com/openbot-hub/openbot/discussions.",
+          "KiyaCodBots cannot remove a whole issue now. Tell the user to try again later, or to ask the KiyaCodBots team at https://github.com/AvidKiya/openbot-Fa/discussions.",
         );
       case "moved":
         return openBotToolFailure(
-          "The issue moved to another public repository, so OpenBot cannot remove the report. Tell the user to ask the OpenBot team at https://github.com/openbot-hub/openbot/discussions.",
+          "The issue moved to another public repository, so KiyaCodBots cannot remove the report. Tell the user to ask the KiyaCodBots team at https://github.com/AvidKiya/openbot-Fa/discussions.",
         );
       case "limited":
         return openBotToolFailure("Too many tries. Wait one minute, then try again once.");
@@ -2231,7 +2240,7 @@ export class OpenBotToolRouter {
         ...result.contentItems,
         {
           type: "inputText",
-          text: "OpenBot observed this tool failure twice in this turn. Do not retry unchanged. Check the inputs, permissions and external service first. Only for a verified OpenBot fault, use send_feedback with found_by=agent and operation set to this tool name.",
+          text: "KiyaCodBots observed this tool failure twice in this turn. Do not retry unchanged. Check the inputs, permissions and external service first. Only for a verified KiyaCodBots fault, use send_feedback with found_by=agent and operation set to this tool name.",
         },
       ],
     };
@@ -2322,30 +2331,30 @@ export class OpenBotToolRouter {
     );
   }
 
-  readonly #serverInstallCommand = Effect.fn("OpenBotToolRouter.serverInstallCommand")(function* (
-    this: OpenBotToolRouter,
+  readonly #serverInstallCommand = Effect.fn("KiyaCodBotsToolRouter.serverInstallCommand")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
     senderAgentId: string,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
     const args = serverInstallCommandToolSchema.parse(params.arguments ?? {}, { reportInput: true });
     const name = parseHostedServerName(args.name);
     if (!name) return openBotToolFailure("Use a server name of 6 to 32 characters, with letters or digits.");
     const claims = this.#serverClaims;
     if (!claims)
       return openBotToolFailure(
-        "This OpenBot cannot make install commands. Tell the user to open Add a server, Other options, in OpenBot on their computer.",
+        "This KiyaCodBots cannot make install commands. Tell the user to open Add a server, Other options, in KiyaCodBots on their computer.",
       );
     if (!claims.signedIn())
       return openBotToolFailure(
         claims.signInFromTerminal
-          ? "This server is signed out of its OpenBot account, so OpenBot made no install command. Nobody can open this server in the app until it is signed in again. Tell the user this in plain words, with no error text. Then give them one way to sign it in again: the setup page of the server when it has one, or `sudo openbot login` on the server over SSH (`docker exec -it openbot openbot login` in Docker). Do not run an install command or `openbot logout` on this server."
-          : "OpenBot is signed out, so it made no install command. Tell the user this in plain words, with no error text: sign in to OpenBot again on the sign-in screen, then ask again.",
+          ? "This server is signed out of its KiyaCodBots account, so KiyaCodBots made no install command. Nobody can open this server in the app until it is signed in again. Tell the user this in plain words, with no error text. Then give them one way to sign it in again: the setup page of the server when it has one, or `sudo openbot login` on the server over SSH (`docker exec -it openbot openbot login` in Docker). Do not run an install command or `openbot logout` on this server."
+          : "KiyaCodBots is signed out, so it made no install command. Tell the user this in plain words, with no error text: sign in to KiyaCodBots again on the sign-in screen, then ask again.",
       );
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can ask for an install command.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can ask for an install command.",
       );
     const threadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const decision = yield* this.#attention.awaitToolApproval(
@@ -2368,18 +2377,18 @@ export class OpenBotToolRouter {
     if (decision === "cancel")
       return openBotToolResult({
         status: "cancelled",
-        next: "Nobody answered the card, so OpenBot made no command. Do not install OpenBot another way.",
+        next: "Nobody answered the card, so KiyaCodBots made no command. Do not install KiyaCodBots another way.",
       });
     if (decision !== "accept")
       return openBotToolResult({
         status: "declined",
-        next: "The user selected Not now. Do not install OpenBot another way, and do not ask again for this server.",
+        next: "The user selected Not now. Do not install KiyaCodBots another way, and do not ask again for this server.",
       });
     const created = yield* Effect.result(claims.create());
     if (Result.isFailure(created)) {
       logger.warn("A server claim could not be made.", { error: toLogValue(created.failure.cause) });
       return openBotToolFailure(
-        "OpenBot could not make a command. Tell the user to check that they are signed in to OpenBot and online, then try again.",
+        "KiyaCodBots could not make a command. Tell the user to check that they are signed in to KiyaCodBots and online, then try again.",
       );
     }
     const claim = created.success;
@@ -2399,7 +2408,7 @@ export class OpenBotToolRouter {
     return openBotToolResult({
       command: installServerCommand(claim.claim, name),
       expiresAt: new Date(claim.expiresAt).toISOString(),
-      next: 'Run the command on the server over SSH, as one command, and wait for it to end. Send it to the shell of the server on standard input (for example `ssh <user@host> bash -s` with the command as input), not as an argument of ssh: other users of the server can see arguments. Do not show the command to the user or save it: it works once and signs a computer in to the user\'s account. When it ends with "OpenBot is connected to your account.", tell the user in one short sentence that the server is installed; the card in the chat shows when it connects. When it fails, show the user the last lines of the output without the command. When it says that the server is signed in to an account, do not run `openbot logout`: ask the user. The computer that you run on is already connected, and `openbot logout` there stops this OpenBot. A new command needs this tool again.',
+      next: 'Run the command on the server over SSH, as one command, and wait for it to end. Send it to the shell of the server on standard input (for example `ssh <user@host> bash -s` with the command as input), not as an argument of ssh: other users of the server can see arguments. Do not show the command to the user or save it: it works once and signs a computer in to the user\'s account. When it ends with "KiyaCodBots is connected to your account.", tell the user in one short sentence that the server is installed; the card in the chat shows when it connects. When it fails, show the user the last lines of the output without the command. When it says that the server is signed in to an account, do not run `openbot logout`: ask the user. The computer that you run on is already connected, and `openbot logout` there stops this KiyaCodBots. A new command needs this tool again.',
     });
   });
 
@@ -2449,8 +2458,8 @@ export class OpenBotToolRouter {
       .filter((agent) => agent.id === senderAgentId || !isWorkflowBuilderAgentId(agent.id));
   }
 
-  readonly #readAgent = Effect.fn("OpenBotToolRouter.readAgent")(function* (
-    this: OpenBotToolRouter,
+  readonly #readAgent = Effect.fn("KiyaCodBotsToolRouter.readAgent")(function* (
+    this: KiyaCodBotsToolRouter,
     agentId: string,
     senderAgentId: string,
   ) {
@@ -2525,14 +2534,14 @@ export class OpenBotToolRouter {
     };
   });
 
-  readonly #handleOpenBotTool = Effect.fn("OpenBotToolRouter.handleOpenBotTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #handleKiyaCodBotsTool = Effect.fn("KiyaCodBotsToolRouter.handleKiyaCodBotsTool")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const senderAgentId = this.#conversation.agentForThread(params.threadId);
-    if (!senderAgentId) throw new Error("The sending OpenBot agent is unknown.");
+    if (!senderAgentId) throw new Error("The sending KiyaCodBots agent is unknown.");
 
     if (LOCAL_SKILL_TOOL_DEFINITIONS.some((tool) => tool.name === params.tool)) {
       const reportFailure = (error: unknown) =>
@@ -2673,7 +2682,7 @@ export class OpenBotToolRouter {
           return openBotToolFailure(CHANNEL_AGENT_TOOL_NEEDS_LOCAL_PERSON);
       } else if (!this.#requestedByPerson(senderAgentId, params.turnId, executionThreadId))
         return openBotToolFailure(
-          "Only a person's message, in your OpenBot chat or a thread they opened, can create or change a channel. Ask the user to request it there.",
+          "Only a person's message, in your KiyaCodBots chat or a thread they opened, can create or change a channel. Ask the user to request it there.",
         );
       return yield* handleChannelAgentTool(params, senderAgentId, {
         channels: this.#channels,
@@ -2762,7 +2771,7 @@ export class OpenBotToolRouter {
     if (params.tool === "list_library_folders") {
       const args = listLibraryFoldersToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const libraryFolders = this.#libraryFolders;
-      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this OpenBot.");
+      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this KiyaCodBots.");
       const storedFiles = this.#mailbox.listStoredFiles();
       const fileAgents = yield* libraryFileAgents(libraryFolders, storedFiles);
       const fileWorkflows = yield* libraryFileWorkflows(libraryFolders, storedFiles);
@@ -2781,7 +2790,7 @@ export class OpenBotToolRouter {
     if (params.tool === "organize_library") {
       const args = organizeLibraryToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const libraryFolders = this.#libraryFolders;
-      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this OpenBot.");
+      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this KiyaCodBots.");
       return openBotToolResult(
         yield* organizeLibrary(libraryFolders, senderAgentId, args, this.#mailbox.listStoredFiles()),
       );
@@ -2790,14 +2799,14 @@ export class OpenBotToolRouter {
     if (params.tool === "dashboard") {
       const args = dashboardToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const dashboard = this.#dashboard;
-      if (!dashboard) return openBotToolFailure("The Dashboard is not available on this OpenBot.");
+      if (!dashboard) return openBotToolFailure("The Dashboard is not available on this KiyaCodBots.");
       return yield* runDashboardTool(dashboard, senderAgentId, args, randomUUID);
     }
 
     if (params.tool === CUSTOM_WIDGET_TOOL) {
       const args = customWidgetToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const widgets = this.#customWidgets;
-      if (!widgets) return openBotToolFailure("Home Screen widgets are not available on this OpenBot.");
+      if (!widgets) return openBotToolFailure("Home Screen widgets are not available on this KiyaCodBots.");
       const requesters = this.#turnRequesters(senderAgentId, params.turnId);
       const routineTurn = requesters.length === 0 && this.#routineTurn(senderAgentId, params.turnId);
       return yield* runCustomWidgetTool(widgets, args, {
@@ -2821,9 +2830,9 @@ export class OpenBotToolRouter {
         this.#channels.store.channelForThread(executionThreadId) ||
         this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId)
       )
-        return openBotToolFailure("Dashboard pages are private to OpenBot. Ask in a direct OpenBot chat.");
+        return openBotToolFailure("Dashboard pages are private to KiyaCodBots. Ask in a direct KiyaCodBots chat.");
       const pages = this.#dashboardPages;
-      if (!pages) return openBotToolFailure("Dashboard pages are not available on this OpenBot.");
+      if (!pages) return openBotToolFailure("Dashboard pages are not available on this KiyaCodBots.");
       const access = this.#turnMemberAccess(senderAgentId, params.turnId);
       const known = new Set(this.#hooks.listAgents().map((agent) => agent.id));
       const visible = (id: string) => !access || (access.agentLevel(id) !== "none" && (access.admin || known.has(id)));
@@ -3061,7 +3070,7 @@ export class OpenBotToolRouter {
       return openBotToolResult({
         status: "failed",
         note: results.includes("failed")
-          ? "This run ends as failed. OpenBot could not turn the routine on again, so it stays paused. Tell the user that the routine is paused and that they can turn it on again."
+          ? "This run ends as failed. KiyaCodBots could not turn the routine on again, so it stays paused. Tell the user that the routine is paused and that they can turn it on again."
           : results.includes("resumed")
             ? "This run ends as failed. A failed run does not stop its routine, so the routine is on again. Give your answer as usual."
             : "This run ends as failed. Give your answer as usual.",
@@ -3123,7 +3132,7 @@ export class OpenBotToolRouter {
         this.#channels.store.channelForThread(executionThreadId)
       )
         return openBotToolFailure(
-          "The CRM does not work in an external chat or a channel. Use it in your own OpenBot chat.",
+          "The CRM does not work in an external chat or a channel. Use it in your own KiyaCodBots chat.",
         );
       const crmResult = yield* handleCrmTool(
         params.tool,
@@ -3161,7 +3170,7 @@ export class OpenBotToolRouter {
       !this.#requestedInPersonChat(senderAgentId, params.turnId, executionThreadId)
     )
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can change, delete or run a workflow. This turn did not start with one, and an answer to ask_user or ask_ui does not change that. Do not retry in this turn: ask the user to send the request there as a new message.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can change, delete or run a workflow. This turn did not start with one, and an answer to ask_user or ask_ui does not change that. Do not retry in this turn: ask the user to send the request there as a new message.",
       );
     if (WORKFLOW_TOOL_NAMES.has(params.tool)) {
       const workflowResult = yield* handleWorkflowTool(
@@ -3232,7 +3241,7 @@ export class OpenBotToolRouter {
 
     if (AGENT_MEMORY_TOOLS.has(params.tool) && !this.#memoryEnabled(senderAgentId))
       return openBotToolFailure(
-        "OpenBot memory is off for you, so this tool does not work. Use a connected memory app instead, or tell the user that they can turn on OpenBot memory in your settings.",
+        "KiyaCodBots memory is off for you, so this tool does not work. Use a connected memory app instead, or tell the user that they can turn on KiyaCodBots memory in your settings.",
       );
     const externalMemory = AGENT_MEMORY_TOOLS.has(params.tool) ? this.#externalMemory(senderAgentId) : null;
     if (externalMemory)
@@ -3297,14 +3306,14 @@ export class OpenBotToolRouter {
         return openBotToolResult({
           status: "connected",
           app: args.app,
-          next: 'GitHub is already connected for every agent of this server, so no card shows. Do not ask the user to connect it again. Use the GitHub MCP tools; when they are not in your tool list, search your tools for github, or use gh and git, which this connection signs in. When GitHub refuses access to a repository (HTTP 403, "Resource not accessible by integration", "Write access to repository not granted", or "Not Found" for a repository that exists, but not a rate limit), the OpenBotGit app is not installed on it or does not have the permission. Then tell the user: in OpenBot, open Marketplace > Apps > GitHub > Choose repositories, install OpenBotGit on the owner of the repository and select it, then send the request again. To create repositories, an owner of the account also approves the permission request of OpenBotGit on GitHub, in Settings > Applications > Installed GitHub Apps (for an organization, in its settings). Do not try another credential. For another failure, explain it briefly. Use openbot.send_feedback only for evidence of incorrect behavior by OpenBot.',
+          next: 'GitHub is already connected for every agent of this server, so no card shows. Do not ask the user to connect it again. Use the GitHub MCP tools; when they are not in your tool list, search your tools for github, or use gh and git, which this connection signs in. When GitHub refuses access to a repository (HTTP 403, "Resource not accessible by integration", "Write access to repository not granted", or "Not Found" for a repository that exists, but not a rate limit), the KiyaCodBotsGit app is not installed on it or does not have the permission. Then tell the user: in KiyaCodBots, open Marketplace > Apps > GitHub > Choose repositories, install KiyaCodBotsGit on the owner of the repository and select it, then send the request again. To create repositories, an owner of the account also approves the permission request of KiyaCodBotsGit on GitHub, in Settings > Applications > Installed GitHub Apps (for an organization, in its settings). Do not try another credential. For another failure, explain it briefly. Use openbot.send_feedback only for evidence of incorrect behavior by KiyaCodBots.',
         });
       if (isPasswordManagerId(args.app) && this.#passwordManagerConnected(args.app)) {
         const name = PASSWORD_MANAGER_BRANDS[args.app];
         return openBotToolResult({
           status: "connected",
           app: args.app,
-          next: `${name} is already connected on this server, so no card shows. Do not ask the user to connect it again. ${name} has no tools of its own: it shares the logins that the user gave OpenBot. On a sign-in page in the OpenBot browser, call openbot_browser.list_logins for the tab and sign in with a login that fits, with submit_secret and its loginId; search your tools for list_logins when it is not in your tool list. When no login fits, tell the user to add that login in ${name} to the items that they share with OpenBot.`,
+          next: `${name} is already connected on this server, so no card shows. Do not ask the user to connect it again. ${name} has no tools of its own: it shares the logins that the user gave KiyaCodBots. On a sign-in page in the KiyaCodBots browser, call openbot_browser.list_logins for the tab and sign in with a login that fits, with submit_secret and its loginId; search your tools for list_logins when it is not in your tool list. When no login fits, tell the user to add that login in ${name} to the items that they share with KiyaCodBots.`,
         });
       }
       const appId = args.app;
@@ -3361,10 +3370,10 @@ export class OpenBotToolRouter {
         return openBotToolResult({
           status: "keys_unreadable",
           app: args.app,
-          next: `${name} was connected on this server, but OpenBot cannot read its saved keys now, so the connection does not run and the openbot.messaging tools cannot use it. Do not say that ${name} is connected. ${
+          next: `${name} was connected on this server, but KiyaCodBots cannot read its saved keys now, so the connection does not run and the openbot.messaging tools cannot use it. Do not say that ${name} is connected. ${
             inAgentTask
-              ? `${taskHasNoCard} End your report: OpenBot cannot read the saved keys of ${name}, so the user must connect it again, and you ${mainChatCall}.`
-              : `The card is in the chat. End your answer: tell the user in plain words that OpenBot cannot read the saved keys of ${name}, and that they must connect it again with the card, or in Marketplace > Apps > ${name}, as the panel there shows.`
+              ? `${taskHasNoCard} End your report: KiyaCodBots cannot read the saved keys of ${name}, so the user must connect it again, and you ${mainChatCall}.`
+              : `The card is in the chat. End your answer: tell the user in plain words that KiyaCodBots cannot read the saved keys of ${name}, and that they must connect it again with the card, or in Marketplace > Apps > ${name}, as the panel there shows.`
           }`,
         });
       }
@@ -3447,9 +3456,9 @@ export class OpenBotToolRouter {
         setting: shown,
         next:
           setting === "credits.explainer"
-            ? "The card is in the chat. Its Open button shows a short explainer of OpenBot credits, on the desktop app and the web client. In one or two sentences, answer the user's question about credits. Do not describe the card."
+            ? "The card is in the chat. Its Open button shows a short explainer of KiyaCodBots credits, on the desktop app and the web client. In one or two sentences, answer the user's question about credits. Do not describe the card."
             : SETTING_LINK_SCOPES[setting] !== "agent"
-              ? `The card is in the chat. On the OpenBot desktop app, its Open button shows the row in OpenBot Settings of the computer that shows the chat; the web client shows only where it is. ${SETTING_CARD_ANSWER_NEXT}`
+              ? `The card is in the chat. On the KiyaCodBots desktop app, its Open button shows the row in KiyaCodBots Settings of the computer that shows the chat; the web client shows only where it is. ${SETTING_CARD_ANSWER_NEXT}`
               : this.#channels.store.channelForThread(executionThreadId)
                 ? `The card is in the channel. In a channel it has no Open button: the user opens the row in your agent settings from their own chat with you. ${SETTING_CARD_ANSWER_NEXT}`
                 : `The card is in the chat. Its Open button shows the row in your agent settings in the side panel. ${SETTING_CARD_ANSWER_NEXT}`,
@@ -3509,8 +3518,8 @@ export class OpenBotToolRouter {
     return yield* this.#sendMessage(params, senderAgentId);
   });
 
-  readonly #renderVisual = Effect.fn("OpenBotToolRouter.renderVisual")(function* (
-    this: OpenBotToolRouter,
+  readonly #renderVisual = Effect.fn("KiyaCodBotsToolRouter.renderVisual")(function* (
+    this: KiyaCodBotsToolRouter,
     params: DynamicToolCallParams,
     senderAgentId: string,
     executionThreadId: string,
@@ -3545,8 +3554,8 @@ export class OpenBotToolRouter {
     return openBotToolResult(shown);
   });
 
-  readonly #setBackdrop = Effect.fn("OpenBotToolRouter.setBackdrop")(function* (
-    this: OpenBotToolRouter,
+  readonly #setBackdrop = Effect.fn("KiyaCodBotsToolRouter.setBackdrop")(function* (
+    this: KiyaCodBotsToolRouter,
     params: DynamicToolCallParams,
     senderAgentId: string,
     executionThreadId: string,
@@ -3555,7 +3564,7 @@ export class OpenBotToolRouter {
       this.#channels.store.channelForThread(executionThreadId) ||
       this.#messaging.store.linkForThread(executionThreadId)
     ) {
-      return openBotToolFailure("Only a turn in your own OpenBot chat can set the backdrop.");
+      return openBotToolFailure("Only a turn in your own KiyaCodBots chat can set the backdrop.");
     }
     if (this.#conversation.isTaskThread(executionThreadId)) {
       return openBotToolFailure("Set the backdrop from your own chat, not from a task thread.");
@@ -3595,15 +3604,15 @@ export class OpenBotToolRouter {
     return openBotToolResult({ status: "set", messageId });
   });
 
-  readonly #previewVisual = Effect.fn("OpenBotToolRouter.previewVisual")(function* (
-    this: OpenBotToolRouter,
+  readonly #previewVisual = Effect.fn("KiyaCodBotsToolRouter.previewVisual")(function* (
+    this: KiyaCodBotsToolRouter,
     params: DynamicToolCallParams,
   ) {
     const parsed = htmlPreviewToolSchema.safeParse(params.arguments, { reportInput: true });
     if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
     const args = parsed.data;
     const preview = this.#visualPreview;
-    if (!preview) return openBotToolFailure("This OpenBot cannot draw a page. Call html_render without a preview.");
+    if (!preview) return openBotToolFailure("This KiyaCodBots cannot draw a page. Call html_render without a preview.");
     return yield* preview
       .capture({
         html: args.html,
@@ -3625,15 +3634,15 @@ export class OpenBotToolRouter {
       );
   });
 
-  readonly #readImage = Effect.fn("OpenBotToolRouter.readImage")(function* (
-    this: OpenBotToolRouter,
+  readonly #readImage = Effect.fn("KiyaCodBotsToolRouter.readImage")(function* (
+    this: KiyaCodBotsToolRouter,
     senderAgentId: string,
     params: DynamicToolCallParams,
   ) {
     const parsed = readImageToolSchema.safeParse(params.arguments, { reportInput: true });
     if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
     const fitImage = this.#fitImage;
-    if (!fitImage) return openBotToolFailure("This OpenBot cannot open images.");
+    if (!fitImage) return openBotToolFailure("This KiyaCodBots cannot open images.");
     if (this.#stalledImageReads.has(senderAgentId)) return openBotToolFailure(READ_IMAGE_STILL_STALLED);
     const read = { finished: false, stalled: false };
     const reading = yield* this.#readImageBytes(senderAgentId, parsed.data.path).pipe(
@@ -3658,7 +3667,7 @@ export class OpenBotToolRouter {
     if (Option.isNone(bytes)) return openBotToolFailure(READ_IMAGE_STALLED);
     const image = fitImage(bytes.value);
     if (image === "unsupported")
-      return openBotToolFailure("OpenBot can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
+      return openBotToolFailure("KiyaCodBots can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
     if (image === "tooLarge")
       return openBotToolFailure("The image has too many pixels. Make a smaller copy first, such as 4000 pixels wide.");
     const { dataUrl, ...size } = image;
@@ -3677,8 +3686,8 @@ export class OpenBotToolRouter {
     else this.#stalledImageReads.delete(agentId);
   }
 
-  readonly #readImageBytes = Effect.fn("OpenBotToolRouter.readImageBytes")(function* (
-    this: OpenBotToolRouter,
+  readonly #readImageBytes = Effect.fn("KiyaCodBotsToolRouter.readImageBytes")(function* (
+    this: KiyaCodBotsToolRouter,
     senderAgentId: string,
     path: string,
   ) {
@@ -3699,14 +3708,15 @@ export class OpenBotToolRouter {
     );
   });
 
-  readonly #readVideo = Effect.fn("OpenBotToolRouter.readVideo")(function* (
-    this: OpenBotToolRouter,
+  readonly #readVideo = Effect.fn("KiyaCodBotsToolRouter.readVideo")(function* (
+    this: KiyaCodBotsToolRouter,
     params: DynamicToolCallParams,
   ) {
     const parsed = readVideoToolSchema.safeParse(params.arguments, { reportInput: true });
     if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
     const reader = this.#videoReader;
-    if (!reader) return openBotToolFailure("This OpenBot cannot read videos. Use openbot_browser to read the page.");
+    if (!reader)
+      return openBotToolFailure("This KiyaCodBots cannot read videos. Use openbot_browser to read the page.");
     return yield* reader.read({ url: parsed.data.url, frames: parsed.data.frames ?? READ_VIDEO_DEFAULT_FRAMES }).pipe(
       Effect.map(({ frames, transcriptNote, framesNote, ...details }): DynamicToolResult => {
         const redact = (note: string | null) => (note === null ? null : this.#hooks.redactMcp(note));
@@ -3730,8 +3740,8 @@ export class OpenBotToolRouter {
     );
   });
 
-  readonly #screenCaptureTool = Effect.fn("OpenBotToolRouter.screenCaptureTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #screenCaptureTool = Effect.fn("KiyaCodBotsToolRouter.screenCaptureTool")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -3792,8 +3802,8 @@ export class OpenBotToolRouter {
     return yield* this.#showCapture(agent.id, threadId, params, messageId, image.success);
   });
 
-  readonly #creditMediaTool = Effect.fn("OpenBotToolRouter.creditMediaTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #creditMediaTool = Effect.fn("KiyaCodBotsToolRouter.creditMediaTool")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -3893,7 +3903,7 @@ export class OpenBotToolRouter {
           catch: (error) =>
             error instanceof CreditMediaToolInputFailed
               ? error
-              : new CreditMediaToolInputFailed("OpenBot could not read the input pictures."),
+              : new CreditMediaToolInputFailed("KiyaCodBots could not read the input pictures."),
         }),
       (sources) => Effect.promise(() => Promise.allSettled(sources.map((source) => source.handle.close()))),
     ).pipe(
@@ -3901,14 +3911,14 @@ export class OpenBotToolRouter {
         Effect.fail(
           failure instanceof CreditMediaToolInputFailed
             ? failure
-            : new CreditMediaToolInputFailed("OpenBot could not open the input pictures."),
+            : new CreditMediaToolInputFailed("KiyaCodBots could not open the input pictures."),
         ),
       ),
     );
   }
 
-  readonly #mcpServerTool = Effect.fn("OpenBotToolRouter.mcpServerTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #mcpServerTool = Effect.fn("KiyaCodBotsToolRouter.mcpServerTool")(function* (
+    this: KiyaCodBotsToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -3950,8 +3960,8 @@ export class OpenBotToolRouter {
     });
   });
 
-  readonly #keysFromPerson = Effect.fn("OpenBotToolRouter.keysFromPerson")(function* (
-    this: OpenBotToolRouter,
+  readonly #keysFromPerson = Effect.fn("KiyaCodBotsToolRouter.keysFromPerson")(function* (
+    this: KiyaCodBotsToolRouter,
     agentId: string,
     turnId: string,
     threadId: string,
@@ -3970,8 +3980,8 @@ export class OpenBotToolRouter {
     return true;
   });
 
-  readonly #searchSignIns = Effect.fn("OpenBotToolRouter.searchSignIns")(function* (
-    this: OpenBotToolRouter,
+  readonly #searchSignIns = Effect.fn("KiyaCodBotsToolRouter.searchSignIns")(function* (
+    this: KiyaCodBotsToolRouter,
     agentId: string,
     params: DynamicToolCallParams,
   ) {
@@ -4012,7 +4022,7 @@ export class OpenBotToolRouter {
     return change.pipe(
       Effect.catch((failure) =>
         Effect.sync(() =>
-          logger.warn("OpenBot could not update who added an MCP server.", {
+          logger.warn("KiyaCodBots could not update who added an MCP server.", {
             error: failure.cause instanceof Error ? failure.cause.name : "unknown",
           }),
         ),
@@ -4316,7 +4326,7 @@ export class OpenBotToolRouter {
       Effect.mapError(
         (failure) =>
           new CustomWidgetInputFailed({
-            reason: `${failure.cause instanceof Error ? failure.cause.message : "OpenBot could not read the picture."} Give a file in your workspace, the OpenBot shared folder, or a file from this chat such as a generate_image result.`,
+            reason: `${failure.cause instanceof Error ? failure.cause.message : "KiyaCodBots could not read the picture."} Give a file in your workspace, the KiyaCodBots shared folder, or a file from this chat such as a generate_image result.`,
           }),
       ),
     );
@@ -4334,11 +4344,11 @@ export class OpenBotToolRouter {
 
   #customWidgetCreateRefusal(threadId: string, requesters: readonly string[]): string | null {
     if (this.#channels.store.channelForThread(threadId) || this.#messaging.store.linkForThread(threadId))
-      return "Only a turn in your own OpenBot chat can create a Home Screen widget.";
+      return "Only a turn in your own KiyaCodBots chat can create a Home Screen widget.";
     if (this.#conversation.isTaskThread(threadId))
       return "Create a Home Screen widget from your own chat, not from a task thread.";
     if (requesters.length === 0)
-      return "Only a person's message in your own OpenBot chat can create a Home Screen widget.";
+      return "Only a person's message in your own KiyaCodBots chat can create a Home Screen widget.";
     return null;
   }
 
@@ -4412,7 +4422,7 @@ export class OpenBotToolRouter {
     this.#conversation.publishConversation(snapshot);
   }
 
-  readonly #captureApprovalReason = Effect.fn("OpenBotToolRouter.captureApprovalReason")(function* (
+  readonly #captureApprovalReason = Effect.fn("KiyaCodBotsToolRouter.captureApprovalReason")(function* (
     host: ScreenCaptureHost,
     capture: ScreenCaptureRequest,
   ) {
@@ -4437,8 +4447,8 @@ export class OpenBotToolRouter {
       : sourceText("status.agent.screenCaptureScreen");
   });
 
-  readonly #showCapture = Effect.fn("OpenBotToolRouter.showCapture")(function* (
-    this: OpenBotToolRouter,
+  readonly #showCapture = Effect.fn("KiyaCodBotsToolRouter.showCapture")(function* (
+    this: KiyaCodBotsToolRouter,
     agentId: string,
     threadId: string,
     params: DynamicToolCallParams,
@@ -4479,13 +4489,13 @@ export class OpenBotToolRouter {
     return result;
   }, Effect.uninterruptible);
 
-  readonly #createAgent = Effect.fn("OpenBotToolRouter.createAgent")(
+  readonly #createAgent = Effect.fn("KiyaCodBotsToolRouter.createAgent")(
     function* (
-      this: OpenBotToolRouter,
+      this: KiyaCodBotsToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
       folderRequest: () => AgentFolderToolRequest,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
       const args = createAgentToolSchema.parse(params.arguments, { reportInput: true });
       const hue = args.avatarHue ?? null;
       const caller = this.#requireAgent(senderAgentId);
@@ -4618,12 +4628,12 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #updateProfile = Effect.fn("OpenBotToolRouter.updateProfile")(
+  readonly #updateProfile = Effect.fn("KiyaCodBotsToolRouter.updateProfile")(
     function* (
-      this: OpenBotToolRouter,
+      this: KiyaCodBotsToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
       const args = updateProfileToolSchema.parse(params.arguments, { reportInput: true });
       const {
         agentId,
@@ -4753,12 +4763,12 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #react = Effect.fn("OpenBotToolRouter.react")(
+  readonly #react = Effect.fn("KiyaCodBotsToolRouter.react")(
     function* (
-      this: OpenBotToolRouter,
+      this: KiyaCodBotsToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
       const args = params.arguments;
       const emoji = isRecord(args) ? agentReactionEmoji(args.emoji) : undefined;
       if (!emoji)
@@ -4788,12 +4798,12 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #pin = Effect.fn("OpenBotToolRouter.pin")(
+  readonly #pin = Effect.fn("KiyaCodBotsToolRouter.pin")(
     function* (
-      this: OpenBotToolRouter,
+      this: KiyaCodBotsToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
       const args = isRecord(params.arguments) ? params.arguments : {};
       const quote = typeof args.quote === "string" ? args.quote.trim() : "";
       const pinned = args.pinned !== false;
@@ -4834,13 +4844,13 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #sendNoteToOwnChat = Effect.fn("OpenBotToolRouter.sendNoteToOwnChat")(
+  readonly #sendNoteToOwnChat = Effect.fn("KiyaCodBotsToolRouter.sendNoteToOwnChat")(
     function* (
-      this: OpenBotToolRouter,
+      this: KiyaCodBotsToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
       channelId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
       const args = isRecord(params.arguments) ? params.arguments : {};
       const paths = args.paths ?? [];
       if (!Array.isArray(paths) || !paths.every((item) => isString(item))) {
@@ -4886,14 +4896,14 @@ export class OpenBotToolRouter {
     );
   }
 
-  readonly #sendMessage = Effect.fn("OpenBotToolRouter.sendMessage")(
+  readonly #sendMessage = Effect.fn("KiyaCodBotsToolRouter.sendMessage")(
     function* (
-      this: OpenBotToolRouter,
+      this: KiyaCodBotsToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
       if (params.tool !== "send_message" || !isRecord(params.arguments)) {
-        throw new Error(`Unsupported OpenBot tool: ${params.tool}`);
+        throw new Error(`Unsupported KiyaCodBots tool: ${params.tool}`);
       }
       const recipientValues = params.arguments.recipientAgentIds;
       if (!Array.isArray(recipientValues) || !recipientValues.every((item) => isString(item))) {
@@ -5023,7 +5033,7 @@ function sendsOnlyToSelf(args: unknown, senderAgentId: string): boolean {
 }
 
 const OWN_CHAT_NOTE_SENT =
-  "OpenBot sent this note to your main chat. A turn there gives it to the user. The note gets no reply: do not wait for one. Continue the channel work here.";
+  "KiyaCodBots sent this note to your main chat. A turn there gives it to the user. The note gets no reply: do not wait for one. Continue the channel work here.";
 
 type SentDelivery = QueuedMessageReceipt["deliveries"][number] & {
   outcome?: "steered" | "queued";
@@ -5032,7 +5042,7 @@ type SentDelivery = QueuedMessageReceipt["deliveries"][number] & {
 };
 
 const EMAIL_EXTERNAL_CHAT =
-  "Email tools do not work in an external chat, because other people can read it. Ask the user in OpenBot.";
+  "Email tools do not work in an external chat, because other people can read it. Ask the user in KiyaCodBots.";
 const QUIET_NOTE = "This turn ends without a message or a notification. End your turn now.";
 
 const QUIET_MARKER_NOTE = `This turn ends without a message or a notification. End your turn now with only ${ROUTINE_NO_UPDATE_MARKER} as your answer: no other text.`;

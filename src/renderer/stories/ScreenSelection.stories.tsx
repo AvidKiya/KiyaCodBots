@@ -103,7 +103,7 @@ function SelectAreaStory() {
             initialAgentStatus={providerStatus}
             render={(settings) => (
               <ServerOnboarding
-                serverName="OpenBot"
+                serverName="KiyaCodBots"
                 setup={hostSetupProviderProps(settings)}
                 onClose={fn()}
                 onContinue={fn()}

@@ -2372,7 +2372,9 @@ export const IPC_ENDPOINTS = {
     ),
   },
   mcpServers: {
-    manageOpenBotMcp: scopedRequest<McpManagementInput, McpManagementState, "required">()("servers:openbot-mcp:manage"),
+    manageKiyaCodBotsMcp: scopedRequest<McpManagementInput, McpManagementState, "required">()(
+      "servers:openbot-mcp:manage",
+    ),
     listMcpServers: scopedQuery<McpServerConfig[], "required">()("servers:mcp:list"),
     saveMcpServer: scopedRequest<SaveMcpServerInput, McpServerConfig[], "required">()("servers:mcp:save"),
     removeMcpServer: scopedRequest<RemoveMcpServerInput, McpServerConfig[], "required">()("servers:mcp:remove"),

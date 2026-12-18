@@ -1,9 +1,14 @@
-import type { AgentProviderId, OpenBotDesktopApi, SetVoiceAudioInput, VoiceAudioSetting } from "@openbot/contracts/ipc";
+import type {
+  AgentProviderId,
+  KiyaCodBotsDesktopApi,
+  SetVoiceAudioInput,
+  VoiceAudioSetting,
+} from "@openbot/contracts/ipc";
 import type { ProviderSwitchSetting } from "@openbot/ui/features/settings/ProviderSettingsPage";
 import { useText } from "@openbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
-export type HostVoiceAudioCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getVoiceAudio" | "setVoiceAudio">;
+export type HostVoiceAudioCalls = Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getVoiceAudio" | "setVoiceAudio">;
 
 export interface HostVoiceAudioOptions {
   calls?: HostVoiceAudioCalls;

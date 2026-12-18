@@ -64,33 +64,33 @@ struct ComplicationEntry: TimelineEntry {
 }
 
 @main
-struct OpenBotComplicationBundle: WidgetBundle {
+struct KiyaCodBotsComplicationBundle: WidgetBundle {
   var body: some Widget {
-    OpenBotComplication()
+    KiyaCodBotsComplication()
   }
 }
 
-struct OpenBotComplication: Widget {
+struct KiyaCodBotsComplication: Widget {
   var body: some WidgetConfiguration {
     if #available(watchOS 26.0, *) {
-      return configuration.pushHandler(OpenBotWidgetPushHandler.self)
+      return configuration.pushHandler(KiyaCodBotsWidgetPushHandler.self)
     }
     return configuration
   }
 
   private var configuration: some WidgetConfiguration {
     AppIntentConfiguration(
-      kind: "OpenBotComplication", intent: ServerIntent.self, provider: ComplicationProvider()
+      kind: "KiyaCodBotsComplication", intent: ServerIntent.self, provider: ComplicationProvider()
     ) { entry in
       ComplicationView(data: entry.data)
     }
-    .configurationDisplayName(Text(verbatim: "OpenBot"))
+    .configurationDisplayName(Text(verbatim: "KiyaCodBots"))
     .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular])
   }
 }
 
 @available(watchOS 26.0, *)
-struct OpenBotWidgetPushHandler: WidgetPushHandler {
+struct KiyaCodBotsWidgetPushHandler: WidgetPushHandler {
   func pushTokenDidChange(_ pushInfo: WidgetPushInfo, widgets: [WidgetInfo]) {
     WidgetPushRegistry.save(token: pushInfo.token)
   }

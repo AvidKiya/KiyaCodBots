@@ -1,4 +1,4 @@
-import type { ComputerAccessSetting, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ComputerAccessSetting, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import {
   CLIENT_COMPUTER_ACCESS,
   CLIENT_COMPUTER_LIMITS,
@@ -23,11 +23,11 @@ import {
 import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
 
-type ServerComputerAccessCalls = Pick<OpenBotDesktopApi["agent"], "getComputerAccess" | "setComputerAccess">;
+type ServerComputerAccessCalls = Pick<KiyaCodBotsDesktopApi["agent"], "getComputerAccess" | "setComputerAccess">;
 
 export interface ServerComputerAccessOptions {
   calls: ServerComputerAccessCalls;
-  onServersChanged: OpenBotDesktopApi["servers"]["onEvent"];
+  onServersChanged: KiyaCodBotsDesktopApi["servers"]["onEvent"];
   computerUse: boolean;
 }
 

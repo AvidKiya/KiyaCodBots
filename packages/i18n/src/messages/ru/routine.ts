@@ -9,7 +9,7 @@ export const messages = {
   "routine.kind.monthly": "По месяцам",
   "routine.kind.yearly": "По годам",
   "routine.kind.custom": "Своё",
-  "routine.feed.calendarName": "Автозадачи OpenBot",
+  "routine.feed.calendarName": "Автозадачи KiyaCodBots",
   "routine.feed.eventAgent": "Агент — {name}",
   "routine.feed.eventChannel": "Канал — {name}",
   "routine.feed.eventTimezone": "Часовой пояс — {timezone}",
@@ -178,7 +178,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "подключение выключено или удалено",
   "routine.delivery.reason.refused": "нельзя публиковать в этом месте",
   "routine.delivery.reason.sendFailed": "платформа не приняла сообщение",
-  "routine.delivery.reason.restart": "OpenBot остановился во время отправки",
+  "routine.delivery.reason.restart": "KiyaCodBots остановился во время отправки",
   "routine.delivery.reason.stopped": "отправка в это место была отключена",
   "routine.delivery.resend": "Отправить снова",
   "routine.delivery.resending": "Отправка…",
@@ -343,9 +343,9 @@ export const messages = {
   "routine.webhook.relayOffline":
     "Хост не в сети. Запросы к этому эндпоинту будут отклоняться, пока он не подключится.",
   "routine.webhook.hostRemoved":
-    "Этот OpenBot удалён из вашего аккаунта, поэтому этот эндпоинт больше не работает. Подключите его снова, чтобы получить новый эндпоинт, и передайте его отправителю.",
+    "Этот KiyaCodBots удалён из вашего аккаунта, поэтому этот эндпоинт больше не работает. Подключите его снова, чтобы получить новый эндпоинт, и передайте его отправителю.",
   "routine.webhook.connectAgain": "Подключить снова",
-  "routine.webhook.connectAgainFailed": "Не удалось снова подключить этот OpenBot. Попробуйте ещё раз.",
+  "routine.webhook.connectAgainFailed": "Не удалось снова подключить этот KiyaCodBots. Попробуйте ещё раз.",
   "routine.webhook.events": "События",
   "routine.webhook.filterEvents": "Фильтровать события",
   "routine.webhook.eventsAll": "Любые события",
@@ -373,7 +373,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL с секретом",
   "routine.webhook.copySecretUrl": "Копировать URL с секретом",
   "routine.webhook.secretUrlHint":
-    "Дайте этот URL отправителю, который не может создать подпись OpenBot, например Tally или Gumroad. Он принимает любое тело JSON или тело формы.",
+    "Дайте этот URL отправителю, который не может создать подпись KiyaCodBots, например Tally или Gumroad. Он принимает любое тело JSON или тело формы.",
   "routine.webhook.regenerateSecret": "Заново создать секрет подписи",
   "routine.webhook.regenerateTitle": "Заново создать секрет подписи?",
   "routine.webhook.regenerateDescription":
@@ -403,16 +403,16 @@ export const messages = {
   "routine.settings.limitPolicy": "Если достигнут лимит аккаунта",
   "routine.settings.limitPolicy.wait": "Дождаться сброса и запустить",
   "routine.settings.limitPolicy.skip": "Пропустить запуск",
-  "routine.settings.missedPolicy": "Если OpenBot был закрыт в запланированное время",
+  "routine.settings.missedPolicy": "Если KiyaCodBots был закрыт в запланированное время",
   "routine.settings.missedPolicy.skip": "Пропустить запуск",
-  "routine.settings.missedPolicy.runOnce": "Запустить один раз при открытии OpenBot",
+  "routine.settings.missedPolicy.runOnce": "Запустить один раз при открытии KiyaCodBots",
   "routine.settings.runInThread": "Запускать в отдельной ветке",
   "routine.settings.keepReportsInThread": "Оставлять отчёты в ветке задачи",
   "routine.settings.runInSaveFailed":
     "Регулярная задача сохранена, но настройка отдельной ветки — нет. Повторите попытку.",
   "routine.settings.checkScript.label": "Скрипт проверки",
   "routine.settings.checkScript.help":
-    "Перед каждым запуском по расписанию OpenBot выполняет этот скрипт из папки скриптов агента. Если скрипт не находит ничего нового, запуск завершается без модели.",
+    "Перед каждым запуском по расписанию KiyaCodBots выполняет этот скрипт из папки скриптов агента. Если скрипт не находит ничего нового, запуск завершается без модели.",
   "routine.settings.checkScript.remove": "Удалить скрипт",
   "routine.settings.checkScript.removeFailed": "Скрипт проверки не удален. Повторите попытку.",
   "routine.settings.resultDestination": "Отправлять ответы в",

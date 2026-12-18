@@ -97,7 +97,7 @@ async function request(path: string, token: string, body?: unknown, requestOrigi
   const headers = new Headers({ "content-type": "application/json", origin: requestOrigin });
   if (path.startsWith("/api/browser/")) {
     headers.set("Cookie", `__Host-openbot-web=${token}`);
-    headers.set("X-OpenBot-Browser", "1");
+    headers.set("X-KiyaCodBots-Browser", "1");
   } else if (token) headers.set("Authorization", `Bearer ${token}`);
   const response = await worker.fetch(
     new Request(new URL(path, origin), {

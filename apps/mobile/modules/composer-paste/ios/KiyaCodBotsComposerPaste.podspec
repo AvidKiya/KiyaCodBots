@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotThemeSnapshot'
+  s.name           = 'KiyaCodBotsComposerPaste'
   s.version        = '1.0.0'
-  s.summary        = 'Window picture for the OpenBot theme change'
-  s.description    = 'Draws the whole window, sheets included, so the theme change can show the old theme over the new one.'
+  s.summary        = 'File paste for the KiyaCodBots chat composer'
+  s.description    = 'Gives photos, videos and other files pasted in the chat composer to JavaScript as files.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

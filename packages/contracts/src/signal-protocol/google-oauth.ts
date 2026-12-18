@@ -10,9 +10,9 @@ export const GOOGLE_MCP_FREE_DAILY_UNITS = 500;
 
 export const GOOGLE_MCP_MAXIMUM_DAILY_UNITS = 10_000_000;
 
-export const GOOGLE_MCP_DAILY_UNITS_HEADER = "OpenBot-Google-Daily-Units";
+export const GOOGLE_MCP_DAILY_UNITS_HEADER = "KiyaCodBots-Google-Daily-Units";
 
-export const GOOGLE_MCP_UNITS_TODAY_HEADER = "OpenBot-Google-Units-Today";
+export const GOOGLE_MCP_UNITS_TODAY_HEADER = "KiyaCodBots-Google-Units-Today";
 
 export const GOOGLE_MCP_ACCOUNT_PATTERN = /^[0-9a-f]{32}$/u;
 

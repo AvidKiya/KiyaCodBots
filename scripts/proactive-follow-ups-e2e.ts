@@ -38,12 +38,12 @@ import { FollowUps } from "../src/backend/follow-ups/service";
 import type { MailCheck, PullCheck } from "../src/backend/follow-ups/sources";
 import { FollowUpStore } from "../src/backend/follow-ups/store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const output = resolve(import.meta.dirname, "../.openbot-build/proactive-follow-ups-e2e");
 mkdirSync(output, { recursive: true });
 const home = mkdtempSync(join(output, "state-"));
-const database = new OpenBotDatabase(home);
+const database = new KiyaCodBotsDatabase(home);
 const checks: string[] = [];
 const events: { owner: string; event: FollowUpsEvent }[] = [];
 const requests: ReviewInput[] = [];
@@ -627,9 +627,9 @@ try {
   again.serverStatus(guest, { revision: disabledLocal.revision, included: true });
   assert.equal(again.list(guest).settings.enabled, true);
   pass("Signed-out settings survive restart. Other windows cannot overwrite them with an old or skipped revision");
-  const firstDb = new OpenBotDatabase(mkdtempSync(join(output, "north-")));
+  const firstDb = new KiyaCodBotsDatabase(mkdtempSync(join(output, "north-")));
   const southRoot = mkdtempSync(join(output, "south-"));
-  const secondDb = new OpenBotDatabase(southRoot);
+  const secondDb = new KiyaCodBotsDatabase(southRoot);
   try {
     await runCauseEffect(firstDb.initialize());
     await runCauseEffect(secondDb.initialize());
@@ -639,7 +639,7 @@ try {
     const fresh = { ...defaultFollowUpPreferences("Europe/Warsaw"), revision: 1, alerts: false };
     const pause = { ...fresh, revision: 2, enabled: false };
     const resume = { ...fresh, revision: 3 };
-    const send = (db: OpenBotDatabase, server: FollowUps, id: string, text: string, agentId = "ada") => {
+    const send = (db: KiyaCodBotsDatabase, server: FollowUps, id: string, text: string, agentId = "ada") => {
       const message: ConversationMessage = {
         id,
         author: "user",
@@ -1276,7 +1276,7 @@ try {
     assert.ok(first);
     assert.equal(first.dueAt, `${thursday}:00.000Z`);
     const proactivityNote = south.chatGuidance("ada", "main-ada", owner, "Book the crew.");
-    assert.ok(proactivityNote?.startsWith("OpenBot Proactivity is on") && !proactivityNote.includes("\n"));
+    assert.ok(proactivityNote?.startsWith("KiyaCodBots Proactivity is on") && !proactivityNote.includes("\n"));
     assert.equal(south.chatGuidance("ada", "main-ada", other, "Book the crew."), proactivityNote);
     assert.ok(!south.chatGuidance("ada", "main-ada", owner, "ok"));
     const planGuidance = (...input: Parameters<typeof south.chatGuidance>) =>
@@ -1839,7 +1839,7 @@ try {
     firstDb.close();
     secondDb.close();
   }
-  const parkedDb = new OpenBotDatabase(mkdtempSync(join(output, "parked-")));
+  const parkedDb = new KiyaCodBotsDatabase(mkdtempSync(join(output, "parked-")));
   try {
     await runCauseEffect(parkedDb.initialize());
     parkedDb.replaceAgents("roster", agents, "agents.created");

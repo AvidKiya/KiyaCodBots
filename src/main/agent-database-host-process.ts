@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { utilityProcess } from "electron";
 import {
@@ -9,13 +9,13 @@ import {
 } from "../backend/agent-data/agent-database-protocol";
 import { checkDatabaseIntegrityInWorker, isDamagedDatabaseCode } from "../backend/database/database-check-worker";
 
-const logger = createOpenBotLogger("database-check");
+const logger = createKiyaCodBotsLogger("database-check");
 
 const OUTPUT_TAIL_CHARS = 1_900;
 
 export function spawnAgentDatabaseHost(): AgentDatabaseHostProcess {
   const child = utilityProcess.fork(join(__dirname, "agent-database-host.js"), [], {
-    serviceName: "OpenBot databases",
+    serviceName: "KiyaCodBots databases",
     stdio: ["ignore", "ignore", "pipe"],
   });
   let output = "";

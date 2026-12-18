@@ -13,9 +13,9 @@ import {
   ChevronRight,
   Forward,
   Inbox,
+  type KiyaCodBotsIcon,
   Megaphone,
   MessagesSquare,
-  type OpenBotIcon,
   Send,
   UserCheck,
 } from "@/shared/ui/icons";
@@ -45,7 +45,7 @@ function exchangeLabel(exchange: AgentExchangeSummary, t: MobileTranslate) {
   return exchange.direction === "outgoing" ? t("mobile.chat.exchange.messaged") : t("mobile.chat.exchange.messageFrom");
 }
 
-function exchangeIcon(exchange: AgentExchangeSummary): OpenBotIcon {
+function exchangeIcon(exchange: AgentExchangeSummary): KiyaCodBotsIcon {
   if (exchange.direction === "incoming") return Inbox;
   return exchange.expectsReply === false ? Megaphone : Send;
 }

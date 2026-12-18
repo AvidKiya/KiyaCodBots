@@ -2,7 +2,7 @@ import {
   type AgentProviderId,
   agentProviderName,
   isProviderEnvironmentProvider,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
   type ProviderEnvironment,
   type ProviderEnvironmentVariableInput,
 } from "@openbot/contracts/ipc";
@@ -11,7 +11,7 @@ import { useText } from "@openbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostProviderEnvironmentCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getProviderEnvironment" | "setProviderEnvironment"
 >;
 

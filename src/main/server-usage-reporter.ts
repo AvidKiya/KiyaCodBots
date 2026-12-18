@@ -1,6 +1,6 @@
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Exit, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import { readPreferenceFile, writePreferenceFile } from "./preference-file";
@@ -22,7 +22,7 @@ const DAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 
-const logger = createOpenBotLogger("server-usage");
+const logger = createKiyaCodBotsLogger("server-usage");
 
 interface ServerUsageClient {
   activeMembers: number;

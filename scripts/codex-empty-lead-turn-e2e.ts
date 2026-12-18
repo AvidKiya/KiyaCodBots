@@ -48,7 +48,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 interface FakeCall {
   tool: "send_message";
@@ -154,7 +154,7 @@ const callNext = (turn) => {
 const EMPTY_NOTE = "ended with no text and no step";
 const decide = (text, model) => {
   if (text.includes(${JSON.stringify(THREAD_TITLE_MARKER)})) return { kind: "title", calls: [], empty: false, reply: '{"title":"Work"}' };
-  const taskReport = /Task report from OpenBot[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
+  const taskReport = /Task report from KiyaCodBots[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
   if (taskReport) return { kind: "report", mode: taskReport[1], calls: [], empty: true, reply: "" };
   const result = /TEAM-RESULT mode:([a-z-]+)/.exec(text);
   if (result) {
@@ -324,7 +324,7 @@ async function check(name: string, run: () => Promise<unknown>) {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -1507,8 +1507,8 @@ try {
     );
     assert.ok(outcome.errors.includes(NO_ANSWER), `The error still shows: ${JSON.stringify(outcome)}`);
     assert.ok(
-      outcome.rows.some((row) => row.author === "system" && row.text.includes("OpenBot note")),
-      `The waiting teammate gets the OpenBot note: ${JSON.stringify(outcome)}`,
+      outcome.rows.some((row) => row.author === "system" && row.text.includes("KiyaCodBots note")),
+      `The waiting teammate gets the KiyaCodBots note: ${JSON.stringify(outcome)}`,
     );
     return outcome;
   });

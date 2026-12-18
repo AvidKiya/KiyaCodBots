@@ -3,7 +3,7 @@ import { realpath } from "node:fs/promises";
 import { join } from "node:path";
 import { type AgentSummary, isRoutineCheckScriptName, workspaceAccessEnforced } from "@openbot/contracts/ipc";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { cliSpawnTarget } from "../cli";
 import { isPathInside } from "../path-containment";
@@ -49,7 +49,7 @@ const PASSED_ENVIRONMENT = [
   "ComSpec",
 ];
 
-const logger = createOpenBotLogger("routine-check-script");
+const logger = createKiyaCodBotsLogger("routine-check-script");
 
 type RoutineCheckScriptAgent = Pick<
   AgentSummary,

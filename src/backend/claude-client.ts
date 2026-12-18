@@ -40,7 +40,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText } from "@openbot/logging";
 import { classifyFailure } from "@openbot/telemetry";
 import { Deferred, Effect, Exit, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import { z } from "zod";
@@ -377,7 +377,7 @@ function withClaudeClientLabels(environment: NodeJS.ProcessEnv): NodeJS.ProcessE
   };
 }
 const CLAUDE_MCP_USER_AGENT = "claude-code-mcp-client";
-const CLAUDE_SESSION_TITLE = "OpenBot";
+const CLAUDE_SESSION_TITLE = "KiyaCodBots";
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -590,7 +590,7 @@ const STALLED_HOST_CALL_RESULT: CallToolResult = {
   content: [
     {
       type: "text",
-      text: `OpenBot stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
+      text: `KiyaCodBots stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
     },
   ],
   isError: true,
@@ -667,7 +667,7 @@ function lostBackgroundTaskLine(task: ClaudeBackgroundTask): string {
 function lostBackgroundWorkNote(tasks: readonly ClaudeBackgroundTask[]): string {
   return [
     `<${LOST_BACKGROUND_WORK_TAG}>`,
-    "OpenBot note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
+    "KiyaCodBots note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
     ...tasks.map(lostBackgroundTaskLine),
     "Tell the user in one short line what stopped. Then resume or restart only the work that the user's request still needs, and wait for its result. A step possibly finished before the stop: check its result before you do it again. This note does not approve a risky action.",
     USER_LANGUAGE_LINE,
@@ -775,7 +775,7 @@ type QueryFactory = (params: Parameters<typeof query>[0]) => ClaudeQuery;
 type SessionHistoryReader = (sessionId: string, options?: { dir?: string }) => Promise<SessionMessage[]>;
 type ClaudeEffortCapability = { supported: ClaudeEffort[]; defaultEffort: ClaudeEffort } | null;
 
-const queryLogger = createOpenBotLogger("claude-query");
+const queryLogger = createKiyaCodBotsLogger("claude-query");
 const lastAuthStatuses = new Map<string, DynamicRecord>();
 
 function claudeSettingSources(
@@ -794,7 +794,7 @@ const readClaudeSettingsFile = Effect.fn("readClaudeSettingsFile")(function* (pa
   try {
     parsed = JSON.parse(text.value);
   } catch {
-    queryLogger.warn("OpenBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
+    queryLogger.warn("KiyaCodBots reads no values from a Claude settings file: the file is not valid JSON.", { path });
     return {};
   }
   const record: DynamicRecord = isDynamicRecord(parsed) ? parsed : {};
@@ -1304,7 +1304,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       if (turn.hostCallsStoppedAt === null) {
         if (silentFor < limit) continue;
         if (turn.hostToolCalls.size > 0) {
-          queryLogger.warn("Stopped OpenBot tool calls that sent nothing past the stall limit.", {
+          queryLogger.warn("Stopped KiyaCodBots tool calls that sent nothing past the stall limit.", {
             threadId: runtime.id,
             silentForMinutes: Math.floor(silentFor / 60_000),
             openHostRequests: turn.hostRequests,
@@ -1927,7 +1927,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     }).pipe(
       Effect.catch((error) =>
         Effect.sync(() =>
-          queryLogger.warn("OpenBot could not save the drop of a refused Claude message.", {
+          queryLogger.warn("KiyaCodBots could not save the drop of a refused Claude message.", {
             error: redactText(String(error)),
           }),
         ),
@@ -2058,7 +2058,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     const homeSetup = userSetup ? yield* this.#homeSetupEffect() : null;
     const plugins = [skillPlugin, homeSkillPlugin, ...(homeSetup?.plugins ?? [])].filter((plugin) => plugin !== null);
     const launchPath = yield* cliLaunchPath(this.#cli.executable, this.#cli.source);
-    const openBotServers = handoff ? this.#createOpenBotServers(threadId, config.channelTools) : {};
+    const openBotServers = handoff ? this.#createKiyaCodBotsServers(threadId, config.channelTools) : {};
     const nodeOptions = this.#agentEnvironment?.().NODE_OPTIONS;
     const nodeOptionsSettings: Settings = nodeOptions ? { env: { NODE_OPTIONS: nodeOptions } } : {};
     const settingSources = claudeSettingSources(config, userSetup);
@@ -4191,14 +4191,14 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     return { thread: { id: threadId, turns } };
   });
 
-  #createOpenBotServers(threadId: string, channelTools: boolean) {
+  #createKiyaCodBotsServers(threadId: string, channelTools: boolean) {
     const call = (namespace: string, name: string, args: unknown) =>
       runCauseEffect(this.#callDynamicTool(threadId, namespace, name, args));
     return {
       openbot: createSdkMcpServer({
         name: "openbot",
         version: "0.1.0",
-        tools: claudeOpenBotTools((name, args) => call("openbot", name, args), channelTools),
+        tools: claudeKiyaCodBotsTools((name, args) => call("openbot", name, args), channelTools),
       }),
       [OPENBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
         name: OPENBOT_BROWSER_NAMESPACE,
@@ -4504,7 +4504,7 @@ const CLAUDE_ALWAYS_LOADED_OPENBOT_TOOLS: ReadonlySet<string> = new Set([
   "message_task",
 ]);
 
-export function claudeOpenBotTools(
+export function claudeKiyaCodBotsTools(
   call: (name: string, args: unknown) => Promise<CallToolResult>,
   channelTools = false,
 ) {

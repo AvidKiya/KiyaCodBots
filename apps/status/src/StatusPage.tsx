@@ -163,15 +163,15 @@ export function StatusPage(props: StatusPageProps) {
   return (
     <div class="status-page" dir="rtl">
       <header class="status-header">
-        <a class="status-brand" href={SITE_URL} aria-label="صفحه اصلی OpenBot">
+        <a class="status-brand" href={SITE_URL} aria-label="صفحه اصلی KiyaCodBots">
           <AppLogo variant="production" class="status-brand-logo" />
-          <span>OpenBot</span>
+          <span>KiyaCodBots</span>
         </a>
       </header>
 
       <main class="status-main">
         <header class="status-hero">
-          <h1 class="status-title">وضعیت سرویس‌های OpenBot</h1>
+          <h1 class="status-title">وضعیت سرویس‌های KiyaCodBots</h1>
           <div class="status-hero-actions">
             <a class="status-button" href="feed.xml" type="application/atom+xml">
               <Rss class="status-button-icon" aria-hidden="true" />

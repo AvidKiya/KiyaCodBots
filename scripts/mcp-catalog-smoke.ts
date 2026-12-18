@@ -9,7 +9,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GOOGLE_MCP_SCOPES } from "../src/backend/google-mcp-sign-in";
 import { secureOAuthFetch } from "../src/backend/mcp-oauth-provider";
@@ -18,7 +18,7 @@ import { defaultPluginCatalogPaths, loadPluginCatalog, type PluginApp } from "./
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-catalog-smoke");
 const TIMEOUT_MS = 20_000;
-const logger = createOpenBotLogger("mcp-catalog-smoke");
+const logger = createKiyaCodBotsLogger("mcp-catalog-smoke");
 
 type Kind = "open" | "link";
 
@@ -57,7 +57,7 @@ interface Skipped {
 function scope(app: PluginApp): { kind: Kind; url: string } | { reason: string } {
   const server = app.server;
   if (server.transport !== "http") return { reason: "stdio server" };
-  if (Object.hasOwn(GOOGLE_MCP_SCOPES, server.url)) return { reason: "OpenBot's own Google sign-in app" };
+  if (Object.hasOwn(GOOGLE_MCP_SCOPES, server.url)) return { reason: "KiyaCodBots's own Google sign-in app" };
   const kinds = new Set((server.auth ?? []).map((flow) => flow.kind));
   if (kinds.has("link")) return { kind: "link", url: server.url };
   if (kinds.size === 0) return { kind: "open", url: server.url };

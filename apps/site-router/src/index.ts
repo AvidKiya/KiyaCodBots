@@ -199,7 +199,7 @@ function routeCacheRequest(hostname: string): Request {
 
 function isFreshMetadataCache(response: Response, now: number): boolean {
   if (response.status !== 200) return false;
-  const cachedAt = Number(response.headers.get("X-OpenBot-Cached-At"));
+  const cachedAt = Number(response.headers.get("X-KiyaCodBots-Cached-At"));
   return Number.isFinite(cachedAt) && now - cachedAt < SITE_METADATA_CACHE_TTL_MS;
 }
 
@@ -208,7 +208,7 @@ const readCachedBlockStatus = Effect.fn("SiteRouter.readCachedBlockStatus")(
     storageCall(() => cache.match(blockCacheRequest(hostname))).pipe(
       Effect.map((cached) => {
         if (!cached || !isFreshMetadataCache(cached, now)) return undefined;
-        const marker = cached.headers.get("X-OpenBot-Block");
+        const marker = cached.headers.get("X-KiyaCodBots-Block");
         if (marker === "blocked") return true;
         if (marker === "clear") return false;
         return undefined;
@@ -252,8 +252,8 @@ const readBlockStatus = Effect.fn("SiteRouter.readBlockStatus")(function* (
       status: 200,
       headers: {
         "Cache-Control": `public, max-age=${SITE_METADATA_CACHE_TTL_SECONDS}`,
-        "X-OpenBot-Block": blocked ? "blocked" : "clear",
-        "X-OpenBot-Cached-At": String(now),
+        "X-KiyaCodBots-Block": blocked ? "blocked" : "clear",
+        "X-KiyaCodBots-Cached-At": String(now),
       },
     });
     putMetadataCache(runtime, blockCacheRequest(hostname), response, "site_block_cache_write_error");
@@ -266,7 +266,7 @@ const readCachedRoute = Effect.fn("SiteRouter.readCachedRoute")(
     storageCall(() => cache.match(routeCacheRequest(hostname))).pipe(
       Effect.flatMap((cached): Effect.Effect<RouteLookup | undefined, SiteStorageError> => {
         if (!cached || !isFreshMetadataCache(cached, now)) return Effect.succeed(undefined);
-        const state = cached.headers.get("X-OpenBot-Route");
+        const state = cached.headers.get("X-KiyaCodBots-Route");
         if (state === "missing") return Effect.succeed({ kind: "missing" });
         if (state !== "ok") return Effect.succeed(undefined);
         return storageCall(() => cached.json()).pipe(
@@ -303,8 +303,8 @@ const readRouteLookup = Effect.fn("SiteRouter.readRouteLookup")(function* (
         status: 200,
         headers: {
           "Cache-Control": `public, max-age=${SITE_METADATA_CACHE_TTL_SECONDS}`,
-          "X-OpenBot-Route": "missing",
-          "X-OpenBot-Cached-At": String(now),
+          "X-KiyaCodBots-Route": "missing",
+          "X-KiyaCodBots-Cached-At": String(now),
         },
       });
       putMetadataCache(runtime, routeCacheRequest(hostname), response, "site_route_cache_write_error");
@@ -320,8 +320,8 @@ const readRouteLookup = Effect.fn("SiteRouter.readRouteLookup")(function* (
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": `public, max-age=${SITE_METADATA_CACHE_TTL_SECONDS}`,
-        "X-OpenBot-Route": "ok",
-        "X-OpenBot-Cached-At": String(now),
+        "X-KiyaCodBots-Route": "ok",
+        "X-KiyaCodBots-Cached-At": String(now),
       },
     });
     putMetadataCache(runtime, routeCacheRequest(hostname), response, "site_route_cache_write_error");
@@ -444,25 +444,25 @@ const siteErrors = {
     status: 503,
     text: "Site hosting is temporarily unavailable",
     title: "Site hosting is paused",
-    detail: "OpenBot sites are temporarily unavailable. Try again later.",
+    detail: "KiyaCodBots sites are temporarily unavailable. Try again later.",
   },
   siteNotFound: {
     status: 404,
     text: "Site not found",
     title: "Site not found",
-    detail: "No OpenBot site uses this address. Make sure that the address is correct.",
+    detail: "No KiyaCodBots site uses this address. Make sure that the address is correct.",
   },
   siteBlocked: {
     status: 451,
     text: "Site unavailable",
     title: "Site unavailable",
-    detail: "OpenBot blocked this site. You cannot open it.",
+    detail: "KiyaCodBots blocked this site. You cannot open it.",
   },
   siteFailed: {
     status: 500,
     text: "Site unavailable",
     title: "Site unavailable",
-    detail: "OpenBot could not load this site. Try again in a few minutes.",
+    detail: "KiyaCodBots could not load this site. Try again in a few minutes.",
   },
   siteGone: {
     status: 410,
@@ -536,7 +536,7 @@ function errorPage(request: Request, env: SiteRouterEnv, error: SiteError, nonce
   const home = accountUrl(env, "/");
   const links = [
     error === "pageNotFound" ? `<a href="/">Open the site home page</a>` : "",
-    home ? `<a href="${escapeHtml(home.toString())}">Go to OpenBot</a>` : "",
+    home ? `<a href="${escapeHtml(home.toString())}">Go to KiyaCodBots</a>` : "",
   ].join("");
   return `<!doctype html>
 <html lang="en">
@@ -544,12 +544,12 @@ function errorPage(request: Request, env: SiteRouterEnv, error: SiteError, nonce
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${escapeHtml(title)} - OpenBot</title>
+<title>${escapeHtml(title)} - KiyaCodBots</title>
 <style nonce="${nonce}">${errorPageStyle}</style>
 </head>
 <body>
 <main>
-<p class="brand">OpenBot</p>
+<p class="brand">KiyaCodBots</p>
 <p class="meta">Error ${status} - ${escapeHtml(hostname)}</p>
 <h1>${escapeHtml(title)}</h1>
 <p>${escapeHtml(detail)}</p>

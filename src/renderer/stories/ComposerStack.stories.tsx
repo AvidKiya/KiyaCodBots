@@ -14,7 +14,7 @@ import { useText } from "@openbot/ui/text";
 import { type JSX, Portal } from "@solidjs/web";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import type { MockOpenBotControls } from "../src/preview/mock-openbot";
+import type { MockKiyaCodBotsControls } from "../src/preview/mock-openbot";
 import { openChat, PrototypeApp } from "./prototype-support";
 
 const meta = {
@@ -156,7 +156,7 @@ function CaseCard(props: { name: Case; onClose: () => void }): JSX.Element {
 
 function ComposerStackPlayground() {
   let root: HTMLDivElement | undefined;
-  let mock: MockOpenBotControls | undefined;
+  let mock: MockKiyaCodBotsControls | undefined;
   const [queueShown, setQueueShown] = createSignal(false);
   const [stack, setStack] = createSignal<Element | null>(null);
   const [shown, setShown] = createStore<Partial<Record<Case, boolean>>>({});

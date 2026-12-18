@@ -49,10 +49,10 @@ export const messages = {
   "error.marketplace.secretInInstructions": "اطلاعات محرمانه یا ایمیل را از دستورالعمل‌ها حذف کنید.",
   "error.marketplace.secretInRoutine": "اطلاعات محرمانه یا ایمیل را از روتین «{name}» حذف کنید.",
   "error.marketplace.secretInSkill": "اطلاعات محرمانه یا ایمیل را از مهارت «{name}» حذف کنید.",
-  "error.marketplace.savedSecretInName": "نام شامل یکی از رمزهای ذخیره‌شده در OpenBot است؛ آن را تغییر دهید.",
-  "error.marketplace.savedSecretInTitle": "عنوان شامل یکی از رمزهای ذخیره‌شده در OpenBot است؛ آن را تغییر دهید.",
+  "error.marketplace.savedSecretInName": "نام شامل یکی از رمزهای ذخیره‌شده در KiyaCodBots است؛ آن را تغییر دهید.",
+  "error.marketplace.savedSecretInTitle": "عنوان شامل یکی از رمزهای ذخیره‌شده در KiyaCodBots است؛ آن را تغییر دهید.",
   "error.marketplace.savedSecretInInstructions":
-    "دستورالعمل شامل یکی از رمزهای ذخیره‌شده در OpenBot است؛ آن را تغییر دهید.",
+    "دستورالعمل شامل یکی از رمزهای ذخیره‌شده در KiyaCodBots است؛ آن را تغییر دهید.",
   "error.marketplace.savedSecretInRoutine": "روتین «{name}» شامل رمز ذخیره‌شده است؛ آن را تغییر دهید.",
   "error.marketplace.savedSecretInSkill": "مهارت «{name}» شامل رمز ذخیره‌شده است؛ آن را تغییر دهید.",
   "error.marketplace.catalogLoadFailed": "بارگذاری مارکت‌پلیس ممکن نشد؛ دوباره تلاش کنید.",

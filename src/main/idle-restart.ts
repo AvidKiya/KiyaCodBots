@@ -139,7 +139,7 @@ export class IdleRestart {
 
   readonly #restart = Effect.fn("IdleRestart.restart")(function* (this: IdleRestart, status: IdleRestartStatus) {
     if (status.target === "relaunch") {
-      this.#log("Restarting OpenBot.");
+      this.#log("Restarting KiyaCodBots.");
       this.#relaunch();
       return;
     }

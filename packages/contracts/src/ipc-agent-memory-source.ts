@@ -75,7 +75,7 @@ export function agentExternalMemory(agent: {
   return agent.memory === false ? null : (agent.memorySource ?? null);
 }
 
-export function agentOpenBotMemoryActive(agent: {
+export function agentKiyaCodBotsMemoryActive(agent: {
   memory?: boolean | undefined;
   memorySource?: AgentMemorySource | undefined;
 }): boolean {

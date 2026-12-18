@@ -25,7 +25,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { agentThreadRequestsOf } from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import { z } from "zod";
 import type { ConversationRuntime } from "../agent/conversation-runtime";
@@ -37,7 +37,7 @@ import {
   visualReplyMessageId,
 } from "../agent/delivery-content";
 import type { TaskLanes } from "../agent/drain-scheduler";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "../agent/routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "../agent/routine-tools";
 import {
   type AgentThreadOrigin,
   type AgentThreadRecord,
@@ -49,7 +49,7 @@ import type { MailboxStore, TaskWork } from "../mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
 import { storedSync } from "../stored-state-effects";
 
-const logger = createOpenBotLogger("agent-tasks");
+const logger = createKiyaCodBotsLogger("agent-tasks");
 
 const PROGRESS_PUBLISH_MS = 150;
 
@@ -757,7 +757,7 @@ export class AgentTasks implements TaskLanes {
     this: AgentTasks,
     params: DynamicToolCallParams,
     caller: AgentTaskCaller,
-  ): Effect.fn.Return<OpenBotToolResponse | null> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse | null> {
     if (!TASK_TOOLS.has(params.tool)) return null;
     if (params.tool === MESSAGE_TASK_TOOL) {
       const parsed = messageTaskToolSchema.safeParse(params.arguments);
@@ -787,7 +787,7 @@ export class AgentTasks implements TaskLanes {
     params: DynamicToolCallParams,
     caller: AgentTaskCaller,
     input: z.infer<typeof messageTaskToolSchema>,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse> {
     const task = this.#startedBy(caller.agentId, input.taskId);
     if (!task) return openBotToolFailure(sourceText("error.backend.taskNotFound"));
     const idempotencyKey = `message-task:${createHash("sha256")
@@ -837,7 +837,7 @@ export class AgentTasks implements TaskLanes {
     this: AgentTasks,
     caller: AgentTaskCaller,
     taskId: string,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse> {
     const task = this.#startedBy(caller.agentId, taskId);
     if (!task) return openBotToolFailure(sourceText("error.backend.taskNotFound"));
     if (task.closedAt === null) {
@@ -860,7 +860,7 @@ export class AgentTasks implements TaskLanes {
     params: DynamicToolCallParams,
     caller: AgentTaskCaller,
     input: z.infer<typeof startTaskToolSchema>,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse> {
     const idempotencyKey = `start-task:${createHash("sha256")
       .update(JSON.stringify([caller.agentId, params.turnId, params.callId]))
       .digest("hex")}`;
@@ -935,7 +935,7 @@ export class AgentTasks implements TaskLanes {
       .slice(0, placesToFree);
   }
 
-  #startedResult(task: AgentThreadRecord): OpenBotToolResponse {
+  #startedResult(task: AgentThreadRecord): KiyaCodBotsToolResponse {
     const waiting = [
       ...new Set(
         this.#mailbox
@@ -1453,25 +1453,25 @@ function branchTitle(sourceTitle: string, titles: readonly string[]): string {
   return `${prefix}${last + 1}`;
 }
 
-function startedTaskResult(task: AgentThreadRecord, waiting: readonly string[]): OpenBotToolResponse {
+function startedTaskResult(task: AgentThreadRecord, waiting: readonly string[]): KiyaCodBotsToolResponse {
   const note =
-    "The task runs in its own conversation beside this chat, and the user can follow it in its tab. When its turn ends, OpenBot shows its final answer to the user in your main chat. When you start more than one task in a turn, their answers come back to you as task reports instead. Start the other independent tasks now, do the quick parts yourself, tell the user in one sentence what runs, and end your turn. Do not wait for the task or read it to check progress.";
+    "The task runs in its own conversation beside this chat, and the user can follow it in its tab. When its turn ends, KiyaCodBots shows its final answer to the user in your main chat. When you start more than one task in a turn, their answers come back to you as task reports instead. Start the other independent tasks now, do the quick parts yourself, tell the user in one sentence what runs, and end your turn. Do not wait for the task or read it to check progress.";
   return openBotToolResult({
     taskId: task.taskId,
     title: task.title,
     note:
       waiting.length === 0
         ? note
-        : `${note} ${waiting.join(", ")} still wait for the result of their request: OpenBot sends them your answer to the task report as your reply. Do not send them a status or a result now.`,
+        : `${note} ${waiting.join(", ")} still wait for the result of their request: KiyaCodBots sends them your answer to the task report as your reply. Do not send them a status or a result now.`,
   });
 }
 
-function messagedTaskResult(task: AgentThreadRecord, running: boolean): OpenBotToolResponse {
+function messagedTaskResult(task: AgentThreadRecord, running: boolean): KiyaCodBotsToolResponse {
   return openBotToolResult({
     taskId: task.taskId,
     title: task.title,
     state: running ? "queued after the current turn of the task" : "sent",
-    note: "The task answers in its own conversation, and OpenBot shows that answer to the user in your main chat. Continue with other work or end your turn.",
+    note: "The task answers in its own conversation, and KiyaCodBots shows that answer to the user in your main chat. Continue with other work or end your turn.",
   });
 }
 

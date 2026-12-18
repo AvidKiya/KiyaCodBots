@@ -1,33 +1,33 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface SettingsPort {
-  getAgentDefaults: OpenBotDesktopApi["getAgentDefaults"];
-  getAgentMemoryLimitPreference: OpenBotDesktopApi["getAgentMemoryLimitPreference"];
-  getAnalyticsPreference: OpenBotDesktopApi["getAnalyticsPreference"];
-  getAppInfo: OpenBotDesktopApi["getAppInfo"];
-  getAppBehaviorPreference: OpenBotDesktopApi["getAppBehaviorPreference"];
-  getApprovalAutomation: OpenBotDesktopApi["getApprovalAutomation"];
-  getBusyMessageModePreference: OpenBotDesktopApi["getBusyMessageModePreference"];
-  getExternalLinkPreference: OpenBotDesktopApi["getExternalLinkPreference"];
-  listExternalLinkBrowsers: OpenBotDesktopApi["listExternalLinkBrowsers"];
-  chooseExternalLinkApp: OpenBotDesktopApi["chooseExternalLinkApp"];
-  onExternalLinkFallback: OpenBotDesktopApi["onExternalLinkFallback"];
-  getRemoteNetworkRoute: OpenBotDesktopApi["getRemoteNetworkRoute"];
-  getRemoteSessionReusePreference: OpenBotDesktopApi["getRemoteSessionReusePreference"];
-  onAgentMemoryLimitPreference: OpenBotDesktopApi["onAgentMemoryLimitPreference"];
-  onAnalyticsPreference: OpenBotDesktopApi["onAnalyticsPreference"];
-  onApprovalAutomation: OpenBotDesktopApi["onApprovalAutomation"];
-  onOpenSettings: OpenBotDesktopApi["onOpenSettings"];
-  onTelemetryPreference: OpenBotDesktopApi["onTelemetryPreference"];
-  onOpenUpdateSettings: OpenBotDesktopApi["onOpenUpdateSettings"];
-  setAnalyticsPreference: OpenBotDesktopApi["setAnalyticsPreference"];
-  setAppBehaviorPreference: OpenBotDesktopApi["setAppBehaviorPreference"];
-  setExternalLinkPreference: OpenBotDesktopApi["setExternalLinkPreference"];
-  setRemoteNetworkRoute: OpenBotDesktopApi["setRemoteNetworkRoute"];
-  setRemoteSessionReusePreference: OpenBotDesktopApi["setRemoteSessionReusePreference"];
-  setTelemetryPreference: OpenBotDesktopApi["setTelemetryPreference"];
+  getAgentDefaults: KiyaCodBotsDesktopApi["getAgentDefaults"];
+  getAgentMemoryLimitPreference: KiyaCodBotsDesktopApi["getAgentMemoryLimitPreference"];
+  getAnalyticsPreference: KiyaCodBotsDesktopApi["getAnalyticsPreference"];
+  getAppInfo: KiyaCodBotsDesktopApi["getAppInfo"];
+  getAppBehaviorPreference: KiyaCodBotsDesktopApi["getAppBehaviorPreference"];
+  getApprovalAutomation: KiyaCodBotsDesktopApi["getApprovalAutomation"];
+  getBusyMessageModePreference: KiyaCodBotsDesktopApi["getBusyMessageModePreference"];
+  getExternalLinkPreference: KiyaCodBotsDesktopApi["getExternalLinkPreference"];
+  listExternalLinkBrowsers: KiyaCodBotsDesktopApi["listExternalLinkBrowsers"];
+  chooseExternalLinkApp: KiyaCodBotsDesktopApi["chooseExternalLinkApp"];
+  onExternalLinkFallback: KiyaCodBotsDesktopApi["onExternalLinkFallback"];
+  getRemoteNetworkRoute: KiyaCodBotsDesktopApi["getRemoteNetworkRoute"];
+  getRemoteSessionReusePreference: KiyaCodBotsDesktopApi["getRemoteSessionReusePreference"];
+  onAgentMemoryLimitPreference: KiyaCodBotsDesktopApi["onAgentMemoryLimitPreference"];
+  onAnalyticsPreference: KiyaCodBotsDesktopApi["onAnalyticsPreference"];
+  onApprovalAutomation: KiyaCodBotsDesktopApi["onApprovalAutomation"];
+  onOpenSettings: KiyaCodBotsDesktopApi["onOpenSettings"];
+  onTelemetryPreference: KiyaCodBotsDesktopApi["onTelemetryPreference"];
+  onOpenUpdateSettings: KiyaCodBotsDesktopApi["onOpenUpdateSettings"];
+  setAnalyticsPreference: KiyaCodBotsDesktopApi["setAnalyticsPreference"];
+  setAppBehaviorPreference: KiyaCodBotsDesktopApi["setAppBehaviorPreference"];
+  setExternalLinkPreference: KiyaCodBotsDesktopApi["setExternalLinkPreference"];
+  setRemoteNetworkRoute: KiyaCodBotsDesktopApi["setRemoteNetworkRoute"];
+  setRemoteSessionReusePreference: KiyaCodBotsDesktopApi["setRemoteSessionReusePreference"];
+  setTelemetryPreference: KiyaCodBotsDesktopApi["setTelemetryPreference"];
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    KiyaCodBotsDesktopApi["agent"],
     | "listAgents"
     | "listChannels"
     | "updateAgent"
@@ -41,11 +41,14 @@ export interface SettingsPort {
     | "onSyncChanged"
   >;
   dynamicIsland: Pick<
-    OpenBotDesktopApi["dynamicIsland"],
+    KiyaCodBotsDesktopApi["dynamicIsland"],
     "getBuiltInDisplayGeometry" | "getPreference" | "onPreference" | "setPreference" | "setXWayland"
   >;
-  notifications: Pick<OpenBotDesktopApi["notifications"], "getPreference" | "openSettings" | "setPreference" | "test">;
-  update: Pick<OpenBotDesktopApi["update"], "getPreference" | "onPreference" | "setPreference">;
+  notifications: Pick<
+    KiyaCodBotsDesktopApi["notifications"],
+    "getPreference" | "openSettings" | "setPreference" | "test"
+  >;
+  update: Pick<KiyaCodBotsDesktopApi["update"], "getPreference" | "onPreference" | "setPreference">;
 }
 
 export function settingsPort(): SettingsPort {

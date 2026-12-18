@@ -64,10 +64,11 @@ export const messages = {
   "agent.screenAsk.cover": "پوشاندن جزئیات",
   "agent.screenAsk.shortcut": "برای تنظیم میان‌بر سراسری روی کلیدها کلیک کنید.",
   "agent.screenAsk.taken": "میان‌بر {shortcut} در دسترس نیست. گزینه دیگری امتحان کنید.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} برنامه OpenBot را باز نمی‌کند",
+  "agent.screenAsk.takenNotice.title": "{shortcut} برنامه KiyaCodBots را باز نمی‌کند",
   "agent.screenAsk.takenNotice.description": "برنامه دیگری از {shortcut} استفاده می‌کند. میان‌بر دیگری انتخاب کنید.",
   "agent.screenAsk.takenNotice.action": "انتخاب میان‌بر",
-  "agent.screenAsk.permission": "مجوز ضبط صفحه را برای OpenBot در تنظیمات سیستم فعال کرده و برنامه را دوباره باز کنید.",
+  "agent.screenAsk.permission":
+    "مجوز ضبط صفحه را برای KiyaCodBots در تنظیمات سیستم فعال کرده و برنامه را دوباره باز کنید.",
   "agent.dock.label": "داک عامل‌ها",
   "agent.dock.chatWith": "گفتگو با {name}",
   "agent.dock.add": "افزودن به داک",

@@ -30,7 +30,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 interface ListLine {
   event: "setup";
@@ -87,7 +87,7 @@ const report: {
 
 writeFileSync(controlPath, JSON.stringify({ models: FULL }));
 await installFakeAgent(fakeAgy, "antigravity-partial-list", { FAKE_LOG: logPath, FAKE_CONTROL: controlPath });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -118,7 +118,7 @@ async function startAntigravity(models: string[]): Promise<string[][]> {
     const row = agents.getStatus().providers?.find((provider) => provider.id === "antigravity");
     return row !== undefined && !row.restartPending;
   });
-  const fresh = await waitFor("OpenBot to read the list again after the start", async () => {
+  const fresh = await waitFor("KiyaCodBots to read the list again after the start", async () => {
     const lines = (await lists()).filter((line) => !before.has(line.pid));
     if (store.list().some((agent) => agent.model !== MODEL)) return lines;
     for (const pid of new Set(lines.map((line) => line.pid))) {

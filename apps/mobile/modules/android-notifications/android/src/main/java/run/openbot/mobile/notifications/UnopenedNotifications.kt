@@ -22,7 +22,7 @@ internal object UnopenedNotifications {
   const val IDENTIFIER = "openbot.unopened"
   private const val FILE = "push-notification-failures.json"
   private const val LIMIT = 50
-  private const val TAG = "OpenBotNotifications"
+  private const val TAG = "KiyaCodBotsNotifications"
 
   @Synchronized
   fun record(context: Context, reason: UnopenedReason, servers: Int) {

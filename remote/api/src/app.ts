@@ -213,7 +213,7 @@ const authEventSchema = z.discriminatedUnion("type", [
   }),
 ]) satisfies z.ZodType<RemoteAuthEvent>;
 
-export const HANDOFF_NOT_HELD_HEADER = "OpenBot-Handoff";
+export const HANDOFF_NOT_HELD_HEADER = "KiyaCodBots-Handoff";
 export const HANDOFF_NOT_HELD = "not-held";
 
 export interface AppHandoff {
@@ -411,8 +411,8 @@ export function createRemoteApiApp(
         : { error: { code: "turn_unavailable", message: "The TURN relay did not allocate a relay address." } };
     })
     .post("/internal/auth-events", async ({ request, set }) => {
-      const timestamp = request.headers.get("OpenBot-Timestamp") ?? "";
-      const signature = request.headers.get("OpenBot-Signature") ?? "";
+      const timestamp = request.headers.get("KiyaCodBots-Timestamp") ?? "";
+      const signature = request.headers.get("KiyaCodBots-Signature") ?? "";
       const bytes = await readBody(request, AUTH_EVENT_BODY_BYTES_LIMIT);
       if (!bytes) {
         set.status = 413;

@@ -12,7 +12,7 @@ import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { storagePlacementPage, storageThreadSize, storageThreads } from "../src/backend/database/storage-usage-queries";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import type { OpenBotDatabase } from "../src/backend/openbot-database";
+import type { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { importProviderHistory } from "../src/backend/provider-history-import";
 import { providerHistoryPersistence } from "../src/backend/provider-history-persistence";
 import { readDatabaseSchemaVersion } from "../src/main/start-recovery-release";
@@ -49,7 +49,7 @@ const provider = "codex";
 const externalSessionId = "fixture";
 const turnId = "turn0";
 
-function usage(database: OpenBotDatabase, agentId: string, sessionId: string) {
+function usage(database: KiyaCodBotsDatabase, agentId: string, sessionId: string) {
   const stats = database.usage;
   const occurredAt = file.createdAt;
   const sample = { agentId, sessionId, turnId, model, provider, occurredAt };
@@ -83,7 +83,7 @@ function usage(database: OpenBotDatabase, agentId: string, sessionId: string) {
   });
 }
 
-async function providers(database: OpenBotDatabase, agentId: string, threadId: string, sessionId: string) {
+async function providers(database: KiyaCodBotsDatabase, agentId: string, threadId: string, sessionId: string) {
   const persistence = providerHistoryPersistence(database, provider);
   const fragment = {
     turnId: "history",
@@ -165,7 +165,7 @@ async function providers(database: OpenBotDatabase, agentId: string, threadId: s
   await run();
 }
 
-function readChat(database: OpenBotDatabase, agentId: string, threadId: string) {
+function readChat(database: KiyaCodBotsDatabase, agentId: string, threadId: string) {
   const snapshot = database.readConversation(agentId, threadId);
   database.readTurnConversation(agentId, threadId, turnId);
   database.readTurnAssistantMessages(agentId, turnId);
@@ -255,7 +255,7 @@ function readChat(database: OpenBotDatabase, agentId: string, threadId: string) 
   storagePlacementPage(database.connection, "", threadId);
 }
 
-export async function conversations(root: string, database: OpenBotDatabase, store: AgentStore) {
+export async function conversations(root: string, database: KiyaCodBotsDatabase, store: AgentStore) {
   assert(readDatabaseSchemaVersion(root));
   const agent = await runCauseEffect(
     store.createAgent({ name: "Chat", description: "Chat", avatarHue: null, avatarSeed: "chat" }),

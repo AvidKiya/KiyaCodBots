@@ -327,7 +327,7 @@ function ticketRequest(
       : {
           "Content-Type": "application/json",
           Origin: API,
-          "X-OpenBot-Browser": "1",
+          "X-KiyaCodBots-Browser": "1",
           ...(token ? { Cookie: `__Host-openbot-web=${token}` } : {}),
         };
   if (bookmark) headers[ACCOUNT_BOOKMARK_HEADER] = bookmark;

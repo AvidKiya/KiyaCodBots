@@ -21,8 +21,8 @@ const LOCALIZED_SHARED_PAGES = /^\/[a-z]{2}\/(contact|teams)$/u;
 const PAGE_QUERY_KEYS: Readonly<Record<string, readonly string[]>> = { "/": ["ref"], "/changelog": ["platform"] };
 const KEY_PREFIX = "/__openbot-page-cache";
 const STORED_CACHE_CONTROL = "public, max-age=3600";
-const ORIGINAL_CACHE_CONTROL = "X-OpenBot-Page-Cache-Control";
-const ORIGINAL_VARY = "X-OpenBot-Page-Cache-Vary";
+const ORIGINAL_CACHE_CONTROL = "X-KiyaCodBots-Page-Cache-Control";
+const ORIGINAL_VARY = "X-KiyaCodBots-Page-Cache-Vary";
 const ABSENT = "-";
 
 export function sharedPageCache(

@@ -11,12 +11,12 @@ import type {
   ChannelPage,
   ChannelSummary,
   ClientAgentSummary,
-  OpenBotDesktopApi,
+  KiyaCodBotsDesktopApi,
   QueueSnapshot,
   UpdateAgentInput,
 } from "@openbot/contracts/ipc";
 import { TEAM_PROTOCOL_V8, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { Page } from "playwright-core";
 import { decodeTeamProtocolSupportV8Base } from "../packages/contracts/src/team-protocol/v8-base";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -24,7 +24,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: KiyaCodBotsDesktopApi;
   }
 }
 
@@ -54,7 +54,7 @@ export async function connectChannelE2e(command: string, service: "app" | "test-
     instanceNamed: true,
     target: instance.instanceId,
   });
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger(command), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createKiyaCodBotsLogger(command), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });

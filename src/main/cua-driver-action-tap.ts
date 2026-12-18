@@ -5,7 +5,7 @@ import { Transform, type TransformCallback } from "node:stream";
 import { StringDecoder } from "node:string_decoder";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type Logger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, type Logger, toLogValue } from "@openbot/logging";
 import { Effect, Result } from "effect";
 import { CuaDriverDaemonClient } from "./cua-driver-daemon-client";
 import { CuaDriverFailure, cuaIO } from "./cua-driver-effects";
@@ -41,7 +41,7 @@ const MAX_ELEMENT_SNAPSHOTS = 64;
 
 const ELEMENT_READ_SESSION_ID = "openbot-agent-cursor";
 
-const defaultLogger = createOpenBotLogger("cua-driver-tap");
+const defaultLogger = createKiyaCodBotsLogger("cua-driver-tap");
 
 export interface ObservedAction {
   tool: string;

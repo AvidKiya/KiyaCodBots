@@ -13,7 +13,7 @@ export const messages = {
   "skill.loadingDetails": "در حال بارگذاری جزئیات…",
   "skill.emptyEnabled": "این عامل مهارت فعالی ندارد.",
   "skill.emptyAssigned": "هنوز مهارتی به این عامل اختصاص نیافته است.",
-  "skill.folderSkill": "این مهارت توسط OpenBot نصب نشده است. آن را در {location} ویرایش یا حذف کنید.",
+  "skill.folderSkill": "این مهارت توسط KiyaCodBots نصب نشده است. آن را در {location} ویرایش یا حذف کنید.",
   "skill.moreFor": "گزینه‌های بیشتر برای {name}",
   "skill.update": "به‌روزرسانی",
   "skill.updateName": "به‌روزرسانی {name}",
@@ -34,7 +34,7 @@ export const messages = {
     "به‌روزرسانی این مهارت، فایل‌های محلی را با آخرین نسخه جایگزین می‌کند. ویرایش‌های شما در پوشه این مهارت از بین می‌روند.",
   "skill.confirm.removeModifiedBody":
     "این مهارت تغییرات محلی در فضای کاری عامل دارد. با حذف آن، این فایل‌ها پاک می‌شوند ولی پیام‌های گفتگو حفظ می‌مانند.",
-  "skill.confirm.removeBody": "OpenBot این مهارت را از عامل برمی‌دارد. تاریخچه گفتگو باقی می‌ماند.",
+  "skill.confirm.removeBody": "KiyaCodBots این مهارت را از عامل برمی‌دارد. تاریخچه گفتگو باقی می‌ماند.",
   "skill.confirm.replace": "جایگزینی مهارت",
   "skill.confirm.remove": "حذف مهارت",
   "skill.unavailable.readOnly": "مهارت‌های راه‌دور فقط خواندنی هستند.",
@@ -73,5 +73,5 @@ export const messages = {
   "skill.marketplace.undone": "تغییر {name} واگرد شد.",
   "skill.marketplace.confirmAgents": "عامل‌ها: {agents}.",
   "skill.marketplace.limitReason": "هر عامل می‌تواند حداکثر {limit} مهارت داشته باشد.",
-  "skill.marketplace.cannotRemove": "OpenBot نمی‌تواند مهارت‌های داخلی یا مهارت‌هایی را که خودش نصب نکرده حذف کند.",
+  "skill.marketplace.cannotRemove": "KiyaCodBots نمی‌تواند مهارت‌های داخلی یا مهارت‌هایی را که خودش نصب نکرده حذف کند.",
 } as const satisfies PartialTranslation<typeof source>;

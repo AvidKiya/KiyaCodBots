@@ -500,7 +500,9 @@ class Account {
       method,
       headers: {
         Cookie: `__Host-openbot-web=${token}`,
-        ...(method === "GET" ? {} : { Origin: this.api, "X-OpenBot-Browser": "1", "Content-Type": "application/json" }),
+        ...(method === "GET"
+          ? {}
+          : { Origin: this.api, "X-KiyaCodBots-Browser": "1", "Content-Type": "application/json" }),
         ...headers,
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
@@ -2318,7 +2320,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       );
       record(
         "boat",
-        "OpenBot in the VM redeems its claim and publishes the host with the server name",
+        "KiyaCodBots in the VM redeems its claim and publishes the host with the server name",
         host.host_name === name,
         host,
       );
@@ -2326,7 +2328,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       record("boat", "openbot.service is active in the VM", output.startsWith("active"), output.split("\n"));
       const restart = await boat("POST", `/sandboxes/${sandboxId}/commands`, {
         command: [
-          'test -s "$HOME/.config/OpenBot/openbot-central-auth-v1.bin" || { echo "no stored session"; exit 1; }',
+          'test -s "$HOME/.config/KiyaCodBots/openbot-central-auth-v1.bin" || { echo "no stored session"; exit 1; }',
           "sudo -n systemctl restart openbot.service",
           "id=$(systemctl show -p InvocationID --value openbot.service)",
           "for _ in $(seq 1 30); do",
@@ -4285,7 +4287,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
     }
 
     const business = {
-      companyName: "OpenBot E2E Ltd",
+      companyName: "KiyaCodBots E2E Ltd",
       address: { line1: "1 Grand Canal Square", line2: null, postalCode: "D02 P820", city: "Dublin" },
     };
     const lockedSave = await save({ country: "IE", vatId: "IE6388047V", business });

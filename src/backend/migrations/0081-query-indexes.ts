@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { KiyaCodBotsMigration } from "./migration";
 
 export const V81_QUERY_INDEXES_SQL = `
   DROP INDEX IF EXISTS workflow_runs_open;
@@ -19,7 +19,7 @@ export const V81_QUERY_INDEXES_SQL = `
   DROP INDEX IF EXISTS thread_messages_order;
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: KiyaCodBotsMigration = {
   version: 81,
   name: "query-indexes",
   up: (db) => db.exec(V81_QUERY_INDEXES_SQL),

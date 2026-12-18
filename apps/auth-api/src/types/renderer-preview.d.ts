@@ -1,10 +1,10 @@
 declare module "@openbot/renderer-preview" {
   import type { JSX } from "@solidjs/web";
 
-  export interface OpenBotPlaygroundProps {
+  export interface KiyaCodBotsPlaygroundProps {
     variant?: "default" | "landing";
     theme?: "dark" | "light";
   }
 
-  export function OpenBotPlayground(props: OpenBotPlaygroundProps): JSX.Element;
+  export function KiyaCodBotsPlayground(props: KiyaCodBotsPlaygroundProps): JSX.Element;
 }

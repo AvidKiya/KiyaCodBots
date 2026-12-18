@@ -1,8 +1,8 @@
-import type { CustomProvidersDesktopApi, OpenBotDesktopApi, ProviderAdminDesktopApi } from "@openbot/contracts/ipc";
+import type { CustomProvidersDesktopApi, KiyaCodBotsDesktopApi, ProviderAdminDesktopApi } from "@openbot/contracts/ipc";
 import type { ProviderDetectionCalls } from "./stores/provider-detection-store";
 
 export interface CustomProvidersPort {
-  customProviders: OpenBotDesktopApi["customProviders"];
+  customProviders: KiyaCodBotsDesktopApi["customProviders"];
 }
 
 export type CustomProvidersEndpointApi = CustomProvidersDesktopApi;
@@ -24,7 +24,7 @@ export function hostCustomProvidersApi(
 }
 
 interface ProviderDetectionPort {
-  providerDetection: OpenBotDesktopApi["providerDetection"];
+  providerDetection: KiyaCodBotsDesktopApi["providerDetection"];
 }
 
 function providerDetectionPort(): ProviderDetectionPort {

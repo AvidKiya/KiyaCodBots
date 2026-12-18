@@ -1,13 +1,13 @@
 import { join } from "node:path";
 import { Worker } from "node:worker_threads";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 
 const BEAT_INTERVAL_MS = 250;
 const STACKS_FILE = "main-stall-stacks.ndjson";
 const GIB = 1024 ** 3;
 
-const logger = createOpenBotLogger("main-stall-stack");
+const logger = createKiyaCodBotsLogger("main-stall-stack");
 
 export interface MainStallStackThresholds {
   stallMs: number;

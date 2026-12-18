@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { availableParallelism, cpus, tmpdir, totalmem } from "node:os";
 import { join, resolve } from "node:path";
 import { isLocalVoiceModelId, type LocalVoiceModelId } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { SpeechPreferenceStore } from "../src/main/speech-preference-store";
 import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
@@ -81,7 +81,7 @@ const CLIPS: readonly { name: string; text: string }[] = [
 const SPEECH_TEXT =
   "I found two failing tests. Both read the old settings file, so I updated the fixture and they pass now.";
 
-const logger = createOpenBotLogger("voice-host-bench");
+const logger = createKiyaCodBotsLogger("voice-host-bench");
 
 function option(name: string): string | undefined {
   return process.argv.find((argument) => argument.startsWith(`--${name}=`))?.slice(name.length + 3);

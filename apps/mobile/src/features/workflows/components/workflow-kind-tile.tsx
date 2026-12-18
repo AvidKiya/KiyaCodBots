@@ -15,10 +15,10 @@ import {
   GitBranch,
   GitPullRequest,
   Image,
+  type KiyaCodBotsIcon,
   Mail,
   MessageSquare,
   MessageSquareText,
-  type OpenBotIcon,
   Send,
   Sparkles,
   StickyNote,
@@ -42,7 +42,7 @@ const KIND_TINT: Record<WorkflowNodeKind, string> = {
   shape: "default",
 };
 
-const KIND_ICON: Record<WorkflowNodeKind, OpenBotIcon> = {
+const KIND_ICON: Record<WorkflowNodeKind, KiyaCodBotsIcon> = {
   trigger: Zap,
   agent: Bot,
   llm: Sparkles,
@@ -57,7 +57,7 @@ const KIND_ICON: Record<WorkflowNodeKind, OpenBotIcon> = {
   shape: StickyNote,
 };
 
-const TRIGGER_ICON: Record<WorkflowTriggerType, OpenBotIcon> = {
+const TRIGGER_ICON: Record<WorkflowTriggerType, KiyaCodBotsIcon> = {
   manual: Zap,
   schedule: Clock,
   webhook: Webhook,

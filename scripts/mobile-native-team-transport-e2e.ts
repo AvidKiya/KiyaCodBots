@@ -623,8 +623,8 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
-const database = new OpenBotDatabase(userData);
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
+const database = new KiyaCodBotsDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

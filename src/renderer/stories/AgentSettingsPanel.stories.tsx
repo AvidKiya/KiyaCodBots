@@ -74,13 +74,13 @@ export const NotificationLevel: Story = {
 export const WorkspaceOnly: Story = { args: { agent: { ...STORY_AGENT, access: "workspace" } } };
 
 const STORY_FOLDERS: AgentFolderList = {
-  workspace: "/Users/sam/OpenBot/Agents/Chief",
-  shared: "/Users/sam/OpenBot/Shared",
+  workspace: "/Users/sam/KiyaCodBots/Agents/Chief",
+  shared: "/Users/sam/KiyaCodBots/Shared",
   folders: [
     { path: "/Users/sam/Projects/Leads", found: true },
     { path: "/Users/sam/Documents/Contracts 2026", found: false },
   ],
-  excluded: ["/Users/sam/Projects/Leads/Clients/Private", "/Users/sam/OpenBot/Agents/Chief/archive"],
+  excluded: ["/Users/sam/Projects/Leads/Clients/Private", "/Users/sam/KiyaCodBots/Agents/Chief/archive"],
 };
 
 function storyFolderCalls(): AgentFolderCalls {

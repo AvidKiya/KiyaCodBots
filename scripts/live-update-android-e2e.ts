@@ -22,7 +22,7 @@ import {
   type AndroidLiveActivityPushRegistration,
 } from "@openbot/contracts/team-protocol/live-activity-push-android-v1";
 import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
@@ -36,7 +36,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -47,7 +47,7 @@ const STEP_DEADLINE_MS = 30_000;
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const FIXTURE_AGENT = "fixture-agent";
 const FCM_TOKEN = "fixture-fcm-token:".padEnd(64, "x");
-const logger = createOpenBotLogger("live-update-android-e2e");
+const logger = createKiyaCodBotsLogger("live-update-android-e2e");
 
 plugin({
   name: "live-update-android-electron-boundary",
@@ -262,7 +262,7 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

@@ -41,7 +41,7 @@ export const messages = {
   "memory.clearAll": "پاک کردن همه حافظه‌ها",
   "memory.clearTitle": "همه حافظه‌ها پاک شوند؟",
   "memory.clearDescription":
-    "OpenBot تمام {total} حافظه ذخیره‌شده برای {name} را برای همیشه حذف می‌کند. پیام‌های اصلی در تاریخچه گفتگو باقی می‌مانند.",
+    "KiyaCodBots تمام {total} حافظه ذخیره‌شده برای {name} را برای همیشه حذف می‌کند. پیام‌های اصلی در تاریخچه گفتگو باقی می‌مانند.",
   "memory.loadFailed": "بارگذاری حافظه‌ها ممکن نشد.",
   "memory.saveFailed": "ذخیره حافظه ممکن نشد.",
   "memory.updateFailed": "به‌روزرسانی حافظه ممکن نشد.",

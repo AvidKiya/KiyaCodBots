@@ -9,16 +9,16 @@ import {
   type UpdateAgentBrowserProfileInput,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { DynamicToolCallParams } from "../protocol";
 import type { ToolApprovalDecision } from "./attention-registry";
 import { profileToolErrorMessage } from "./profile-tools";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 import { ToolOperationFailed, toToolOperationFailed } from "./tool-operation";
 
-const logger = createOpenBotLogger("browser-profile-tool");
+const logger = createKiyaCodBotsLogger("browser-profile-tool");
 
 export interface AgentBrowserProfiles {
   list(): { readonly profiles: readonly { readonly id: string; readonly name: string }[] };
@@ -98,16 +98,16 @@ export const handleSetBrowserProfileTool = Effect.fn("SetBrowserProfileTool.hand
   function* (
     params: DynamicToolCallParams,
     options: SetBrowserProfileToolOptions,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
     const { agentIds, profile, name } = setBrowserProfileToolSchema.parse(params.arguments, { reportInput: true });
     if ((profile === "named") !== (name !== undefined))
       return openBotToolFailure("Pass name with profile named, and only then.");
     const profiles = options.profiles;
-    if (!profiles) return openBotToolFailure("This OpenBot has no browser profiles.");
+    if (!profiles) return openBotToolFailure("This KiyaCodBots has no browser profiles.");
     if (!options.requestedByPerson)
       return openBotToolFailure(
         options.requestersCanAdminister
-          ? "Only a person's message, in your OpenBot chat or a thread they opened, can change a browser profile. Tell the user that they can change it in the agent's settings, Advanced, Browser profile."
+          ? "Only a person's message, in your KiyaCodBots chat or a thread they opened, can change a browser profile. Tell the user that they can change it in the agent's settings, Advanced, Browser profile."
           : "A server member who is not an owner or admin sent this request. Only an owner or admin can change a browser profile or its proxy, and a member does not see the Browser profile setting. Tell the user to ask an owner or admin of the server to change it.",
       );
     const agents = options.listAgents();

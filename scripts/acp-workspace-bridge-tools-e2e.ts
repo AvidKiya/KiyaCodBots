@@ -196,7 +196,7 @@ const DYNAMIC_TOOLS = [
   {
     type: "namespace",
     name: "openbot",
-    description: "OpenBot tools",
+    description: "KiyaCodBots tools",
     tools: [
       { type: "function", name: "send_message", description: "Send a message", inputSchema: { type: "object" } },
       { type: "function", name: "tool_call", description: "Call a tool", inputSchema: { type: "object" } },
@@ -205,7 +205,7 @@ const DYNAMIC_TOOLS = [
   {
     type: "namespace",
     name: "openbot_browser",
-    description: "OpenBot browser",
+    description: "KiyaCodBots browser",
     tools: [{ type: "function", name: "open", description: "Open a page", inputSchema: { type: "object" } }],
   },
 ];
@@ -313,7 +313,7 @@ try {
   assert.deepEqual(
     confined.cards,
     OTHER_CALLS.map((call) => call.title),
-    "Only the requests that are not OpenBot tools or sandboxed commands show a card.",
+    "Only the requests that are not KiyaCodBots tools or sandboxed commands show a card.",
   );
 
   const unconfined = await run("unconfined", false);
@@ -328,7 +328,7 @@ try {
   assert.deepEqual(
     unconfined.cards,
     [...CONFINED_COMMANDS, ...OTHER_CALLS].map((call) => call.title),
-    "Without Workspace only, OpenBot tools run without a card, and commands and other tools keep their card.",
+    "Without Workspace only, KiyaCodBots tools run without a card, and commands and other tools keep their card.",
   );
 
   const readAs = {
@@ -338,11 +338,11 @@ try {
   for (const [toolCallId, tool] of Object.entries(readAs)) {
     const item = unconfined.items[toolCallId];
     assert.ok(item, `${toolCallId} has a tool item.`);
-    assert.equal(openBotTool(item), tool, `${toolCallId} is read as the OpenBot tool ${tool}.`);
+    assert.equal(openBotTool(item), tool, `${toolCallId} is read as the KiyaCodBots tool ${tool}.`);
     assert.deepEqual(
       toolUsage(item),
       { kind: "mcp", server: "openbot", tool, failed: false },
-      `${toolCallId} counts as an OpenBot MCP call, not a command.`,
+      `${toolCallId} counts as an KiyaCodBots MCP call, not a command.`,
     );
   }
   const browserItem = unconfined.items["agy-browser-title"];
@@ -350,10 +350,10 @@ try {
   assert.equal(toolActivity(browserItem, false), "browsing", "A running Gemini browser call shows as browsing.");
   const metaCall = unconfined.items["agy-meta-call"];
   assert.ok(metaCall, "The tool_call call has a tool item.");
-  assert.equal(openBotTool(metaCall), "send_message", "A Gemini tool_call reads the OpenBot tool that it calls.");
+  assert.equal(openBotTool(metaCall), "send_message", "A Gemini tool_call reads the KiyaCodBots tool that it calls.");
   const shell = unconfined.items.shell;
   assert.ok(shell, "The shell call has a tool item.");
-  assert.equal(openBotTool(shell), null, "A shell command is not read as an OpenBot tool.");
+  assert.equal(openBotTool(shell), null, "A shell command is not read as an KiyaCodBots tool.");
 
   const otherUnconfined = await run("other-flavor-unconfined", false, DEFAULT_ACP_FLAVOR);
   report.otherUnconfined = otherUnconfined;
@@ -380,7 +380,7 @@ try {
   report.kimi = kimi;
   assert.equal(kimi.status, "completed", "The confined Kimi turn completes.");
   assert.equal(kimi.outcomes["kimi-bash"], "allow", "A Kimi command runs in the sandbox without a card.");
-  assert.equal(kimi.outcomes["kimi-openbot-tool"], "allow", "A Kimi call of an OpenBot tool runs without a card.");
+  assert.equal(kimi.outcomes["kimi-openbot-tool"], "allow", "A Kimi call of an KiyaCodBots tool runs without a card.");
   assert.deepEqual(
     kimi.requests,
     [
@@ -403,7 +403,7 @@ try {
   assert.deepEqual(
     kimiCli.cards,
     KIMI_CLI_CARD_CALLS.map((call) => call.title),
-    "Only Kimi CLI 1.x file changes and tools that are not OpenBot tools show a card.",
+    "Only Kimi CLI 1.x file changes and tools that are not KiyaCodBots tools show a card.",
   );
 
   const kimiCliWithServer = await run("kimi-cli-server", true, KIMI_CLI_ACP_FLAVOR, KIMI_CLI_CALLS, [USER_MCP_SERVER]);
@@ -442,7 +442,7 @@ try {
   assert.deepEqual(
     cursorOtherFlavor.cards,
     CURSOR_BRIDGE_CALLS.map((call) => call.title),
-    "Another flavor does not read a Cursor title as an OpenBot tool.",
+    "Another flavor does not read a Cursor title as an KiyaCodBots tool.",
   );
 
   const cursorWithServer = await run("cursor-server", true, CURSOR_FAKE_FLAVOR, CURSOR_SERVER_CALLS, [USER_MCP_SERVER]);
@@ -455,7 +455,7 @@ try {
   assert.equal(
     cursorWithServer.outcomes["cursor-openbot-tool"],
     "allow",
-    "A Cursor call of an OpenBot tool runs without a card.",
+    "A Cursor call of an KiyaCodBots tool runs without a card.",
   );
   const githubCard = sourceText("status.agent.mcpToolApproval", { app: "GitHub", tool: "create issue" });
   assert.deepEqual(

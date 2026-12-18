@@ -141,7 +141,7 @@ try {
       "echo ENV-$((40+2)):$TMUX:$ELECTRON_RUN_AS_NODE:$OPENBOT_DEV_INSTANCE:$PORT:$TERM:$TERM_PROGRAM:END",
       /ENV-42:[^\r\n]*:END/,
     );
-    assert.equal(line, "ENV-42:::::xterm-256color:OpenBot:END");
+    assert.equal(line, "ENV-42:::::xterm-256color:KiyaCodBots:END");
     return { line };
   });
 

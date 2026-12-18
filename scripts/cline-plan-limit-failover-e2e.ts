@@ -41,7 +41,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 interface Prompt {
   model: string;
@@ -111,7 +111,7 @@ await installFakeAgent(executable, "cline-plan-limit", {
   FAKE_MODELS: [BACKUP, SPENT_FAILOVER, SPENT_WAIT].join(","),
   FAKE_SPENT_MODELS: [SPENT_FAILOVER, SPENT_WAIT].join(","),
 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

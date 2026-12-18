@@ -1,12 +1,12 @@
 import type {
-  OpenBotDesktopApi,
+  KiyaCodBotsDesktopApi,
   PasswordManagerConnectInput,
   PasswordManagerId,
   PasswordManagerStatus,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 
-type DesktopPasswordManagers = OpenBotDesktopApi["passwordManagers"];
+type DesktopPasswordManagers = KiyaCodBotsDesktopApi["passwordManagers"];
 
 export type PasswordManagerPort = Pick<
   DesktopPasswordManagers,

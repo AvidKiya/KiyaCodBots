@@ -18,7 +18,7 @@ const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-instruction
 const ENDPOINT = "spark";
 const MODEL = "agent-model";
 const TAG = "<openbot-developer-instructions>";
-const INSTRUCTIONS = "You are a teammate in OpenBot. Answer in one short sentence.";
+const INSTRUCTIONS = "You are a teammate in KiyaCodBots. Answer in one short sentence.";
 const run = promisify(execFile);
 
 type Answer = "failure-after-text" | "failure" | "text";

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { chromium, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
 import { completeLines } from "./complete-lines";
@@ -29,7 +29,7 @@ const CODEX_MODEL = "gpt-5.5";
 const PROMPT = "Reply with a long answer. Do not use tools.";
 const POLL_MS = 250;
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const prepare = process.argv.includes("--prepare");
 const allowMutations = process.argv.includes("--allow-mutations");

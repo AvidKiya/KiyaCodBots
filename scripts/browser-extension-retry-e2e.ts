@@ -187,7 +187,7 @@ const SEND_PAYLOAD = {
   pageUrl: "https://x.com/openbot/status/123456789012345678",
   posts: [
     {
-      authorName: "OpenBot",
+      authorName: "KiyaCodBots",
       handle: "@openbot",
       time: "2026-11-27T00:00:00.000Z",
       url: "https://x.com/openbot/status/123456789012345678",

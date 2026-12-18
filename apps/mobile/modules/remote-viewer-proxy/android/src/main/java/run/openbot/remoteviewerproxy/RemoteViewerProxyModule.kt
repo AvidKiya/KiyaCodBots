@@ -682,7 +682,7 @@ class RemoteViewerProxyModule : Module() {
 
   override fun definition() =
     ModuleDefinition {
-      Name("OpenBotRemoteViewerProxy")
+      Name("KiyaCodBotsRemoteViewerProxy")
 
       Events("onRequest", "onSocketOpen", "onSocketMessage", "onSocketClose")
 

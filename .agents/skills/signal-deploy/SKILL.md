@@ -300,7 +300,7 @@ Report the results of steps 1 to 3 and get approval. Then follow "Deployment pro
   (`openbot-remote-remote-api-blue-1` or `openbot-remote-remote-api-green-1`), and check that the
   other slot is stopped.
 - On a slots home, the script output shows `Handoff complete.`, the `After` sockets are near the
-  `Before` sockets, and the new slot log shows `OpenBot Signal joined the running process and took
+  `Before` sockets, and the new slot log shows `KiyaCodBots Signal joined the running process and took
   its state.` A log line `refused the state` or `could not read the recent auth events` means that
   each peer was checked again in the account service; check `openbot_remote_auth_unavailable_total`.
 - `curl --fail https://signal1.openbot.run/health/ready` succeeds (not `signal.openbot.run`: the entry name can point to `signal2`).

@@ -64,12 +64,12 @@ export const messages = {
   "agent.screenAsk.cover": "Ukryj szczegóły",
   "agent.screenAsk.shortcut": "Kliknij klawisze, aby ustawić skrót działający w każdej aplikacji.",
   "agent.screenAsk.taken": "Skrót {shortcut} jest niedostępny. Wypróbuj inny skrót.",
-  "agent.screenAsk.takenNotice.title": "Skrót {shortcut} nie otwiera OpenBot",
+  "agent.screenAsk.takenNotice.title": "Skrót {shortcut} nie otwiera KiyaCodBots",
   "agent.screenAsk.takenNotice.description":
     "Inna aplikacja używa skrótu {shortcut}. Wybierz inny skrót do pytania o ekran.",
   "agent.screenAsk.takenNotice.action": "Wybierz skrót",
   "agent.screenAsk.permission":
-    "W ustawieniach systemowych zezwól aplikacji OpenBot na nagrywanie ekranu. Następnie zamknij OpenBot i otwórz go ponownie.",
+    "W ustawieniach systemowych zezwól aplikacji KiyaCodBots na nagrywanie ekranu. Następnie zamknij KiyaCodBots i otwórz go ponownie.",
   "agent.dock.label": "Dok agentów",
   "agent.dock.chatWith": "Czat z {name}",
   "agent.dock.add": "Dodaj do doku",

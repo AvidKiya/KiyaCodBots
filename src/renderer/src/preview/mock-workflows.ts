@@ -3,8 +3,8 @@ import {
   applyWorkflowFolderAction,
   EMPTY_WORKFLOW_FOLDERS,
   isWorkflowStepKind,
+  type KiyaCodBotsDesktopApi,
   nodeAgentId,
-  type OpenBotDesktopApi,
   prunedWorkflowFolders,
   type StartWorkflowRunInput,
   WORKFLOW_AUTO_VERSION_INTERVAL_MS,
@@ -204,7 +204,7 @@ export function mockWorkflows(
   seeds: readonly MockWorkflowSeed[],
   emit: (workflowId: string) => void,
   emitFolders: () => void = () => undefined,
-): OpenBotDesktopApi["workflows"] {
+): KiyaCodBotsDesktopApi["workflows"] {
   const records = new Map<string, MockWorkflowRecord>();
   const stamp = () => new Date().toISOString();
   const webhooks = new Set<string>();

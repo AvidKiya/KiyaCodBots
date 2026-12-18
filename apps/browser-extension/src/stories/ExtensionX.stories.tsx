@@ -26,16 +26,18 @@ function ReplyArea(props: { state?: "armed" | "leaving" | "blocked"; text: strin
 }
 
 export const ReplyButton: Story = {
-  render: () => <ReplyArea text="Nice thread, thanks." label="Without @OpenBot_" />,
+  render: () => <ReplyArea text="Nice thread, thanks." label="Without @KiyaCodBots_" />,
 };
 
-export const ReplyButtonOpenBot: Story = {
-  render: () => <ReplyArea state="armed" text="@OpenBot_ is the claim in this thread true?" label="With @OpenBot_" />,
+export const ReplyButtonKiyaCodBots: Story = {
+  render: () => (
+    <ReplyArea state="armed" text="@KiyaCodBots_ is the claim in this thread true?" label="With @KiyaCodBots_" />
+  ),
 };
 
 export const ReplyButtonNotReady: Story = {
   render: () => (
-    <ReplyArea state="blocked" text="@OpenBot_ is the claim in this thread true?" label="Extension not ready" />
+    <ReplyArea state="blocked" text="@KiyaCodBots_ is the claim in this thread true?" label="Extension not ready" />
   ),
 };
 

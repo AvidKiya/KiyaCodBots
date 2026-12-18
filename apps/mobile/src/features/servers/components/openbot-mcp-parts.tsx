@@ -29,16 +29,16 @@ import { haptics } from "@/shared/lib/haptics";
 import { useReducedMotion } from "@/shared/lib/motion";
 import { isAndroid } from "@/shared/lib/platform";
 import { currentText, useText } from "@/shared/lib/text";
-import type { OpenBotIcon } from "@/shared/ui/icons";
+import type { KiyaCodBotsIcon } from "@/shared/ui/icons";
 
 const SUMMARY_AGENT_NAMES = 3;
 
 export function useMcpAccessGate(serverId: string) {
-  return useMobileWorkspaceSelector((workspace) => workspace.canManageOpenBotMcp(serverId));
+  return useMobileWorkspaceSelector((workspace) => workspace.canManageKiyaCodBotsMcp(serverId));
 }
 
 export function McpAccessUnavailable({ serverId }: { serverId: string }) {
-  return <ServerUnavailablePage serverId={serverId} permits={(checks) => checks.canManageOpenBotMcp(serverId)} />;
+  return <ServerUnavailablePage serverId={serverId} permits={(checks) => checks.canManageKiyaCodBotsMcp(serverId)} />;
 }
 
 export function ActionRow({
@@ -48,7 +48,7 @@ export function ActionRow({
   disabled = false,
   onPress,
 }: {
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   label: string;
   tone?: "accent" | "danger";
   disabled?: boolean;

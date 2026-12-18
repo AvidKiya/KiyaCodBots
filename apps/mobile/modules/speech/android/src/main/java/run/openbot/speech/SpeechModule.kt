@@ -154,7 +154,7 @@ class SpeechModule : Module() {
   }
 
   override fun definition() = ModuleDefinition {
-    Name("OpenBotSpeech")
+    Name("KiyaCodBotsSpeech")
 
     Events(
       "onSpeechStart",

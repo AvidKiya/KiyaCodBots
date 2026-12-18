@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { writeReport } from "./channel-e2e-support";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
@@ -28,7 +28,7 @@ assertMutationAllowed({
   target: instance.instanceId,
 });
 
-const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger(NAME), {
+const session = await connectToDevApp(instance.remoteDebuggingPort, createKiyaCodBotsLogger(NAME), {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
 });

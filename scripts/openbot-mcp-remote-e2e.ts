@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import { z } from "zod";
 import { grantSchema } from "../src/backend/agent/mcp-task-access";
 import { listenLoopbackExact } from "../src/main/listen-loopback";
-import { OpenBotMcpRemote, redeemOpenBotMcpInvite } from "../src/main/openbot-mcp-remote";
+import { KiyaCodBotsMcpRemote, redeemKiyaCodBotsMcpInvite } from "../src/main/openbot-mcp-remote";
 
 const out = resolve(import.meta.dirname, "../.openbot-build/openbot-mcp-remote-e2e");
 
@@ -32,7 +32,7 @@ async function check(directory: string) {
   });
   const port = await listenLoopbackExact(server, () => new Error("Missing test port."), 0);
   const origin = `https://127.0.0.1:${port}`;
-  const remote = OpenBotMcpRemote.configure(origin, issue);
+  const remote = KiyaCodBotsMcpRemote.configure(origin, issue);
   assert.ok(remote);
   server.on("request", (request, response) => {
     void Effect.runPromise(remote.handle(request, response)).then(
@@ -48,9 +48,9 @@ async function check(directory: string) {
     report.push(label);
   };
   try {
-    assert.equal(OpenBotMcpRemote.configure("http://example.org", issue), undefined);
+    assert.equal(KiyaCodBotsMcpRemote.configure("http://example.org", issue), undefined);
     const invite = remote.invite({ ...grant, expiresAt: null });
-    const redeem = (link: string) => Effect.runPromise(Effect.option(redeemOpenBotMcpInvite(link, "review")));
+    const redeem = (link: string) => Effect.runPromise(Effect.option(redeemKiyaCodBotsMcpInvite(link, "review")));
     const attempts = await Promise.all([redeem(invite), redeem(invite)]);
     const accepted = attempts.find((attempt) => attempt._tag === "Some");
     assert.ok(accepted);
@@ -172,7 +172,7 @@ async function check(directory: string) {
     verify(access.access_token === issued[1] && access.expires_in <= 3600, "The token lasts no longer than the grant.");
     verify((await exchange()).status === 400 && issued.length === 2, "A code can issue only one token.");
     await writeFile(join(out, "report.json"), JSON.stringify({ passed: true, checks: report }, null, 2));
-    process.stdout.write(`OpenBot MCP remote · ${report.length} checks passed.\n`);
+    process.stdout.write(`KiyaCodBots MCP remote · ${report.length} checks passed.\n`);
   } finally {
     server.closeAllConnections();
     server.close();

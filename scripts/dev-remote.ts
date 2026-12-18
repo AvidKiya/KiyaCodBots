@@ -4,13 +4,13 @@ import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { createInterface, emitKeypressEvents } from "node:readline";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { z } from "zod";
 import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
 import { readDevStackRecords } from "./dev-automation/stack-registry";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
-const logger = createOpenBotLogger("dev-remote");
+const logger = createKiyaCodBotsLogger("dev-remote");
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const USAGE = [
@@ -291,7 +291,7 @@ function runLocal(command: string, args: string[], cwd: string, failure: string)
 }
 
 function mirrorRoot(): string {
-  if (process.platform === "darwin") return join(homedir(), "Library", "Caches", "OpenBot", "dev-remote");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Caches", "KiyaCodBots", "dev-remote");
   const cache = process.env.XDG_CACHE_HOME?.trim();
   return join(cache && isAbsolute(cache) ? cache : join(homedir(), ".cache"), "openbot", "dev-remote");
 }

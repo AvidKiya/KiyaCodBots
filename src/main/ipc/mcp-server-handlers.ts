@@ -39,13 +39,13 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../../backend/mcp-probe";
 import { type McpToolRuntimes, needsManagedRuntime } from "../../backend/mcp-provider-shapes";
 import { type McpAccessControl, mcpAccessSnapshot } from "../mcp-access-store";
-import { manageOpenBotMcp } from "../mcp-management";
+import { manageKiyaCodBotsMcp } from "../mcp-management";
 import type { ProviderRuntimeManager } from "../provider-runtime-manager";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";
 import { type SignInRelayClient, type SignInRelayRemote, signInRelayRemote } from "../sign-in-relay-client";
-import type { TeamApiOpenBotMcp } from "../team-api/dependencies";
+import type { TeamApiKiyaCodBotsMcp } from "../team-api/dependencies";
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { LOCAL_OWNER } from "./host-admin-handlers";
 import {
@@ -110,7 +110,7 @@ export const prepareToolRuntimeForTest = Effect.fn("Mcp.prepareToolRuntimeForTes
 interface McpServerIpcDependencies {
   service: McpServerService;
   mcpAccess: McpAccessControl;
-  openbotMcp: TeamApiOpenBotMcp;
+  openbotMcp: TeamApiKiyaCodBotsMcp;
   remoteServers: McpRemoteServers;
   startToolRuntimes: () => void;
   ensureToolRuntimesReady: OmitThisParameter<ProviderRuntimeManager["ensureToolRuntimesReady"]>;
@@ -227,8 +227,8 @@ export function mcpServerIpcHandlers({
 
   return {
     mcpServers: {
-      manageOpenBotMcp: scopedHandler(parseMcpManagementInput, {
-        local: (input) => manageOpenBotMcp(openbotMcp, input),
+      manageKiyaCodBotsMcp: scopedHandler(parseMcpManagementInput, {
+        local: (input) => manageKiyaCodBotsMcp(openbotMcp, input),
         remote: (input, serverId) => {
           if (!remoteServers.supportsCapability(serverId, OPENBOT_MCP_CAPABILITY))
             throw new Error(sourceText("error.mcp.unsupported"));

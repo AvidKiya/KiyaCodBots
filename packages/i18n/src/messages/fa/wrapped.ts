@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/wrapped";
 
 export const messages = {
-  "wrapped.title": "سال شما با OpenBot",
-  "wrapped.shareTitle": "سال {year} من با OpenBot",
+  "wrapped.title": "سال شما با KiyaCodBots",
+  "wrapped.shareTitle": "سال {year} من با KiyaCodBots",
   "wrapped.loading": "در حال بارگذاری مرور سال",
   "wrapped.loadFailed": "بارگذاری مرور سال ممکن نشد.",
   "wrapped.retry": "تلاش دوباره",
@@ -181,5 +181,5 @@ export const messages = {
   "wrapped.entry.dismiss": "بستن مرور سال",
   "wrapped.entry.menu": "سال شما",
   "wrapped.entry.menuPlay": "پخش",
-  "wrapped.entry.menuLabel": "پخش سال شما با OpenBot",
+  "wrapped.entry.menuLabel": "پخش سال شما با KiyaCodBots",
 } as const satisfies PartialTranslation<typeof source>;

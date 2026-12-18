@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface SpeechPort {
-  selectionSpeech: OpenBotDesktopApi["selectionSpeech"];
+  selectionSpeech: KiyaCodBotsDesktopApi["selectionSpeech"];
   voice: Pick<
-    OpenBotDesktopApi["voice"],
+    KiyaCodBotsDesktopApi["voice"],
     | "getSpeechSettings"
     | "getGeminiLiveStatus"
     | "setSpeechSettings"
@@ -18,7 +18,7 @@ export interface SpeechPort {
     | "getServer"
     | "onServerSettings"
   >;
-  agent: Pick<OpenBotDesktopApi["agent"], "readConversationPage" | "discardDraftAttachment">;
+  agent: Pick<KiyaCodBotsDesktopApi["agent"], "readConversationPage" | "discardDraftAttachment">;
 }
 
 export function speechPort(): SpeechPort {

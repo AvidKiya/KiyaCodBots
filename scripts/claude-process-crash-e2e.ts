@@ -37,7 +37,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -88,7 +88,7 @@ const crash = () => {
 const turn = (message) => {
   const text = JSON.stringify(message.message);
   log({ prompt: text });
-  if (text.includes("OpenBot note")) {
+  if (text.includes("KiyaCodBots note")) {
     if (fs.existsSync(${JSON.stringify(crashAgainMarker)})) {
       fs.rmSync(${JSON.stringify(crashAgainMarker)});
       begin(message, "Second part of the answer.");
@@ -262,7 +262,7 @@ const standInLog = (): { pid: number; start?: true; prompt?: string }[] =>
     : [];
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -299,7 +299,7 @@ try {
   const continuationText = sourceText("status.agent.providerExitContinues");
 
   const runCase = async (text: string): Promise<CaseResult> => {
-    const notesBefore = standInLog().filter((line) => line.prompt?.includes("OpenBot note")).length;
+    const notesBefore = standInLog().filter((line) => line.prompt?.includes("KiyaCodBots note")).length;
     const errorsBefore = errors.length;
     await runCauseEffect(agents.sendMessage({ agentId: agent.id, text }));
     await waitFor(`the message "${text}" to reach the stand-in`, () =>
@@ -317,7 +317,7 @@ try {
     return {
       status: delivery.status,
       deliveryError: delivery.error ?? null,
-      notes: standInLog().filter((line) => line.prompt?.includes("OpenBot note")).length - notesBefore,
+      notes: standInLog().filter((line) => line.prompt?.includes("KiyaCodBots note")).length - notesBefore,
       continuationLine: after.some((message) => message.text === continuationText),
       completeAnswer: after.some((message) => message.author === "assistant" && message.text === COMPLETE_ANSWER),
       shownErrors: errors

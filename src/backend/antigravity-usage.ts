@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import type { Readable } from "node:stream";
 import { usageGroupForModel } from "@openbot/contracts/agent-providers";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Option, Schema } from "effect";
 import { UsageReadFailed } from "./agent/account-usage";
 import {
@@ -23,7 +23,7 @@ import {
 } from "./protocol";
 import { stopProcessTree } from "./windows-process-tree";
 
-const logger = createOpenBotLogger("antigravity-usage");
+const logger = createKiyaCodBotsLogger("antigravity-usage");
 
 const NO_USAGE: AccountRateLimitsReadResult = { rateLimits: null, rateLimitsByLimitId: null };
 const USAGE_RUN_TIMEOUT_MS = 25_000;
@@ -145,7 +145,9 @@ export const readAntigravityUsage = Effect.fn("AntigravityUsage.read")(function*
   const output = run.stdout;
   if (answerRanPrompt(output)) {
     executablesThatPrompt.add(options.executable);
-    logger.warn("The Antigravity CLI ran /usage as a prompt, so OpenBot stops reading the Gemini plan usage with it.");
+    logger.warn(
+      "The Antigravity CLI ran /usage as a prompt, so KiyaCodBots stops reading the Gemini plan usage with it.",
+    );
     return NO_USAGE;
   }
   const groups = usageGroups(output, requestedAt);

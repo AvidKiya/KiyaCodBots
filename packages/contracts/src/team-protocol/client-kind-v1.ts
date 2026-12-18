@@ -1,4 +1,4 @@
-export const TEAM_CLIENT_KIND_HEADER = "OpenBot-Client-Kind";
+export const TEAM_CLIENT_KIND_HEADER = "KiyaCodBots-Client-Kind";
 
 export const TEAM_CLIENT_KINDS = ["desktop", "web", "phone", "watch", "extension"] as const;
 export type TeamClientKind = (typeof TEAM_CLIENT_KINDS)[number];

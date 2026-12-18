@@ -1,10 +1,10 @@
-import { GEMINI_LIVE_PROVIDER_NAME, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import { GEMINI_LIVE_PROVIDER_NAME, type KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { ItemGroup, SettingsSection } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { VoiceKeyRow } from "../settings/VoiceModelRow";
 
-export type GeminiLiveKeyCalls = Pick<OpenBotDesktopApi["voice"], "getGeminiLiveStatus" | "setGeminiLiveKey">;
+export type GeminiLiveKeyCalls = Pick<KiyaCodBotsDesktopApi["voice"], "getGeminiLiveStatus" | "setGeminiLiveKey">;
 
 export interface ServerGeminiLiveKeyOptions {
   calls?: GeminiLiveKeyCalls;

@@ -11,7 +11,7 @@ class PushKeysWriteException : CodedException("The notification keys were not wr
 
 class PushKeysModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("OpenBotPushKeys")
+    Name("KiyaCodBotsPushKeys")
 
     Function("writeAtomically") { uri: String, text: String ->
       val path = Uri.parse(uri).takeIf { it.scheme == "file" }?.path ?: throw PushKeysWriteException()

@@ -7,7 +7,7 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { agentProviderName, type KeyOnlyProviderId } from "@openbot/contracts/agent-providers";
 import { type DynamicRecord, isBoolean, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type LogValue, redactSecrets, redactText } from "@openbot/logging";
+import { createKiyaCodBotsLogger, type LogValue, redactSecrets, redactText } from "@openbot/logging";
 import { type CauseCode, classifyFailure, httpStatusCause, structuredCause } from "@openbot/telemetry";
 import { Cause, Deferred, Effect, Exit, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import { CONTEXT_COMPACTION_THRESHOLD } from "./agent/context-compaction";
@@ -92,7 +92,7 @@ import type {
 } from "./provider-history";
 import { stopProcessTree } from "./windows-process-tree";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createKiyaCodBotsLogger("provider-runtime");
 
 const extensionModels = new Set<string>();
 
@@ -124,7 +124,7 @@ const PI_PROMPT_SUGGESTION_FOLDER_PREFIX = "openbot-pi-suggestion-";
 const PI_PROMPT_SUGGESTION_STALE_MS = 10 * 60_000;
 
 const PI_PROMPT_SUGGESTION_GUARD = `export default function (pi) {
-  pi.on("tool_call", () => ({ block: true, reason: "Tools are not available while OpenBot predicts the next message." }));
+  pi.on("tool_call", () => ({ block: true, reason: "Tools are not available while KiyaCodBots predicts the next message." }));
   pi.on("session_before_compact", () => ({ cancel: true }));
 }
 `;

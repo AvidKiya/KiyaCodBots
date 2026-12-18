@@ -49,6 +49,7 @@ import {
   Image,
   Images,
   Info,
+  type KiyaCodBotsIcon,
   LayoutGrid,
   Link,
   List,
@@ -61,7 +62,6 @@ import {
   Minimize2,
   Monitor,
   MousePointerClick,
-  type OpenBotIcon,
   Pause,
   Pencil,
   Pin,
@@ -87,7 +87,7 @@ import {
 
 export type { MenuAction, MenuComponentRef } from "@expo/ui/community/menu";
 
-const ICONS: Partial<Record<string, OpenBotIcon>> = {
+const ICONS: Partial<Record<string, KiyaCodBotsIcon>> = {
   archivebox: Archive,
   "arrow.clockwise": RotateCw,
   bolt: Zap,

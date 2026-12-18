@@ -6,7 +6,7 @@ import type {
   CreateChannelRoutineInput,
   UpdateChannelRoutineInput,
 } from "@openbot/contracts/ipc";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -27,7 +27,7 @@ export interface DueChannelRoutine {
 }
 
 export class ChannelRoutineStore extends RoutineStore {
-  constructor(database: OpenBotDatabase) {
+  constructor(database: KiyaCodBotsDatabase) {
     super(database, ROUTINE_TABLES.channel);
   }
 

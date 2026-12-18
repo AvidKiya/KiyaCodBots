@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -241,7 +241,7 @@ async function waitFor<T>(
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -300,11 +300,11 @@ try {
       passed: false,
     };
     report.cases.push(result);
-    assert.equal(result.steerRequests, 1, `${mode}: OpenBot did not steer the message one time`);
+    assert.equal(result.steerRequests, 1, `${mode}: KiyaCodBots did not steer the message one time`);
     assert.equal(result.steeredUserMessages, 1, `${mode}: the message shows ${result.steeredUserMessages} times`);
     assert.equal(result.activeTurnId, null, `${mode}: a turn stays active`);
     if (mode === "taken") {
-      assert.equal(result.turnStarts.length, 1, `${mode}: OpenBot sent the read message again`);
+      assert.equal(result.turnStarts.length, 1, `${mode}: KiyaCodBots sent the read message again`);
       assert.ok(result.assistantTexts.includes("Both answered."), `${mode}: no answer`);
     } else {
       assert.equal(result.turnStarts.length, 2, `${mode}: no follow-up turn for the unread message`);
@@ -382,7 +382,7 @@ try {
     passed: false,
   };
   report.cases.push(teammateCase);
-  assert.equal(teammateCase.steerRequests, 0, "teammate: OpenBot steered the message into the teammate request");
+  assert.equal(teammateCase.steerRequests, 0, "teammate: KiyaCodBots steered the message into the teammate request");
   assert.equal(teammateCase.turnStarts.length, 3, "teammate: the message did not get its own turn");
   assert.ok(teammateCase.turnStarts[2]?.includes(userText), "teammate: the own turn has another message");
   assert.ok(teammateCase.assistantTexts.includes(`Answered: ${userText}`), "teammate: the message got no answer");

@@ -6,7 +6,7 @@ import {
   type AgentVoiceChange,
   type AgentVoiceChanges,
   agentDefaultChoiceValues,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
   type UpdateAgentDefaultsInput,
   withAgentVoiceChange,
 } from "@openbot/contracts/ipc";
@@ -33,7 +33,7 @@ import { serverCanAdminister, serverHasAgentDefaults } from "./server-capabiliti
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type HostAgentDefaultsCalls = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   "getAgentDefaultsOverview" | "updateAgentDefaultsOverview" | "setAgentDefaultChoice"
 >;
 

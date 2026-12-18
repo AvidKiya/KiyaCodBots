@@ -8,7 +8,7 @@ import { createPiKeyExtension } from "../src/backend/pi-key-providers";
 
 function piPath(): string {
   const path = process.env.OPENBOT_PI_PATH;
-  if (!path) throw new Error("Set OPENBOT_PI_PATH to a Pi CLI, for example the one that OpenBot downloads.");
+  if (!path) throw new Error("Set OPENBOT_PI_PATH to a Pi CLI, for example the one that KiyaCodBots downloads.");
   return path;
 }
 

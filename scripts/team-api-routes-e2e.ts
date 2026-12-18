@@ -841,7 +841,7 @@ import { parseTwoStepKey, twoStepCode } from "@openbot/contracts/two-step-code";
 import { UI_CONFIRM_PREVIEW_ANSWER_ID } from "@openbot/contracts/ui-blocks";
 import { translateFor } from "@openbot/i18n";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { planLimitRows } from "@openbot/team-client/plan-limits";
 import { buildRoutineCalendar } from "@openbot/team-client/routine-calendar";
 import { RoutineInputError } from "@openbot/team-client/routine-schedule";
@@ -882,7 +882,7 @@ import { MailboxStore } from "../src/backend/mailbox-store";
 import { MessageDeleteRefused } from "../src/backend/message-delete";
 import { MessagePinRefused } from "../src/backend/message-pins";
 import { MessagingOperationFailed } from "../src/backend/messaging/messaging-service";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
@@ -3092,7 +3092,7 @@ const fakeBitwardenCli: BitwardenCliRunner = async (_executable, args, env) => {
   };
   if (command === "sync") return "Syncing complete.";
   if (command === "list" && target === "folders")
-    return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+    return JSON.stringify([{ id: "shared", name: "Shared with KiyaCodBots" }]);
   if (command === "list" && target === "items") return JSON.stringify([item]);
   if (command === "get" && target === "item") return JSON.stringify(item);
   throw new Error(`Unexpected bw call: ${command}`);
@@ -3140,7 +3140,7 @@ const protonPassDriver: PasswordManagerDriver = {
             state: "connected",
             step: null,
             signInUrl: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with KiyaCodBots"],
             loginCount: 0,
           })
         : setProtonPass({ state: "signing-in", step: "browser", signInUrl: PROTON_PASS_SIGN_IN });
@@ -3872,7 +3872,7 @@ const contextCompactionSizes = contextCompactionSizesControl(
   claudeCompactWindow,
   () => record("contextCompactionSizesChanged"),
 );
-const database = new OpenBotDatabase(join(root, "user-data"));
+const database = new KiyaCodBotsDatabase(join(root, "user-data"));
 let server: TeamApiServer | null = null;
 let channelHost: TeamApiServer | null = null;
 let channelService: ChannelService | null = null;
@@ -3973,7 +3973,7 @@ try {
   const agentFolders = createAgentFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "KiyaCodBots", "Shared"),
       updateAgent: (input) =>
         Effect.sync(() => {
           record("updateAgentFolders", input);
@@ -3989,7 +3989,7 @@ try {
   const channelFolders = createChannelFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "KiyaCodBots", "Shared"),
       channels: {
         store: {
           get: (channelId) => {
@@ -4116,7 +4116,7 @@ try {
     openbotMcp: {
       manage: (input) =>
         Effect.sync(() => {
-          record("manageOpenBotMcp", input.action);
+          record("manageKiyaCodBotsMcp", input.action);
           return { agents: [], actions: ["tasks"], grants: [], activity: [] };
         }),
     },
@@ -4782,7 +4782,7 @@ try {
         return accountUsers[ticket] ?? null;
       }),
     now: () => clock,
-    logger: createOpenBotLogger("team-api-e2e", (line) => logged.push(line)),
+    logger: createKiyaCodBotsLogger("team-api-e2e", (line) => logged.push(line)),
   });
   const port = await Effect.runPromise(server.start());
   const base = `http://127.0.0.1:${port}`;
@@ -7118,7 +7118,7 @@ try {
         result.status === 200 &&
         isDeepStrictEqual(field(admin.body, "actions"), ["tasks"]) &&
         isDeepStrictEqual(field(result.body, "actions"), ["tasks"]) &&
-        isDeepStrictEqual(callsOf("manageOpenBotMcp"), [["list"], ["list"]]),
+        isDeepStrictEqual(callsOf("manageKiyaCodBotsMcp"), [["list"], ["list"]]),
       [summary(unsupported), summary(member), summary(admin), summary(malformed), summary(result)],
     );
   }
@@ -7308,7 +7308,7 @@ try {
     mkdirSync(join(projects, "app", "build"), { recursive: true });
     mkdirSync(join(projects, ".hidden"), { recursive: true });
     mkdirSync(join(root, "workspaces", "agent-ada"), { recursive: true });
-    mkdirSync(join(root, "OpenBot", "Shared"), { recursive: true });
+    mkdirSync(join(root, "KiyaCodBots", "Shared"), { recursive: true });
     writeFileSync(join(projects, "notes.txt"), "not a folder\n");
     const app = realpathSync(join(projects, "app"));
     const build = realpathSync(join(projects, "app", "build"));
@@ -9324,7 +9324,7 @@ try {
       ...v10,
     });
     check(
-      "an admin reads that OpenBot memory is on for an agent with no own value",
+      "an admin reads that KiyaCodBots memory is on for an agent with no own value",
       adminRead.status === 200 && isDeepStrictEqual(adminRead.body, { memory: true }),
       summary(adminRead),
     );
@@ -9334,7 +9334,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     });
     check(
-      "the OpenBot memory routes without the capability get 400 agentSettingsUnsupported",
+      "the KiyaCodBots memory routes without the capability get 400 agentSettingsUnsupported",
       errorIs(unsupported, 400, sourceText("error.team.agentSettingsUnsupported")),
       summary(unsupported),
     );
@@ -9349,7 +9349,7 @@ try {
       ...v10,
     });
     check(
-      "a member cannot read or set OpenBot memory",
+      "a member cannot read or set KiyaCodBots memory",
       errorIs(memberRead, 403, sourceText("error.team.adminRequired")) &&
         errorIs(memberSet, 403, sourceText("error.team.adminRequired")) &&
         callsOf("updateAgent").length === writes,
@@ -9361,7 +9361,7 @@ try {
       ...v10,
     });
     check(
-      "the host refuses an OpenBot memory value that is not a boolean, and writes nothing",
+      "the host refuses an KiyaCodBots memory value that is not a boolean, and writes nothing",
       notBoolean.status === 400 && callsOf("updateAgent").length === writes,
       summary(notBoolean),
     );
@@ -9376,7 +9376,7 @@ try {
       ...v10,
     });
     check(
-      "an admin turns off OpenBot memory through the agent writer and reads it back",
+      "an admin turns off KiyaCodBots memory through the agent writer and reads it back",
       adminOff.status === 200 &&
         isDeepStrictEqual(adminOff.body, { memory: false }) &&
         isDeepStrictEqual(readOff.body, { memory: false }) &&
@@ -9394,7 +9394,7 @@ try {
       ...v10,
     });
     check(
-      "an admin turns OpenBot memory on again, and an unknown agent gets 404",
+      "an admin turns KiyaCodBots memory on again, and an unknown agent gets 404",
       adminOn.status === 200 &&
         isDeepStrictEqual(adminOn.body, { memory: true }) &&
         errorIs(missing, 404, sourceText("error.team.agentNotFound")),
@@ -9407,7 +9407,7 @@ try {
       ...v10,
     });
     check(
-      "the agent profile update refuses OpenBot memory and writes nothing",
+      "the agent profile update refuses KiyaCodBots memory and writes nothing",
       profilePatch.status === 400 &&
         callsOf("updateAgent").length === writes + 2 &&
         callsOf("updateAgentColor").length === colorWrites,
@@ -9432,7 +9432,7 @@ try {
       ...v10,
     });
     check(
-      "an admin reads that the memory source is OpenBot for an agent with no own value",
+      "an admin reads that the memory source is KiyaCodBots for an agent with no own value",
       adminRead.status === 200 && isDeepStrictEqual(adminRead.body, { memory: "openbot", account: null }),
       summary(adminRead),
     );
@@ -9552,7 +9552,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     });
     check(
-      "an admin turns memory off, the app source goes, and the older OpenBot memory route reads off",
+      "an admin turns memory off, the app source goes, and the older KiyaCodBots memory route reads off",
       adminOff.status === 200 &&
         isDeepStrictEqual(adminOff.body, { memory: "off", account: null }) &&
         isDeepStrictEqual(builtinOff.body, { memory: false }) &&
@@ -9563,15 +9563,15 @@ try {
         !memorySourceMcpServers.some((config) => config.id === hindsightId),
       [summary(adminOff), summary(builtinOff), callsOf("removeMcpServer")],
     );
-    const adminOpenBot = await call("POST", AGENT_MEMORY_SOURCE_ROUTES.update, {
+    const adminKiyaCodBots = await call("POST", AGENT_MEMORY_SOURCE_ROUTES.update, {
       token: adaToken,
       json: { agentId: "agent-ada", memory: "openbot" },
       ...v10,
     });
     check(
-      "an admin sets the memory source back to OpenBot",
-      adminOpenBot.status === 200 && isDeepStrictEqual(adminOpenBot.body, { memory: "openbot", account: null }),
-      summary(adminOpenBot),
+      "an admin sets the memory source back to KiyaCodBots",
+      adminKiyaCodBots.status === 200 && isDeepStrictEqual(adminKiyaCodBots.body, { memory: "openbot", account: null }),
+      summary(adminKiyaCodBots),
     );
     memorySourceMcpServers.length = 0;
   }
@@ -14574,7 +14574,7 @@ try {
       capabilities: diskCapabilities,
     });
     check(
-      "the disk route ignores a path in the body and reads the disk of the OpenBot data",
+      "the disk route ignores a path in the body and reads the disk of the KiyaCodBots data",
       withBody.status === 200 && isDeepStrictEqual(withBody.body, expected) && callsOf("disk").length === 3,
       summary(withBody),
     );
@@ -15225,7 +15225,7 @@ try {
     const after = await call("POST", route.settings, { ...setup, json: {} });
     const saved = parseJson(readFileSync(join(root, "context-compaction-sizes.json"), "utf8"));
     check(
-      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each OpenBot provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
+      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each KiyaCodBots provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
       list(field(newest.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
         !list(field(older.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
         isDeepStrictEqual(before.body, sizes({})) &&
@@ -16116,7 +16116,7 @@ try {
       browser,
       channels: pictures,
       now: () => clock,
-      logger: createOpenBotLogger("team-api-e2e-channels", (line) => logged.push(line)),
+      logger: createKiyaCodBotsLogger("team-api-e2e-channels", (line) => logged.push(line)),
     });
     const at = `http://127.0.0.1:${await Effect.runPromise(channelHost.start())}`;
     const channelId = "channel-pictures";
@@ -16689,7 +16689,7 @@ try {
     );
     const routedOwner = async (adaLevel: AgentAccessLevel, answer: Record<string, string> = { agentId: "m1" }) => {
       const routingRoot = mkdtempSync(join(tmpdir(), "openbot-hidden-routing-"));
-      const routingDatabase = new OpenBotDatabase(routingRoot);
+      const routingDatabase = new KiyaCodBotsDatabase(routingRoot);
       await Effect.runPromise(routingDatabase.initialize());
       const routingPerson = { id: "member-routing", name: "Routing member" };
       const routing = new ChannelService(
@@ -18873,7 +18873,7 @@ try {
     check(
       "an admin connects with an access key; the key reaches the driver and no answer carries it",
       connected.state === "connected" &&
-        isDeepStrictEqual(connected.vaultNames, ["Shared with OpenBot"]) &&
+        isDeepStrictEqual(connected.vaultNames, ["Shared with KiyaCodBots"]) &&
         isDeepStrictEqual(callsOf("protonpass.connect").at(-1), ["key", true]) &&
         !connect.text.includes(PROTON_PASS_KEY) &&
         !after.text.includes(PROTON_PASS_KEY) &&
@@ -21741,7 +21741,7 @@ try {
         field(lockedSetup, "model") === "models/gemini-4-live" &&
         functions.length === 1 &&
         field(functions[0], "name") === "ask_agent" &&
-        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('OpenBot agent "Ada"') &&
+        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('KiyaCodBots agent "Ada"') &&
         isDeepStrictEqual(clientSetup, { setup: lockedSetup }) &&
         !JSON.stringify(started.body).includes("gemini-test-key"),
       [summary(started), tokenRequest?.path, field(tokenRequest?.body, "uses")],
@@ -26869,7 +26869,7 @@ try {
     const problemPaths = list(field(refused.result, "problems")).map((problem) => String(field(problem, "path")));
     const problemText = JSON.stringify(field(refused.result, "problems"));
     check(
-      "OpenBot refuses a design with bad contrast, a missing value, too much content or a missing size, and a picture that is not an image, and gives every problem with its path",
+      "KiyaCodBots refuses a design with bad contrast, a missing value, too much content or a missing size, and a picture that is not an image, and gives every problem with its path",
       !refused.success &&
         problemPaths.includes("design.families.small.children[0]") &&
         problemPaths.includes("design.families.small.children[0].text") &&

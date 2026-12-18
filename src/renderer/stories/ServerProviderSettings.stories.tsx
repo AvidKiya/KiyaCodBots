@@ -28,7 +28,7 @@ import { LayoutProvider } from "../src/layout";
 import { PlatformProvider } from "../src/platform";
 import { STORY_HOST_STATUS, STORY_INVITES, STORY_PRESENCE, STORY_SERVERS } from "../src/preview/fixtures";
 import { createStoryDetection, STORY_DETECTED_PROVIDERS } from "./detected-providers-fixture";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 import { createFakeConnection } from "./provider-connection-fixture";
 import { SettingsPageStory } from "./settings-page-story";
 
@@ -312,7 +312,7 @@ function ServerProvidersStory(props: {
           ],
         };
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({
+  const mock = createMockKiyaCodBots({
     ...(props.providerUpdate
       ? {
           providerRuntimeSnapshot: {

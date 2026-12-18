@@ -42,7 +42,7 @@ import {
   type WebhookBodyType,
   type WebhookSignatureFormat,
 } from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Context, Deferred, Effect, Exit, Layer, ManagedRuntime, Option, Result, Scope, Semaphore } from "effect";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { decodeJwt } from "jose";
@@ -64,7 +64,7 @@ import type { IngressQueueKey } from "./ingress-queue-key";
 import { RemoteWorkflowError, remoteDecode } from "./remote-service-effects";
 import { downloadTelegramFile, signalHttpOrigin, uploadTelegramFile } from "./telegram-files";
 
-const logger = createOpenBotLogger("signal-ingress");
+const logger = createKiyaCodBotsLogger("signal-ingress");
 
 const CERTIFICATE_ERROR_CODES: ReadonlySet<string> = new Set([
   "CERT_CHAIN_TOO_LONG",
@@ -968,7 +968,7 @@ export class SignalIngress implements MessagingIngress {
           this.#telegramBackoffMs = BACKOFF_START_MS;
           this.#setLinkedRoutes({ ...this.#linkedRoutes, telegram: linkedRouteIds(request.telegram) });
         }
-      } else logger.warn("Signal refused the missing route tickets. OpenBot tries again later.");
+      } else logger.warn("Signal refused the missing route tickets. KiyaCodBots tries again later.");
       if (this.#routesMissing()) this.#retryRoutes();
       return;
     }
@@ -1187,7 +1187,7 @@ export class SignalIngress implements MessagingIngress {
           return Effect.succeed({ bootstrap: issued, routes: decoded });
         }
         this.#combinedTickets = false;
-        logger.info("The account service has no combined ingress ticket route. OpenBot asks for each ticket.");
+        logger.info("The account service has no combined ingress ticket route. KiyaCodBots asks for each ticket.");
         return separate;
       }),
     );
@@ -1242,10 +1242,10 @@ export class SignalIngress implements MessagingIngress {
 
   #logTelegramFailure(failure: RouteFailure): void {
     if (failure.error === TELEGRAM_NOT_CONFIGURED)
-      logger.warn("Telegram routing is not configured on the account service. OpenBot does not ask again now.");
+      logger.warn("Telegram routing is not configured on the account service. KiyaCodBots does not ask again now.");
     else
       logger.warn(
-        "The Telegram route ticket is not available. OpenBot asks for it again later.",
+        "The Telegram route ticket is not available. KiyaCodBots asks for it again later.",
         toLogValue(failure.cause),
       );
   }

@@ -3,7 +3,7 @@ import type {
   HostUpdateEarlyAccess,
   HostUpdateSettingsChange,
   HostUpdateStatus,
-  OpenBotDesktopApi,
+  KiyaCodBotsDesktopApi,
 } from "@openbot/contracts/ipc";
 import { classifyFailure } from "@openbot/telemetry";
 import {
@@ -35,12 +35,12 @@ import { actionToast } from "../../action-toast";
 import { openServerUpdate, serverUpdateStatus } from "./server-update-flow";
 
 export type HostUpdateCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getUpdateStatus" | "checkForUpdate" | "startUpdate" | "cancelUpdate" | "setUpdateSettings"
 > &
   Partial<
     Pick<
-      OpenBotDesktopApi["hostAdmin"],
+      KiyaCodBotsDesktopApi["hostAdmin"],
       "getReleaseStatus" | "checkRelease" | "getUpdateEarlyAccess" | "setUpdateEarlyAccess"
     >
   >;

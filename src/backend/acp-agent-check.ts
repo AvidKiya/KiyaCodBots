@@ -7,7 +7,7 @@ import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { CUSTOM_AGENT_LIMITS, type CustomAgentCheckResult } from "@openbot/contracts/ipc";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText, toLogValue } from "@openbot/logging";
 import { Deferred, Effect } from "effect";
 import { OPENBOT_ACP_CLIENT_CAPABILITIES, OPENBOT_ACP_CLIENT_INFO } from "./acp-client";
 import { type AcpModel, modelsFromSessionSetup } from "./acp-configuration";
@@ -22,7 +22,7 @@ import { shortenDiagnostic } from "./stderr-diagnostics";
 import { stopWindowsProcessTree } from "./windows-process-tree";
 import { TimeoutError } from "./with-timeout";
 
-const logger = createOpenBotLogger("acp-agent-check");
+const logger = createKiyaCodBotsLogger("acp-agent-check");
 
 const AGENT_CHECK_TIMEOUT_MS = 20_000;
 const MODEL_LIST_TIMEOUT_MS = 10_000;

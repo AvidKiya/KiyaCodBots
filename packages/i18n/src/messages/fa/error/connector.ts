@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/connector";
 
 export const messages = {
-  "error.connector.githubUnavailable": "این ساخت OpenBot اپلیکیشن GitHub ندارد.",
+  "error.connector.githubUnavailable": "این ساخت KiyaCodBots اپلیکیشن GitHub ندارد.",
   "error.connector.githubDenied": "ورود به GitHub رد شد.",
   "error.connector.githubCodeExpired": "کد GitHub منقضی شد؛ دوباره متصل شوید.",
   "error.connector.githubDeviceFlowDisabled": "GitHub App ورود با کد دستگاه را فعال نکرده است.",
@@ -12,7 +12,7 @@ export const messages = {
   "error.connector.githubOffline": "دسترسی به GitHub ممکن نشد؛ اینترنت و DNS را بررسی کنید.",
   "error.connector.githubExpired": "اتصال GitHub منقضی شد؛ دوباره متصل شوید.",
   "error.connector.githubTooManyAccounts":
-    "OpenBot حداکثر می‌تواند {limit} حساب GitHub متصل کند. ابتدا یک حساب حذف کنید.",
+    "KiyaCodBots حداکثر می‌تواند {limit} حساب GitHub متصل کند. ابتدا یک حساب حذف کنید.",
   "error.connector.githubFileUnreadable": "فایل اتصال GitHub خواندنی نیست.",
   "error.connector.githubFileTooLarge": "فایل اتصال GitHub بیش از حد بزرگ است.",
   "error.connector.linkDenied": "ورود به Link رد شد.",
@@ -24,7 +24,7 @@ export const messages = {
   "error.connector.linkNoCard": "حساب Link کارتی ندارد.",
   "error.connector.linkFileUnreadable": "فایل اتصال Link خواندنی نیست.",
   "error.connector.linkFileTooLarge": "فایل اتصال Link بیش از حد بزرگ است.",
-  "error.connector.nearSignIn": "برای استفاده از کیف‌پول رمزارز وارد OpenBot شوید.",
+  "error.connector.nearSignIn": "برای استفاده از کیف‌پول رمزارز وارد KiyaCodBots شوید.",
   "error.connector.nearServiceUnavailable": "سرویس کیف‌پول رمزارز در دسترس نیست.",
   "error.connector.nearWalletNotFound": "این کیف‌پول متعلق به این حساب یا سرور نیست.",
   "error.connector.nearWalletLimit": "تعداد کیف‌پول‌های جدید امروز بیش از حد مجاز است.",
@@ -69,9 +69,9 @@ export const messages = {
   "error.connector.onePasswordReadFailed": "خواندن اطلاعات ورود از 1Password ممکن نشد.",
   "error.connector.onePasswordFileUnreadable": "فایل اتصال 1Password خواندنی نیست.",
   "error.connector.onePasswordFileTooLarge": "فایل اتصال 1Password بیش از حد بزرگ است.",
-  "error.connector.bitwardenFailed": "خواندن Bitwarden ممکن نشد؛ پوشه Shared with OpenBot را بررسی کنید.",
+  "error.connector.bitwardenFailed": "خواندن Bitwarden ممکن نشد؛ پوشه Shared with KiyaCodBots را بررسی کنید.",
   "error.connector.bitwardenCliMissing": "ابزار bw CLI یافت نشد.",
-  "error.connector.bitwardenFolderMissing": "Bitwarden باید دقیقاً یک پوشه به نام Shared with OpenBot داشته باشد.",
+  "error.connector.bitwardenFolderMissing": "Bitwarden باید دقیقاً یک پوشه به نام Shared with KiyaCodBots داشته باشد.",
   "error.connector.bitwardenHostInput": "نشانی HTTPS، client_id، client_secret و رمز اصلی را وارد کنید.",
   "error.connector.bitwardenHostFailed": "باز کردن Bitwarden روی این سرور ممکن نشد.",
   "error.connector.bitwardenHostSignInFailed": "ورود به Bitwarden روی این سرور ممکن نشد.",
@@ -93,5 +93,5 @@ export const messages = {
   "error.connector.protonPassExtraPasswordNotAsked": "Proton Pass رمز اضافی نخواست.",
   "error.connector.protonPassFileUnreadable": "فایل اتصال Proton Pass خواندنی نیست.",
   "error.connector.protonPassSignInTimeout": "ورود Proton بیش از حد طول کشید.",
-  "error.connector.protonPassSetupFailed": "ساخت صندوقچه Shared with OpenBot یا کلید آن ممکن نشد.",
+  "error.connector.protonPassSetupFailed": "ساخت صندوقچه Shared with KiyaCodBots یا کلید آن ممکن نشد.",
 } as const satisfies PartialTranslation<typeof source>;

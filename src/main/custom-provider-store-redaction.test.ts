@@ -86,7 +86,7 @@ describe("CustomProviderStore redaction", () => {
         headers: [
           { name: "Content-Type", value: "application/json" },
           { name: "HTTP-Referer", value: "https://studio.example.test/app" },
-          { name: "X-Title", value: "OpenBotStudio" },
+          { name: "X-Title", value: "KiyaCodBotsStudio" },
           { name: "X-Portkey-Provider", value: "anthropic" },
           { name: "X-Gateway-Key", value: "letmeinplease" },
           { name: "X-Tenant", value: secret },
@@ -94,12 +94,12 @@ describe("CustomProviderStore redaction", () => {
       }),
     );
 
-    const text = `Send application/json from https://studio.example.test/app as OpenBotStudio to anthropic for ${secret}`;
+    const text = `Send application/json from https://studio.example.test/app as KiyaCodBotsStudio to anthropic for ${secret}`;
     const expected =
-      "Send application/json from https://studio.example.test/app as OpenBotStudio to anthropic for [redacted]";
+      "Send application/json from https://studio.example.test/app as KiyaCodBotsStudio to anthropic for [redacted]";
     expect(redactPostText(text)).toBe(expected);
     expect(redactText(text)).toContain("application/json");
-    expect(redactText(text)).toContain("OpenBotStudio");
+    expect(redactText(text)).toContain("KiyaCodBotsStudio");
     expect(redactText(text)).not.toContain(secret);
     expect(redactText("gateway letmeinplease")).toBe("gateway [redacted]");
   });

@@ -21,7 +21,7 @@ Android Auto; see [Android Auto](#android-auto).
 
 CarPlay can start the app while the phone is locked and no phone scene exists. The Expo scene
 delegate starts React Native only when the phone scene connects. So `CarPlaySceneDelegate` calls
-`OpenBotHeadlessReact.start()`, which the plugin adds to `SceneDelegate.swift`. It makes the React
+`KiyaCodBotsHeadlessReact.start()`, which the plugin adds to `SceneDelegate.swift`. It makes the React
 Native root view without a window and keeps it. When the phone scene connects later, the patched
 `SceneDelegate` puts that root view in its window instead of starting a second one.
 
@@ -80,11 +80,11 @@ build.
 
 ## Android Auto
 
-The Android app has a `CarAppService` (`OpenBotCarAppService`) in the templated messaging category
+The Android app has a `CarAppService` (`KiyaCodBotsCarAppService`) in the templated messaging category
 (`androidx.car.app.category.MESSAGING`, Car API level 7, Car App Library 1.7.0). Google marks this
 category experimental: Google Play permits it only on internal and closed testing tracks, and Android
 Auto shows the app on other phones only when its developer settings allow unknown sources. The Kotlin
-code is in `apps/mobile/modules/car-play/android` (Expo module `OpenBotAndroidAuto`), and the same
+code is in `apps/mobile/modules/car-play/android` (Expo module `KiyaCodBotsAndroidAuto`), and the same
 JavaScript as CarPlay gives the data: `car-play-native.ts` picks the native module by platform.
 
 | Part | Template |
@@ -103,7 +103,7 @@ call ("Voice conversation"); the plush picture and the buttons show the phase.
   `HeadlessReact` starts a React Native surface without a window (`ReactHost.createSurface`). An
   activity that opens stops that surface and shows its own; when the last activity closes while the
   car is connected, the surface starts again. Android stops JavaScript timers while no activity runs,
-  so the app runs the headless task `OpenBotCarSession` while the car is connected; JavaScript ends it
+  so the app runs the headless task `KiyaCodBotsCarSession` while the car is connected; JavaScript ends it
   when the car disconnects. Known limit: the change from one surface to the other unmounts the car
   session, so a car flow or voice conversation that runs then ends, and the car goes back to Home.
   This occurs only when the car started the app with no activity and the user then opens or closes

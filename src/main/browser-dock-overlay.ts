@@ -7,7 +7,7 @@ import type {
   BrowserDockPresentation,
 } from "@openbot/contracts/ipc";
 import { BROWSER_DOCK_LIMITS, BROWSER_DOCK_OVERLAY_WIDTH, IPC_ENDPOINTS } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Cause, Effect, Schema, Semaphore } from "effect";
 import {
   type BrowserWindow,
@@ -24,7 +24,7 @@ import { onTilingLinuxDesktop } from "./linux-tiling-desktop";
 import { sendToRenderer } from "./renderer-ipc";
 import { isTrustedRendererUrl } from "./trusted-renderer";
 
-const logger = createOpenBotLogger("browser-dock-overlay");
+const logger = createKiyaCodBotsLogger("browser-dock-overlay");
 
 const INITIAL_HEIGHT = 160;
 const SHRINK_DELAY_MS = 500;

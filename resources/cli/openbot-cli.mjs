@@ -27,11 +27,11 @@ A task or an instruction of "-" is read from standard input.
 "agent create" makes a teammate of <agent>: it gets the agent's model, account and access limits.
 A schedule is JSON, for example '{"kind":"daily","time":"09:00"}' or '{"kind":"custom","expression":"0 9 * * 1-5"}'.
 
-Exit codes: 0 done, 1 the turn failed or OpenBot refused, 2 wrong command line,
-3 the agent waits for a person, 4 timed out (the work continues), 5 OpenBot cannot be reached
+Exit codes: 0 done, 1 the turn failed or KiyaCodBots refused, 2 wrong command line,
+3 the agent waits for a person, 4 timed out (the work continues), 5 KiyaCodBots cannot be reached
 or the agent was not found.
 
-When OpenBot restarts during a wait, the CLI reads the new URL and token and continues.`;
+When KiyaCodBots restarts during a wait, the CLI reads the new URL and token and continues.`;
 
 const EXIT = { done: 0, failed: 1, usage: 2, needsPerson: 3, timedOut: 4, unreachable: 5 };
 const POLL_MS = 2000;
@@ -50,10 +50,11 @@ class CliError extends Error {
 function automationDir() {
   const override = process.env.OPENBOT_AUTOMATION_DIR;
   if (override) return override;
-  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "OpenBot", "automation");
+  if (process.platform === "darwin")
+    return join(homedir(), "Library", "Application Support", "KiyaCodBots", "automation");
   if (process.platform === "win32")
-    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "OpenBot", "automation");
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "OpenBot", "automation");
+    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "KiyaCodBots", "automation");
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "KiyaCodBots", "automation");
 }
 
 /** @returns {Promise<{ url: string, token: string }>} */
@@ -64,7 +65,7 @@ async function connection() {
     return { url: url.trim(), token: token.trim() };
   } catch {
     throw new CliError(
-      `OpenBot is not running, or no agent has Local scripts on (no files in ${dir}).`,
+      `KiyaCodBots is not running, or no agent has Local scripts on (no files in ${dir}).`,
       EXIT.unreachable,
     );
   }
@@ -114,7 +115,7 @@ async function requestOnce(target, method, path, body, timeoutMs = 30_000) {
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
-    throw new CliError(`OpenBot does not answer at ${target.url}.`, EXIT.unreachable, true);
+    throw new CliError(`KiyaCodBots does not answer at ${target.url}.`, EXIT.unreachable, true);
   }
   const text = await response.text();
   let value = null;
@@ -276,7 +277,7 @@ async function main(positional, flags) {
     const delivery = receipt.deliveries.find((/** @type {{ recipientAgentId: string }} */ item) => {
       return item.recipientAgentId === agent.id;
     });
-    if (!delivery) throw new CliError("OpenBot did not queue the message.", EXIT.failed);
+    if (!delivery) throw new CliError("KiyaCodBots did not queue the message.", EXIT.failed);
     if (!flags.has("--wait")) {
       return {
         result: { agent, messageId: receipt.messageId, deliveryId: delivery.id, status: delivery.status },
@@ -526,7 +527,7 @@ async function routineCommand(rest, flags) {
  */
 function describeDelivery(agent, delivery) {
   if (delivery.state === "needs-person")
-    return `${agent.name} waits for a person: answer in OpenBot, then run "openbot-cli status ${agent.id} ${delivery.id}".`;
+    return `${agent.name} waits for a person: answer in KiyaCodBots, then run "openbot-cli status ${agent.id} ${delivery.id}".`;
   if (delivery.state === "timed-out")
     return `Timed out while ${agent.name} works (${delivery.status}). Delivery ${delivery.id} continues.`;
   if (delivery.status === "completed") return delivery.answer ?? `${agent.name} finished with no answer.`;

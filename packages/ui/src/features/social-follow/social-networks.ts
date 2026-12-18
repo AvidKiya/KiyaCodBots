@@ -11,11 +11,11 @@ export interface SocialNetwork {
 }
 
 export const SOCIAL_NETWORKS: Record<SocialNetworkId, SocialNetwork> = {
-  x: { id: "x", name: "X", handle: "@OpenBot_", kind: "profile", compose: "text" },
+  x: { id: "x", name: "X", handle: "@KiyaCodBots_", kind: "profile", compose: "text" },
   threads: { id: "threads", name: "Threads", handle: "@openbot.run", kind: "profile", compose: "text" },
-  linkedin: { id: "linkedin", name: "LinkedIn", handle: "OpenBot", kind: "profile", compose: "link" },
-  reddit: { id: "reddit", name: "Reddit", handle: "r/OpenBot_", kind: "community", compose: "text" },
+  linkedin: { id: "linkedin", name: "LinkedIn", handle: "KiyaCodBots", kind: "profile", compose: "link" },
+  reddit: { id: "reddit", name: "Reddit", handle: "r/KiyaCodBots_", kind: "community", compose: "text" },
   instagram: { id: "instagram", name: "Instagram", handle: "@openbot.run", kind: "profile", compose: "copy" },
   tiktok: { id: "tiktok", name: "TikTok", handle: "@openbot.run", kind: "profile", compose: "copy" },
-  facebook: { id: "facebook", name: "Facebook", handle: "OpenBot", kind: "profile", compose: "link" },
+  facebook: { id: "facebook", name: "Facebook", handle: "KiyaCodBots", kind: "profile", compose: "link" },
 };

@@ -1,9 +1,9 @@
 import { createRequire } from "node:module";
 import type { GlobalShortcutKey } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("mac-hotkey-probe");
+const logger = createKiyaCodBotsLogger("mac-hotkey-probe");
 const requireModule = createRequire(import.meta.url);
 
 const CARBON_PATH = "/System/Library/Frameworks/Carbon.framework/Carbon";
@@ -62,10 +62,10 @@ function carbonHotKeys(): CarbonHotKeys {
   if (carbon) return carbon;
   const koffi: typeof Koffi = requireModule("koffi");
   const library = koffi.load(CARBON_PATH);
-  koffi.struct("OpenBotEventHotKeyID", { signature: "uint32_t", id: "uint32_t" });
+  koffi.struct("KiyaCodBotsEventHotKeyID", { signature: "uint32_t", id: "uint32_t" });
   carbon = {
     register: library.func(
-      "int32_t RegisterEventHotKey(uint32_t keyCode, uint32_t modifiers, OpenBotEventHotKeyID id, void *target, uint32_t options, _Out_ void **reference)",
+      "int32_t RegisterEventHotKey(uint32_t keyCode, uint32_t modifiers, KiyaCodBotsEventHotKeyID id, void *target, uint32_t options, _Out_ void **reference)",
     ),
     unregister: library.func("int32_t UnregisterEventHotKey(void *reference)"),
     applicationTarget: library.func("void *GetApplicationEventTarget()"),

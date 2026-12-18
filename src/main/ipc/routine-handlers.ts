@@ -51,7 +51,7 @@ import {
   ROUTINES_ONCE_ROUTES,
 } from "@openbot/contracts/team-protocol/routines-once-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { buildRoutineCalendar, type RoutineCalendarSource } from "@openbot/team-client/routine-calendar";
 import {
   createOnceAgentRoutine,
@@ -94,7 +94,7 @@ import {
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler } from "./scoped-handler";
 
-const runPlaceLogger = createOpenBotLogger("routine-run-place");
+const runPlaceLogger = createKiyaCodBotsLogger("routine-run-place");
 
 interface RoutineIpcDependencies {
   service: AgentService;

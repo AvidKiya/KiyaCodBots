@@ -7,7 +7,7 @@ import {
   PLAN_CONTINUATION_ITEM_TYPE,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Cause, Clock, Duration, Effect, Schema } from "effect";
 import { type AgentProvider, MissingPiSessionError, RequestTimeoutError } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -40,8 +40,8 @@ import type { ThreadLifecycle } from "./thread-lifecycle";
 
 type UnresolvedDelivery = DeliveryContext["delivery"];
 
-const logger = createOpenBotLogger("provider-history");
-const eventLogger = createOpenBotLogger("thread-event-compaction");
+const logger = createKiyaCodBotsLogger("provider-history");
+const eventLogger = createKiyaCodBotsLogger("thread-event-compaction");
 const THREAD_EVENT_COMPACTION_INTERVAL = Duration.hours(6);
 const THREAD_EVENT_COMPACTION_START_DELAY = Duration.minutes(1);
 const RETENTION_PRUNE_PAUSE = Duration.millis(5);
@@ -294,7 +294,7 @@ export class BootRecovery {
   ) {
     const interrupted = {
       terminal: "interrupted" as const,
-      reason: "OpenBot restarted before this delivery reached a confirmed terminal state.",
+      reason: "KiyaCodBots restarted before this delivery reached a confirmed terminal state.",
     };
     const recovered = yield* Effect.gen({ self: this }, function* () {
       const { agent, client, session, threadId } = yield* recoveryStep(() => {

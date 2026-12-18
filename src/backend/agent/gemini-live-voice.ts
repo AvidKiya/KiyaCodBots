@@ -10,7 +10,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Option, Result, Schema } from "effect";
 import { readLimitedBody } from "../limited-body";
 import type { LiveVoiceOwner, LiveVoiceRelayed, LiveVoiceReply } from "./live-voice";
@@ -45,7 +45,7 @@ const RELAY_INSTRUCTIONS =
   "If the result has no such first line, say the complete result word for word and nothing else: " +
   "do not shorten it, and do not change its form.";
 
-const logger = createOpenBotLogger("gemini-live-voice");
+const logger = createKiyaCodBotsLogger("gemini-live-voice");
 
 class GeminiLiveVoiceFailed extends Schema.TaggedError<GeminiLiveVoiceFailed>()("GeminiLiveVoiceFailed", {
   cause: Schema.Defect(),

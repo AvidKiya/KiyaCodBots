@@ -10,8 +10,8 @@ import {
   Code,
   File,
   Globe,
+  type KiyaCodBotsIcon,
   MessageCircle,
-  type OpenBotIcon,
   Pencil,
   Puzzle,
   Search,
@@ -27,7 +27,7 @@ import {
 import { firstParam, useConversationMessage } from "../components/use-conversation-message";
 import { GENERAL_AGENT_TYPE, SUBAGENT_STATE_LABELS, subagentDuration, subagentElapsedMs } from "../model/subagents";
 
-const STEP_ICONS: Record<ConversationSubagentStepKind, OpenBotIcon> = {
+const STEP_ICONS: Record<ConversationSubagentStepKind, KiyaCodBotsIcon> = {
   thinking: Brain,
   text: MessageCircle,
   search: Search,

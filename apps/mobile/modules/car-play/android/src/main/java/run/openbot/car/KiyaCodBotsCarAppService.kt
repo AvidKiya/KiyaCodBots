@@ -10,7 +10,7 @@ import androidx.car.app.validation.HostValidator
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 
-class OpenBotCarAppService : CarAppService() {
+class KiyaCodBotsCarAppService : CarAppService() {
   override fun createHostValidator(): HostValidator =
     if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
       HostValidator.ALLOW_ALL_HOSTS_VALIDATOR
@@ -20,10 +20,10 @@ class OpenBotCarAppService : CarAppService() {
         .build()
     }
 
-  override fun onCreateSession(sessionInfo: SessionInfo): Session = OpenBotCarSession()
+  override fun onCreateSession(sessionInfo: SessionInfo): Session = KiyaCodBotsCarSession()
 }
 
-internal class OpenBotCarSession : Session() {
+internal class KiyaCodBotsCarSession : Session() {
   init {
     lifecycle.addObserver(object : DefaultLifecycleObserver {
       override fun onDestroy(owner: LifecycleOwner) {

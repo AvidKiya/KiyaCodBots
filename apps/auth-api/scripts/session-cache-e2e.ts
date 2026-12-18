@@ -324,7 +324,7 @@ class Client {
   ) {}
 
   async call(path: string, init: { method?: string; token?: string; body?: unknown } = {}) {
-    const headers = new Headers({ "X-OpenBot-Browser": "session-cache-e2e" });
+    const headers = new Headers({ "X-KiyaCodBots-Browser": "session-cache-e2e" });
     if (init.token) headers.set("Authorization", `Bearer ${init.token}`);
     if (init.body !== undefined) headers.set("Content-Type", "application/json");
     const response = await fetch(`${this.origin}${this.prefix}${path}`, {

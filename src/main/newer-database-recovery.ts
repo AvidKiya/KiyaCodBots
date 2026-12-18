@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { UpdateStatus } from "@openbot/contracts/ipc";
 import { isNewerRelease, isValidSemver } from "@openbot/contracts/release-version";
 import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { app, type BrowserWindow, dialog, shell } from "electron";
 import { runCauseEffect } from "../backend/effect-boundary";
@@ -18,14 +18,14 @@ import {
   UPDATE_INSTALL_TIMEOUT_MS,
   UpdateService,
 } from "./update-service";
-import { listSiblingOpenBotInstances } from "./update-sibling-instances";
+import { listSiblingKiyaCodBotsInstances } from "./update-sibling-instances";
 
-const logger = createOpenBotLogger("update");
+const logger = createKiyaCodBotsLogger("update");
 const STALLED_INSTALL_DIALOG_MS = 10 * 60_000;
 const GUIDE_URL =
-  "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md#openbot-says-a-newer-version-saved-your-data";
+  "https://github.com/AvidKiya/openbot-Fa/blob/main/docs/TROUBLESHOOTING.md#openbot-says-a-newer-version-saved-your-data";
 const BLOCKED_WINDOW_GUIDE_URL =
-  "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md#security-software-stops-openbot-on-windows";
+  "https://github.com/AvidKiya/openbot-Fa/blob/main/docs/TROUBLESHOOTING.md#security-software-stops-openbot-on-windows";
 
 interface NewerDatabaseRecoveryOptions {
   window: BrowserWindow | null;
@@ -44,7 +44,7 @@ export async function recoverFromBlockedWindow({ translate, updater }: BlockedWi
     const progress = new AbortController();
     const quit = { chosen: false };
     void showUpdating({ window: null, translate }, "startup.windowBlockedUpdatingBody", progress.signal, quit);
-    await installLatest(updater, quit, null, "The OpenBot window was blocked at start.");
+    await installLatest(updater, quit, null, "The KiyaCodBots window was blocked at start.");
     progress.abort();
     if (quit.chosen) return;
   }
@@ -64,14 +64,14 @@ export async function recoverFromNewerDatabase(options: NewerDatabaseRecoveryOpt
     const progress = new AbortController();
     const quit = { chosen: false };
     void showUpdating(options, "startup.newerDataUpdatingBody", progress.signal, quit);
-    await installLatest(updater, quit, loopVersion, "An older OpenBot started over newer data.");
+    await installLatest(updater, quit, loopVersion, "An older KiyaCodBots started over newer data.");
     progress.abort();
     if (quit.chosen) return;
     await Effect.runPromise(updater.stop());
   }
   if (loopVersion) {
     logger.warn(
-      `An older OpenBot started over newer data, and OpenBot ${loopVersion} did not start. Not installing it.`,
+      `An older KiyaCodBots started over newer data, and KiyaCodBots ${loopVersion} did not start. Not installing it.`,
     );
     await showLatestDidNotStart(options.translate, loopVersion);
   } else {
@@ -110,7 +110,7 @@ async function createRecoveryUpdater(
     earlyAccess: preference.earlyAccess,
     beforeInstall: () => beforeInstall(UPDATE_INSTALL_TIMEOUT_MS + STALLED_INSTALL_DIALOG_MS),
     checkSiblingInstances: () =>
-      listSiblingOpenBotInstances({
+      listSiblingKiyaCodBotsInstances({
         executablePath: app.getPath("exe"),
         currentPid: process.pid,
         platform: process.platform,

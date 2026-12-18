@@ -29,7 +29,7 @@ import {
   MessagingAdapterError,
   type MessagingIngress,
 } from "../src/backend/messaging/messaging-types";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-discord-change-post-e2e");
@@ -247,7 +247,7 @@ const gateway = (t: string, d: unknown): Parameters<DiscordState["handle"]>[0] =
 signal.handle(
   gateway("READY", {
     v: 10,
-    user: { id: APP, username: "OpenBot", bot: true },
+    user: { id: APP, username: "KiyaCodBots", bot: true },
     application: { id: APP, flags: 0 },
     guilds: [{ id: GUILD, unavailable: true }],
     session_id: "session",
@@ -291,7 +291,7 @@ const credentials: MessagingCredentials = {
 };
 
 async function boot<T>(use: (threads: MessagingThreads, mailbox: MailboxStore) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -403,7 +403,7 @@ try {
       return { permissions: DISCORD_BOT_PERMISSIONS };
     });
 
-    await step("the OpenBot user renames a post, and a secret in the name is masked", async () => {
+    await step("the KiyaCodBots user renames a post, and a secret in the name is masked", async () => {
       const sent = await change(threads, { connection, place: POST, action: "rename", name: `Fixed: ${SECRET}` });
       assert.ok(sent.success, JSON.stringify(sent.result));
       assert.deepEqual(sent.result, { changed: "rename" });
@@ -560,7 +560,7 @@ try {
       return { refused: cases.length };
     });
 
-    await step("a turn that OpenBot cannot trace changes nothing", async () => {
+    await step("a turn that KiyaCodBots cannot trace changes nothing", async () => {
       const sent = await change(
         threads,
         { connection, place: POST, action: "lock" },
@@ -572,7 +572,7 @@ try {
       return sent.result;
     });
 
-    await step("a teammate's turn on a request of the OpenBot user can change a post", async () => {
+    await step("a teammate's turn on a request of the KiyaCodBots user can change a post", async () => {
       await startTurn({ sender: { kind: "user" }, text: "Ask the moderator agent." }, "turn-lead", "agent-lead-e2e");
       const turn = await startTurn(
         {

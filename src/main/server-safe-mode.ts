@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { join } from "node:path";
 import type { ServerSafeModeReason } from "@openbot/contracts/team-protocol/server-safe-mode-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Exit, Schema, Scope } from "effect";
 import { app, session } from "electron";
 import { createCentralAuthManager } from "./account-service-access";
@@ -19,7 +19,7 @@ import { TEAM_STORE_FILE, TeamStore } from "./team-store";
 import { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcHostGateway } from "./team-webrtc-host-gateway";
 
-const logger = createOpenBotLogger("server-safe-mode");
+const logger = createKiyaCodBotsLogger("server-safe-mode");
 
 const SERVER_SAFE_MODE_MARKER = "server-safe-mode";
 

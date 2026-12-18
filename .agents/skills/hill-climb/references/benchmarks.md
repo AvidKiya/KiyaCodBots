@@ -1,4 +1,4 @@
-# OpenBot benchmarks
+# KiyaCodBots benchmarks
 
 Run commands from the repository root. Read the selected script in `package.json`
 and check its options before use. Use a unique label for each run.

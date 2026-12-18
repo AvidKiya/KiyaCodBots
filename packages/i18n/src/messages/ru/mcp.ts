@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Использовать ключ API",
   "mcp.connect.useSignIn": "Войти через аккаунт",
   "mcp.connect.keyDescription":
-    "Вставьте учётные данные из своего аккаунта {name}. OpenBot подключится с ними и сохранит их на {host}.",
+    "Вставьте учётные данные из своего аккаунта {name}. KiyaCodBots подключится с ними и сохранит их на {host}.",
   "mcp.connect.thisComputer": "данном компьютере",
   "mcp.connect.noCredentialDescription":
-    "{name} не запрашивает учётные данные. OpenBot один раз подключится, чтобы узнать, какие инструменты он предлагает.",
+    "{name} не запрашивает учётные данные. KiyaCodBots один раз подключится, чтобы узнать, какие инструменты он предлагает.",
   "mcp.connect.connect": "Подключить",
   "mcp.connect.required": "Обязательно.",
   "mcp.connect.keptOn": "Остаётся на {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Адрес",
   "mcp.local.docs": "Инструкция по настройке",
   "mcp.signIn.description":
-    "Войдите в свой аккаунт {name}. OpenBot получит инструменты, доступные этому аккаунту, но не пароль.",
+    "Войдите в свой аккаунт {name}. KiyaCodBots получит инструменты, доступные этому аккаунту, но не пароль.",
   "mcp.signIn.waiting": "Ждём браузер…",
   "mcp.signIn.continue": "Продолжить в {name}",
   "mcp.signIn.pageDescription": "Эта страница открыта в браузере на {host}. Войдите здесь.",
@@ -66,7 +66,7 @@ export const messages = {
   "mcp.panel.editTitle": "Изменить MCP-сервер",
   "mcp.panel.enable": "Включить «{name}»",
   "mcp.panel.detailsTitle": "Подробности",
-  "mcp.panel.detailsDescription": "Назовите этот сервер и выберите, как OpenBot будет к нему подключаться.",
+  "mcp.panel.detailsDescription": "Назовите этот сервер и выберите, как KiyaCodBots будет к нему подключаться.",
   "mcp.panel.transport": "Транспорт",
   "mcp.panel.name": "Имя",
   "mcp.panel.namePlaceholder": "Имя сервера MCP",
@@ -114,20 +114,20 @@ export const messages = {
   "mcp.panel.signInTo": "Войти в {name}",
   "mcp.panel.noSignInNeeded": "{name} не требует входа. Он уже работает.",
   "mcp.panel.signInWaiting": {
-    one: "Завершите вход в браузере. OpenBot ждёт не дольше {count} минуты.",
-    few: "Завершите вход в браузере. OpenBot ждёт не дольше {count} минут.",
-    many: "Завершите вход в браузере. OpenBot ждёт не дольше {count} минут.",
-    other: "Завершите вход в браузере. OpenBot ждёт не дольше {count} минуты.",
+    one: "Завершите вход в браузере. KiyaCodBots ждёт не дольше {count} минуты.",
+    few: "Завершите вход в браузере. KiyaCodBots ждёт не дольше {count} минут.",
+    many: "Завершите вход в браузере. KiyaCodBots ждёт не дольше {count} минут.",
+    other: "Завершите вход в браузере. KiyaCodBots ждёт не дольше {count} минуты.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Открываем страницу входа на {host}. OpenBot ждёт не дольше {count} минуты.",
-    few: "Открываем страницу входа на {host}. OpenBot ждёт не дольше {count} минут.",
-    many: "Открываем страницу входа на {host}. OpenBot ждёт не дольше {count} минут.",
-    other: "Открываем страницу входа на {host}. OpenBot ждёт не дольше {count} минуты.",
+    one: "Открываем страницу входа на {host}. KiyaCodBots ждёт не дольше {count} минуты.",
+    few: "Открываем страницу входа на {host}. KiyaCodBots ждёт не дольше {count} минут.",
+    many: "Открываем страницу входа на {host}. KiyaCodBots ждёт не дольше {count} минут.",
+    other: "Открываем страницу входа на {host}. KiyaCodBots ждёт не дольше {count} минуты.",
   },
   "mcp.panel.appTitle": "Приложение входа",
   "mcp.panel.appDescription":
-    "Используйте OAuth-приложение, которое вы зарегистрировали у провайдера сервера. OpenBot использует его, когда сервер не может сам зарегистрировать OpenBot. Оставьте поле пустым, чтобы OpenBot зарегистрировался сам.",
+    "Используйте OAuth-приложение, которое вы зарегистрировали у провайдера сервера. KiyaCodBots использует его, когда сервер не может сам зарегистрировать KiyaCodBots. Оставьте поле пустым, чтобы KiyaCodBots зарегистрировался сам.",
   "mcp.panel.appSaveFirst": "Сначала сохраните этот сервер. Затем можно добавить приложение входа.",
   "mcp.panel.appUrlChanged": "Сначала сохраните новый URL сервера. Приложение входа относится к сохранённому URL.",
   "mcp.panel.appLoadFailed": "Не удалось прочитать приложение входа.",
@@ -149,17 +149,19 @@ export const messages = {
   "mcp.panel.removeApp": "Удалить приложение",
   "mcp.panel.appSaved": "Приложение сохранено. Войдите, чтобы использовать его.",
   "mcp.panel.appRemoved": "Приложение удалено.",
-  "mcp.signIn.relayDescription": "Войдите на {page} в браузере. Когда вы закончите, OpenBot отправит вход на {host}.",
+  "mcp.signIn.relayDescription":
+    "Войдите на {page} в браузере. Когда вы закончите, KiyaCodBots отправит вход на {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Войдите на {page} в браузере. Когда закончите, вставьте сюда показанный адрес. Затем OpenBot отправит вход на {host}.",
+    "Войдите на {page} в браузере. Когда закончите, вставьте сюда показанный адрес. Затем KiyaCodBots отправит вход на {host}.",
   "mcp.signIn.relayDeviceDescription": "Войдите на {page} в браузере и завершите вход там. {host} сам обнаружит вход.",
   "mcp.signIn.relayOpen": "Открыть страницу входа",
   "mcp.signIn.relayCopy": "Копировать ссылку",
-  "mcp.signIn.relayPasteHint": "Если браузер не вернулся в OpenBot, скопируйте показанный адрес и вставьте его сюда.",
+  "mcp.signIn.relayPasteHint":
+    "Если браузер не вернулся в KiyaCodBots, скопируйте показанный адрес и вставьте его сюда.",
   "mcp.signIn.relayPasteRequired":
-    "OpenBot не может сам получить вход из браузера. Когда закончите, скопируйте показанный адрес и вставьте его сюда.",
+    "KiyaCodBots не может сам получить вход из браузера. Когда закончите, скопируйте показанный адрес и вставьте его сюда.",
   "mcp.signIn.relayAddress": "Адрес в браузере",
   "mcp.signIn.relaySend": "Отправить",
   "mcp.panel.callbackUrlRelayed":
-    "Страница входа открывается в вашем браузере, а OpenBot на вашем компьютере отправляет вход на {host}. Добавьте именно этот URL в разрешённые URL перенаправления приложения.",
+    "Страница входа открывается в вашем браузере, а KiyaCodBots на вашем компьютере отправляет вход на {host}. Добавьте именно этот URL в разрешённые URL перенаправления приложения.",
 } as const satisfies PartialTranslation<typeof source>;

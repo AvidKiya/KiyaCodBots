@@ -1,5 +1,5 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
 import { normalizeEmailAddress } from "@openbot/contracts/validation";
 import {
@@ -23,7 +23,7 @@ import { serverRoleCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type OwnerTransferCalls = Pick<
-  OpenBotDesktopApi["servers"],
+  KiyaCodBotsDesktopApi["servers"],
   "getOwnerTransfer" | "startOwnerTransfer" | "cancelOwnerTransfer"
 >;
 

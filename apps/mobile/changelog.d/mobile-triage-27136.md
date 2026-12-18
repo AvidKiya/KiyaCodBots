@@ -4,4 +4,4 @@
 
 ### Changed
 
-- On Android, OpenBot is no longer in the share list when you share a file from OpenBot.
+- On Android, KiyaCodBots is no longer in the share list when you share a file from KiyaCodBots.

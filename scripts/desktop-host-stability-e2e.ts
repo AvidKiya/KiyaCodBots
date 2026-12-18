@@ -19,7 +19,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
@@ -177,7 +177,7 @@ try {
   const apiDir = join(root, "team-api");
   const userData = join(apiDir, "user-data");
   const home = join(apiDir, "home");
-  const database = new OpenBotDatabase(join(userData, "openbot.db"));
+  const database = new KiyaCodBotsDatabase(join(userData, "openbot.db"));
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -215,8 +215,8 @@ try {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "OpenBot-Protocol-Version": "10",
-          "OpenBot-App-Version": "1.0.0",
+          "KiyaCodBots-Protocol-Version": "10",
+          "KiyaCodBots-App-Version": "1.0.0",
           ...headers,
         },
         body: JSON.stringify(body),
@@ -296,30 +296,33 @@ try {
   checks.push({ name: "TeamApiServer rate limits, lockout preservation, and overflow", status: "pass" });
 
   const zipDir = join(root, "zip");
-  const source = join(zipDir, "OpenBot Backup");
+  const source = join(zipDir, "KiyaCodBots Backup");
   mkdirSync(join(source, "attachments"), { recursive: true });
   writeFileSync(join(source, "openbot-data.json"), '{"schemaVersion":4}\n', "utf8");
   writeFileSync(join(source, "attachments", "note.txt"), "hello backup", "utf8");
   const archivePath = join(zipDir, "backup.zip");
-  await writeDirectoryZip(source, archivePath, "OpenBot Backup");
+  await writeDirectoryZip(source, archivePath, "KiyaCodBots Backup");
   const entries = unzipSync(new Uint8Array(readFileSync(archivePath)));
   assert.deepEqual(Object.keys(entries).sort(), [
-    "OpenBot Backup/attachments/note.txt",
-    "OpenBot Backup/openbot-data.json",
+    "KiyaCodBots Backup/attachments/note.txt",
+    "KiyaCodBots Backup/openbot-data.json",
   ]);
-  assert.equal(strFromU8(entries["OpenBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
+  assert.equal(strFromU8(entries["KiyaCodBots Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
   if (process.platform !== "win32") {
     assert.ok(execFileSync("unzip", ["-t", archivePath], { encoding: "utf8" }).includes("No errors detected"));
   }
   const limitPath = join(zipDir, "limit.zip");
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
+  await assert.rejects(
+    writeDirectoryZip(source, limitPath, "KiyaCodBots Backup", { maxEntries: 1 }),
+    /ZIP32 entry limit/,
+  );
   assert.equal(existsSync(limitPath), false);
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "KiyaCodBots Backup", { maxBytes: 5 }), /ZIP32 size limit/);
   assert.equal(existsSync(limitPath), false);
   checks.push({ name: "portable zip creation and ZIP32 limit guards", status: "pass" });
 
   const dbDir = join(root, "db");
-  const stabilityDb = new OpenBotDatabase(dbDir);
+  const stabilityDb = new KiyaCodBotsDatabase(dbDir);
   await Effect.runPromise(stabilityDb.initialize());
   stabilityDb.replaceAgents(
     "agents-1",

@@ -77,7 +77,7 @@ export const messages = {
   "dashboard.doc.password.change": "تغییر رمز عبور",
   "dashboard.doc.password.remove": "حذف رمز عبور",
   "dashboard.doc.password.title": "رمز عبور برای «{title}»",
-  "dashboard.doc.password.text": "لینک عمومی تغییر نمی‌کند. OpenBot رمز عبور را دوباره نمایش نمی‌دهد.",
+  "dashboard.doc.password.text": "لینک عمومی تغییر نمی‌کند. KiyaCodBots رمز عبور را دوباره نمایش نمی‌دهد.",
   "dashboard.doc.password.save": "ذخیره",
   "dashboard.doc.unpublishConfirm.title": "انتشار «{title}» متوقف شود؟",
   "dashboard.doc.unpublishConfirm.text": "لینک عمومی از کار می‌افتد. در انتشار مجدد، لینک تازه‌ای ساخته می‌شود.",

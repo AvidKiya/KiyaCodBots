@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import WebSocket from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -15,7 +15,7 @@ const PROBE_TIMEOUT_MS = 120_000;
 const EVALUATE_TIMEOUT_MS = 30_000;
 const POLL_INTERVAL_MS = 500;
 
-const logger = createOpenBotLogger("mobile-screen-open-e2e");
+const logger = createKiyaCodBotsLogger("mobile-screen-open-e2e");
 const run = promisify(execFile);
 
 interface InspectorTarget {

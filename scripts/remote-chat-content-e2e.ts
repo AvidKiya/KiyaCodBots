@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
 import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Schema } from "effect";
 import type { Locator, Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -87,9 +87,9 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new KiyaCodBotsDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const agent = database.listAgents()[0];
@@ -207,10 +207,14 @@ async function run(): Promise<void> {
   });
   const log = startLoggingServer();
   await log.ready;
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("remote-chat-content-e2e"), {
-    expectedRendererPort: instance.rendererPort,
-    ownerPid: instance.pid,
-  });
+  const session = await connectToDevApp(
+    instance.remoteDebuggingPort,
+    createKiyaCodBotsLogger("remote-chat-content-e2e"),
+    {
+      expectedRendererPort: instance.rendererPort,
+      ownerPid: instance.pid,
+    },
+  );
   const checks: Check[] = [];
   const screenshots: string[] = [];
   const check = (name: string, passed: boolean, detail: unknown) => {

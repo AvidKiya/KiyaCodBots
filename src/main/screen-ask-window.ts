@@ -13,7 +13,7 @@ import {
   screenAskPanel,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Deferred, Effect } from "effect";
 import type { BrowserWindow, Display, Rectangle, Screen } from "electron";
 import type { ScreenCaptureFailed } from "../backend/agent/screen-capture";
@@ -21,7 +21,7 @@ import { DesktopShortcut, type DesktopShortcutOptions } from "./desktop-shortcut
 import { forceActivateX11Window } from "./linux-x11-activation";
 import { sendToRenderer } from "./renderer-ipc";
 
-const logger = createOpenBotLogger("screen-ask");
+const logger = createKiyaCodBotsLogger("screen-ask");
 const STARTUP_LIMIT_MS = 15_000;
 const STANDBY_DELAY_MS = 1_500;
 const DRAFT_LIFETIME_MS = 60_000;

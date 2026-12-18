@@ -1,9 +1,9 @@
-import type { AgentTaskInput, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { AgentTaskInput, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { noteAgentRequest } from "../../agent-requests";
 
 export interface AgentTasksPort
   extends Pick<
-    OpenBotDesktopApi["agent"],
+    KiyaCodBotsDesktopApi["agent"],
     | "closeTask"
     | "deleteTask"
     | "listTasks"
@@ -15,7 +15,7 @@ export interface AgentTasksPort
     | "stopRoutineRun"
     | "stopTask"
   > {
-  listTaskReads?: OpenBotDesktopApi["agent"]["listTaskReads"];
+  listTaskReads?: KiyaCodBotsDesktopApi["agent"]["listTaskReads"];
   sendToTask(
     input: AgentTaskInput & {
       text: string;
@@ -24,13 +24,15 @@ export interface AgentTasksPort
       clientMessageId: string;
     },
   ): Promise<unknown>;
-  runQueuedMessageAsTask?: OpenBotDesktopApi["agent"]["runQueuedMessageAsTask"];
-  listArchivedTasks?: OpenBotDesktopApi["agent"]["listArchivedTasks"];
-  readTaskPage?: OpenBotDesktopApi["agent"]["readTaskPage"];
-  readTaskAround?: OpenBotDesktopApi["agent"]["readTaskAround"];
-  branchTask?: OpenBotDesktopApi["agent"]["branchTask"];
+  runQueuedMessageAsTask?: KiyaCodBotsDesktopApi["agent"]["runQueuedMessageAsTask"];
+  listArchivedTasks?: KiyaCodBotsDesktopApi["agent"]["listArchivedTasks"];
+  readTaskPage?: KiyaCodBotsDesktopApi["agent"]["readTaskPage"];
+  readTaskAround?: KiyaCodBotsDesktopApi["agent"]["readTaskAround"];
+  branchTask?: KiyaCodBotsDesktopApi["agent"]["branchTask"];
   deleteTaskMessage?: ((input: { agentId: string; taskId: string; messageId: string }) => Promise<void>) | undefined;
-  queue?: Pick<OpenBotDesktopApi["agent"], "cancelQueuedMessage" | "steerQueuedMessage" | "reorderQueue"> | undefined;
+  queue?:
+    | Pick<KiyaCodBotsDesktopApi["agent"], "cancelQueuedMessage" | "steerQueuedMessage" | "reorderQueue">
+    | undefined;
 }
 
 export function agentTasksPort(server: string): AgentTasksPort {

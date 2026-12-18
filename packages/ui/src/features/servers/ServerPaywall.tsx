@@ -158,10 +158,9 @@ export function createServerPaywall(input: {
       (!earlyStartAsked() || earlyStart())
     );
   };
-  const server = () => {
-    const current = input.server();
-    if (current?.kind !== "remote") return null;
-    if (current.paymentRequired === true || checkout()?.serverId === current.id) return current;
+  // biome-ignore lint/nursery/noMisleadingReturnType: KiyaCodBots: every server is free, the paywall always stays null.
+  const server = (): ServerSummary | null => {
+    // KiyaCodBots: every server is free — the paywall never opens.
     return null;
   };
   const phase = (): ServerPaywallPhase => {

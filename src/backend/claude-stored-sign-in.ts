@@ -6,11 +6,11 @@ import { homedir, platform, userInfo } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Option, Result, Schema } from "effect";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("claude-stored-sign-in");
+const logger = createKiyaCodBotsLogger("claude-stored-sign-in");
 
 const KEYCHAIN_TIMEOUT_MS = 3_000;
 const KEYCHAIN_ITEM_NOT_FOUND = 44;

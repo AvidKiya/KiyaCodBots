@@ -2,10 +2,10 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 
 const NAME = "memory-guard-e2e";
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 const HOSTING = import.meta.dirname;
 const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", NAME);
 const REMOTE = `/tmp/openbot-${NAME}`;
@@ -122,9 +122,9 @@ async function runSteps(
   guardConfig: string,
   guardedSettings: readonly string[],
 ): Promise<LeakResult | undefined> {
-  const installed = await ssh(options.host, "test -e /opt/OpenBot && echo yes || echo no");
+  const installed = await ssh(options.host, "test -e /opt/KiyaCodBots && echo yes || echo no");
   if (installed.stdout.trim() !== "no") {
-    throw new Error("The host has OpenBot installed. Run this test only on a test machine.");
+    throw new Error("The host has KiyaCodBots installed. Run this test only on a test machine.");
   }
   await upload(options.host, "openbot-hosted-update", await readFile(join(HOSTING, "openbot-hosted-update"), "utf8"));
   await upload(options.host, "openbot-oomd.conf", guardConfig);

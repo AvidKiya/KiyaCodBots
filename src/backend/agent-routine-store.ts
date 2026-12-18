@@ -6,7 +6,7 @@ import type {
   UpdateRoutineInput,
 } from "@openbot/contracts/ipc";
 import { databaseRows, requiredStringColumn } from "./database/database-rows";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -30,7 +30,7 @@ export interface DueRoutineTrigger {
 }
 
 export class AgentRoutineStore extends RoutineStore {
-  constructor(database: OpenBotDatabase) {
+  constructor(database: KiyaCodBotsDatabase) {
     super(database, ROUTINE_TABLES.agent);
   }
 

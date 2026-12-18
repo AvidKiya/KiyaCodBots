@@ -6,8 +6,8 @@ import {
   type DraftAttachment,
   type EmailOverview,
   type EmailSettings,
+  type KiyaCodBotsDesktopApi,
   MESSAGING_LIMITS,
-  type OpenBotDesktopApi,
   type ServerSummary,
   STORAGE_CAPABILITY,
   type StorageUsage,
@@ -58,7 +58,7 @@ import {
 import { serverCanAdminister, serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { isTaskEvent, type TaskEvent } from "../tasks/tasks-port";
 
-type WorkflowsApi = OpenBotDesktopApi["workflows"];
+type WorkflowsApi = KiyaCodBotsDesktopApi["workflows"];
 type NoInputMethod = "list" | "githubCatalog" | "mediaProviders" | "mediaCredits" | "mediaCatalog" | "folders";
 type BoundWorkflowsApi = {
   [Name in Exclude<keyof WorkflowsApi, NoInputMethod>]: (
@@ -200,7 +200,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
   const placesSupported = () => local() || serverCanAdminister(server(), "routine-results-v1");
   const chatsSupported = () => local() || (placesSupported() && serverCanAdminister(server(), "workflows-chats-v1"));
   const channelsSupported = () => local() || serverCanAdminister(server(), "workflows-channels-v1");
-  let optionsCall: ReturnType<OpenBotDesktopApi["routineResults"]["options"]> | undefined;
+  let optionsCall: ReturnType<KiyaCodBotsDesktopApi["routineResults"]["options"]> | undefined;
   const options = () => {
     optionsCall ??= window.openbot.routineResults.options(serverId).finally(() => {
       optionsCall = undefined;

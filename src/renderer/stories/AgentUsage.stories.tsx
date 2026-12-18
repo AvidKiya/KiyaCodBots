@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { AgentUsagePanel } from "../src/features/usage/AgentUsagePanel";
 import { PlatformProvider } from "../src/platform";
 import { mockHostAnalytics } from "../src/preview/mock-agent-analytics";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 
 type UsageStoryState =
   | "ready"
@@ -61,7 +61,7 @@ function UsageStory(props: {
   machine?: "normal" | "high";
 }) {
   const previous = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockKiyaCodBots();
   window.openbot = mock.api;
   mock.api.agent.getHostAnalytics = async (input) => {
     if (props.state === "error") throw new Error("Host is offline.");

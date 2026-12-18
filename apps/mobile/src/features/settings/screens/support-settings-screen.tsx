@@ -14,8 +14,8 @@ import { showConfirmSheet } from "@/shared/lib/state-feedback";
 import { useText } from "@/shared/lib/text";
 
 const DISCORD_URL = "https://discord.openbot.run";
-const SUPPORT_X_HANDLE = "@OpenBot_";
-const SUPPORT_X_URL = "https://x.com/OpenBot_";
+const SUPPORT_X_HANDLE = "@KiyaCodBots_";
+const SUPPORT_X_URL = "https://x.com/KiyaCodBots_";
 
 export function SupportSettingsScreen() {
   const { t } = useText();

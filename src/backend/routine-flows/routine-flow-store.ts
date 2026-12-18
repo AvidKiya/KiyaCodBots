@@ -13,7 +13,7 @@ import { type DynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { databaseRow, databaseRows, placeholders } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { routineFlowConnectProblem, routineFlowDepths } from "./routine-flow-graph";
 
 export class RoutineFlowError extends Error {}
@@ -32,7 +32,7 @@ export interface RoutineFlowRun extends Pick<RoutineRun, "kind" | "source"> {
 }
 
 export interface RoutineFlowStoreOptions {
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   createId?: () => string;
 }
 
@@ -53,7 +53,7 @@ const RUN_STATUSES = [
 ] as const satisfies readonly RoutineRunStatus[];
 
 export class RoutineFlowStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #createId: () => string;
 
   constructor(options: RoutineFlowStoreOptions) {

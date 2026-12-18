@@ -789,7 +789,7 @@ function endSessionRequest(sessionId: string): Promise<Response> {
       headers: {
         Cookie: `__Host-openbot-web=${accountToken}`,
         Origin: API,
-        "X-OpenBot-Browser": "1",
+        "X-KiyaCodBots-Browser": "1",
         "Content-Type": "application/json",
       },
       body: "{}",

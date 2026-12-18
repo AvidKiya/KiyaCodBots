@@ -24,7 +24,7 @@ import run.openbot.mobile.wear.core.WatchText
 import run.openbot.mobile.wear.data.ComplicationData
 import run.openbot.mobile.wear.data.WidgetSource
 import run.openbot.mobile.wear.surface.SurfaceServers
-import run.openbot.mobile.wear.ui.OpenBotTheme
+import run.openbot.mobile.wear.ui.KiyaCodBotsTheme
 import run.openbot.mobile.wear.ui.SectionHeader
 import run.openbot.mobile.wear.ui.WatchIcon
 import run.openbot.mobile.wear.ui.WatchScreen
@@ -45,7 +45,7 @@ class ComplicationServerActivity : ComponentActivity() {
     val chosen = SurfaceServers.complicationServer(instance)
     val appServer = ComplicationData.load().server
     setContent {
-      OpenBotTheme {
+      KiyaCodBotsTheme {
         AppScaffold {
           WatchScreen { spec ->
             item { SectionHeader(spec, text(TextKey.SERVERS)) }
@@ -62,7 +62,7 @@ class ComplicationServerActivity : ComponentActivity() {
   private fun choose(instance: Int, serverId: String?) {
     SurfaceServers.chooseComplicationServer(instance, serverId)
     runCatching {
-      ComplicationDataSourceUpdateRequester.create(this, ComponentName(this, OpenBotComplicationService::class.java))
+      ComplicationDataSourceUpdateRequester.create(this, ComponentName(this, KiyaCodBotsComplicationService::class.java))
         .requestUpdate(instance)
     }
     setResult(Activity.RESULT_OK)
@@ -72,7 +72,7 @@ class ComplicationServerActivity : ComponentActivity() {
   private companion object {
     const val NO_INSTANCE = -1
     const val FOLLOW_KEY = "follow"
-    const val BRAND = "OpenBot"
+    const val BRAND = "KiyaCodBots"
   }
 }
 

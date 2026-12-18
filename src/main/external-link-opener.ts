@@ -11,12 +11,12 @@ import {
   externalLinkAppName,
 } from "@openbot/contracts/ipc";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Result, Schema } from "effect";
 import { windowsSystemTool } from "../backend/cli";
 import { PreferenceStore } from "./preference-file";
 
-const logger = createOpenBotLogger("external-links");
+const logger = createKiyaCodBotsLogger("external-links");
 
 export type ExternalLinkPreferenceStore = PreferenceStore<ExternalLinkPreference>;
 

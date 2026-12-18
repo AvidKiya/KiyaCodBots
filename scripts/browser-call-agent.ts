@@ -54,7 +54,7 @@ import type { BrowserHost } from "../src/backend/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import type { MeetAvatar } from "../src/backend/meet-avatar-stream";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { createMeetModels } from "../src/main/host-voice-model";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
@@ -198,7 +198,7 @@ async function checkRemoteArchive(
 export async function checkInterruptedCall(root: string, browser: BrowserHost) {
   const folder = join(root, "restart");
   const home = join(folder, "home");
-  const db = new OpenBotDatabase(folder);
+  const db = new KiyaCodBotsDatabase(folder);
   const initial = new AgentStore(folder, home, db);
   await runCauseEffect(initial.initialize());
   const profile = { name: "Notes", description: "Test transcript", avatarSeed: "notes", avatarHue: 245 as const };
@@ -297,7 +297,7 @@ export async function checkInterruptedCall(root: string, browser: BrowserHost) {
     eventType: "conversation.updated",
   });
   db.close();
-  const database = new OpenBotDatabase(folder);
+  const database = new KiyaCodBotsDatabase(folder);
   const store = new AgentStore(folder, home, database);
   const mailbox = new MailboxStore(folder, store.sharedRoot, database);
   const service = new AgentService({
@@ -441,7 +441,7 @@ export async function checkInterruptedCall(root: string, browser: BrowserHost) {
   }
 }
 
-class MeetingLookupDatabase extends OpenBotDatabase {
+class MeetingLookupDatabase extends KiyaCodBotsDatabase {
   readonly lookedUp: string[] = [];
 
   override meetingMessages(agentId: string, mainThreadId: string, threadId: string, marker: string) {
@@ -602,7 +602,7 @@ async function checkDeferredArchive(root: string, browser: BrowserHost, followUp
   const { agentId, taskId, deliveryId } = followUp;
   const folder = join(root, "agent-data");
   for (const firstRestart of [true, false]) {
-    const database = new OpenBotDatabase(folder);
+    const database = new KiyaCodBotsDatabase(folder);
     const store = new AgentStore(folder, join(root, "home"), database);
     const mailbox = new MailboxStore(folder, store.sharedRoot, database);
     const service = new AgentService({
@@ -631,8 +631,8 @@ async function checkDeferredArchive(root: string, browser: BrowserHost, followUp
       await runCauseEffect(service.initialize({ beforeProviderStart }));
       const link = "https://meet.google.com/abc-defg-hij";
       for (const text of [link, `join here ${link}`, `/meet ${link}`, "/meet leave"]) {
-        await assert.rejects(runCauseEffect(service.sendMessage({ agentId, text })), /is off in OpenBot/u);
-        await assert.rejects(runCauseEffect(service.sendQueuedMessage({ agentId, text })), /is off in OpenBot/u);
+        await assert.rejects(runCauseEffect(service.sendMessage({ agentId, text })), /is off in KiyaCodBots/u);
+        await assert.rejects(runCauseEffect(service.sendQueuedMessage({ agentId, text })), /is off in KiyaCodBots/u);
       }
       assert.equal(state(), "idle");
     } finally {
@@ -651,7 +651,7 @@ export async function testTranscript(
   let followUp: PendingFollowUp | undefined;
   const replies = process.argv.includes("--meet-chat") || process.argv.includes("--corrections");
   const folder = join(root, "agent-data");
-  const database = new OpenBotDatabase(folder);
+  const database = new KiyaCodBotsDatabase(folder);
   const store = new AgentStore(folder, join(root, "home"), database);
   const mailbox = new MailboxStore(folder, store.sharedRoot, database);
   const unavailableModels = new Set<MeetModelId>();
@@ -1130,7 +1130,7 @@ export async function testTranscript(
           });
           const retry = () => runCauseEffect(agents.sendMessage({ agentId, text: "try again now" }, sender));
           if (scenario !== "blocked") {
-            await assert.rejects(retry(), /is off in OpenBot/);
+            await assert.rejects(retry(), /is off in KiyaCodBots/);
             continue;
           }
           const failed = new Promise<void>((resolve) => {
@@ -1155,7 +1155,7 @@ export async function testTranscript(
         const sender = senderId ? { id: senderId, name: "Other member" } : undefined;
         await assert.rejects(
           runCauseEffect(agents.sendMessage({ agentId: agent.id, text }, sender)),
-          /is off in OpenBot/,
+          /is off in KiyaCodBots/,
         );
       },
       avatar: async (page) => {

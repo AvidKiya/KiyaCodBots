@@ -6,7 +6,7 @@ import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values"
 import { sourceText } from "@openbot/i18n/source";
 import { databaseRow, databaseRows, requiredStringColumn } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 
 export interface MemoryTables {
   table: string;
@@ -41,7 +41,7 @@ export class MemoryStore {
   readonly #columns: string;
 
   constructor(
-    readonly database: OpenBotDatabase,
+    readonly database: KiyaCodBotsDatabase,
     protected readonly tables: MemoryTables,
   ) {
     this.#columns = `memory_id, text, origin, source_turn_id, created_at, updated_at${tables.siteColumn ? ", site" : ""}`;

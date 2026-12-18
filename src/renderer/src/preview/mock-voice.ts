@@ -6,7 +6,7 @@ import {
   ELEVENLABS_VOICE_MODEL_ID,
   type GeminiLiveEvent,
   isLocalVoiceModelId,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
   SPEECH_MODEL_ID,
   type SpeechKeyProvider,
   type SpeechModelStatus,
@@ -49,7 +49,7 @@ const MOCK_SPEECH_ONLY_MODELS: VoiceServerModels = {
 function probeMockServer(address: string, apiKey: string | null): VoiceServerProbe {
   const url = new URL(address);
   if (url.hostname.includes("offline"))
-    return { ok: false, field: "address", message: `OpenBot could not connect to ${url.host}.` };
+    return { ok: false, field: "address", message: `KiyaCodBots could not connect to ${url.host}.` };
   if (apiKey === "wrong") return { ok: false, field: "apiKey", message: `${url.host} refused the API key.` };
   return { ok: true, models: clone(url.port === "8880" ? MOCK_SPEECH_ONLY_MODELS : MOCK_SERVER_MODELS) };
 }
@@ -161,7 +161,7 @@ export function createMockVoice(options: MockVoiceOptions, { emit, schedule }: M
     }
   };
 
-  const voice: OpenBotDesktopApi["voice"] = {
+  const voice: KiyaCodBotsDesktopApi["voice"] = {
     getModelStatus: async () => status(settings.modelId),
     getModelStatuses: async () => VOICE_MODEL_IDS.map(status),
     prepareModel: () => download(settings.modelId),

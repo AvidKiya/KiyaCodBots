@@ -7,7 +7,7 @@ import type {
 import { DEFAULT_DYNAMIC_ISLAND_PREFERENCE, IDLE_DYNAMIC_ISLAND_PRESENTATION } from "@openbot/contracts/ipc";
 import { presentationPriority } from "@openbot/team-client/dynamic-island-presentation";
 import type { DynamicIslandNotchSize, DynamicIslandStateChangeReason, DynamicIslandViewState } from "@openbot/ui";
-import { OpenBotDynamicIsland } from "@openbot/ui/features/dynamic-island/OpenBotDynamicIsland";
+import { KiyaCodBotsDynamicIsland } from "@openbot/ui/features/dynamic-island/KiyaCodBotsDynamicIsland";
 import { useText } from "@openbot/ui/text";
 import { errorReference, type UserErrorDetails } from "@openbot/user-errors";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
@@ -311,7 +311,7 @@ export function DynamicIslandSurface() {
           onFocusOut={leaveFocusInteraction}
           onPointerDown={(event) => void requestKeyboard(event)}
         >
-          <OpenBotDynamicIsland
+          <KiyaCodBotsDynamicIsland
             presentation={presentation()}
             state={viewState()}
             displayMode={displayMode}

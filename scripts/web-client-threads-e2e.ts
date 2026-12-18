@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import type { AgentTask, AgentTasksSnapshot, ConversationSnapshot } from "@openbot/contracts/ipc";
 import { AGENT_THREADS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-threads-v1";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e, SHORT_PROMPT, waitFor, writeReport } from "./channel-e2e-support";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -51,10 +51,14 @@ assertMutationAllowed({
   instanceNamed: true,
   target: clientRecord.instanceId,
 });
-const client = await connectToDevApp(clientRecord.remoteDebuggingPort, createOpenBotLogger("web-client-threads-e2e"), {
-  expectedRendererPort: clientRecord.rendererPort,
-  ownerPid: clientRecord.pid,
-});
+const client = await connectToDevApp(
+  clientRecord.remoteDebuggingPort,
+  createKiyaCodBotsLogger("web-client-threads-e2e"),
+  {
+    expectedRendererPort: clientRecord.rendererPort,
+    ownerPid: clientRecord.pid,
+  },
+);
 const browser = await chromium.launch(
   browserExecutable ? { executablePath: browserExecutable } : { channel: "chrome" },
 );

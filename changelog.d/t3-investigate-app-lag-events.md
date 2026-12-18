@@ -22,5 +22,5 @@
 
 - Find slow app windows. When an app window has two or more tasks over 200 ms in a minute, the app
   records a short CPU profile of that window and, with analytics on, sends the names and places of
-  the five busiest functions of OpenBot's window code (`system_renderer_profile`), at most once in
+  the five busiest functions of KiyaCodBots's window code (`system_renderer_profile`), at most once in
   six hours. It sends no URL, path, value or text of the user.

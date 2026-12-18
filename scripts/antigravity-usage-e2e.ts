@@ -462,7 +462,8 @@ try {
   assert.equal(basename(run.cwd ?? ""), basename(run.home ?? "-"), "it runs in the private home");
   assert.equal(run.email, FIRST, "the command reads the account's own token");
   assert.equal(run.target, await realpath(first.token), "through a link to the account's token file");
-  if (process.platform !== "win32") assert.equal(run.symlinked, true, "OpenBot links the token and does not copy it");
+  if (process.platform !== "win32")
+    assert.equal(run.symlinked, true, "KiyaCodBots links the token and does not copy it");
   assert.deepEqual(run.env, {
     force: "1",
     update: "true",

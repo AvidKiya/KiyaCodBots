@@ -1,8 +1,8 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { app, type BrowserWindow, type NativeImage } from "electron";
 import { ensureMacApplicationPresence } from "./main-window-state";
 
-const logger = createOpenBotLogger("mac-dock");
+const logger = createKiyaCodBotsLogger("mac-dock");
 
 const dockWindows = new Set<BrowserWindow>();
 let hiddenWithoutWindow: boolean | null = null;

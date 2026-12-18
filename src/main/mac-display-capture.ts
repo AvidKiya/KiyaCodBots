@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("mac-display-capture");
+const logger = createKiyaCodBotsLogger("mac-display-capture");
 const requireModule = createRequire(import.meta.url);
 
 const CORE_GRAPHICS = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
@@ -46,7 +46,7 @@ function coreGraphics(): CoreGraphics | null {
     const koffi: typeof Koffi = requireModule("koffi");
     const library = koffi.load(CORE_GRAPHICS);
     const foundation = koffi.load(CORE_FOUNDATION);
-    koffi.struct("OpenBotDisplayRect", { x: "double", y: "double", width: "double", height: "double" });
+    koffi.struct("KiyaCodBotsDisplayRect", { x: "double", y: "double", width: "double", height: "double" });
     const createString = foundation.func("void *CFStringCreateWithCString(void *, const char *, uint32_t)");
     const release = foundation.func("void CFRelease(void *)");
     const spaceName = createString(null, "kCGColorSpaceSRGB", UTF8_ENCODING);
@@ -62,7 +62,7 @@ function coreGraphics(): CoreGraphics | null {
         "void *CGBitmapContextCreate(void *, size_t, size_t, size_t, size_t, void *, uint32_t)",
       ),
       setBlendMode: library.func("void CGContextSetBlendMode(void *, int)"),
-      drawImage: library.func("void CGContextDrawImage(void *, OpenBotDisplayRect, void *)"),
+      drawImage: library.func("void CGContextDrawImage(void *, KiyaCodBotsDisplayRect, void *)"),
       releaseContext: library.func("void CGContextRelease(void *)"),
       srgb,
     };

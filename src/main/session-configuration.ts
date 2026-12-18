@@ -4,7 +4,7 @@ import { playableMediaKind } from "@openbot/contracts/attachment-files";
 import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@openbot/contracts/chat-visual";
 import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
 import type { AppTranslate } from "@openbot/i18n";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { app, session } from "electron";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
@@ -126,7 +126,7 @@ export function configureAttachmentProtocol({
   attachmentPreviews,
   translate,
 }: AttachmentProtocolDependencies): void {
-  const logger = createOpenBotLogger("attachment-protocol");
+  const logger = createKiyaCodBotsLogger("attachment-protocol");
   const unavailableVisual = (url: URL, reason: UnavailablePageReason) =>
     chatVisualUnavailableResponse(url, unavailablePageText(translate, reason));
   session.defaultSession.protocol.handle("openbot-attachment", async (request) => {

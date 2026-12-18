@@ -19,7 +19,7 @@ import { z } from "zod";
 import type { DashboardRefreshOutcome } from "../dashboard-refresher";
 import { DashboardChangeRefused, type DashboardStore } from "../dashboard-store";
 import { StoredStateFailure } from "../stored-state-effects";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 
 export type AgentDashboard = Pick<DashboardStore, "getSnapshot" | "mutate" | "removeAgent"> & {
   runRefresh: (cardId: string) => Effect.Effect<DashboardRefreshOutcome>;
@@ -78,7 +78,7 @@ export const dashboardToolSchema = z.strictObject({
 
 type DashboardToolArguments = z.infer<typeof dashboardToolSchema>;
 
-const SAVE_FAILED = "OpenBot could not save the Dashboard.";
+const SAVE_FAILED = "KiyaCodBots could not save the Dashboard.";
 
 function listedStat(body: DashboardStatBody) {
   return {
@@ -144,7 +144,11 @@ function refreshFailureText(outcome: Exclude<DashboardRefreshOutcome, "ok">) {
   }
 }
 
-function listDashboard(snapshot: DashboardSnapshot, agentId: string, cardId: string | undefined): OpenBotToolResponse {
+function listDashboard(
+  snapshot: DashboardSnapshot,
+  agentId: string,
+  cardId: string | undefined,
+): KiyaCodBotsToolResponse {
   if (cardId !== undefined) {
     const card = snapshot.cards.find((candidate) => candidate.id === cardId);
     return card
@@ -195,7 +199,7 @@ function refusalResponse(
   refusal: DashboardChangeRefused,
   body: DashboardCardBody | undefined,
   args: DashboardToolArguments,
-): OpenBotToolResponse {
+): KiyaCodBotsToolResponse {
   if (refusal.reason === "size" && body) {
     const nearest = dashboardNearestSize(body, args.cols ?? 1, args.rows ?? 1);
     return nearest
@@ -286,7 +290,7 @@ export function runDashboardTool(
   agentId: string,
   args: DashboardToolArguments,
   newCardId: () => string,
-): Effect.Effect<OpenBotToolResponse, StoredStateFailure> {
+): Effect.Effect<KiyaCodBotsToolResponse, StoredStateFailure> {
   if (args.action === "list") return Effect.succeed(listDashboard(dashboard.getSnapshot(), agentId, args.cardId));
   const planned = changeFor(args, agentId, newCardId);
   if ("error" in planned) return Effect.succeed(openBotToolFailure(planned.error));

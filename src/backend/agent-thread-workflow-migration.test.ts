@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { migrateKiyaCodBotsDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -16,7 +16,7 @@ function databaseAt(version: number): DatabaseSync {
   db.exec(`CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
     CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateKiyaCodBotsDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
   return db;
 }
@@ -110,7 +110,7 @@ describe("agent thread workflow migration", () => {
       const db = databaseAt(source);
       seed(db, source);
       const before = contents(db);
-      migrateOpenBotDatabase(db);
+      migrateKiyaCodBotsDatabase(db);
       expectThreadsKept(before, contents(db));
       expect(threadColumns(db).at(-1)).toBe("workflow_id");
       expect(workflowIndex(db)).toContain("WHERE workflow_id IS NOT NULL");
@@ -122,7 +122,7 @@ describe("agent thread workflow migration", () => {
     const db = databaseAt(76);
     seed(db, 76);
     const before = contents(db);
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     const after = contents(db);
     for (const [table, rows] of Object.entries(before)) {
       if (table !== "projection_agent_threads") expect(after[table], table).toEqual(rows);
@@ -140,14 +140,14 @@ describe("agent thread workflow migration", () => {
     const columnsBefore = threadColumns(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=77
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 77 failed");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("migration to version 77 failed");
     expect(contents(db)).toEqual(before);
     expect(threadColumns(db)).toEqual(columnsBefore);
     expect(workflowIndex(db)).toBeUndefined();
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version=77").all()).toEqual([]);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expectThreadsKept(before, contents(db));
     expectHealthy(db);
   });
@@ -157,7 +157,7 @@ describe("agent thread workflow migration", () => {
     seed(db, 76);
     db.exec("ALTER TABLE projection_agent_threads ADD COLUMN workflow_id TEXT");
     db.exec("UPDATE projection_agent_threads SET workflow_id='workflow-leads' WHERE thread_id='openbot-thread-open'");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(threadColumns(db).filter((name) => name === "workflow_id")).toEqual(["workflow_id"]);
     expect(db.prepare("SELECT thread_id, workflow_id FROM projection_agent_threads ORDER BY thread_id").all()).toEqual([
       { thread_id: "openbot-thread-closed", workflow_id: null },
@@ -174,9 +174,9 @@ describe("agent thread workflow migration", () => {
     const before = contents(db);
     const columnsBefore = threadColumns(db);
     db.exec("INSERT INTO schema_migrations VALUES(85,'now')");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("newer than this application supports");
     db.exec("DELETE FROM schema_migrations WHERE version=85; DELETE FROM schema_migrations WHERE version=54");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 54");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("missing version 54");
     expect(contents(db)).toEqual(before);
     expect(threadColumns(db)).toEqual(columnsBefore);
     expect(workflowIndex(db)).toBeUndefined();
@@ -185,17 +185,17 @@ describe("agent thread workflow migration", () => {
   it("refuses to open a version 77 database in an older application", () => {
     const db = databaseAt(76);
     seed(db, 76);
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     const after = contents(db);
     db.exec("INSERT INTO schema_migrations VALUES(85,'now')");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("newer than this application supports");
     expect(contents(db)).toEqual(after);
   });
 
   it("gives an agent one thread per workflow, also when it is archived, and keeps other agents apart", () => {
     const db = databaseAt(76);
     seed(db, 76);
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     insertWorkflowThread(db, "openbot-thread-workflow", "openbot-workflow-builder", "workflow-leads");
     db.exec("UPDATE projection_agent_threads SET archived_at='2026-12-02T08:00:00.000Z' WHERE workflow_id IS NOT NULL");
     expect(() =>

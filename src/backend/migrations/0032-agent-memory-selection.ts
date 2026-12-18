@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { KiyaCodBotsMigration } from "./migration";
 import { type DynamicRecord, isDynamicRecord, isString } from "./runtime-values";
 
 export const AGENT_MEMORY_SELECTION_SCHEMA_SQL = `
@@ -94,7 +94,7 @@ function migrateAgentMemorySelection(db: DatabaseSync): void {
   }
 }
 
-export const migration: OpenBotMigration = {
+export const migration: KiyaCodBotsMigration = {
   version: 32,
   name: "agent-memory-selection",
   up: migrateAgentMemorySelection,

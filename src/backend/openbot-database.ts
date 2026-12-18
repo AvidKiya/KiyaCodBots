@@ -109,7 +109,7 @@ export interface StreamingMessageWrite {
 
 export type StreamingMessageResult = { revision: number } | { error: unknown };
 
-export class OpenBotDatabase {
+export class KiyaCodBotsDatabase {
   readonly #core: DatabaseCore;
   readonly usage: AgentUsage;
   readonly #conversations: ConversationQueries;

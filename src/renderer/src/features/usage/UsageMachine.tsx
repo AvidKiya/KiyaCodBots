@@ -1,5 +1,5 @@
 import { hostedPlanMachineMetrics } from "@openbot/contracts/hosted-servers";
-import type { MachineMetrics, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi, MachineMetrics } from "@openbot/contracts/ipc";
 import { MACHINE_RESOURCES_CAPABILITY } from "@openbot/contracts/team-protocol/machine-resources-v1";
 import { STORAGE_USER_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/storage-user-files-v1";
 import { UsageMachineMeter } from "@openbot/ui/features/usage/UsageMachineMeter";
@@ -15,7 +15,7 @@ const MACHINE_REFRESH_CHECK_MS = 1_000;
 const USER_FILES_REFRESH_MS = 60_000;
 const USER_FILES_REFRESH_CHECK_MS = 5_000;
 
-type MachinePort = Pick<OpenBotDesktopApi["storage"], "getMachineMetrics" | "getDisk">;
+type MachinePort = Pick<KiyaCodBotsDesktopApi["storage"], "getMachineMetrics" | "getDisk">;
 
 function machinePort(): MachinePort {
   return window.openbot.storage;

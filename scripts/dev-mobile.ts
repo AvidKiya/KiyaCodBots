@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { parseMobileConnectUrl } from "@openbot/contracts/mobile-connect";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { connectToDevApp } from "./dev-automation/cdp-client";
 import { type DevInstanceRecord, readDevInstanceRecords, selectDevInstance } from "./dev-automation/instance-registry";
 import { isSameWorktree } from "./dev-automation/stack-registry";
@@ -24,8 +24,8 @@ const POLL_INTERVAL_MS = 1_000;
 const MOBILE_BUILD = "bun mobile:ios";
 
 const writeLine = (line: string) => process.stderr.write(`${line}\n`);
-const logger = createOpenBotLogger("dev-mobile", writeLine, "info");
-const cdpLogger = createOpenBotLogger("dev-mobile", writeLine, "warn");
+const logger = createKiyaCodBotsLogger("dev-mobile", writeLine, "info");
+const cdpLogger = createKiyaCodBotsLogger("dev-mobile", writeLine, "warn");
 const runCommand = promisify(execFile);
 
 export interface DevMobileOptions {
@@ -203,9 +203,9 @@ async function selectSimulator(requested: string | null): Promise<string> {
     } catch {}
   }
   const [udid, ...extra] = withApp;
-  if (!udid) throw new Error("No booted simulator has OpenBot installed. Run without --pair-only to build it.");
+  if (!udid) throw new Error("No booted simulator has KiyaCodBots installed. Run without --pair-only to build it.");
   if (extra.length > 0) {
-    throw new Error(`Several booted simulators have OpenBot. Pass --simulator=<udid>: ${withApp.join(", ")}`);
+    throw new Error(`Several booted simulators have KiyaCodBots. Pass --simulator=<udid>: ${withApp.join(", ")}`);
   }
   return udid;
 }

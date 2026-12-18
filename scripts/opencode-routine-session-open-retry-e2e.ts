@@ -16,7 +16,7 @@ const home = join(root, "home");
 const fakeOpenCode = join(root, "opencode");
 const fakeLog = join(root, "opencode.jsonl");
 const holdNew = join(root, "hold-new");
-const agentsRoot = join(home, "OpenBot", "Agents");
+const agentsRoot = join(home, "KiyaCodBots", "Agents");
 
 const ROUTINE_WAITS_MS = new Set([5 * 60_000, 15 * 60_000, 30 * 60_000]);
 const SPEED = 300;
@@ -38,7 +38,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const WRAPPER = `#!/bin/sh
 if [ "$1" = "--version" ]; then echo 2.4.5; exit 0; fi
@@ -117,7 +117,7 @@ function pass(name: string, condition: boolean, detail?: string) {
 }
 
 await writeFile(fakeOpenCode, WRAPPER, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

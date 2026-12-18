@@ -9,27 +9,27 @@ import { App } from "../App";
 import { syncColorScheme } from "../color-scheme";
 import { syncLogoColor } from "../logo-color";
 import { createLandingPreviewOptions } from "./landing-fixtures";
-import { createMockOpenBot, type MockOpenBotControls, type MockOpenBotOptions } from "./mock-openbot";
+import { createMockKiyaCodBots, type MockKiyaCodBotsControls, type MockKiyaCodBotsOptions } from "./mock-openbot";
 
 const LANDING_PREVIEW_READY_RETRY_MS = 250;
 
-export interface OpenBotPlaygroundDependencies {
-  createMock: (options?: MockOpenBotOptions) => MockOpenBotControls;
+export interface KiyaCodBotsPlaygroundDependencies {
+  createMock: (options?: MockKiyaCodBotsOptions) => MockKiyaCodBotsControls;
   loadLandingController?: () => Promise<typeof import("./landing-demo")>;
   renderApp: () => JSX.Element;
 }
 
-export interface OpenBotPlaygroundProps {
-  dependencies?: OpenBotPlaygroundDependencies;
-  options?: MockOpenBotOptions | undefined;
+export interface KiyaCodBotsPlaygroundProps {
+  dependencies?: KiyaCodBotsPlaygroundDependencies;
+  options?: MockKiyaCodBotsOptions | undefined;
   variant?: "default" | "landing";
   theme?: "dark" | "light";
 }
 
-export function OpenBotPlayground(props: OpenBotPlaygroundProps) {
+export function KiyaCodBotsPlayground(props: KiyaCodBotsPlaygroundProps) {
   const landingPreview = props.variant === "landing";
   const dependencies = props.dependencies ?? {
-    createMock: createMockOpenBot,
+    createMock: createMockKiyaCodBots,
     renderApp: () => <App landingPreview={landingPreview} />,
   };
   const previousApi = window.openbot;

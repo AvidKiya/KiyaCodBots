@@ -10,7 +10,7 @@ import {
 import type { GoogleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
 import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, registerSecretValue, toLogValue } from "@openbot/logging";
 import { Effect, Semaphore } from "effect";
 import { runCauseEffect } from "./effect-boundary";
 import type { McpToolMeter } from "./google-mcp-usage";
@@ -40,7 +40,7 @@ import {
 } from "./mcp-approval-relay";
 import { McpOperationError, mcpCall, mcpSync } from "./mcp-effects";
 
-const logger = createOpenBotLogger("mcp-oauth-proxy");
+const logger = createKiyaCodBotsLogger("mcp-oauth-proxy");
 
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 const POST_HEADER_TIMEOUT_MS = 5 * 60_000;
@@ -654,7 +654,7 @@ function clientInfo(client: McpOAuthProxyClient, agentKey: string | null): Clien
     : null;
   return {
     name: "openbot",
-    title: name ? `${name} (OpenBot)` : "OpenBot",
+    title: name ? `${name} (KiyaCodBots)` : "KiyaCodBots",
     version: client.version,
     websiteUrl: "https://openbot.run",
   };

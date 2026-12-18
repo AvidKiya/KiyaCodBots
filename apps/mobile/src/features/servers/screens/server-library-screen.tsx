@@ -49,7 +49,7 @@ import {
   FilePlay,
   FileSpreadsheet,
   FileText,
-  type OpenBotIcon,
+  type KiyaCodBotsIcon,
 } from "@/shared/ui/icons";
 
 const PADDING = 20;
@@ -69,7 +69,7 @@ const TYPE_LABEL = {
   other: "mobile.server.library.type.other",
 } as const satisfies Record<FileTypeFilter, MobileTextKey>;
 
-const TYPE_ICON: Record<FileType, OpenBotIcon> = {
+const TYPE_ICON: Record<FileType, KiyaCodBotsIcon> = {
   images: FileImage,
   documents: FileText,
   code: FileCode,

@@ -1,21 +1,21 @@
 import type { DatabaseSync } from "node:sqlite";
 import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { withTransaction } from "./database/sqlite-transaction";
-import type { OpenBotMigration } from "./migrations/migration";
+import type { KiyaCodBotsMigration } from "./migrations/migration";
 import { MIGRATIONS } from "./migrations/registry";
 
 const BASELINE_SCHEMA_VERSION = 8;
 
-export interface OpenBotMigrationOptions {
+export interface KiyaCodBotsMigrationOptions {
   appliedAt?: string;
   warn?: (message: string, error: unknown) => void;
   closedCleanly?: boolean;
   throughVersion?: number;
 }
 
-const logger = createOpenBotLogger("openbot-database-schema");
+const logger = createKiyaCodBotsLogger("openbot-database-schema");
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]?.version ?? BASELINE_SCHEMA_VERSION;
 
@@ -29,11 +29,11 @@ export function openBotDatabaseNeedsMigration(db: DatabaseSync): boolean {
   return MIGRATIONS.some((migration) => migration.version > currentVersion);
 }
 
-export function migrateOpenBotDatabase(db: DatabaseSync, options: OpenBotMigrationOptions = {}): void {
-  if (applyOpenBotMigrations(db, options)) assertQuickCheck(db);
+export function migrateKiyaCodBotsDatabase(db: DatabaseSync, options: KiyaCodBotsMigrationOptions = {}): void {
+  if (applyKiyaCodBotsMigrations(db, options)) assertQuickCheck(db);
 }
 
-export function applyOpenBotMigrations(db: DatabaseSync, options: OpenBotMigrationOptions = {}): boolean {
+export function applyKiyaCodBotsMigrations(db: DatabaseSync, options: KiyaCodBotsMigrationOptions = {}): boolean {
   validateMigrationRegistry();
   const appliedAt = options.appliedAt ?? new Date().toISOString();
   const isNewDatabase = !hasExistingSchema(db);
@@ -51,8 +51,8 @@ export function applyOpenBotMigrations(db: DatabaseSync, options: OpenBotMigrati
       violations ??= readOldForeignKeyViolations(db);
       violations = runMigration(db, migration, appliedAt, violations);
     } catch (error) {
-      logger.error(`OpenBot database migration to version ${migration.version} failed.`, toLogValue(error));
-      throw new Error(`OpenBot database migration to version ${migration.version} failed.`, {
+      logger.error(`KiyaCodBots database migration to version ${migration.version} failed.`, toLogValue(error));
+      throw new Error(`KiyaCodBots database migration to version ${migration.version} failed.`, {
         cause: error,
       });
     }
@@ -64,7 +64,7 @@ export function applyOpenBotMigrations(db: DatabaseSync, options: OpenBotMigrati
         db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
       } catch (error) {
         const warn = options.warn ?? ((message: string, cause: unknown) => logger.warn(message, toLogValue(cause)));
-        warn(`OpenBot database migration to version ${migration.version} succeeded, but VACUUM failed.`, error);
+        warn(`KiyaCodBots database migration to version ${migration.version} succeeded, but VACUUM failed.`, error);
       }
     }
   }
@@ -77,7 +77,7 @@ function validateMigrationRegistry(): void {
   for (const migration of MIGRATIONS) {
     if (!Number.isInteger(migration.version) || migration.version !== expectedVersion) {
       throw new Error(
-        `OpenBot database migrations must be contiguous from version ${BASELINE_SCHEMA_VERSION}; expected ${expectedVersion}.`,
+        `KiyaCodBots database migrations must be contiguous from version ${BASELINE_SCHEMA_VERSION}; expected ${expectedVersion}.`,
       );
     }
     expectedVersion += 1;
@@ -100,7 +100,7 @@ function readAppliedVersions(db: DatabaseSync): number[] {
     .all()
     .map((row) => {
       if (!isDynamicRecord(row) || !isNumber(row.version) || !Number.isInteger(row.version)) {
-        throw new Error("OpenBot database contains an invalid schema migration version.");
+        throw new Error("KiyaCodBots database contains an invalid schema migration version.");
       }
       return row.version;
     });
@@ -108,7 +108,9 @@ function readAppliedVersions(db: DatabaseSync): number[] {
 
 export class NewerDatabaseError extends Error {
   constructor(databaseVersion: number, supportedVersion: number) {
-    super(`OpenBot database version ${databaseVersion} is newer than this application supports (${supportedVersion}).`);
+    super(
+      `KiyaCodBots database version ${databaseVersion} is newer than this application supports (${supportedVersion}).`,
+    );
   }
 }
 
@@ -125,7 +127,7 @@ function validateAppliedVersions(versions: number[]): void {
   const applied = new Set(baselineAndLater);
   for (let version = BASELINE_SCHEMA_VERSION; version <= newestVersion; version += 1) {
     if (!applied.has(version)) {
-      throw new Error(`OpenBot database migration history is missing version ${version}.`);
+      throw new Error(`KiyaCodBots database migration history is missing version ${version}.`);
     }
   }
 }
@@ -137,7 +139,7 @@ function latestAppliedVersion(versions: number[]): number {
 
 function runMigration(
   db: DatabaseSync,
-  migration: OpenBotMigration,
+  migration: KiyaCodBotsMigration,
   appliedAt: string,
   violationsBefore: ReadonlyMap<string, number>,
 ): Map<string, number> {
@@ -161,7 +163,7 @@ function assertForeignKeys(db: DatabaseSync, before: ReadonlyMap<string, number>
   if (added.length > 0) {
     const total = added.reduce((sum, [, count]) => sum + count, 0);
     const references = added.map(([reference]) => reference).join(", ");
-    throw new Error(`OpenBot database migration produced ${total} foreign-key violation(s) in ${references}.`);
+    throw new Error(`KiyaCodBots database migration produced ${total} foreign-key violation(s) in ${references}.`);
   }
   return violations;
 }
@@ -178,9 +180,12 @@ function readForeignKeyViolations(db: DatabaseSync): Map<string, number> {
 function readOldForeignKeyViolations(db: DatabaseSync): Map<string, number> {
   const violations = readForeignKeyViolations(db);
   if (violations.size > 0) {
-    logger.warn("The OpenBot database has foreign-key violations from before this upgrade. They stay as they are.", {
-      violations: Object.fromEntries(violations),
-    });
+    logger.warn(
+      "The KiyaCodBots database has foreign-key violations from before this upgrade. They stay as they are.",
+      {
+        violations: Object.fromEntries(violations),
+      },
+    );
   }
   return violations;
 }
@@ -196,6 +201,6 @@ export function assertQuickCheck(db: DatabaseSync): void {
 
 export function assertQuickCheckResult(problems: readonly unknown[]): void {
   if (problems.length === 1 && problems[0] === "ok") return;
-  logger.error("The OpenBot database failed its integrity check.", { problems });
+  logger.error("The KiyaCodBots database failed its integrity check.", { problems });
   throw new DamagedDatabaseError(sourceText("error.backend.databaseIntegrity"));
 }

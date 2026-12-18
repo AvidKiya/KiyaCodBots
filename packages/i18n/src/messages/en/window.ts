@@ -1,10 +1,10 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("window", {
-  "window.localHostTitle": "OpenBot Local Host",
-  "window.localClientTitle": "OpenBot Local Client",
+  "window.localHostTitle": "KiyaCodBots Local Host",
+  "window.localClientTitle": "KiyaCodBots Local Client",
   "window.computerUsePermissionTitle": "Turn on Computer Use",
-  "window.rendererStoppedTitle": "OpenBot stopped working",
+  "window.rendererStoppedTitle": "KiyaCodBots stopped working",
   "window.rendererStoppedBody": "The window stopped several times. Your chats are saved, and your agents keep working.",
   "window.rendererStoppedReload": "Reload",
 });

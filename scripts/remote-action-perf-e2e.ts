@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
 import { type Browser, chromium, type ElementHandle, type Locator, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
@@ -28,7 +28,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const READY_MARK = "openbot:remote-workspace-ready";
 const QUIET_MS = 700;
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
@@ -203,7 +203,7 @@ async function hostRenderer(): Promise<Page> {
         return candidate;
       }
     }
-  throw new Error("The host app has no window with the OpenBot bridge.");
+  throw new Error("The host app has no window with the KiyaCodBots bridge.");
 }
 
 function renameOnHost(from: string, to: string): HostAction {

@@ -41,7 +41,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -326,7 +326,7 @@ const report: {
 } = { passed: false };
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -383,7 +383,7 @@ try {
   report.workerDeliveries = deliveries(worker.id);
   assert.ok(
     !report.events.some((entry) => entry.event === "interrupt"),
-    "OpenBot does not stop the quiet turn while the worker's background subagent runs.",
+    "KiyaCodBots does not stop the quiet turn while the worker's background subagent runs.",
   );
   assert.ok(
     !report.events.some((entry) => entry.event === "background-stopped"),
@@ -434,7 +434,7 @@ try {
     events().some((entry) => entry.event === "background-finished" && entry.pid === hungPid),
   );
   await waitFor(
-    "OpenBot to stop the hung quiet turn after the background work ends",
+    "KiyaCodBots to stop the hung quiet turn after the background work ends",
     () => events().some((entry) => entry.event === "interrupt" && entry.pid === hungPid),
     QUIET_END_AFTER_WORK_MS + 15_000,
   );

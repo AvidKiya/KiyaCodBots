@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { readAppliedVersions, readNormalizedDeclarations } from "./migration-harness";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { migrateKiyaCodBotsDatabase } from "./openbot-database-schema";
 import recordedSchemaHistory from "./openbot-database-schema-history.json";
 
 const appliedAt = "2026-09-03T10:00:00.000Z";
@@ -19,7 +19,7 @@ afterEach(async () => {
   await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
 });
 
-describe("OpenBot database build paths", () => {
+describe("KiyaCodBots database build paths", () => {
   it("gives a new install the schema that the recorded history of every migration makes", async () => {
     const fresh = await newInstallDatabase();
     const recorded = new Map<string, string>();
@@ -40,7 +40,7 @@ describe("OpenBot database build paths", () => {
   });
 });
 
-describe("OpenBot database migration history", () => {
+describe("KiyaCodBots database migration history", () => {
   it("keeps the schema change of every recorded migration", async () => {
     const actual = await schemaChangesByVersion();
 
@@ -80,7 +80,7 @@ const MEASURED_LARGE_TABLE_CHANGES: Record<string, readonly string[]> = {
   ],
 };
 
-describe("OpenBot database migrations of large tables", () => {
+describe("KiyaCodBots database migrations of large tables", () => {
   it("lists each migration that changes a large table that exists, so that its cost is measured", () => {
     const history: Record<string, SchemaChanges> = recordedSchemaHistory;
     const existing = new Set<string>();
@@ -129,7 +129,7 @@ async function schemaChangesByVersion(): Promise<Record<string, SchemaChanges>> 
       BEGIN SELECT RAISE(ABORT, '${STOP_MESSAGE}'); END;
     `);
     try {
-      migrateOpenBotDatabase(database, { appliedAt });
+      migrateKiyaCodBotsDatabase(database, { appliedAt });
     } catch (error) {
       if (!(error instanceof Error && error.cause instanceof Error && error.cause.message.includes(STOP_MESSAGE))) {
         throw error;
@@ -163,7 +163,7 @@ function diffDeclarations(before: ReadonlyMap<string, string>, after: ReadonlyMa
 
 async function newInstallDatabase(): Promise<DatabaseSync> {
   const database = await openDatabase();
-  migrateOpenBotDatabase(database, { appliedAt });
+  migrateKiyaCodBotsDatabase(database, { appliedAt });
   return database;
 }
 

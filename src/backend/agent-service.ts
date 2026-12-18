@@ -232,7 +232,7 @@ import {
 import type { ProviderAccountsPart } from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
 import type { QueueEditRequest } from "@openbot/contracts/team-protocol/queue-edit-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText, toLogValue } from "@openbot/logging";
 import { meetCommand } from "@openbot/team-client/meet-transcript";
 import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@openbot/team-client/workflow-decoding";
 import { type CauseCode, classifyFailure, isCauseCode } from "@openbot/telemetry";
@@ -333,8 +333,8 @@ import {
   type AgentFeedback,
   type AgentMessageSteer,
   type AgentServerClaims,
+  KiyaCodBotsToolRouter,
   type McpServerOwnerHooks,
-  OpenBotToolRouter,
 } from "./agent/openbot-tool-router";
 import { PlanContinuation } from "./agent/plan-continuation";
 import { ProfileClients } from "./agent/profile-clients";
@@ -520,11 +520,11 @@ import {
   resolveWorkspaceFile,
 } from "./workspace-paths";
 
-const logger = createOpenBotLogger("agent-service");
+const logger = createKiyaCodBotsLogger("agent-service");
 const WORKFLOW_BUILDER_NAME = "Workflow builder";
 const WORKFLOW_BUILDER_INSTRUCTIONS = `# Workflow builder
 
-You are the workflow builder of this OpenBot server. Your only job is to read and change the workflow that the person has open on the workflow canvas.
+You are the workflow builder of this KiyaCodBots server. Your only job is to read and change the workflow that the person has open on the workflow canvas.
 
 - Each message starts with a tag such as <workflow id="..." steps="..." />. The id is the workflow that is open. The steps are the ids of the steps that the person selected. When the tag has no steps, the person selected no step.
 - Before you change the workflow, read it with openbot.read_workflow and that id. Change it only with openbot.edit_workflow and that id.
@@ -533,8 +533,8 @@ You are the workflow builder of this OpenBot server. Your only job is to read an
 - Keep your replies short: one or two sentences that say what you changed or what you need to know. Do not repeat the workflow.
 `;
 
-const routingLogger = createOpenBotLogger("channel-routing");
-const errorLogger = createOpenBotLogger("agent-error");
+const routingLogger = createKiyaCodBotsLogger("channel-routing");
+const errorLogger = createKiyaCodBotsLogger("agent-error");
 
 const MEDIA_SERVICE_HOSTS: Readonly<Record<WorkflowCatalogProvider, string>> = {
   sunra: SUNRA_MCP_HOST,
@@ -840,7 +840,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #compaction: ContextCompaction;
   readonly #duplication: DuplicationGate;
   readonly #removal: AgentRemoval;
-  readonly #tools: OpenBotToolRouter;
+  readonly #tools: KiyaCodBotsToolRouter;
   readonly #sidebarLayout: AgentSidebar | null;
   readonly #libraryFolders: AgentLibraryFolders | null;
   readonly #dashboard: AgentDashboard | null;
@@ -2643,7 +2643,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       compaction: this.#compaction,
       apiKeys: options.agentApiKeys ?? null,
       deleteWithRevokedApproval: options.deleteWithRevokedApproval ?? ((_agentId, remove) => remove()),
-      logger: createOpenBotLogger("agent-removal"),
+      logger: createKiyaCodBotsLogger("agent-removal"),
       hooks: {
         emit: (event) => this.#emit(event),
         listAgents: () => this.listAgents(),
@@ -2697,7 +2697,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         settleModelMoves: () => this.#endpoints.runExclusive(() => Effect.void),
       },
     });
-    this.#tools = new OpenBotToolRouter({
+    this.#tools = new KiyaCodBotsToolRouter({
       capturedSteps: (session) => this.#threads.capturedWorkSteps(session).pipe(toToolOperationFailed),
       store,
       mailbox,
@@ -2844,8 +2844,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         interrupt: (agentId, turnId, mayStop) => {
           this.#turn.markAgentStop(turnId);
           return this.#interruptTurn(agentId, turnId, undefined, mayStop, true).pipe(
-            Effect.tap((stopped) => (stopped ? Effect.void : Effect.sync(() => this.#turn.forgetOpenBotStop(turnId)))),
-            Effect.tapError(() => Effect.sync(() => this.#turn.forgetOpenBotStop(turnId))),
+            Effect.tap((stopped) =>
+              stopped ? Effect.void : Effect.sync(() => this.#turn.forgetKiyaCodBotsStop(turnId)),
+            ),
+            Effect.tapError(() => Effect.sync(() => this.#turn.forgetKiyaCodBotsStop(turnId))),
             toToolOperationFailed,
           );
         },
@@ -4932,7 +4934,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     agentId: string,
   ) {
     if (!this.#mayRecoverOrphanedDeliveries(agentId)) return;
-    logger.warn("A message that no provider runs held the agent's queue. OpenBot settles it again.", { agentId });
+    logger.warn("A message that no provider runs held the agent's queue. KiyaCodBots settles it again.", { agentId });
     yield* this.#boot
       .reconcileUnresolvedDeliveries(agentId)
       .pipe(
@@ -9032,7 +9034,12 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         );
     yield* lifecycleStep("validate reminder recipient", validateRecipient);
     const receipt = yield* this.#mailbox
-      .enqueue({ sender: { kind: "user" }, recipientAgentIds: [agentId], text: "OpenBot", reminder: { ref, current } })
+      .enqueue({
+        sender: { kind: "user" },
+        recipientAgentIds: [agentId],
+        text: "KiyaCodBots",
+        reminder: { ref, current },
+      })
       .pipe(
         Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "enqueue reminder", cause: failure.cause })),
       );
@@ -9504,7 +9511,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
           turnId,
         });
         yield* this.#turn.settleOrphanedTurn(agentId, targetThreadId ?? null, turnId, "interrupted");
-      } else if (this.#turnOpenOnlyInOpenBot(agentId, turnId)) {
+      } else if (this.#turnOpenOnlyInKiyaCodBots(agentId, turnId)) {
         if (!handled) this.#skipStuckNotifications(client, session, agentId, turnId);
         logger.warn("Stop found a started turn that its provider no longer runs. It ends as interrupted.", {
           agentId,
@@ -9562,7 +9569,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     perThread?.delete(threadId);
   }
 
-  #turnOpenOnlyInOpenBot(agentId: string, turnId: string): boolean {
+  #turnOpenOnlyInKiyaCodBots(agentId: string, turnId: string): boolean {
     return (
       !this.#turn.isCompleting(turnId) &&
       !this.#turn.hasEnded(turnId) &&
@@ -9571,7 +9578,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   }
 
   #turnRunsOnlyInSnapshot(agentId: string, turnId: string): boolean {
-    return this.#turn.turnStartedAt(turnId) === null && this.#turnOpenOnlyInOpenBot(agentId, turnId);
+    return this.#turn.turnStartedAt(turnId) === null && this.#turnOpenOnlyInKiyaCodBots(agentId, turnId);
   }
 
   readonly #endDroppedTurns = Effect.fn("AgentService.endDroppedTurns")(function* (

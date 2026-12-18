@@ -17,7 +17,7 @@ import {
   mockEmailTwoAccounts,
   mockEmailWithoutNames,
 } from "../src/preview/mock-email";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 
 const MEMBER_AVATAR = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f3c9a8"/><circle cx="32" cy="26" r="12" fill="#7a4a2e"/><path d="M10 64c2-14 11-22 22-22s20 8 22 22z" fill="#2f6f73"/></svg>',
@@ -46,7 +46,7 @@ function storyPeople(): TeamMemberSummary[] {
 
 function EmailStory(props: { seed: MockEmailSeed; canManage?: boolean }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ email: props.seed });
+  const mock = createMockKiyaCodBots({ email: props.seed });
   window.openbot = mock.api;
   const remoteContent = createRemoteChatContent(mock.api.hostAdmin);
   const people = storyPeople();
@@ -91,7 +91,7 @@ function EmailStory(props: { seed: MockEmailSeed; canManage?: boolean }) {
 
 function RulesStory(props: { domainRules: boolean }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ email: mockEmailDemo() });
+  const mock = createMockKiyaCodBots({ email: mockEmailDemo() });
   window.openbot = mock.api;
   onCleanup(() => {
     mock.dispose();

@@ -3,9 +3,7 @@ import { classifyFailure } from "@openbot/telemetry";
 import {
   type ServerPlanEnd,
   ServerPlanEndedDialog,
-  serverPlanBlocks,
   serverPlanDaysLeft,
-  serverPlanEnds,
 } from "@openbot/ui/features/servers/ServerPlanEnd";
 import { currentText } from "@openbot/ui/text";
 import { createEffect, createStore } from "solid-js";
@@ -78,12 +76,11 @@ export function refreshEndedPlansOnFocus(hasEndedPlan: () => boolean, refresh: (
 }
 
 function remindableEnds(
-  servers: readonly ServerSummary[],
-  planDeletesAt: (serverId: string) => number | null,
+  _servers: readonly ServerSummary[],
+  _planDeletesAt: (serverId: string) => number | null,
 ): ServerPlanEnd[] {
-  return serverPlanEnds(servers, planDeletesAt).filter(
-    (end) => !(end.server.active && serverPlanBlocks(end.server, end.deleteAt)),
-  );
+  // KiyaCodBots: everything is free — never nag about plan renewals.
+  return [];
 }
 
 function readReminderTimes(): ReminderTimes {

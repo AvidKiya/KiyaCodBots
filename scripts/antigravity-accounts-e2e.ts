@@ -10,7 +10,7 @@ import { ProviderAccountStore } from "../src/backend/agent/provider-account-stor
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 
@@ -80,7 +80,7 @@ function openPage(id) {
   const first = (process.env.PATH || "").split(path.delimiter)[0] || "";
   const program = path.join(first, process.platform === "darwin" ? "open" : "xdg-open");
   if (!path.basename(first).startsWith("openbot-sign-in-") || !fs.existsSync(program)) {
-    write({ id, error: { code: -32603, message: "OpenBot's open command is not first on PATH." } });
+    write({ id, error: { code: -32603, message: "KiyaCodBots's open command is not first on PATH." } });
     return false;
   }
   require("node:child_process").execFileSync(program, ["${GOOGLE_PAGE}"]);
@@ -282,7 +282,7 @@ async function legacyFolder(folder: string, refreshToken: string, signIn?: strin
   return legacy;
 }
 
-const database = new OpenBotDatabase(join(root, "profile"));
+const database = new KiyaCodBotsDatabase(join(root, "profile"));
 const agents = new AgentStore(join(root, "profile"), join(root, "home"), database);
 
 const busyAgents = new Set<string>();
@@ -359,7 +359,7 @@ function startedIn(entry: LogEntry, home: string): boolean {
     geminiDir !== undefined &&
     geminiDir === home &&
     entry.argv.includes("--app-data-dir=antigravity-acp") &&
-    entry.wsl === "OpenBot"
+    entry.wsl === "KiyaCodBots"
   );
 }
 

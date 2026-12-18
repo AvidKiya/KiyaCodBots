@@ -1,34 +1,34 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import type { CompanySignInCalls } from "./features/servers/ServerCompanySignInSection";
 
 export interface AppPort {
-  getAppInfo: OpenBotDesktopApi["getAppInfo"];
-  getAppAppearancePreference: OpenBotDesktopApi["getAppAppearancePreference"];
-  getAppInterfaceSizePreference: OpenBotDesktopApi["getAppInterfaceSizePreference"];
-  getAppLanguagePreference: OpenBotDesktopApi["getAppLanguagePreference"];
-  getAppLogoColorPreference: OpenBotDesktopApi["getAppLogoColorPreference"];
-  listInstalledFonts: OpenBotDesktopApi["listInstalledFonts"];
-  onAppAppearancePreference: OpenBotDesktopApi["onAppAppearancePreference"];
-  onAppInterfaceSizePreference: OpenBotDesktopApi["onAppInterfaceSizePreference"];
-  onAppLanguagePreference: OpenBotDesktopApi["onAppLanguagePreference"];
-  onAppLogoColorPreference: OpenBotDesktopApi["onAppLogoColorPreference"];
-  openExternal: OpenBotDesktopApi["openExternal"];
-  getSentMessageStats: OpenBotDesktopApi["getSentMessageStats"];
-  reportRendererTiming: OpenBotDesktopApi["reportRendererTiming"];
-  openUrl: OpenBotDesktopApi["openUrl"];
-  openChatWindow: OpenBotDesktopApi["openChatWindow"];
-  openEmailWindow: OpenBotDesktopApi["openEmailWindow"];
-  openDashboardWindow: OpenBotDesktopApi["openDashboardWindow"];
-  getChatWindows: OpenBotDesktopApi["getChatWindows"];
-  onChatWindows: OpenBotDesktopApi["onChatWindows"];
-  onQuitShortcutHint: OpenBotDesktopApi["onQuitShortcutHint"];
-  setAppAppearancePreference: OpenBotDesktopApi["setAppAppearancePreference"];
-  setAppInterfaceSizePreference: OpenBotDesktopApi["setAppInterfaceSizePreference"];
-  setAppLanguagePreference: OpenBotDesktopApi["setAppLanguagePreference"];
-  setAppLogoColorPreference: OpenBotDesktopApi["setAppLogoColorPreference"];
+  getAppInfo: KiyaCodBotsDesktopApi["getAppInfo"];
+  getAppAppearancePreference: KiyaCodBotsDesktopApi["getAppAppearancePreference"];
+  getAppInterfaceSizePreference: KiyaCodBotsDesktopApi["getAppInterfaceSizePreference"];
+  getAppLanguagePreference: KiyaCodBotsDesktopApi["getAppLanguagePreference"];
+  getAppLogoColorPreference: KiyaCodBotsDesktopApi["getAppLogoColorPreference"];
+  listInstalledFonts: KiyaCodBotsDesktopApi["listInstalledFonts"];
+  onAppAppearancePreference: KiyaCodBotsDesktopApi["onAppAppearancePreference"];
+  onAppInterfaceSizePreference: KiyaCodBotsDesktopApi["onAppInterfaceSizePreference"];
+  onAppLanguagePreference: KiyaCodBotsDesktopApi["onAppLanguagePreference"];
+  onAppLogoColorPreference: KiyaCodBotsDesktopApi["onAppLogoColorPreference"];
+  openExternal: KiyaCodBotsDesktopApi["openExternal"];
+  getSentMessageStats: KiyaCodBotsDesktopApi["getSentMessageStats"];
+  reportRendererTiming: KiyaCodBotsDesktopApi["reportRendererTiming"];
+  openUrl: KiyaCodBotsDesktopApi["openUrl"];
+  openChatWindow: KiyaCodBotsDesktopApi["openChatWindow"];
+  openEmailWindow: KiyaCodBotsDesktopApi["openEmailWindow"];
+  openDashboardWindow: KiyaCodBotsDesktopApi["openDashboardWindow"];
+  getChatWindows: KiyaCodBotsDesktopApi["getChatWindows"];
+  onChatWindows: KiyaCodBotsDesktopApi["onChatWindows"];
+  onQuitShortcutHint: KiyaCodBotsDesktopApi["onQuitShortcutHint"];
+  setAppAppearancePreference: KiyaCodBotsDesktopApi["setAppAppearancePreference"];
+  setAppInterfaceSizePreference: KiyaCodBotsDesktopApi["setAppInterfaceSizePreference"];
+  setAppLanguagePreference: KiyaCodBotsDesktopApi["setAppLanguagePreference"];
+  setAppLogoColorPreference: KiyaCodBotsDesktopApi["setAppLogoColorPreference"];
   agent: Pick<
-    OpenBotDesktopApi["agent"],
-    | "manageOpenBotMcp"
+    KiyaCodBotsDesktopApi["agent"],
+    | "manageKiyaCodBotsMcp"
     | "getMemberMessageStats"
     | "readConversationPage"
     | "searchConversationMessages"
@@ -37,16 +37,16 @@ export interface AppPort {
     | "listAgents"
     | "onScopedEvent"
   >;
-  agentTemplates: Pick<OpenBotDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
-  acpRegistry: OpenBotDesktopApi["acpRegistry"];
-  hostedSites: OpenBotDesktopApi["hostedSites"];
-  billing: OpenBotDesktopApi["billing"];
-  credits: OpenBotDesktopApi["credits"];
-  referral: OpenBotDesktopApi["referral"];
-  license: OpenBotDesktopApi["license"];
+  agentTemplates: Pick<KiyaCodBotsDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
+  acpRegistry: KiyaCodBotsDesktopApi["acpRegistry"];
+  hostedSites: KiyaCodBotsDesktopApi["hostedSites"];
+  billing: KiyaCodBotsDesktopApi["billing"];
+  credits: KiyaCodBotsDesktopApi["credits"];
+  referral: KiyaCodBotsDesktopApi["referral"];
+  license: KiyaCodBotsDesktopApi["license"];
   auth: CompanySignInCalls &
     Pick<
-      OpenBotDesktopApi["auth"],
+      KiyaCodBotsDesktopApi["auth"],
       | "listOwnerTransfers"
       | "acceptOwnerTransfer"
       | "declineOwnerTransfer"
@@ -57,14 +57,14 @@ export interface AppPort {
       | "unsnoozeExtensionSignIn"
       | "onExtensionSignInRequestsChanged"
     >;
-  hostedServers: OpenBotDesktopApi["hostedServers"];
-  routineFeed: OpenBotDesktopApi["routineFeed"];
-  events: OpenBotDesktopApi["events"];
-  plugins: Pick<OpenBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
-  marketplace: Pick<OpenBotDesktopApi["marketplace"], "onOpenListing" | "takePendingListing">;
-  emailLinks: Pick<OpenBotDesktopApi["emailLinks"], "onOpen" | "takePending" | "openInMainWindow">;
+  hostedServers: KiyaCodBotsDesktopApi["hostedServers"];
+  routineFeed: KiyaCodBotsDesktopApi["routineFeed"];
+  events: KiyaCodBotsDesktopApi["events"];
+  plugins: Pick<KiyaCodBotsDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
+  marketplace: Pick<KiyaCodBotsDesktopApi["marketplace"], "onOpenListing" | "takePendingListing">;
+  emailLinks: Pick<KiyaCodBotsDesktopApi["emailLinks"], "onOpen" | "takePending" | "openInMainWindow">;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    KiyaCodBotsDesktopApi["servers"],
     "onInvite" | "takePendingInvite" | "getOwnerTransfer" | "startOwnerTransfer" | "cancelOwnerTransfer"
   >;
 }

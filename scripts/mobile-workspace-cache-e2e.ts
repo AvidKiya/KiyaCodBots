@@ -10,7 +10,7 @@ import { CHANNEL_CHATS_CAPABILITY, decodeChannelPage, decodeChannelSummaries } f
 import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
 import { AGENT_MESSAGES_SYNC_LOG, CHANNEL_MESSAGES_SYNC_LOG } from "@openbot/contracts/team-protocol/sync-logs";
 import { syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { plugin } from "bun";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -37,7 +37,7 @@ const SIGNAL_HOME = {
 const MAX_CACHE_JSON = 6 * 1024 * 1024;
 const FORMAT_ONE_COMMIT = "36f908b57e~1";
 const require = createRequire(import.meta.url);
-const logger = createOpenBotLogger("mobile-workspace-cache-e2e");
+const logger = createKiyaCodBotsLogger("mobile-workspace-cache-e2e");
 
 const keychain = new Map<string, string>();
 

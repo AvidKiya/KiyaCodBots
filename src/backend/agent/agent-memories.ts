@@ -26,7 +26,7 @@ import { type DynamicToolCallParams, isRecord } from "../protocol";
 import type { ConversationRuntime } from "./conversation-runtime";
 import type { MemoryReviewOperation } from "./memory-review-prompt";
 import { listMemoriesInput, searchMemoriesArguments, setMemoryInclusionInput } from "./memory-tool-inputs";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 
 type PendingMemoryMutation =
   | {
@@ -246,7 +246,7 @@ export class AgentMemories {
     senderAgentId: string,
     redact: (value: string) => string = redactSecrets,
     turnRunning = true,
-  ): OpenBotToolResponse | null {
+  ): KiyaCodBotsToolResponse | null {
     try {
       return this.#handleTool(params, senderAgentId, redact, turnRunning);
     } catch (error) {
@@ -261,7 +261,7 @@ export class AgentMemories {
     senderAgentId: string,
     redact: (value: string) => string,
     turnRunning: boolean,
-  ): OpenBotToolResponse | null {
+  ): KiyaCodBotsToolResponse | null {
     if (params.tool === "search_memories") {
       const parsed = searchMemoriesArguments.safeParse(params.arguments);
       if (!parsed.success)
@@ -454,7 +454,7 @@ export class AgentMemories {
     turnRunning: boolean,
     applied: "saved" | "forgotten",
     fields: StagedMemoryFields,
-  ): OpenBotToolResponse {
+  ): KiyaCodBotsToolResponse {
     if (turnRunning) return openBotToolResult({ status: "staged", ...fields });
     const before = this.#storedState(agentId);
     this.finishTurn(turnId, "completed");
@@ -778,7 +778,7 @@ export class AgentMemories {
 function memoryRecallResult(
   result: AgentMemorySearchResult | AgentMemoryListPage,
   redact: (value: string) => string,
-): { response: OpenBotToolResponse; count: number } {
+): { response: KiyaCodBotsToolResponse; count: number } {
   while (
     Buffer.byteLength(redact(JSON.stringify(result)), "utf8") > AGENT_MEMORY_CONTEXT_BUDGET_BYTES &&
     result.memories.length > 0

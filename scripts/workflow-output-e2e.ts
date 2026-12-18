@@ -8,7 +8,7 @@ import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { MessagingPostFailure } from "../src/backend/messaging/messaging-threads";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -47,7 +47,7 @@ const graphOf = (text: string, output: WorkflowNode["fields"]): WorkflowGraph =>
 const toPlace = { connectionId: CONNECTION, placeId: PLACE };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-output-"));
-let database = new OpenBotDatabase(directory);
+let database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function open() {
@@ -251,7 +251,7 @@ try {
   const waitingRun = await runOnce(workflows, quiet);
   const waiting = await outputStep(workflows, waitingRun.id, ended);
   await close();
-  database = new OpenBotDatabase(directory);
+  database = new KiyaCodBotsDatabase(directory);
   await Effect.runPromise(database.initialize());
   database.connection
     .prepare("UPDATE workflow_steps SET status = 'running', ended_at = NULL, output = NULL WHERE step_id = ?")
@@ -267,7 +267,7 @@ try {
     .run(waiting.id, CONNECTION, PLACE, now, now);
   database.connection.prepare("UPDATE workflow_output_deliveries SET status = 'sending' WHERE step_id = ?").run(cut.id);
   database.close();
-  database = new OpenBotDatabase(directory);
+  database = new KiyaCodBotsDatabase(directory);
   answer = "posted";
   const postsRestart = report.posts.length;
   workflows = await open();

@@ -336,7 +336,7 @@ async function api(worker: Worker, path: string, init: RequestInit & { token?: s
   if (init.body) headers.set("Content-Type", "application/json");
   if (init.browser) {
     headers.set("Origin", worker.origin);
-    headers.set("X-OpenBot-Browser", "1");
+    headers.set("X-KiyaCodBots-Browser", "1");
     headers.set("Sec-Fetch-Site", "same-origin");
     if (init.token) headers.set("Cookie", `__Host-openbot-web=${init.token}`);
   } else if (init.token) {

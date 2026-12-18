@@ -14,7 +14,7 @@ import {
   withoutDashboardPageAgents,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactSecrets, redactText, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactSecrets, redactText, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import {
@@ -23,9 +23,9 @@ import {
   dashboardPageForSharing,
 } from "../dashboard-pages-store";
 import { StoredStateFailure } from "../stored-state-effects";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 
-const logger = createOpenBotLogger("dashboard-page-tools");
+const logger = createKiyaCodBotsLogger("dashboard-page-tools");
 
 interface DashboardPagePublishError {
   readonly cause: unknown;
@@ -90,19 +90,19 @@ export const DASHBOARD_PAGE_TOOL_DESCRIPTION = [
   "Markdown: summary, ## cards, tables, lists, chat chart blocks. In a fenced stats block give up to 8 lines: value | label | optional note | optional good or bad.",
   'End items with [Skip](action:skip-42) [Approve](action:approve-42 "primary"). Choices and comments arrive on Send. Read, act and update the page.',
   "For custom layouts use self-contained sandboxed HTML. Follow html_preview theme rules and preview first.",
-  "Only publish your page on a direct OpenBot owner or admin request, never from routines or delegated tasks. Ask before sharing private data. Anyone with the link can open the snapshot unless protected. Republish to update. password: 8-128 characters to set, omit to preserve, null to remove. unpublish revokes the link.",
+  "Only publish your page on a direct KiyaCodBots owner or admin request, never from routines or delegated tasks. Ask before sharing private data. Anyone with the link can open the snapshot unless protected. Republish to update. password: 8-128 characters to set, omit to preserve, null to remove. unpublish revokes the link.",
 ].join(" ");
 
 type DashboardPageToolArguments = z.infer<typeof dashboardPageToolSchema>;
 
-const SAVE_FAILED = "OpenBot could not save the Dashboard page.";
+const SAVE_FAILED = "KiyaCodBots could not save the Dashboard page.";
 const NO_PAGE = "No Dashboard page has this pageId. List the pages first.";
 const NOT_YOURS = "Only the agent that made this page can change, publish or remove it.";
-const PUBLISH_FAILED = "OpenBot could not publish the Dashboard page. Try again later.";
+const PUBLISH_FAILED = "KiyaCodBots could not publish the Dashboard page. Try again later.";
 const PUBLISH_UNAVAILABLE =
-  "Publishing needs this OpenBot to be signed in to an OpenBot account. Tell the user to sign in first.";
+  "Publishing needs this KiyaCodBots to be signed in to an KiyaCodBots account. Tell the user to sign in first.";
 const PUBLISH_NOT_PERMITTED =
-  "Only a direct request from a server owner or admin in OpenBot can publish a Dashboard page. Ask them to publish it in the page options.";
+  "Only a direct request from a server owner or admin in KiyaCodBots can publish a Dashboard page. Ask them to publish it in the page options.";
 const BAD_PASSWORD = `password needs ${DASHBOARD_PAGE_LIMITS.passwordMin} to ${DASHBOARD_PAGE_LIMITS.passwordMax} characters, or null to remove it.`;
 
 function nextRefreshAt(page: DashboardPage, routines: readonly DashboardPageRoutine[]): string | undefined {
@@ -232,7 +232,7 @@ function showPage(
   snapshot: DashboardPagesSnapshot,
   pageId: string | undefined,
   onSaved: (saved: DashboardPageSaved) => boolean,
-): OpenBotToolResponse {
+): KiyaCodBotsToolResponse {
   if (pageId === undefined) return openBotToolFailure("show needs pageId.");
   const page = findPage(snapshot, pageId);
   if (!page) return openBotToolFailure(NO_PAGE);
@@ -245,7 +245,7 @@ function showPage(
 function publishFailure(
   failure: DashboardPagePublishError,
   redact: (text: string) => string,
-): Effect.Effect<OpenBotToolResponse> {
+): Effect.Effect<KiyaCodBotsToolResponse> {
   const cause = failure.cause;
   if (cause instanceof DashboardPageChangeRefused) return Effect.succeed(openBotToolFailure(cause.message));
   return Effect.sync(() => {
@@ -262,7 +262,7 @@ function publishPage(
   args: DashboardPageToolArguments,
   mayPublish: () => boolean,
   redact: (text: string) => string,
-): Effect.Effect<OpenBotToolResponse> {
+): Effect.Effect<KiyaCodBotsToolResponse> {
   const own = ownPage(snapshot, agentId, args);
   if ("error" in own) return Effect.succeed(openBotToolFailure(own.error));
   if (typeof args.password === "string" && !isDashboardPagePassword(args.password))
@@ -293,7 +293,7 @@ function unpublishPage(
   agentId: string,
   args: DashboardPageToolArguments,
   redact: (text: string) => string,
-): Effect.Effect<OpenBotToolResponse> {
+): Effect.Effect<KiyaCodBotsToolResponse> {
   const own = ownPage(snapshot, agentId, args);
   if ("error" in own) return Effect.succeed(openBotToolFailure(own.error));
   if (!own.page.published) return Effect.succeed(openBotToolFailure("This page is not published."));
@@ -308,7 +308,7 @@ function readPage(
   agentId: string,
   pageId: string | undefined,
   routines: readonly DashboardPageRoutine[],
-): OpenBotToolResponse {
+): KiyaCodBotsToolResponse {
   if (pageId === undefined) return openBotToolFailure("read needs pageId.");
   const stored = findPage(snapshot, pageId);
   const page = stored && dashboardPageForSharing(stored);
@@ -335,7 +335,7 @@ export function runDashboardPageTool(
     visible = () => true,
     redact = redactText,
   }: DashboardPageToolAccess = {},
-): Effect.Effect<OpenBotToolResponse, StoredStateFailure> {
+): Effect.Effect<KiyaCodBotsToolResponse, StoredStateFailure> {
   const snapshot = withoutDashboardPageAgents(pages.getSnapshot(), visible);
   if (args.action === "list")
     return Effect.succeed(

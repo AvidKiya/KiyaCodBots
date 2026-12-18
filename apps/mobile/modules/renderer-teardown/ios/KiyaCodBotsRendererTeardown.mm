@@ -15,10 +15,10 @@ static void releaseOnJavaScriptThread(const RuntimeExecutor &runtimeExecutor, RC
   runtimeExecutor([retiredScheduler = scheduler](facebook::jsi::Runtime &) {});
 }
 
-@interface OpenBotRendererTeardown : NSObject
+@interface KiyaCodBotsRendererTeardown : NSObject
 @end
 
-@implementation OpenBotRendererTeardown
+@implementation KiyaCodBotsRendererTeardown
 
 + (void)load
 {

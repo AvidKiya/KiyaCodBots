@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 
 const NAME = "pool-wait-restore-failure-e2e";
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -13,7 +13,7 @@ const CONTAINER = `openbot-${NAME}-${process.pid}`;
 const SERVER_ID = "69cc92a0-2c41-4386-ae33-28b36563a9ee";
 const TOKEN = "t".repeat(43);
 const POOL = "/usr/local/lib/openbot-pool";
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 interface PoolRequest {
   hostId: unknown;
@@ -77,7 +77,7 @@ const FAKE_MOVE = `#!/bin/bash
 echo "$1" >>/e2e/move.log
 case $1 in
   restore) cat >/dev/null; exit "$(cat /e2e/restore-exit)" ;;
-  update) rm -f /opt/OpenBot/staged.ready; exit 0 ;;
+  update) rm -f /opt/KiyaCodBots/staged.ready; exit 0 ;;
 esac
 exit 2
 `;
@@ -88,9 +88,9 @@ echo "$(basename "$0") $*" >>/e2e/stubs.log
 
 const SETUP = `set -euo pipefail
 useradd --create-home user
-install -d -m 0755 /opt/OpenBot/hosted /e2e/bin ${POOL}
-printf 'user\\n' >/opt/OpenBot/hosted/service-user
-printf 'OPENBOT_AUTH_API_URL=https://worker.test\\n' >/opt/OpenBot/hosted/openbot.env
+install -d -m 0755 /opt/KiyaCodBots/hosted /e2e/bin ${POOL}
+printf 'user\\n' >/opt/KiyaCodBots/hosted/service-user
+printf 'OPENBOT_AUTH_API_URL=https://worker.test\\n' >/opt/KiyaCodBots/hosted/openbot.env
 for stub in systemctl setpriv age; do install -m 0755 /e2e/stub /e2e/bin/$stub; done
 install -m 0755 /e2e/hosting/openbot-pool-wait ${POOL}/openbot-pool-wait
 install -m 0755 /e2e/move ${POOL}/move-from-boat.sh
@@ -130,7 +130,7 @@ printf '%s\\n' ${restoreExit} >/e2e/restore-exit
 install -d -m 0700 /etc/openbot-pool
 printf 'leaseweb:1\\n' >/etc/openbot-pool/host
 printf '%s\\n' ${TOKEN} >/etc/openbot-pool/token
-${staged ? "printf '9.9.9\\n' >/opt/OpenBot/staged.ready" : "rm -f /opt/OpenBot/staged.ready"}`),
+${staged ? "printf '9.9.9\\n' >/opt/KiyaCodBots/staged.ready" : "rm -f /opt/KiyaCodBots/staged.ready"}`),
     "case setup",
   );
   const run = exec(`PATH=/e2e/bin:$PATH RUNTIME_DIRECTORY=/run/pool-e2e timeout 120 ${POOL}/openbot-pool-wait`);

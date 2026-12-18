@@ -14,11 +14,11 @@ import {
   type TerminalSnapshot,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Option, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("agent-terminals");
+const logger = createKiyaCodBotsLogger("agent-terminals");
 
 class TerminalStartFailure extends Schema.TaggedError<TerminalStartFailure>()("TerminalStartFailure", {
   cause: Schema.Defect(),
@@ -86,7 +86,7 @@ function shellEnvironment(source: NodeJS.ProcessEnv): Record<string, string> {
   }
   environment.TERM = "xterm-256color";
   environment.COLORTERM = "truecolor";
-  environment.TERM_PROGRAM = "OpenBot";
+  environment.TERM_PROGRAM = "KiyaCodBots";
   return environment;
 }
 

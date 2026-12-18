@@ -4,16 +4,16 @@ import { resolve } from "node:path";
 import {
   type AgentTask,
   type ConversationMessage,
+  type KiyaCodBotsDesktopApi,
   MARKETPLACE_SUGGESTION_ITEM_TYPE_PREFIX,
-  type OpenBotDesktopApi,
 } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: KiyaCodBotsDesktopApi;
   }
 }
 
@@ -50,7 +50,7 @@ assertMutationAllowed({
 });
 const session = await connectToDevApp(
   instance.remoteDebuggingPort,
-  createOpenBotLogger("marketplace-suggestion-task-e2e"),
+  createKiyaCodBotsLogger("marketplace-suggestion-task-e2e"),
   { expectedRendererPort: instance.rendererPort, ownerPid: instance.pid },
 );
 const page = session.page;

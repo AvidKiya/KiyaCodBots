@@ -1,7 +1,11 @@
-import type { BitwardenConnectorStatus, BitwardenHostConnectInput, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type {
+  BitwardenConnectorStatus,
+  BitwardenHostConnectInput,
+  KiyaCodBotsDesktopApi,
+} from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 
-type DesktopBitwarden = OpenBotDesktopApi["bitwardenConnector"];
+type DesktopBitwarden = KiyaCodBotsDesktopApi["bitwardenConnector"];
 
 export type BitwardenConnectorPort = Pick<DesktopBitwarden, "status" | "connect" | "disconnect" | "onChanged"> & {
   connectHost: (input: BitwardenHostConnectInput) => Promise<BitwardenConnectorStatus>;

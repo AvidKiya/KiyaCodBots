@@ -31,10 +31,10 @@ import type { SignalService, SignalSibling, SignalSocketCounts, SignalTokens } f
 import { decodeRefusalsInTurns, eachInTurns, jsonStringStream, type TrustedResumeTokenEntry } from "./state-snapshot";
 import { type RemoteTokenService, RemoteTokenUnavailableError } from "./tokens";
 
-const HANDOFF_TOKEN_HEADER = "OpenBot-Handoff-Token";
-const FORWARDED_HEADER = "OpenBot-Handoff-Forwarded";
-const ADDRESS_HEADER = "OpenBot-Handoff-Address";
-const TARGET_HEADER = "OpenBot-Handoff-Target";
+const HANDOFF_TOKEN_HEADER = "KiyaCodBots-Handoff-Token";
+const FORWARDED_HEADER = "KiyaCodBots-Handoff-Forwarded";
+const ADDRESS_HEADER = "KiyaCodBots-Handoff-Address";
+const TARGET_HEADER = "KiyaCodBots-Handoff-Target";
 const LOOPBACK_ADDRESSES = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 const CLAIM_TIMEOUT_MILLISECONDS = 2_000;
 const FORWARD_TIMEOUT_MILLISECONDS = 15_000;
@@ -235,13 +235,13 @@ export class SignalHandoff {
     if (role === "old" && reason === "left") this.#dependencies.discordTakeOver(null);
     if (role === "old" && reason === "gone") void this.#takeOverDiscordWhenOldReleasesIt();
     if (role === "new" && this.#state === "draining" && this.#discordStop === null) {
-      console.log("OpenBot Signal stops its Discord gateway: the new process stopped answering during the drain.");
+      console.log("KiyaCodBots Signal stops its Discord gateway: the new process stopped answering during the drain.");
       void this.#stopDiscord();
     }
     console.log(
       reason === "left"
-        ? "OpenBot Signal handoff is complete. The other process left."
-        : "OpenBot Signal handoff peer is gone. This process continues alone.",
+        ? "KiyaCodBots Signal handoff is complete. The other process left."
+        : "KiyaCodBots Signal handoff peer is gone. This process continues alone.",
     );
   }
 
@@ -359,10 +359,10 @@ export class SignalHandoff {
   }
 
   async #takeOverDiscordWhenOldReleasesIt(): Promise<void> {
-    console.log("OpenBot Signal waits until the old process stops its Discord gateway.");
+    console.log("KiyaCodBots Signal waits until the old process stops its Discord gateway.");
     while (!this.#closed && !(await this.#oldReleasedDiscord())) await wait(PING_INTERVAL_MILLISECONDS);
     if (this.#closed) return;
-    console.log("OpenBot Signal takes the Discord gateway: the old process does not hold it.");
+    console.log("KiyaCodBots Signal takes the Discord gateway: the old process does not hold it.");
     this.#dependencies.discordTakeOver(null);
   }
 
@@ -644,12 +644,12 @@ export class SignalHandoff {
 
   async #pauseDrain(report: DrainReport): Promise<void> {
     const startedAt = Date.now();
-    console.log("OpenBot Signal pauses the drain: the new process answers slowly.");
+    console.log("KiyaCodBots Signal pauses the drain: the new process answers slowly.");
     const limitAt = startedAt + DRAIN_PAUSE_LIMIT_MILLISECONDS - report.pausedMilliseconds;
     while (!this.#peerKeepsUp() && Date.now() < limitAt) await wait(DRAIN_PAUSE_STEP_MILLISECONDS);
     const paused = Date.now() - startedAt;
     report.pausedMilliseconds += paused;
-    console.log(`OpenBot Signal continues the drain after a pause of ${paused} ms.`);
+    console.log(`KiyaCodBots Signal continues the drain after a pause of ${paused} ms.`);
   }
 
   async #waitForSockets(deadline: number, done: (counts: SignalSocketCounts) => boolean): Promise<void> {

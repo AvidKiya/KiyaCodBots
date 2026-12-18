@@ -11,7 +11,7 @@ import {
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_ROUTE_AUDIENCE,
 } from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -38,7 +38,7 @@ const HELD_ROUTES = [ROUTE_FORWARD, ROUTE_REPLAY, ROUTE_NO_HOME, ROUTE_DEAD_HOME
 const FORWARD_KEY_DOMAIN = "openbot-signal-ingress-forward-key-v1";
 const FORWARD_SIGNATURE_DOMAIN = "openbot-signal-ingress-forward-v1";
 
-const logger = createOpenBotLogger("signal-ingress-any-home-e2e");
+const logger = createKiyaCodBotsLogger("signal-ingress-any-home-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -432,10 +432,10 @@ function forwardHeaders(
     .update([FORWARD_SIGNATURE_DOMAIN, time, "POST", path, address, home, bodyHash].join("\n"))
     .digest("base64url");
   return {
-    "OpenBot-Signal-Forward-Time": time,
-    "OpenBot-Signal-Forward-Address": address,
-    "OpenBot-Signal-Forward-Home": home,
-    "OpenBot-Signal-Forward-Signature": signature,
+    "KiyaCodBots-Signal-Forward-Time": time,
+    "KiyaCodBots-Signal-Forward-Address": address,
+    "KiyaCodBots-Signal-Forward-Home": home,
+    "KiyaCodBots-Signal-Forward-Signature": signature,
   };
 }
 
@@ -450,7 +450,7 @@ async function post(home: Home, routeId: string, body: string, headers: Record<s
   await response.arrayBuffer();
   return {
     status: response.status,
-    refusedMarker: response.headers.get("OpenBot-Signal-Forward"),
+    refusedMarker: response.headers.get("KiyaCodBots-Signal-Forward"),
     milliseconds: Date.now() - started,
   };
 }
@@ -462,8 +462,8 @@ async function revokeWebhookRoute(home: Home, routeId: string, through: number) 
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+      "KiyaCodBots-Timestamp": timestamp,
+      "KiyaCodBots-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
     },
     body,
   });

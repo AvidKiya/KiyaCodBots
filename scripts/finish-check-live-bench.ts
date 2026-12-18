@@ -16,7 +16,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/finish-check-live-bench");
 const REQUEST_TIMEOUT_MS = 15 * 60_000;
@@ -258,7 +258,7 @@ async function runTask(task: Task, mode: Mode): Promise<Run> {
   const userData = join(root, "user-data");
   const home = join(root, "home");
   mkdirSync(home, { recursive: true });
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const service = new AgentService({

@@ -26,7 +26,7 @@ import {
   PUSH_NOTIFICATION_THREADS_CAPABILITY,
   PUSH_NOTIFICATION_THREADS_ROUTES,
 } from "@openbot/contracts/team-protocol/push-notification-threads-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { type AgentLiveActivityProps, readLiveActivityLink } from "@openbot/team-client/live-activity-props";
 import {
   encodeLiveActivityBytes,
@@ -79,7 +79,7 @@ const NEW_PHONE = "new-phone-session";
 const OLD_PHONE = "old-phone-session";
 const IPHONE = "iphone-session";
 const RULES_PHONE = "rules-phone-session";
-const logger = createOpenBotLogger("thread-notifications-e2e");
+const logger = createKiyaCodBotsLogger("thread-notifications-e2e");
 const readOptions = {
   excludeRoutineEvents: true,
   excludeRoutineRunEvents: true,

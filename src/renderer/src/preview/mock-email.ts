@@ -33,7 +33,7 @@ import {
   type EmailTag,
   type EmailTemplate,
   type EmailThreadSummary,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 import demoCardLogoUrl from "../assets/openbot-logo-production.png?inline";
@@ -633,7 +633,7 @@ function detect(address: string): EmailDetectResult {
 export function mockEmail(
   seed: MockEmailSeed,
   emit: (type: "email-changed" | "email-templates-changed") => void,
-): OpenBotDesktopApi["email"] {
+): KiyaCodBotsDesktopApi["email"] {
   let enabled = seed.enabled ?? false;
   let accounts: EmailAccount[] = structuredClone(seed.accounts ?? []);
   let defaultAccountId = seed.defaultAccountId ?? accounts[0]?.id ?? null;

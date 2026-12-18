@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/email";
 
 export const messages = {
-  "error.email.serverTooOld": "این سرور از ایمیل پشتیبانی نمی‌کند؛ OpenBot میزبان را به‌روز کنید.",
+  "error.email.serverTooOld": "این سرور از ایمیل پشتیبانی نمی‌کند؛ KiyaCodBots میزبان را به‌روز کنید.",
   "error.email.tooLargeToSend": "این ایمیل برای ارسال به این کلاینت بیش از حد بزرگ است.",
   "error.email.auth": "سرور ایمیل این نام کاربری و رمز عبور را نپذیرفت.",
   "error.email.appPassword": "این سرویس نیازمند رمز برنامه (App Password) است، نه رمز اصلی.",

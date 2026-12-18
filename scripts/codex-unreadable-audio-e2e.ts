@@ -40,7 +40,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -206,7 +206,7 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 await writeFile(controlPath, JSON.stringify({}));
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -305,7 +305,7 @@ try {
     );
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot ran the message again after a step`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: KiyaCodBots ran the message again after a step`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(!JSON.stringify(result).includes("couldn't read"), `${result.name}: the Codex text reached the user`);
     result.passed = true;
@@ -342,7 +342,7 @@ try {
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 2, `${result.name}: OpenBot did not stop after one retry`);
+    assert.equal(result.turnStarts.length, 2, `${result.name}: KiyaCodBots did not stop after one retry`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(result.turnStarts[1]?.carriesHistory, `${result.name}: the chat history lost earlier messages`);
     result.passed = true;
@@ -388,7 +388,7 @@ try {
       every: OTHER,
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot ran the message again`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: KiyaCodBots ran the message again`);
     assert.notEqual(result.turnStarts[0]?.threadId, undefined, `${result.name}: no turn started`);
     assert.notEqual(result.deliveryError, unreadableText, `${result.name}: the audio text showed`);
     assert.ok(!result.shownErrors.includes(unreadableText), `${result.name}: the audio text showed`);
@@ -396,7 +396,7 @@ try {
     assert.notEqual(kept, previous, `${result.name}: the session of the audio refusal was kept`);
     const next = await step("the next message uses the same session", "Last message.", () => ({}));
     assert.equal(next.result.deliveryStatus, "completed", `${next.result.name}: ${next.result.deliveryError}`);
-    assert.equal(next.result.turnStarts[0]?.threadId, kept, `${next.result.name}: OpenBot dropped the session`);
+    assert.equal(next.result.turnStarts[0]?.threadId, kept, `${next.result.name}: KiyaCodBots dropped the session`);
     next.result.passed = true;
     result.passed = true;
   }

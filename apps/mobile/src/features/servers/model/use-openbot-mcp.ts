@@ -21,17 +21,17 @@ function withoutOneTimeValues(state: McpManagementState): McpManagementState {
 const sameIds = (previous: readonly string[], next: readonly string[]) =>
   previous.length === next.length && previous.every((id, index) => id === next[index]);
 
-export function useOpenBotMcp(serverId: string) {
-  const { manageOpenBotMcp } = useMobileWorkspaceActions();
+export function useKiyaCodBotsMcp(serverId: string) {
+  const { manageKiyaCodBotsMcp } = useMobileWorkspaceActions();
   const queryClient = useQueryClient();
   const scope = useQueryScope();
   const snapshot = useQuery({
     queryKey: queryKeys.openbotMcp(scope, serverId),
-    queryFn: async () => withoutOneTimeValues(await manageOpenBotMcp({ action: "list" }, serverId)),
+    queryFn: async () => withoutOneTimeValues(await manageKiyaCodBotsMcp({ action: "list" }, serverId)),
     retry: false,
   });
   async function manage(input: McpManagementInput, target = serverId): Promise<McpManagementState> {
-    const updated = await manageOpenBotMcp(input, target);
+    const updated = await manageKiyaCodBotsMcp(input, target);
     const key = queryKeys.openbotMcp(scope, target);
     await queryClient.cancelQueries({ queryKey: key, exact: true });
     queryClient.setQueryData(key, withoutOneTimeValues(updated));
@@ -42,8 +42,8 @@ export function useOpenBotMcp(serverId: string) {
 
 export function useServerLinks(serverId: string) {
   const scope = useQueryScope();
-  const { manageOpenBotMcp } = useMobileWorkspaceActions();
-  const own = useOpenBotMcp(serverId);
+  const { manageKiyaCodBotsMcp } = useMobileWorkspaceActions();
+  const own = useKiyaCodBotsMcp(serverId);
   const servers = useMobileWorkspaceSelector((workspace) => workspace.servers);
   const self = servers.find((server) => server.id === serverId);
   const peers = servers.filter(
@@ -52,14 +52,14 @@ export function useServerLinks(serverId: string) {
   const reachableIds = useMobileWorkspaceSelector(
     (workspace) =>
       workspace.servers
-        .filter((server) => server.id !== serverId && workspace.canManageOpenBotMcp(server.id))
+        .filter((server) => server.id !== serverId && workspace.canManageKiyaCodBotsMcp(server.id))
         .map((server) => server.id),
     sameIds,
   );
   const peerStates = useQueries({
     queries: reachableIds.map((id) => ({
       queryKey: queryKeys.openbotMcp(scope, id),
-      queryFn: async () => withoutOneTimeValues(await manageOpenBotMcp({ action: "list" }, id)),
+      queryFn: async () => withoutOneTimeValues(await manageKiyaCodBotsMcp({ action: "list" }, id)),
       retry: false,
     })),
   });

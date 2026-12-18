@@ -16,13 +16,13 @@ import {
 } from "@openbot/contracts/ipc";
 import type { DiscordEmbed } from "@openbot/contracts/signal-protocol/discord-api";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Deferred, Effect, Result, Schema, type Scope } from "effect";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "../agent/routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "../agent/routine-tools";
 import type { AttachmentOperationError } from "../attachment-effects";
 import { causeHelpers } from "../effect-boundary";
 import type { DeliveryContext, MailboxStore, MessagingOrigin } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { MessagingHistoryStore } from "./messaging-history-store";
 import { MessagingMemoryStore } from "./messaging-memory-store";
 import { type MessagingContextMessage, messagingPromptText, REPLY_CHARACTERS } from "./messaging-prompt";
@@ -245,7 +245,7 @@ export interface MessagingThreadsHooks {
   progressUpdates(agentId: string): AgentProviderRef | null;
 }
 
-const logger = createOpenBotLogger("messaging-threads");
+const logger = createKiyaCodBotsLogger("messaging-threads");
 const AGENT_QUEUE_LIMIT = 20;
 const AUTHOR_QUEUE_LIMIT = 2;
 const EMPTY_MESSAGE_TEXT = "(The message has no text.)";
@@ -255,13 +255,13 @@ const HISTORY_NO_ANSWER = "The platform did not answer, or it limits reads now. 
 const POST_CHANGE_NO_ANSWER =
   "Discord did not answer in time. The change can be applied already: check the post before you try again.";
 const POST_CHANGE_UNTRACED =
-  "OpenBot cannot confirm that the OpenBot user or a Discord moderator asked for this change, so the post did not change. Tell the OpenBot user to ask for it in their own chat with an agent.";
+  "KiyaCodBots cannot confirm that the KiyaCodBots user or a Discord moderator asked for this change, so the post did not change. Tell the KiyaCodBots user to ask for it in their own chat with an agent.";
 const POST_CHANGE_ROUTINE =
-  "A routine or a workflow cannot change a Discord post, so the post did not change. Tell the OpenBot user to ask for it in their own chat with an agent.";
+  "A routine or a workflow cannot change a Discord post, so the post did not change. Tell the KiyaCodBots user to ask for it in their own chat with an agent.";
 const POST_CHANGE_OTHER_PLACE =
-  "Only a member of this Discord server who has Manage Threads in the post, or the OpenBot user, can ask for this change. The post did not change. Tell the person that.";
+  "Only a member of this Discord server who has Manage Threads in the post, or the KiyaCodBots user, can ask for this change. The post did not change. Tell the person that.";
 
-function historyResult(history: MessagingHistory, scope: "channel" | "conversation"): OpenBotToolResponse {
+function historyResult(history: MessagingHistory, scope: "channel" | "conversation"): KiyaCodBotsToolResponse {
   return openBotToolResult({
     place: history.place,
     scope,
@@ -272,15 +272,15 @@ function historyResult(history: MessagingHistory, scope: "channel" | "conversati
 const FINISHED_TURN_LIMIT = 256;
 export const MESSAGING_NOT_RUNNING = "This connection does not run now.";
 export const TELEGRAM_LINKED_CHATS =
-  "Each Telegram connection is one chat that the user linked in OpenBot. A group where somebody added the bot in Telegram is not linked, and a mention or /start there does not link it. For a Telegram chat that is not here, tell the user to open Marketplace > Apps > Telegram, select Link a chat, then Add to a group or Open a direct chat, and select the chat in Telegram. It then shows as a new connection.";
+  "Each Telegram connection is one chat that the user linked in KiyaCodBots. A group where somebody added the bot in Telegram is not linked, and a mention or /start there does not link it. For a Telegram chat that is not here, tell the user to open Marketplace > Apps > Telegram, select Link a chat, then Add to a group or Open a direct chat, and select the chat in Telegram. It then shows as a new connection.";
 
 function stoppedConnectionText(platform: MessagingPlatform, reason: MessagingStopReason): string {
   const name = PLATFORM_NAMES[platform];
   const apps = `Marketplace > Apps > ${name}`;
   if (reason.kind === "keys")
-    return `This connection does not run: OpenBot cannot read its saved keys. Tell the user to connect ${name} again in ${apps}.`;
+    return `This connection does not run: KiyaCodBots cannot read its saved keys. Tell the user to connect ${name} again in ${apps}.`;
   if (reason.kind === "access")
-    return `This connection does not run: ${name} no longer accepts OpenBot here, because the app or bot was removed or its access ended. Tell the user to connect it again in ${apps}.`;
+    return `This connection does not run: ${name} no longer accepts KiyaCodBots here, because the app or bot was removed or its access ended. Tell the user to connect it again in ${apps}.`;
   if (reason.kind === "moved" && reason.relinkedAs)
     return `This Telegram group became a supergroup and got a new id, so this link does not run. The group is linked again as connection ${reason.relinkedAs}: use that connection.`;
   if (reason.kind === "moved")
@@ -299,7 +299,7 @@ export class MessagingThreads {
   readonly store: MessagingStore;
   readonly memories: MessagingMemoryStore;
   readonly history: MessagingHistoryStore;
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #mailbox: MailboxStore;
   readonly #hooks: MessagingThreadsHooks;
   readonly #listeners = new Set<(activity: MessagingActivity) => void>();
@@ -338,7 +338,7 @@ export class MessagingThreads {
   #telegramMentionHandler: ((mention: MessagingTelegramMention) => Effect.Effect<MessagingMentionResult>) | null = null;
   #slackMentionHandler: ((mention: MessagingSlackMention) => Effect.Effect<MessagingMentionResult>) | null = null;
 
-  constructor(database: OpenBotDatabase, mailbox: MailboxStore, hooks: MessagingThreadsHooks) {
+  constructor(database: KiyaCodBotsDatabase, mailbox: MailboxStore, hooks: MessagingThreadsHooks) {
     this.store = new MessagingStore(database);
     this.memories = new MessagingMemoryStore(database);
     this.history = new MessagingHistoryStore(database);
@@ -465,7 +465,7 @@ export class MessagingThreads {
     tool: string,
     args: unknown,
     openFiles: (paths: string[]) => Effect.Effect<MessagingAnswerFile[], AttachmentOperationError>,
-  ): Effect.fn.Return<OpenBotToolResponse, AttachmentOperationError> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, AttachmentOperationError> {
     if (
       tool === "messaging_history" &&
       (this.store.linkForThread(turn.threadId) || this.#mailbox.turnServesExternalChat(agentId, turn.turnId))
@@ -641,7 +641,7 @@ export class MessagingThreads {
     callId: string,
     tool: string,
     args: unknown,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse> {
     const call = parseMessagingTool(tool, args);
     if ("error" in call) return openBotToolFailure(call.error);
     switch (call.tool) {

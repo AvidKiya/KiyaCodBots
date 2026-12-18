@@ -32,7 +32,7 @@ import {
   type WebhookSignatureFormat,
 } from "@openbot/contracts/signal-protocol/webhook-route";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, registerSecretValue } from "@openbot/logging";
 import { RoutineInputError } from "@openbot/team-client/routine-schedule";
 import { Effect, Semaphore } from "effect";
 import { RoutineOperationFailed } from "../backend/agent/routine-scheduler";
@@ -72,7 +72,7 @@ import {
   webhookUrlToken,
 } from "./webhook-security";
 
-const logger = createOpenBotLogger("host-events");
+const logger = createKiyaCodBotsLogger("host-events");
 const DEFAULT_ACTIVITY_LIMIT = 50;
 const DEFAULT_RUN_LIMIT = 10;
 const TEST_EVENT_TYPE = "openbot.test";

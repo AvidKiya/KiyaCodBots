@@ -1,5 +1,5 @@
 [Unit]
-Description=Weekly OpenBot CI base image rebuild
+Description=Weekly KiyaCodBots CI base image rebuild
 
 [Timer]
 OnCalendar=Sun 03:00 UTC

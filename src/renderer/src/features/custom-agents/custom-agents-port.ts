@@ -5,13 +5,13 @@ import {
   type CustomAgentSummary,
   type CustomAgentUsage,
   type DeleteCustomAgentInput,
+  type KiyaCodBotsDesktopApi,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type SaveCustomAgentInput,
 } from "@openbot/contracts/ipc";
 
 interface CustomAgentsPort {
-  customAgents: OpenBotDesktopApi["customAgents"];
+  customAgents: KiyaCodBotsDesktopApi["customAgents"];
 }
 
 function customAgentsPort(): CustomAgentsPort {

@@ -1,16 +1,16 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type { AgentSummary } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Result } from "effect";
 import { z } from "zod";
 import type { DynamicToolCallParams } from "../protocol";
 import type { ToolApprovalDecision } from "./attention-registry";
 import { profileToolErrorMessage } from "./profile-tools";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 import { ToolOperationFailed } from "./tool-operation";
 
-const logger = createOpenBotLogger("delete-agent-tool");
+const logger = createKiyaCodBotsLogger("delete-agent-tool");
 
 const DELETE_AGENT_LIMIT = 20;
 
@@ -46,7 +46,7 @@ export const handleDeleteAgentTool = Effect.fn("DeleteAgentTool.handle")(
     params: DynamicToolCallParams,
     senderAgentId: string,
     options: DeleteAgentToolOptions,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
     const { agentIds } = deleteAgentToolSchema.parse(params.arguments, { reportInput: true });
     if (agentIds.includes(senderAgentId))
       return openBotToolFailure(
@@ -54,7 +54,7 @@ export const handleDeleteAgentTool = Effect.fn("DeleteAgentTool.handle")(
       );
     if (!options.requestedByPerson)
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can delete an agent. Do not retry in this turn: tell the user to send the request there as a new message, or to delete the agent from its menu in the sidebar.",
+        "Only a person's message, in your KiyaCodBots chat or a thread they opened, can delete an agent. Do not retry in this turn: tell the user to send the request there as a new message, or to delete the agent from its menu in the sidebar.",
       );
     const agents = options.listAgents();
     const targets = agentIds.map((agentId) => {

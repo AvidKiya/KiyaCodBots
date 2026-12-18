@@ -9,6 +9,6 @@ export type RemoteAuthEvent =
   | { type: "discord-route-revoked"; guildId: string; through: number }
   | { type: "webhook-route-revoked"; routeId: string; through: number };
 
-export const AUTH_EVENT_STORE_HEADER = "OpenBot-Auth-Event-Store";
-export const AUTH_EVENT_STORED_HEADER = "OpenBot-Auth-Event-Stored";
+export const AUTH_EVENT_STORE_HEADER = "KiyaCodBots-Auth-Event-Store";
+export const AUTH_EVENT_STORED_HEADER = "KiyaCodBots-Auth-Event-Stored";
 export const AUTH_EVENT_STORE_VERSION = "1";

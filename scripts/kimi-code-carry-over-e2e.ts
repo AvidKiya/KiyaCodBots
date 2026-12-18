@@ -35,7 +35,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 interface KimiLogEntry {
   event: string;
@@ -128,7 +128,7 @@ await useKimi("1.52.0");
 mkdirSync(join(home, ".kimi", "credentials"), { recursive: true, mode: 0o700 });
 await writeFile(kimiSignIn, FAKE_SIGN_IN, { mode: 0o600 });
 
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const startService = () =>
@@ -254,7 +254,7 @@ try {
   const carriedEntries = kimiLog().slice(beforeCarried);
   const expected = `ses_${oldCarried}`;
   check("2. the message after the update completes", first.status === "completed", first);
-  check("2. OpenBot tried the old session first", restores(carriedEntries, oldCarried).length >= 1, {
+  check("2. KiyaCodBots tried the old session first", restores(carriedEntries, oldCarried).length >= 1, {
     entries: carriedEntries,
   });
   check(
@@ -263,10 +263,10 @@ try {
       .slice(beforeUpgrade)
       .filter((entry) => entry.event === "migrate").length === 1,
   );
-  check("2. OpenBot opened the migrated session", restores(carriedEntries, expected).length >= 1, {
+  check("2. KiyaCodBots opened the migrated session", restores(carriedEntries, expected).length >= 1, {
     entries: carriedEntries,
   });
-  check("2. OpenBot did not start a new session", newSessions(carriedEntries).length === 0, {
+  check("2. KiyaCodBots did not start a new session", newSessions(carriedEntries).length === 0, {
     entries: carriedEntries,
   });
   check("2. the migrated session is now active", activeSession(carried) === expected, { rows: sessionRows(carried) });
@@ -302,7 +302,7 @@ try {
   await restart("2.9.0");
   const later = await send(carried, "A message after one more restart.");
   check("5. a message after one more restart completes", later.status === "completed", later);
-  check("5. OpenBot does not replace a Kimi Code sign-in that exists", readOrNull(kimiCodeSignIn) === FAKE_SIGN_IN);
+  check("5. KiyaCodBots does not replace a Kimi Code sign-in that exists", readOrNull(kimiCodeSignIn) === FAKE_SIGN_IN);
 
   const kept = activeSession(carried);
   await writeFile(join(state, "refuse-resume.json"), JSON.stringify([kept]));
@@ -312,14 +312,14 @@ try {
   const refusedEntries = kimiLog().slice(beforeRefused);
   check("6. a listed session that Kimi Code cannot open does not complete", refused.status !== "completed", refused);
   check(
-    "6. OpenBot confirmed with session/list",
+    "6. KiyaCodBots confirmed with session/list",
     refusedEntries.some((entry) => entry.method === "session/list"),
     {
       entries: refusedEntries,
     },
   );
-  check("6. OpenBot keeps the listed session", activeSession(carried) === kept, { rows: sessionRows(carried) });
-  check("6. OpenBot did not start a new session", newSessions(refusedEntries).length === 0, {
+  check("6. KiyaCodBots keeps the listed session", activeSession(carried) === kept, { rows: sessionRows(carried) });
+  check("6. KiyaCodBots did not start a new session", newSessions(refusedEntries).length === 0, {
     entries: refusedEntries,
   });
   await writeFile(join(state, "refuse-resume.json"), "[]");
@@ -331,7 +331,7 @@ try {
   await restart("2.9.0");
   const afterSignOut = await send(carried, "A message after a sign-out of Kimi Code.");
   check("7. a message after a sign-out of Kimi Code ends", afterSignOut.status !== null, afterSignOut);
-  check("7. OpenBot does not put the Kimi sign-in back after a sign-out", readOrNull(kimiCodeSignIn) === null);
+  check("7. KiyaCodBots does not put the Kimi sign-in back after a sign-out", readOrNull(kimiCodeSignIn) === null);
 
   report.passed = checks.every((entry) => entry.passed);
 } catch (error) {

@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "این سرور از CRM پشتیبانی نمی‌کند؛ OpenBot میزبان را به‌روز کنید.",
+  "error.crm.serverTooOld": "این سرور از CRM پشتیبانی نمی‌کند؛ KiyaCodBots میزبان را به‌روز کنید.",
   "error.crm.tooLargeToSend": "این صفحه CRM برای ارسال به این کلاینت بیش از حد بزرگ است.",
   "error.crm.customerMissing": "این مشتری دیگر وجود ندارد.",
   "error.crm.planMissing": "این طرح دیگر وجود ندارد.",

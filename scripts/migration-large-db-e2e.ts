@@ -13,8 +13,8 @@ import {
   quote,
   seedEveryTable,
 } from "../src/backend/migration-harness";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
-import { migrateOpenBotDatabase } from "../src/backend/openbot-database-schema";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
+import { migrateKiyaCodBotsDatabase } from "../src/backend/openbot-database-schema";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/migration-large-db");
 const BIG_TABLES = ["orchestration_events", "provider_history_staging", "projection_thread_messages"] as const;
@@ -79,7 +79,7 @@ if (childDatabase) {
   const db = openHarnessDatabase(childDatabase);
   const before = schemaObjects(db);
   const started = performance.now();
-  migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: through, closedCleanly: true });
+  migrateKiyaCodBotsDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: through, closedCleanly: true });
   const seconds = (performance.now() - started) / 1000;
   const changes = query(db, "SELECT total_changes() AS n")[0]?.n;
   const result: StartResult = {
@@ -98,7 +98,7 @@ if (childDatabase) {
 const backfillDatabase = flag("backfill-search");
 if (backfillDatabase) {
   const startRssBytes = process.memoryUsage().rss;
-  const db = new OpenBotDatabase(dirname(backfillDatabase));
+  const db = new KiyaCodBotsDatabase(dirname(backfillDatabase));
   await Effect.runPromise(db.initialize());
   const started = performance.now();
   let rowsIndexed = 0;

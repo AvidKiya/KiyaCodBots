@@ -13,6 +13,7 @@ import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { ChatChartProvider } from "../src/features/conversation/chat-chart";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
+import { KiyaCodBotsPlayground } from "../src/preview/KiyaCodBotsPlayground";
 import {
   MOCK_DASHBOARD,
   MOCK_DASHBOARD_ALL_CHARTS,
@@ -20,7 +21,6 @@ import {
   MOCK_DASHBOARD_USAGE,
 } from "../src/preview/mock-dashboard";
 import { mockDashboardPages, mockDashboardPagesInKorean } from "../src/preview/mock-dashboard-pages";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
 import { STORY_AGENTS } from "./fixtures";
 
 const EMPTY: DashboardSnapshot = { revision: 0, cards: [] };
@@ -128,7 +128,7 @@ function DashboardInApp() {
     else window.localStorage.setItem(LEFT_PANEL_COLLAPSED_STORAGE_KEY, previous);
   });
   useDashboardOpened();
-  return <OpenBotPlayground options={{ dashboard: MOCK_DASHBOARD }} />;
+  return <KiyaCodBotsPlayground options={{ dashboard: MOCK_DASHBOARD }} />;
 }
 
 const meta = {

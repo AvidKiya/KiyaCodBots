@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotQuickActions'
+  s.name           = 'KiyaCodBotsStorefront'
   s.version        = '1.0.0'
-  s.summary        = 'Home Screen quick actions for OpenBot'
-  s.description    = 'Sets the quick actions of the app icon and gives each chosen action to JavaScript.'
+  s.summary        = 'App Store storefront country for KiyaCodBots'
+  s.description    = 'Reads the country of the App Store account, so the app shows web offers only where the store permits them.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

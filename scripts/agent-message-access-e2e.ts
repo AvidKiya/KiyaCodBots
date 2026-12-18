@@ -34,7 +34,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const PERSON = { id: "local", name: "Alex" };
 const listedAgents = z.object({ agents: z.array(z.object({ id: z.string() })) });
@@ -211,7 +211,7 @@ async function stepResult(step: string) {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const hidden: { agentId: string | null } = { agentId: null };
@@ -630,7 +630,7 @@ try {
   await checkDeletedPreviews();
   await checkPreviewOutsideSnapshot();
   await import("./openbot-mcp-remote-e2e");
-  const { checkOpenBotMcp } = await import("./openbot-mcp-e2e");
+  const { checkKiyaCodBotsMcp } = await import("./openbot-mcp-e2e");
   const reviewer = await create("Reviewer");
   await runCauseEffect(
     store.updateAgent({ agentId: reviewer.id, access: "workspace", computerUse: false, taskLimit: 1 }),
@@ -648,7 +648,7 @@ try {
       ownerAgentId: reviewer.id,
     }),
   );
-  const revokedReceipt = await checkOpenBotMcp(
+  const revokedReceipt = await checkKiyaCodBotsMcp(
     join(userData, "mcp"),
     reviewer.id,
     secret.id,

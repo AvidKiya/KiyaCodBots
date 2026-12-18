@@ -1,6 +1,6 @@
-import type { OpenBotMigration } from "./migration";
+import type { KiyaCodBotsMigration } from "./migration";
 
-export const migration: OpenBotMigration = {
+export const migration: KiyaCodBotsMigration = {
   version: 82,
   name: "proactive-follow-ups",
   up: (db) =>

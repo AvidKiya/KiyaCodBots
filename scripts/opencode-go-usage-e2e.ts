@@ -294,7 +294,7 @@ try {
 
   const signedInSaved = await readUsage("fake-saved", ["fake-saved", "fake-access"]);
   report.signInAfterSavedKey = signedInSaved;
-  assert.deepEqual(signedInSaved.sent, ["fake-saved"], "the key saved in OpenBot still comes first");
+  assert.deepEqual(signedInSaved.sent, ["fake-saved"], "the key saved in KiyaCodBots still comes first");
 
   writeDatabase([{ id: "console", value: { type: "key", key: "fake-console", ...workspace }, active: 1, created: 2 }]);
   const keyWithoutWorkspaceHeader = await readUsage(null, ["fake-console"]);

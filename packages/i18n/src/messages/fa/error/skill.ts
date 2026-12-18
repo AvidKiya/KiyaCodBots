@@ -42,7 +42,7 @@ export const messages = {
   "error.skill.publishUntracked": "{name} پیش از ثبت نسخه دقیق نصب شده است؛ ابتدا به‌روزرسانی یا ترمیمش کنید.",
   "error.skill.tooManySkills": "هر عامل حداکثر {limit} مهارت می‌تواند داشته باشد.",
   "error.skill.ownSkillExists": "این عامل هم‌اکنون مهارتی با نام {slug} دارد.",
-  "error.skill.managedSlug": "نام {slug} توسط OpenBot رزرو شده است؛ نام دیگری انتخاب کنید.",
+  "error.skill.managedSlug": "نام {slug} توسط KiyaCodBots رزرو شده است؛ نام دیگری انتخاب کنید.",
   "error.skill.templateMarkdownTooLarge": "{name}: حجم SKILL.md بیش از ۶۴ کیلوبایت است.",
   "error.skill.localNoRevisions": "مهارت محلی ویرایش منتشرشده ندارد.",
   "error.skill.localNotFound": "این مهارت محلی وجود ندارد.",

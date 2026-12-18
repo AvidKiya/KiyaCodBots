@@ -151,10 +151,9 @@ function SadAgentsHero(props: { deleteAt: number | null }) {
   );
 }
 
-export function serverPlanBlocks(server: ServerSummary | undefined, deleteAt: number | null): boolean {
-  if (server?.kind !== "remote" || server.hostedSleep || server.hostRestart?.state === "restarting") return false;
-  if (server.hostedIssue === "plan_ended") return true;
-  return deleteAt !== null && server.state !== "online" && server.state !== "connecting";
+export function serverPlanBlocks(_server: ServerSummary | undefined, _deleteAt: number | null): boolean {
+  // KiyaCodBots: plans never block servers — everything is free.
+  return false;
 }
 
 export function serverPlanScreenShown(

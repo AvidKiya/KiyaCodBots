@@ -1,6 +1,6 @@
 ---
 name: smoke
-description: Start one or more local OpenBot dev instances and smoke test the features that the current changes or a pull request add. Use when asked to smoke test, QA, or check a change or PR in the real app, including two-client team flows, the browser client, and the iOS simulator.
+description: Start one or more local KiyaCodBots dev instances and smoke test the features that the current changes or a pull request add. Use when asked to smoke test, QA, or check a change or PR in the real app, including two-client team flows, the browser client, and the iOS simulator.
 ---
 
 # Smoke
@@ -70,7 +70,7 @@ Rules:
   supervisor prints, or poll `bun run dev:status` until the service is
   live. Use the ports that the stack reports, never a fixed port.
 - Do not pass `--shared`, so that the test does not change the shared
-  `OpenBot Dev` profile. A new profile gets the showcase data of
+  `KiyaCodBots Dev` profile. A new profile gets the showcase data of
   `bun run dev:seed`.
 - Do not run `dev:reset`, or `dev:seed` without `--dry-run`, on a profile
   that you did not create. Ask first.
@@ -155,7 +155,7 @@ Limits of the local stack:
   that plays a WAV file. Assert one word of the transcript, not the exact
   phrase.
 - A provider CLI Delete in the dev app also removes it from the installed
-  OpenBot app, because they share the CLI store. Copy the provider folder
+  KiyaCodBots app, because they share the CLI store. Copy the provider folder
   first and put it back after the test.
 
 When the stack does not behave as expected, read

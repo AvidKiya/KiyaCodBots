@@ -1,7 +1,7 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Option, Schema, Semaphore } from "effect";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createKiyaCodBotsLogger("provider-runtime");
 
 export const OPENROUTER_TIER_ENDPOINTS_URL = "https://openrouter.ai/api/v1/endpoints/zdr";
 

@@ -13,7 +13,7 @@ import {
 } from "@openbot/contracts/signal-protocol/watch-relay";
 import type { WatchRelaySetup } from "@openbot/contracts/team-protocol/watch-relay-v1";
 import type { WatchCommand } from "@openbot/contracts/watch-protocol";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Exit, Result } from "effect";
 import type { PreferenceStore } from "./preference-file";
 import type { WatchIngressAnswer, WatchIngressDelivery } from "./signal-ingress";
@@ -26,7 +26,7 @@ import type {
 import type { WatchRelayKey, WatchRelayWanted } from "./watch-relay-key";
 import { shrunkWatchSnapshots } from "./watch-relay-snapshot";
 
-const logger = createOpenBotLogger("watch-relay");
+const logger = createKiyaCodBotsLogger("watch-relay");
 
 const REPLAY_WINDOW_MS = 10 * 60_000;
 const REPLAY_LIMIT = 10_000;

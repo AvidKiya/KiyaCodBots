@@ -8,7 +8,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { FIRST_RETENTION_PRUNE_CURSOR, type RetentionPruneCursor } from "../src/backend/database/retention-pruner";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase, type ThreadEventCompactionBatch } from "../src/backend/openbot-database";
 import { compactThreadEvents } from "../src/backend/thread-event-compaction-run";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/database-batch-latency");
@@ -65,7 +65,7 @@ function quickCheck(path: string): string {
   }
 }
 
-function count(database: OpenBotDatabase, sql: string): number {
+function count(database: KiyaCodBotsDatabase, sql: string): number {
   const value = database.connection.prepare(sql).get()?.n;
   return isNumber(value) ? value : 0;
 }
@@ -78,7 +78,7 @@ interface SeedShape {
 }
 
 async function seed(root: string, { threads, updates, activities, recentActivities }: SeedShape): Promise<void> {
-  const database = new OpenBotDatabase(root);
+  const database = new KiyaCodBotsDatabase(root);
   const store = new AgentStore(root, join(OUT, "home"), database);
   await runCauseEffect(store.initialize());
   const db = database.connection;
@@ -137,7 +137,7 @@ async function seed(root: string, { threads, updates, activities, recentActiviti
   database.close();
 }
 
-async function prune(database: OpenBotDatabase): Promise<number[]> {
+async function prune(database: KiyaCodBotsDatabase): Promise<number[]> {
   const batchMs: number[] = [];
   let cursor: RetentionPruneCursor | null = FIRST_RETENTION_PRUNE_CURSOR;
   while (cursor) {
@@ -150,7 +150,7 @@ async function prune(database: OpenBotDatabase): Promise<number[]> {
   return batchMs;
 }
 
-async function compact(database: OpenBotDatabase) {
+async function compact(database: KiyaCodBotsDatabase) {
   const batchMs: number[] = [];
   const timed = {
     compactThreadEvents(): ThreadEventCompactionBatch {
@@ -177,7 +177,7 @@ await seed(root, { threads, updates, activities, recentActivities });
 const seedSeconds = (performance.now() - seedStarted) / 1000;
 const databaseBytes = statSync(join(root, "openbot.db")).size;
 
-const database = new OpenBotDatabase(root);
+const database = new KiyaCodBotsDatabase(root);
 await runCauseEffect(database.initialize());
 const eventsBefore = count(database, "SELECT COUNT(*) AS n FROM orchestration_events");
 drainCommitDurations();

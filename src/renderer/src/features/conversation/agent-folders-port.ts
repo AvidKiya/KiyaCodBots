@@ -1,4 +1,4 @@
-import { agentFolderParent, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import { agentFolderParent, type KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import type { AgentFolderCalls } from "@openbot/ui/features/conversation/AgentFolders";
 import type {
   AgentInstructionsCalls,
@@ -27,7 +27,7 @@ export type HostFolderPickFn = (
 ) => Promise<string | null>;
 
 export type AgentFoldersApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   | "listAgentFolders"
   | "addAgentFolder"
   | "removeAgentFolder"
@@ -36,7 +36,10 @@ export type AgentFoldersApi = Pick<
   | "browseAgentFolders"
 >;
 
-export type AgentInstructionsApi = Pick<OpenBotDesktopApi["agent"], "readAgentInstructions" | "saveAgentInstructions">;
+export type AgentInstructionsApi = Pick<
+  KiyaCodBotsDesktopApi["agent"],
+  "readAgentInstructions" | "saveAgentInstructions"
+>;
 
 export function remoteAgentFolderCalls(
   serverId: string,

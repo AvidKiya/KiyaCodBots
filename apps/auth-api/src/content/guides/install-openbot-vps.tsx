@@ -1,29 +1,31 @@
 import { Link } from "@tanstack/solid-router";
 import { OPENBOT_LINKS } from "../../lib/landing-links";
 
-export function InstallOpenBotVPS() {
+export function InstallKiyaCodBotsVPS() {
   return (
     <>
       <p>
-        Installing OpenBot on a VPS gives your agents a computer that can stay running when you close your laptop. Their
-        files, conversations and tools live on the server, and you connect from the OpenBot app or your browser.
+        Installing KiyaCodBots on a VPS gives your agents a computer that can stay running when you close your laptop.
+        Their files, conversations and tools live on the server, and you connect from the KiyaCodBots app or your
+        browser.
       </p>
 
       <p>
-        You can install OpenBot directly on Ubuntu or run the official Docker image. Both methods connect the server to
-        your OpenBot account. Choose one, then follow the same steps to open the server and set up your first agent.
+        You can install KiyaCodBots directly on Ubuntu or run the official Docker image. Both methods connect the server
+        to your KiyaCodBots account. Choose one, then follow the same steps to open the server and set up your first
+        agent.
       </p>
 
       <h2>What you need</h2>
 
       <p>
         For the Ubuntu method, use a 64-bit VPS running <strong>Ubuntu 24.04 LTS</strong>, with <strong>systemd</strong>{" "}
-        and access to <strong>sudo</strong>. OpenBot provides builds for x86_64 and arm64. Ubuntu 24.04 is the baseline
-        used for the full installation tests in the project's documentation.
+        and access to <strong>sudo</strong>. KiyaCodBots provides builds for x86_64 and arm64. Ubuntu 24.04 is the
+        baseline used for the full installation tests in the project's documentation.
       </p>
 
       <p>
-        Have your SSH login details ready, plus access to the email address you use for OpenBot. You will also need
+        Have your SSH login details ready, plus access to the email address you use for KiyaCodBots. You will also need
         access to an AI provider when you create an agent. The server installation does not include an AI subscription.
       </p>
 
@@ -66,20 +68,20 @@ export function InstallOpenBotVPS() {
             <td>
               <strong>Ubuntu installer</strong>
             </td>
-            <td>You want OpenBot to run as a system service on the VPS.</td>
+            <td>You want KiyaCodBots to run as a system service on the VPS.</td>
           </tr>
           <tr>
             <td>
               <strong>Docker Compose</strong>
             </td>
-            <td>You already manage services with Docker, or prefer to keep OpenBot in a container.</td>
+            <td>You already manage services with Docker, or prefer to keep KiyaCodBots in a container.</td>
           </tr>
         </tbody>
       </table>
 
       <h3>Option A: Install directly on Ubuntu</h3>
 
-      <p>Run the official OpenBot server installer:</p>
+      <p>Run the official KiyaCodBots server installer:</p>
 
       <pre>
         <code>
@@ -90,20 +92,20 @@ export function InstallOpenBotVPS() {
       </pre>
 
       <p>
-        The installer downloads the latest released Linux build, verifies its checksum and sets up the OpenBot service.
-        On a fresh installation, it creates a separate <code>openbot</code> service user and starts OpenBot in the
-        background.
+        The installer downloads the latest released Linux build, verifies its checksum and sets up the KiyaCodBots
+        service. On a fresh installation, it creates a separate <code>openbot</code> service user and starts KiyaCodBots
+        in the background.
       </p>
 
       <p>Sign in and give the server a name you will recognize in the app:</p>
 
       <pre>
-        <code>{'sudo openbot login --name "OpenBot VPS"'}</code>
+        <code>{'sudo openbot login --name "KiyaCodBots VPS"'}</code>
       </pre>
 
       <p>
-        Enter the email address for your OpenBot account, then the code sent to it. Use the same account when you open
-        the app later.
+        Enter the email address for your KiyaCodBots account, then the code sent to it. Use the same account when you
+        open the app later.
       </p>
 
       <p>Check the result:</p>
@@ -113,13 +115,13 @@ export function InstallOpenBotVPS() {
       </pre>
 
       <p>
-        Look for your installed version, account and server state. If the command cannot reach OpenBot yet, check the
-        service log using the troubleshooting section below.
+        Look for your installed version, account and server state. If the command cannot reach KiyaCodBots yet, check
+        the service log using the troubleshooting section below.
       </p>
 
-      <p>OpenBot runs as a system service, so closing the SSH session does not stop it. Continue to step 3.</p>
+      <p>KiyaCodBots runs as a system service, so closing the SSH session does not stop it. Continue to step 3.</p>
 
-      <h3>Option B: Run OpenBot with Docker Compose</h3>
+      <h3>Option B: Run KiyaCodBots with Docker Compose</h3>
 
       <p>
         This option needs Docker Engine and the Docker Compose plugin on the VPS. If they are not installed, follow the{" "}
@@ -151,18 +153,18 @@ export function InstallOpenBotVPS() {
         agents to use.
       </p>
 
-      <p>Sign in to OpenBot and check the server:</p>
+      <p>Sign in to KiyaCodBots and check the server:</p>
 
       <pre>
         <code>
           {
-            'sudo docker compose exec openbot openbot login --name "OpenBot VPS"\nsudo docker compose exec openbot openbot status'
+            'sudo docker compose exec openbot openbot login --name "KiyaCodBots VPS"\nsudo docker compose exec openbot openbot status'
           }
         </code>
       </pre>
 
       <p>
-        Enter your OpenBot account email and its sign-in code. Run later Compose commands from this same deployment
+        Enter your KiyaCodBots account email and its sign-in code. Run later Compose commands from this same deployment
         folder.
       </p>
 
@@ -171,19 +173,19 @@ export function InstallOpenBotVPS() {
         step 3.
       </p>
 
-      <h2>3. Open the server in OpenBot</h2>
+      <h2>3. Open the server in KiyaCodBots</h2>
 
       <p>
-        Open the OpenBot desktop app or{" "}
+        Open the KiyaCodBots desktop app or{" "}
         <Link to="/app" reloadDocument>
-          OpenBot in your browser
+          KiyaCodBots in your browser
         </Link>{" "}
-        and sign in to the same account. Find <strong>OpenBot VPS</strong> in the server list and select it.
+        and sign in to the same account. Find <strong>KiyaCodBots VPS</strong> in the server list and select it.
       </p>
 
       <p>
-        The standard setup connects through OpenBot's existing account and remote-access services. You use the app to
-        reach the VPS; the OpenBot container publishes no web port of its own.
+        The standard setup connects through KiyaCodBots's existing account and remote-access services. You use the app
+        to reach the VPS; the KiyaCodBots container publishes no web port of its own.
       </p>
 
       <p>
@@ -194,12 +196,12 @@ export function InstallOpenBotVPS() {
       <h2>4. Connect a provider and create an agent</h2>
 
       <p>
-        Choose the provider you want to use on the server and follow its sign-in or API-key flow in OpenBot. A provider
-        connection on your laptop is not automatically a working connection on the VPS.
+        Choose the provider you want to use on the server and follow its sign-in or API-key flow in KiyaCodBots. A
+        provider connection on your laptop is not automatically a working connection on the VPS.
       </p>
 
       <p>
-        If this is a new server with no agents, OpenBot offers provider setup before the first-agent form. Once
+        If this is a new server with no agents, KiyaCodBots offers provider setup before the first-agent form. Once
         connected, create an agent, give it clear instructions and start with a small task.
       </p>
 
@@ -228,8 +230,8 @@ export function InstallOpenBotVPS() {
       <h3>Use Hermes Agent on the server</h3>
 
       <p>
-        Open the server's provider settings and select Download on the Hermes row. OpenBot installs Hermes Agent for its
-        service user, then the row shows Connect.
+        Open the server's provider settings and select Download on the Hermes row. KiyaCodBots installs Hermes Agent for
+        its service user, then the row shows Connect.
       </p>
 
       <p>
@@ -285,7 +287,7 @@ export function InstallOpenBotVPS() {
             </td>
           </tr>
           <tr>
-            <td>Restart OpenBot</td>
+            <td>Restart KiyaCodBots</td>
             <td>
               <code>sudo openbot restart</code>
             </td>
@@ -300,7 +302,7 @@ export function InstallOpenBotVPS() {
       </table>
 
       <p>
-        An update restarts OpenBot, so run it when an interruption is acceptable. Back up the server data first. The
+        An update restarts KiyaCodBots, so run it when an interruption is acceptable. Back up the server data first. The
         native service also checks for updates and can stage them for installation; <code>openbot status</code> shows a
         staged update.
       </p>
@@ -326,8 +328,8 @@ export function InstallOpenBotVPS() {
       </p>
 
       <p>
-        OpenBot can migrate its database during an upgrade. Use a compatible release with your backup when recovering;
-        switching an upgraded live volume to an older image is not a safe rollback.
+        KiyaCodBots can migrate its database during an upgrade. Use a compatible release with your backup when
+        recovering; switching an upgraded live volume to an older image is not a safe rollback.
       </p>
 
       <h2>Keep a backup of the complete setup</h2>
@@ -339,12 +341,12 @@ export function InstallOpenBotVPS() {
       </p>
 
       <p>
-        OpenBot also keeps a root-only copy of the keyring at <code>/srv/openbot-keyring</code>, and restores it if
+        KiyaCodBots also keeps a root-only copy of the keyring at <code>/srv/openbot-keyring</code>, and restores it if
         something on the server damages the keyring. Your backup does not need it. Before you restore a backup from
         another server onto this VPS, delete <code>/srv/openbot-keyring</code>.
       </p>
 
-      <p>Stop OpenBot before making a consistent copy, then start it again when the copy is complete:</p>
+      <p>Stop KiyaCodBots before making a consistent copy, then start it again when the copy is complete:</p>
 
       <pre>
         <code>{"sudo openbot stop"}</code>
@@ -397,18 +399,18 @@ export function InstallOpenBotVPS() {
       <h2>Frequently asked questions</h2>
 
       <p>
-        <strong>Will agents keep working when I close my laptop?</strong> Yes, while OpenBot is running on the VPS and
-        the required services remain available. Your laptop is the client; the VPS runs the agents.
+        <strong>Will agents keep working when I close my laptop?</strong> Yes, while KiyaCodBots is running on the VPS
+        and the required services remain available. Your laptop is the client; the VPS runs the agents.
       </p>
 
       <p>
-        <strong>Do I need a domain for this setup?</strong> The standard setup uses OpenBot's existing account services
-        and app. A custom domain is not required for this installation.
+        <strong>Do I need a domain for this setup?</strong> The standard setup uses KiyaCodBots's existing account
+        services and app. A custom domain is not required for this installation.
       </p>
 
       <p>
-        <strong>Does the VPS include model access?</strong> You connect a provider in OpenBot. VPS costs and provider
-        access are separate.
+        <strong>Does the VPS include model access?</strong> You connect a provider in KiyaCodBots. VPS costs and
+        provider access are separate.
       </p>
 
       <p>
@@ -420,8 +422,8 @@ export function InstallOpenBotVPS() {
       <p>
         <strong>Can I import Hermes profiles from this VPS?</strong> Yes. If Hermes runs on this VPS and you are an
         owner or admin, open <strong>Server settings → Import → Hermes Agent</strong> in the desktop or browser app and
-        choose <strong>Read the server</strong>. The server needs OpenBot 0.67.0 or later. If Hermes runs on a different
-        machine, export the profiles there and import the ZIP on this VPS. See the{" "}
+        choose <strong>Read the server</strong>. The server needs KiyaCodBots 0.67.0 or later. If Hermes runs on a
+        different machine, export the profiles there and import the ZIP on this VPS. See the{" "}
         <Link to="/guides/$slug" params={{ slug: "import-hermes-agents" }}>
           Hermes import guide
         </Link>

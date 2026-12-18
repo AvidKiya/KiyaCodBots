@@ -12,7 +12,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { modelTextMask } from "../src/backend/mcp-redaction";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const NAME = "streaming-disk-writes-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
@@ -30,7 +30,7 @@ type Delta = Extract<AgentEvent, { type: "conversation-delta" }>;
 
 interface Stack {
   root: string;
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   conversation: ConversationRuntime;
   deltas: DeltaBuffer;
   events: AgentEvent[];
@@ -73,7 +73,7 @@ function olderMessage(index: number): ConversationMessage {
 
 async function openStack(root: string, onEvent?: (event: AgentEvent) => void): Promise<Stack> {
   const state = join(root, "state");
-  const database = new OpenBotDatabase(state);
+  const database = new KiyaCodBotsDatabase(state);
   const store = new AgentStore(state, join(root, "home"), database);
   const events: AgentEvent[] = [];
   const record = (event: AgentEvent) => {

@@ -12,7 +12,7 @@ import { ChannelRequestReturns } from "../src/backend/channel-request-returns";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-request-self-return-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -61,7 +61,7 @@ const writer = agent("agent-writer", "Writer");
 const agents = [lead, writer];
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-channel-self-return-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 let channels: ChannelService | null = null;
 
 async function until<T>(read: () => T | undefined, what: string): Promise<T> {

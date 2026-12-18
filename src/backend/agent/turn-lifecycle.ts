@@ -35,7 +35,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText } from "@openbot/logging";
 import { type CauseCode, classifyFailure, isCauseCode } from "@openbot/telemetry";
 import { classifyUserError, userErrorMessage } from "@openbot/user-errors";
 import { Cause, Deferred, Effect, Exit, Schedule, Schema, Scope } from "effect";
@@ -78,7 +78,7 @@ import { type ContextCompaction, compactsOnRequest } from "./context-compaction"
 import type { ConversationRuntime } from "./conversation-runtime";
 import { HANDOFF_START } from "./delivery-content";
 import type { DeltaBuffer } from "./delta-buffer";
-import { type OpenBotStop, openBotStopNote, type StopNote } from "./developer-instructions";
+import { type KiyaCodBotsStop, openBotStopNote, type StopNote } from "./developer-instructions";
 import type { FailureContext, FailureSignal } from "./failure-signal";
 import {
   completedFormLine,
@@ -179,8 +179,8 @@ import { collectProviderUsage } from "./usage-collection";
 import { type RunAccount, USAGE_LIMIT_METHOD, type UsageLimitGate } from "./usage-limit-gate";
 import { codexSandboxMode } from "./workspace-sandbox";
 
-const logger = createOpenBotLogger("turn-lifecycle");
-const turnMetrics = createOpenBotLogger("provider-turn");
+const logger = createKiyaCodBotsLogger("turn-lifecycle");
+const turnMetrics = createKiyaCodBotsLogger("provider-turn");
 const RETRY_NOTICE_ATTEMPTS = 3;
 const GAVE_UP_RETRY_LIMIT = 64;
 const CAPACITY_CAUSE: CauseCode = "provider_unavailable";
@@ -578,7 +578,7 @@ export class TurnLifecycle {
   readonly #quietEndTimers = new Map<string, NodeJS.Timeout>();
   readonly #quietStops = new Set<string>();
   readonly #skippedWelcomes = new Set<string>();
-  readonly #openBotStops = new Map<string, OpenBotStop>();
+  readonly #openBotStops = new Map<string, KiyaCodBotsStop>();
   readonly #stopNotes = new Map<string, StopNote & { agentId: string }>();
   readonly #quietRepeats = new Set<string>();
   readonly #reportedFailures = new Map<string, string>();
@@ -687,7 +687,7 @@ export class TurnLifecycle {
     this.#openBotStops.set(turnId, "agent");
   }
 
-  forgetOpenBotStop(turnId: string): void {
+  forgetKiyaCodBotsStop(turnId: string): void {
     this.#openBotStops.delete(turnId);
   }
 
@@ -1353,7 +1353,10 @@ export class TurnLifecycle {
     const timer = setTimeout(() => {
       this.#compactionDeadlines.delete(threadId);
       if (this.#observedCompactions.get(threadId) !== turnId || !this.#runningTurns.has(turnId)) return;
-      logger.warn("A provider compaction did not end; OpenBot stops its turn.", { provider: client.provider, runMs });
+      logger.warn("A provider compaction did not end; KiyaCodBots stops its turn.", {
+        provider: client.provider,
+        runMs,
+      });
       this.#holdCompactionFailure(
         turnId,
         {
@@ -1366,7 +1369,7 @@ export class TurnLifecycle {
         true,
         client,
       );
-      this.#interruptForOpenBot(client, threadId, turnId, "compaction");
+      this.#interruptForKiyaCodBots(client, threadId, turnId, "compaction");
     }, runMs);
     timer.unref?.();
     this.#compactionDeadlines.set(threadId, timer);
@@ -1423,7 +1426,7 @@ export class TurnLifecycle {
   #stopCompactionLoop(agentId: string, threadId: string, turnId: string, client: AgentClient, message: string): void {
     this.#clearCompactionDeadline(threadId);
     if (this.#compactionFailures.get(turnId)?.loop) return;
-    logger.warn("A provider compacted again and again; OpenBot stops its turn.", { provider: client.provider });
+    logger.warn("A provider compacted again and again; KiyaCodBots stops its turn.", { provider: client.provider });
     this.#holdCompactionFailure(
       turnId,
       {
@@ -1437,14 +1440,14 @@ export class TurnLifecycle {
       client,
       message,
     );
-    this.#interruptForOpenBot(client, threadId, turnId, "compaction");
+    this.#interruptForKiyaCodBots(client, threadId, turnId, "compaction");
   }
 
-  #interruptForOpenBot(client: AgentClient, threadId: string, turnId: string, stop: OpenBotStop): void {
+  #interruptForKiyaCodBots(client: AgentClient, threadId: string, turnId: string, stop: KiyaCodBotsStop): void {
     this.#openBotStops.set(turnId, stop);
     Effect.runFork(
       client.request("turn/interrupt", { threadId, turnId }, decodeRecordResponse).pipe(
-        Effect.tapError(() => Effect.sync(() => this.forgetOpenBotStop(turnId))),
+        Effect.tapError(() => Effect.sync(() => this.forgetKiyaCodBotsStop(turnId))),
         Effect.ignore,
       ),
     );
@@ -3032,7 +3035,7 @@ export class TurnLifecycle {
       !this.#hooks.mayFailOver(agentId)
     )
       return false;
-    logger.info("A model is at capacity, so OpenBot moves the turn to a backup model.", { provider, model });
+    logger.info("A model is at capacity, so KiyaCodBots moves the turn to a backup model.", { provider, model });
     this.#turnErrors.set(turnId, message);
     this.#turnCauses.set(turnId, CAPACITY_CAUSE);
     this.#failoverTurns.set(turnId, {
@@ -3046,7 +3049,10 @@ export class TurnLifecycle {
         Effect.catch((error) =>
           Effect.sync(() => {
             if (!this.#dropCapacityHandOff(turnId) || !this.#runningTurns.has(turnId)) return;
-            logger.warn("OpenBot could not stop a turn at capacity, so the provider tries again.", { provider, error });
+            logger.warn("KiyaCodBots could not stop a turn at capacity, so the provider tries again.", {
+              provider,
+              error,
+            });
             this.#hooks.emitError("agent_warning", sourceText("error.backend.providerModelAtCapacity"), agentId, {
               provider,
               model,
@@ -3063,7 +3069,7 @@ export class TurnLifecycle {
 
   #dropCapacityHandOff(turnId: string): boolean {
     if (!this.#failoverTurns.get(turnId)?.movesToBackup) return false;
-    this.forgetOpenBotStop(turnId);
+    this.forgetKiyaCodBotsStop(turnId);
     this.#failoverTurns.delete(turnId);
     this.#turnErrors.delete(turnId);
     this.#turnCauses.delete(turnId);
@@ -3202,13 +3208,13 @@ export class TurnLifecycle {
       this.#quietStops.add(turnId);
       logger.info(
         repeated
-          ? "A quiet turn called the no-update tool again; OpenBot ends it."
+          ? "A quiet turn called the no-update tool again; KiyaCodBots ends it."
           : silentFor < quietFor
-            ? "A quiet turn did not end in time after its no-update call; OpenBot ends it."
-            : "A quiet turn sent nothing after its no-update call; OpenBot ends it.",
+            ? "A quiet turn did not end in time after its no-update call; KiyaCodBots ends it."
+            : "A quiet turn sent nothing after its no-update call; KiyaCodBots ends it.",
         { agentId, turnId, provider: client.provider },
       );
-      this.#interruptForOpenBot(client, threadId, turnId, "quiet");
+      this.#interruptForKiyaCodBots(client, threadId, turnId, "quiet");
     };
     const wait = (ms: number) => {
       const timer = setTimeout(check, ms);
@@ -4472,7 +4478,7 @@ export class TurnLifecycle {
     provider: AgentClient["provider"],
     images: readonly string[] = [],
   ) {
-    logger.warn("A provider session cannot answer; OpenBot opens a new one.", {
+    logger.warn("A provider session cannot answer; KiyaCodBots opens a new one.", {
       provider,
       images: images.length,
     });
@@ -5356,7 +5362,7 @@ const NO_RESULT_FILE_LIMIT = 8;
 const NO_RESULT_TEXT_LIMIT = 160;
 const NO_REPLY_NOTE = [
   "Status: no reply",
-  "Result: OpenBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
+  "Result: KiyaCodBots note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
   "Evidence: none",
 ].join("\n");
 
@@ -5381,7 +5387,7 @@ function noResultNote(
   if (lines.length === 0 && withoutEvidence !== null) return withoutEvidence;
   return [
     "Status: blocked",
-    "Result: OpenBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
+    "Result: KiyaCodBots note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
     `Evidence: ${lines.length > 0 ? lines.join(" ") : "none"}`,
     `Unblock: ${unblock}`,
   ].join("\n");
@@ -5494,7 +5500,7 @@ function keepsNarration(item: DynamicRecord, completed: boolean): boolean {
   if (threadItem.type !== "toolCall" || getString(threadItem, "name") !== "execute") return false;
   if (!completed) return true;
   const calls = getArray(getRecord(getRecord(threadItem, "result"), "metadata"), "toolCalls");
-  return calls.length > 0 && calls.every((call) => NARRATION_KEEPING_TOOLS.has(codeModeOpenBotTool(call) ?? ""));
+  return calls.length > 0 && calls.every((call) => NARRATION_KEEPING_TOOLS.has(codeModeKiyaCodBotsTool(call) ?? ""));
 }
 
 const CHANNEL_RESULT_NAME = /(?:^|[._])channel_result$/u;
@@ -5519,7 +5525,7 @@ function channelNoteStep(item: DynamicRecord): "result" | "other" | null {
   return CHANNEL_RESULT_NAME.test(called) ? "result" : "other";
 }
 
-function codeModeOpenBotTool(call: unknown): string | null {
+function codeModeKiyaCodBotsTool(call: unknown): string | null {
   const tool = getString(call, "tool");
   const name = tool === "openbot.tool_call" ? getString(getRecord(call, "input"), "name") : tool;
   return name?.startsWith("openbot.") ? name.slice("openbot.".length) : null;
@@ -5596,7 +5602,7 @@ const ENDED_TASK_REPORT_REASON_LIMIT = 2_000;
 function endedTaskReportNote(reason: string | null, fallback: string): string {
   return [
     "Status: blocked",
-    `Result: OpenBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
+    `Result: KiyaCodBots note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
     "Evidence: none",
     "Unblock: The teammate's chat has the task result. Send the request again if you still need the answer.",
   ].join("\n");

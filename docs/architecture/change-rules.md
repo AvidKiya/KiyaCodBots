@@ -82,7 +82,7 @@ safe to replay. Keep domain retry and recovery rules at their existing owners.
     change replaces its set of values, so a deleted item is no longer masked. The reply and thinking
     text of every agent in the chat use `redactPostText` and the values of the agent's apps, each value
     only as a whole token, so a value inside a word or a domain stays (`wholeTokenMask`,
-    `ReplyMask`, `src/backend/agent/reply-mask.ts`), also while the text streams and when OpenBot imports
+    `ReplyMask`, `src/backend/agent/reply-mask.ts`), also while the text streams and when KiyaCodBots imports
     the provider history at start (`src/backend/provider-history-import.ts`). `info` and above is written by default; `OPENBOT_LOG_LEVEL` changes the
     threshold. Machine-readable stdout (piped JSON, tags, harness URLs) uses
     `process.stdout.write` instead. Dev automation
@@ -100,7 +100,7 @@ safe to replay. Keep domain retry and recovery rules at their existing owners.
     Storybook included, and `scripts/dev-automation/port-allocation.ts` serializes read, choose and
     publish behind one machine-wide lock: probing a port and binding it seconds later is a check
     followed by a use, so two runners starting together both used to win 5173 and the unsuffixed
-    `OpenBot Dev` profile with it. Ownership of that lock is a generation rather than a path: taking
+    `KiyaCodBots Dev` profile with it. Ownership of that lock is a generation rather than a path: taking
     it means creating the next numbered file with an exclusive create, so who owns it is decided by
     a step the kernel makes atomic and never by a delete. Once a lock path exists it stays, and nothing ever
     frees it: releasing replaces the contents with a released marker in one `rename` onto the same

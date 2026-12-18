@@ -7,12 +7,12 @@ import { CliLoginFailed } from "./cli-login-flow";
 
 const POLL = Duration.millis(250);
 
-export function signInPageByOpenBot(
+export function signInPageByKiyaCodBots(
   onHost: boolean,
-  command: { readonly pageByOpenBotOn?: readonly NodeJS.Platform[] },
+  command: { readonly pageByKiyaCodBotsOn?: readonly NodeJS.Platform[] },
   platform: NodeJS.Platform = process.platform,
 ): boolean {
-  return onHost || command.pageByOpenBotOn?.includes(platform) === true;
+  return onHost || command.pageByKiyaCodBotsOn?.includes(platform) === true;
 }
 
 export const captureBrowser = Effect.fn("captureBrowser")(function* (openPage: (url: string) => Promise<void>) {

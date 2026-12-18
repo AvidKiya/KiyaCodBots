@@ -1,5 +1,5 @@
 import { SELECTION_SPEECH_LIMIT } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, redactSecrets } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactSecrets } from "@openbot/logging";
 import { Effect, Schema } from "effect";
 import type { Rectangle, Screen } from "electron";
 import { watchLinuxSelection } from "./linux-selected-text";
@@ -65,7 +65,7 @@ export function watchSelectedText(
     if (process.platform === "win32") return watchWindowsSelection(options.screen, changed);
     if (process.platform === "linux") return watchLinuxSelection(options.hasPrimaryText, changed);
   } catch {
-    createOpenBotLogger("selection-speech").warn("The system selection pop-up is unavailable.");
+    createKiyaCodBotsLogger("selection-speech").warn("The system selection pop-up is unavailable.");
     changed(null);
   }
   return () => undefined;
