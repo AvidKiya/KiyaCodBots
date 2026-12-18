@@ -47,7 +47,7 @@ import { type MenuAction, type MenuComponentRef, MenuView } from "@/shared/compo
 import { ProfileAvatar } from "@/shared/components/profile-avatar";
 import { devFeatureOverride } from "@/shared/lib/dev-feature-overrides";
 import { haptics } from "@/shared/lib/haptics";
-import { refreshMobileFeatures, useMobileFeature } from "@/shared/lib/mobile-features";
+import { refreshMobileFeatures } from "@/shared/lib/mobile-features";
 import { useReducedMotion } from "@/shared/lib/motion";
 import { isAndroid, longPressDelay } from "@/shared/lib/platform";
 import { showConfirmSheet } from "@/shared/lib/state-feedback";
@@ -322,12 +322,10 @@ export const ServerDrawerContent = memo(function ServerDrawerContent({
     setHiddenOpen(false);
   }, [open]);
 
-  const accountHasPlans = useHostedServerAvailability((state) => state.userId === session.user.id && state.available);
   const ownsHostedServers = useHostedServerAvailability(
     (state) => state.userId === session.user.id && state.ownsServers,
   );
-  const cloudServersOn = useMobileFeature(session.apiUrl, "cloudServers");
-  const showsPlans = devFeatureOverride("cloudServers") ?? ((accountHasPlans && cloudServersOn) || ownsHostedServers);
+  const showsPlans = devFeatureOverride("cloudServers") ?? ownsHostedServers;
   useEffect(() => {
     if (!open) return;
     void refreshHostedServerAvailability(session.user.id, hostedServerCalls(session));

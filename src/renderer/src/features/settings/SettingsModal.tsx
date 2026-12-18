@@ -30,13 +30,6 @@ import {
   Tabs,
   TriangleAlert,
 } from "@openbot/ui";
-import { BillingPanel } from "@openbot/ui/features/billing/BillingPanel";
-import { createBillingStore } from "@openbot/ui/features/billing/billing-store";
-import { LicenseSection } from "@openbot/ui/features/billing/LicenseSection";
-import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
-import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
-import { createCreditsStore } from "@openbot/ui/features/credits/credits-store";
 import { type FollowUpSettingsAction, FollowUpSettingsPanel } from "@openbot/ui/features/follow-ups/FollowUpsPanel";
 import { ReferralPanel } from "@openbot/ui/features/referral/ReferralPanel";
 import { createReferralStore } from "@openbot/ui/features/referral/referral-store";
@@ -52,17 +45,17 @@ import type { MobileInstallRequest } from "@openbot/ui/features/settings/Setting
 import { SettingsMobileConnectTab } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
 import { SettingsUpdatesTab } from "@openbot/ui/features/settings/SettingsUpdatesTab";
-import { createSettingsHostedServersStore } from "@openbot/ui/features/settings/stores/hosted-servers-store";
 import { createSettingsMobileConnectStore } from "@openbot/ui/features/settings/stores/mobile-connect-store";
 import { createSettingsProfileStore } from "@openbot/ui/features/settings/stores/profile-store";
 import { createSettingsUpdatesStore } from "@openbot/ui/features/settings/stores/updates-store";
+import { SponsorsPage } from "@openbot/ui/features/sponsors/SponsorsPage";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
+import { appPort } from "../../app-port";
 import { useI18n } from "../../i18n-context";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
 import { DefaultServerRecovery } from "../servers/DefaultServerRecovery";
 import type { CodexLiveAccess } from "../speech/codex-live-access";
 import type { LiveVoiceAccountChoice } from "./LiveVoiceAccountRow";
-import { licenseContactUs, trackLicenseEvent } from "./license-analytics";
 import { createNotificationLevelsStore } from "./notification-levels-store";
 import { createNotificationRulesStore, serverKeepsNotificationRules } from "./notification-rules-store";
 import { createProfileActivityStore } from "./profile-activity-store";
@@ -148,7 +141,7 @@ export interface SettingsModalProps {
 export function SettingsModal(props: SettingsModalProps) {
   const i18n = useI18n();
   const [activeTab, setActiveTab] = createSignal<SettingsTab>(
-    untrack(() => (props.initialTab === "hosted-servers" ? "billing" : props.initialTab)) ?? "general",
+    untrack(() => (props.initialTab === "hosted-servers" ? "profile" : props.initialTab)) ?? "general",
   );
   let modalElement: HTMLElement | undefined;
   const profile = createSettingsProfileStore(props, () => activeTab() === "profile");
@@ -168,32 +161,10 @@ export function SettingsModal(props: SettingsModalProps) {
     return props.servers ? i18n.t("server.local.pairingUnavailable") : undefined;
   };
   const updates = createSettingsUpdatesStore(props);
-  const billing = createBillingStore(
-    () => props.billingApi,
-    () => props.open && activeTab() === "billing",
-  );
   const referral = createReferralStore(
     () => props.referralApi,
     () => props.open && activeTab() === "referral",
   );
-  const license = createLicenseStore(
-    () => props.licenseApi,
-    () => props.open && activeTab() === "billing",
-    trackLicenseEvent,
-  );
-  const credits = createCreditsStore(
-    () => props.creditsApi,
-    () => props.open && activeTab() === "billing",
-    (state) => props.onCreditsChange?.(state),
-    { activity: true },
-  );
-  createEffect(
-    () => props.creditsChanges ?? 0,
-    (changes) => {
-      if (changes > 0 && untrack(() => props.open && activeTab() === "billing")) void credits.load();
-    },
-  );
-  const hostedServers = createSettingsHostedServersStore(props, () => activeTab() === "billing");
   const voice = createSettingsVoiceStore(() => props.open && activeTab() === "voice");
   const notificationLevels = createNotificationLevelsStore({
     visible: () => props.open && activeTab() === "notifications",
@@ -203,21 +174,11 @@ export function SettingsModal(props: SettingsModalProps) {
     visible: () => props.open && activeTab() === "notifications",
     servers: () => props.servers ?? [],
   });
-  let handledHostedServerDeleteNonce = 0;
-  createEffect(
-    () => (props.open ? props.hostedServerDeleteRequest : null),
-    (request) => {
-      if (!request || request.nonce === handledHostedServerDeleteNonce) return;
-      handledHostedServerDeleteNonce = request.nonce;
-      hostedServers.requestDeleteById(request.serverId);
-    },
-  );
-
   const dynamicIslandShown = () => dynamicIslandSettingsShown(props.appInfo?.platform, props.chatWindow === true);
   createEffect(
     () => (props.open && props.openTab ? { tab: props.openTab, request: props.openRequest } : undefined),
     (target) => {
-      if (target) setActiveTab(target.tab === "hosted-servers" ? "billing" : target.tab);
+      if (target) setActiveTab(target.tab === "hosted-servers" ? "profile" : target.tab);
     },
   );
   const agentDockShown = () =>
@@ -454,35 +415,11 @@ export function SettingsModal(props: SettingsModalProps) {
             extensionSignIn={props.extensionSignIn}
             extensionSignInReloadKey={props.extensionSignInReloadKey}
             accountDeletion={props.accountDeletion}
-            onOpenBilling={() => setActiveTab("billing")}
           />
         </Tabs.Content>
 
-        <Tabs.Content value="billing" class="settings-modal-tab-panel" data-tab="billing">
-          <BillingPanel
-            store={billing}
-            available={Boolean(props.billingApi)}
-            hostedServers={hostedServers}
-            onAddServer={hostedServers.state.available ? props.onAddHostedServer : undefined}
-            license={
-              <LicenseSection
-                store={license}
-                onManagePayment={() => void billing.openPortal({ flow: "manage" })}
-                onContactUs={licenseContactUs(props.onContactUs)}
-                billingDetails={props.billingApi}
-              />
-            }
-            credits={
-              <Show when={props.onBuyCredits}>
-                {(onBuy) => (
-                  <>
-                    <CreditsSection store={credits} onBuy={(serverId) => onBuy()(serverId)} />
-                    <CreditActivitySection store={credits} />
-                  </>
-                )}
-              </Show>
-            }
-          />
+        <Tabs.Content value="sponsors" class="settings-modal-tab-panel" data-tab="sponsors">
+          <SponsorsPage onOpenLink={(url) => void appPort().openUrl(url)} />
         </Tabs.Content>
 
         <Tabs.Content value="referral" class="settings-modal-tab-panel" data-tab="referral">

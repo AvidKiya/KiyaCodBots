@@ -3,9 +3,9 @@ import type { AppTextKey } from "@openbot/i18n";
 import {
   Bell,
   CircleArrowDown,
-  CreditCard,
   Gift,
   Keyboard,
+  Megaphone,
   Mic,
   MousePointer2,
   Palette,
@@ -33,7 +33,7 @@ export type SettingsTab =
   | "agent-dock"
   | "computer-use"
   | "profile"
-  | "billing"
+  | "sponsors"
   | "referral"
   | "mobile-connect"
   | "updates"
@@ -209,12 +209,12 @@ export const navItems: ReadonlyArray<SettingsNavItem> = [
     ],
   },
   {
-    value: "billing",
-    titleKey: "settings.tab.billing.title",
-    descriptionKey: "settings.tab.billing.description",
-    icon: CreditCard,
+    value: "sponsors",
+    titleKey: "sponsors.title",
+    descriptionKey: "sponsors.telegramForProviders",
+    icon: Megaphone,
     group: "settings.sections.group.account",
-    rows: [],
+    rows: [{ titleKey: "sponsors.forUsers", descriptionKey: "sponsors.whyTitle" }],
   },
   {
     value: "referral",

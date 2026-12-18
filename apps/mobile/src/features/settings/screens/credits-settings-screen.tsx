@@ -15,7 +15,6 @@ import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settin
 import { type CreditMoveHighlight, useCreditMoveHighlight } from "@/features/settings/model/credit-move-highlight";
 import { useCreditsState } from "@/features/settings/model/credits";
 import { LoadFailedView } from "@/shared/components/states/state-views";
-import { useRefreshedMobileFeature } from "@/shared/lib/mobile-features";
 import { distinctDetail } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
 import { ArrowLeftRight, History, Hourglass, Sparkles } from "@/shared/ui/icons";
@@ -148,21 +147,18 @@ function BalanceHero({ state, highlight, onHighlightDone }: { state: CreditsStat
 
 function CreditActions({ state }: { state: CreditsState }) {
   const { t } = useText();
-  const billing = useRefreshedMobileFeature(useMobileSession().session?.apiUrl ?? "", "billing");
   const movable = creditsMovable(state);
   const owned = state.servers.filter((server) => server.role === "owner" && (server.balance > 0 || movable > 0));
   const onlyServer = owned.length === 1 ? owned[0] : undefined;
   return (
     <SettingsSection footer={t("mobile.settings.credits.footer")}>
-      {billing ? (
-        <SettingsRow
-          leading={<CreditRowIcon icon={Sparkles} />}
-          supportingText={t("mobile.settings.sponsors.forUsers")}
-          onPress={() => router.push("/settings/credits-buy")}
-        >
-          <Typography.Paragraph>{t("mobile.settings.offers.creditsTitle")}</Typography.Paragraph>
-        </SettingsRow>
-      ) : null}
+      <SettingsRow
+        leading={<CreditRowIcon icon={Sparkles} />}
+        supportingText={t("mobile.settings.sponsors.forUsers")}
+        onPress={() => router.push("/settings/sponsors")}
+      >
+        <Typography.Paragraph>{t("mobile.settings.sponsors.title")}</Typography.Paragraph>
+      </SettingsRow>
       {owned.length > 0 ? (
         <SettingsRow
           leading={<CreditRowIcon icon={ArrowLeftRight} />}

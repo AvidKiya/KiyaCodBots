@@ -2,7 +2,6 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/account";
 
 export const messages = {
-  "account.menu.billing": "صورتحساب",
   "account.menu.sendFeedback": "ارسال بازخورد",
   "account.menu.signOut": "خروج از حساب",
   "account.menu.signingOut": "در حال خروج…",

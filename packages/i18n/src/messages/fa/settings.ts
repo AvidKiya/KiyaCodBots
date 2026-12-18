@@ -423,8 +423,6 @@ export const messages = {
   "settings.tab.agentDock.description": "موقعیت و عامل‌های روی داک.",
   "settings.tab.updates.title": "به‌روزرسانی‌ها",
   "settings.tab.updates.description": "به‌روز نگه‌داشتن KiyaCodBots روی این رایانه.",
-  "settings.tab.billing.title": "صورت‌حساب",
-  "settings.tab.billing.description": "مجوز، طرح سرورها، روش پرداخت و فاکتورها.",
   "settings.tab.referral.title": "دعوت دوستان",
   "settings.tab.referral.description": "لینک دعوت، اعتبار و دوستان عضو‌شده.",
   "settings.tab.hostedServers.title": "سرورهای میزبانی‌شده",

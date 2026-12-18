@@ -237,8 +237,6 @@ import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
 import { unloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
 import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
 import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
 import {
   type CreditsMenu,
   createCreditsStore,
@@ -4451,7 +4449,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         onChangeLanguage={props.onChangeLanguage}
                         appearance={props.appearance}
                         onChangeAppearance={props.onChangeAppearance}
-                        onOpenBilling={() => setBillingOpen(true)}
                         referral={referralCalls}
                         onSignOut={signOut}
                         notifications={notificationSettings}
@@ -4654,18 +4651,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         startOrder={licenseStart()?.order ?? undefined}
                         billingDetails={billingCalls}
                       />
-                    }
-                    credits={
-                      <>
-                        <CreditsSection
-                          store={credits}
-                          onBuy={(serverId) => {
-                            setBillingOpen(false);
-                            openCredits(serverId);
-                          }}
-                        />
-                        <CreditActivitySection store={credits} />
-                      </>
                     }
                   />
                   <ServerUpgradeOffer

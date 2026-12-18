@@ -4,6 +4,7 @@ import { SettingsContent } from "@/features/settings/components/settings-content
 import { useText } from "@/shared/lib/text";
 
 const SPONSOR_TELEGRAM_URL = "https://t.me/Avid_Kiya";
+const SPONSOR_GITHUB_URL = "https://github.com/AvidKiya/KiyaCodBots";
 
 const SPONSORS = [
   { name: "AvalAI", url: "https://docs.avalai.ir/en/" },
@@ -19,20 +20,18 @@ export function SponsorsScreen() {
   return (
     <SettingsContent>
       <View className="gap-3 rounded-xl border border-border bg-grouped p-4">
-        <View className="flex-row flex-wrap items-center gap-2">
-          <Typography.Heading type="h3">{t("mobile.settings.sponsors.heroTitle")}</Typography.Heading>
-          <View className="rounded-full bg-control px-2 py-0.5">
-            <Typography.Paragraph className="text-text-secondary">
-              {t("mobile.settings.sponsors.status")}
-            </Typography.Paragraph>
-          </View>
-        </View>
+        <Typography.Heading type="h3">{t("mobile.settings.sponsors.heroTitle")}</Typography.Heading>
         <Typography.Paragraph className="text-text-secondary">
           {t("mobile.settings.sponsors.heroBody")}
         </Typography.Paragraph>
-        <Button onPress={() => open(SPONSOR_TELEGRAM_URL)}>
-          <Button.Label>{t("mobile.settings.sponsors.telegramCta")}</Button.Label>
-        </Button>
+        <View className="flex-row flex-wrap gap-2">
+          <Button onPress={() => open(SPONSOR_TELEGRAM_URL)}>
+            <Button.Label>{t("mobile.settings.sponsors.telegramCta")}</Button.Label>
+          </Button>
+          <Button variant="secondary" onPress={() => open(SPONSOR_GITHUB_URL)}>
+            <Button.Label>{t("mobile.settings.sponsors.githubCta")}</Button.Label>
+          </Button>
+        </View>
         <Typography.Paragraph className="text-text-secondary">
           {t("mobile.settings.sponsors.telegramForProviders")}
         </Typography.Paragraph>
@@ -54,16 +53,13 @@ export function SponsorsScreen() {
           </View>
           <View className="flex-row flex-wrap gap-2">
             <Button size="sm" variant="secondary" onPress={() => open(sponsor.url)}>
-              <Button.Label>{t("mobile.settings.sponsors.buyUsd")}</Button.Label>
-            </Button>
-            <Button size="sm" variant="secondary" onPress={() => open(sponsor.url)}>
-              <Button.Label>{t("mobile.settings.sponsors.buyIrr")}</Button.Label>
+              <Button.Label>{t("mobile.settings.sponsors.getApi")}</Button.Label>
             </Button>
           </View>
         </View>
       ))}
 
-      <View className="gap-2 rounded-xl border border-border bg-grouped p-4">
+      <View className="gap-3 rounded-xl border border-border bg-grouped p-4">
         <Typography.Heading type="h3">{t("mobile.settings.sponsors.whyTitle")}</Typography.Heading>
         <Typography.Paragraph className="text-text-secondary">
           • {t("mobile.settings.sponsors.why1")}

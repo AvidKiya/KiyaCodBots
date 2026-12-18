@@ -53,14 +53,14 @@ function ToastStory(props: { first: SocialFollowStep }) {
 
 export const AskForPost: Story = { render: () => <ToastStory first={{ kind: "ask" }} /> };
 
-export const AfterCopiedPost: Story = {
-  render: () => <ToastStory first={{ kind: "posted", network: SOCIAL_NETWORKS.instagram, result: "copied" }} />,
+export const AfterLinkPost: Story = {
+  render: () => <ToastStory first={{ kind: "posted", network: SOCIAL_NETWORKS.telegram, result: "link" }} />,
 };
 
-export const AfterCommunityPost: Story = {
-  render: () => <ToastStory first={{ kind: "posted", network: SOCIAL_NETWORKS.reddit, result: "text" }} />,
+export const AfterOpenedPost: Story = {
+  render: () => <ToastStory first={{ kind: "posted", network: SOCIAL_NETWORKS.telegram, result: "opened" }} />,
 };
 
 export const AfterFollow: Story = {
-  render: () => <ToastStory first={{ kind: "followed", network: SOCIAL_NETWORKS.x }} />,
+  render: () => <ToastStory first={{ kind: "followed", network: SOCIAL_NETWORKS.telegram }} />,
 };
