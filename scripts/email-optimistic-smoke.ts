@@ -83,7 +83,7 @@ async function main(): Promise<void> {
   );
   const inbox = roleFolders.find((folder) => folder.role === "inbox");
   if (!inbox) throw new Error("the account has no inbox");
-  const marker = `OpenBot undo smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `KiyaCodBots undo smoke ${randomBytes(4).toString("hex")}`;
   const body = `${marker}: a test of undo send.`;
   const steps: Step[] = [];
 

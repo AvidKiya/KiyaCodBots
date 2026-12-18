@@ -2,48 +2,48 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/startup";
 
 export const messages = {
-  "startup.failedTitle": "OpenBot açılamadı",
+  "startup.failedTitle": "KiyaCodBots açılamadı",
   "startup.failedBody":
     "{message}\n\nYerel verilerinize dokunulmadı, silinmedi ya da üzerine yazılmadı. Kurtarma adımları için sorun giderme rehberine göz atın.",
   "startup.damagedDataBody":
-    "Bu bilgisayardaki OpenBot verileri hasarlı ve OpenBot bu verileri açamıyor. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.\n\nOpenBot veri klasörünü silmeyin. Yeniden denemeden önce klasörün bir kopyasını alın. OpenBot birkaç denemeden sonra da açılmazsa bir kurtarma penceresi gösterir. Orada tanılamayı dışa aktarabilir ve dosyayı raporunuzla gönderebilirsiniz.",
-  "startup.archiveChangedTitle": "OpenBot dosyaları değiştirildi",
+    "Bu bilgisayardaki KiyaCodBots verileri hasarlı ve KiyaCodBots bu verileri açamıyor. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.\n\nKiyaCodBots veri klasörünü silmeyin. Yeniden denemeden önce klasörün bir kopyasını alın. KiyaCodBots birkaç denemeden sonra da açılmazsa bir kurtarma penceresi gösterir. Orada tanılamayı dışa aktarabilir ve dosyayı raporunuzla gönderebilirsiniz.",
+  "startup.archiveChangedTitle": "KiyaCodBots dosyaları değiştirildi",
   "startup.archiveChangedBody":
-    "Başka bir program OpenBot’un app.asar dosyasını değiştirdi. OpenBot şu an çalışıyor, ancak kapattıktan sonra açılmayacak.\n\nOnarmak için OpenBot’u yeniden yükleyin. Yerel verileriniz korunur.",
-  "startup.archiveChangedDownload": "OpenBot’u indir",
+    "Başka bir program KiyaCodBots’un app.asar dosyasını değiştirdi. KiyaCodBots şu an çalışıyor, ancak kapattıktan sonra açılmayacak.\n\nOnarmak için KiyaCodBots’u yeniden yükleyin. Yerel verileriniz korunur.",
+  "startup.archiveChangedDownload": "KiyaCodBots’u indir",
   "startup.filesDamagedBody":
-    "Bazı OpenBot dosyaları hasarlı veya eksik.\n\nOnarmak için OpenBot’u yeniden yükleyin. Yerel verileriniz korunur.",
-  "startup.newerDataUpdatingTitle": "OpenBot güncelleniyor",
+    "Bazı KiyaCodBots dosyaları hasarlı veya eksik.\n\nOnarmak için KiyaCodBots’u yeniden yükleyin. Yerel verileriniz korunur.",
+  "startup.newerDataUpdatingTitle": "KiyaCodBots güncelleniyor",
   "startup.newerDataUpdatingBody":
-    "OpenBot’un daha yeni bir sürümü verilerinizi kaydetti. OpenBot en son sürümü yüklüyor ve ardından yeniden açılacak.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
-  "startup.newerDataTitle": "En son OpenBot’u yükleyin",
+    "KiyaCodBots’un daha yeni bir sürümü verilerinizi kaydetti. KiyaCodBots en son sürümü yüklüyor ve ardından yeniden açılacak.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+  "startup.newerDataTitle": "En son KiyaCodBots’u yükleyin",
   "startup.newerDataBody":
-    "OpenBot’un daha yeni bir sürümü verilerinizi kaydetti ve bu sürüm ({version}) onları açamıyor. Verilerinizi açmak için en son sürümü yükleyin.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
-  "startup.newerDataDownload": "OpenBot’u indir",
+    "KiyaCodBots’un daha yeni bir sürümü verilerinizi kaydetti ve bu sürüm ({version}) onları açamıyor. Verilerinizi açmak için en son sürümü yükleyin.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+  "startup.newerDataDownload": "KiyaCodBots’u indir",
   "startup.newerDataGuide": "Kılavuzu aç",
   "startup.newerDataQuit": "Çık",
-  "startup.newerDataLoopTitle": "En son OpenBot açılmadı",
+  "startup.newerDataLoopTitle": "En son KiyaCodBots açılmadı",
   "startup.newerDataLoopBody":
-    "OpenBot’un daha yeni bir sürümü verilerinizi kaydetti ve bu sürüm ({version}) onları açamıyor. OpenBot {loopVersion} art arda birkaç kez açılmadan durdu, bu yüzden yeniden yüklenmiyor.\n\n{loopVersion} sürümünden daha yeni bir sürüm çıktığında onu yükleyin. Yardım almak için kılavuzu açın.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+    "KiyaCodBots’un daha yeni bir sürümü verilerinizi kaydetti ve bu sürüm ({version}) onları açamıyor. KiyaCodBots {loopVersion} art arda birkaç kez açılmadan durdu, bu yüzden yeniden yüklenmiyor.\n\n{loopVersion} sürümünden daha yeni bir sürüm çıktığında onu yükleyin. Yardım almak için kılavuzu açın.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
   "startup.newerDataReleases": "Sürümleri göster",
-  "startup.windowBlockedTitle": "OpenBot penceresini açamadı",
+  "startup.windowBlockedTitle": "KiyaCodBots penceresini açamadı",
   "startup.windowBlockedBody":
-    "Bu bilgisayardaki güvenlik yazılımı muhtemelen OpenBot penceresini durdurdu. OpenBot'un en son sürümünü yükleyin, ardından yeniden başlatın. OpenBot yine açılmazsa, güvenlik yazılımınızda OpenBot.exe dosyasını güvenilir uygulama olarak ekleyin. Windows Güvenliği'ndeki Akıllı Uygulama Denetimi'nde bunun için bir ayar yoktur.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+    "Bu bilgisayardaki güvenlik yazılımı muhtemelen KiyaCodBots penceresini durdurdu. KiyaCodBots'un en son sürümünü yükleyin, ardından yeniden başlatın. KiyaCodBots yine açılmazsa, güvenlik yazılımınızda KiyaCodBots.exe dosyasını güvenilir uygulama olarak ekleyin. Windows Güvenliği'ndeki Akıllı Uygulama Denetimi'nde bunun için bir ayar yoktur.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
   "startup.windowBlockedUpdatingBody":
-    "Bu bilgisayardaki güvenlik yazılımı muhtemelen OpenBot penceresini durdurdu. OpenBot en son sürümü yüklüyor ve ardından yeniden açılacak.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
-  "startup.recoveryWindowTitle": "OpenBot kurtarma",
-  "startup.recoveryTitle": "OpenBot açılmadı",
+    "Bu bilgisayardaki güvenlik yazılımı muhtemelen KiyaCodBots penceresini durdurdu. KiyaCodBots en son sürümü yüklüyor ve ardından yeniden açılacak.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+  "startup.recoveryWindowTitle": "KiyaCodBots kurtarma",
+  "startup.recoveryTitle": "KiyaCodBots açılmadı",
   "startup.recoveryBody": {
-    one: "OpenBot {version}, açılmadan önce art arda {count} kez durdu. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+    one: "KiyaCodBots {version}, açılmadan önce art arda {count} kez durdu. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
     other:
-      "OpenBot {version}, açılmadan önce art arda {count} kez durdu. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+      "KiyaCodBots {version}, açılmadan önce art arda {count} kez durdu. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
   },
   "startup.recoveryHint":
     "Yeniden deneyin veya açılan son sürümü yükleyin. Yardım almak için tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
   "startup.recoveryHintLatest":
-    "OpenBot verilerinizi açabilen daha eski bir sürüm bulamadı. Yeniden deneyin veya en son sürümü yükleyin. Yardım almak için tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
+    "KiyaCodBots verilerinizi açabilen daha eski bir sürüm bulamadı. Yeniden deneyin veya en son sürümü yükleyin. Yardım almak için tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
   "startup.recoveryHintDamagedData":
-    "Bu bilgisayardaki OpenBot verileri hasarlı. OpenBot'un başka bir sürümü de bu verileri açamaz. Veri klasörünü silmeyin: açın ve bir kopyasını alın. Ardından tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
+    "Bu bilgisayardaki KiyaCodBots verileri hasarlı. KiyaCodBots'un başka bir sürümü de bu verileri açamaz. Veri klasörünü silmeyin: açın ve bir kopyasını alın. Ardından tanılamayı dışa aktarın ve dosyayı raporunuzla gönderin.",
   "startup.recoveryRetry": "Yeniden dene",
   "startup.recoveryPreviousVersion": "Önceki sürümü indir",
   "startup.recoveryLatestVersion": "En son sürümü indir",
@@ -51,8 +51,8 @@ export const messages = {
   "startup.recoveryOpenDataFolder": "Veri klasörünü aç",
   "startup.recoveryQuit": "Çık",
   "startup.recoveryDiagnosticsSaved": "Tanılama dosyası kaydedildi.",
-  "startup.recoveryActionFailed": "OpenBot bu işlemi yapamadı.",
+  "startup.recoveryActionFailed": "KiyaCodBots bu işlemi yapamadı.",
   "startup.databaseCheckTitle": "Veritabanı denetleniyor",
   "startup.databaseCheckBody":
-    "OpenBot açılmadan önce verilerinizi denetliyor. Büyük bir veritabanında bu birkaç dakika sürebilir.",
+    "KiyaCodBots açılmadan önce verilerinizi denetliyor. Büyük bir veritabanında bu birkaç dakika sürebilir.",
 } as const satisfies PartialTranslation<typeof source>;

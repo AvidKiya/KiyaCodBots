@@ -37,7 +37,7 @@ import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentService as AgentServiceType } from "../src/backend/agent-service";
-import type { OpenBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
+import type { KiyaCodBotsDatabase as KiyaCodBotsDatabaseType } from "../src/backend/openbot-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/conditional-read-bwr-e2e");
@@ -64,7 +64,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 
 plugin({
@@ -213,7 +213,7 @@ const teamBrowser: TeamApiBrowser = {
 };
 
 interface Host {
-  database: OpenBotDatabaseType;
+  database: KiyaCodBotsDatabaseType;
   agents: AgentServiceType;
   server: InstanceType<typeof TeamApiServer>;
   team: InstanceType<typeof TeamStore>;
@@ -224,7 +224,7 @@ let host: Host | null = null;
 const sockets: WebSocket[] = [];
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

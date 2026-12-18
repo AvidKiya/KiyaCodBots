@@ -95,7 +95,7 @@ function servers(root: string, account: Account): LocalServers {
   return new LocalServers({
     registryPath: join(root, LOCAL_SERVERS_FILE),
     userDataRoot: join(root, "local-servers"),
-    agentRoot: join(root, "OpenBot", "Servers"),
+    agentRoot: join(root, "KiyaCodBots", "Servers"),
     runtimeRoot: join(root, "provider-runtimes"),
     cipher: {
       encrypt: (value) => Buffer.from(`sealed:${value}`).reverse(),

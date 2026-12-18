@@ -4,7 +4,7 @@ import type { messages as source } from "../en/vault";
 export const messages = {
   "vault.items.title": "موارد ذخیره‌شده",
   "vault.items.description":
-    "همه عامل‌های این سرور می‌توانند از این موارد استفاده کنند. OpenBot رمزها و شماره کارت را مستقیم در صفحه وارد می‌کند تا عامل‌ها آن‌ها را نبینند.",
+    "همه عامل‌های این سرور می‌توانند از این موارد استفاده کنند. KiyaCodBots رمزها و شماره کارت را مستقیم در صفحه وارد می‌کند تا عامل‌ها آن‌ها را نبینند.",
   "vault.items.scopedDescription":
     "هر مورد فقط برای عامل‌های انتخابی شما است. رمزها و شماره کارت‌ها مستقیم در صفحه وارد می‌شوند و عامل‌ها کلیدهای API را از فایل می‌خوانند.",
   "vault.agents.label": "عامل‌ها",
@@ -150,7 +150,7 @@ export const messages = {
   "vault.near.name": "کیف پول رمزارز",
   "vault.near.open": "باز کردن کیف پول رمزارز",
   "vault.near.connect": "اتصال",
-  "vault.near.signedOut": "برای تنظیم کیف پول رمزارز وارد حساب OpenBot شوید.",
+  "vault.near.signedOut": "برای تنظیم کیف پول رمزارز وارد حساب KiyaCodBots شوید.",
   "vault.near.paused": "متوقف‌شده",
   "vault.near.failed": "تغییر کیف پول رمزارز ممکن نشد.",
   "vault.near.waiting": "منتظر امضای شما در مرورگر…",
@@ -158,7 +158,7 @@ export const messages = {
   "vault.near.openAgain": "باز کردن دوباره",
   "vault.near.signature.label": "امضاها در مرورگر",
   "vault.near.signature.register": "ایجاد passkey",
-  "vault.near.signature.registerDetail": "فقط روی دستگاه‌های شما؛ OpenBot آن را نگه نمی‌دارد.",
+  "vault.near.signature.registerDetail": "فقط روی دستگاه‌های شما؛ KiyaCodBots آن را نگه نمی‌دارد.",
   "vault.near.signature.create": "تایید کیف پول جدید",
   "vault.near.signature.createDetail": "همه عامل‌ها می‌توانند روزانه تا {amount} پرداخت کنند.",
   "vault.near.signature.count": "امضای {step} از {count} در مرورگر شما",
@@ -178,7 +178,7 @@ export const messages = {
   "vault.near.backup.unknown": "وضعیت پشتیبان مشخص نیست",
   "vault.near.backup.unknownDetail": "مرورگر وضعیت پشتیبان‌گیری را گزارش نداد.",
   "vault.near.backup.notChecked": "پشتیبان بررسی نشده",
-  "vault.near.backup.noCopy": "OpenBot نسخه‌ای از passkey شما نگه نمی‌دارد.",
+  "vault.near.backup.noCopy": "KiyaCodBots نسخه‌ای از passkey شما نگه نمی‌دارد.",
   "vault.near.backup.checked": "بررسی‌شده در {date}",
   "vault.near.backup.check": "بررسی پشتیبان",
   "vault.near.backup.checkAgain": "بررسی دوباره",

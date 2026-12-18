@@ -12,9 +12,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import run.openbot.mobile.wear.MainActivity
-import run.openbot.mobile.wear.complication.OpenBotComplicationService
+import run.openbot.mobile.wear.complication.KiyaCodBotsComplicationService
 import run.openbot.mobile.wear.core.AgentKey
-import run.openbot.mobile.wear.tile.OpenBotTileService
+import run.openbot.mobile.wear.tile.KiyaCodBotsTileService
 
 object WearSurfaces {
   const val EXTRA_SERVER = "run.openbot.mobile.wear.extra.SERVER"
@@ -32,11 +32,11 @@ object WearSurfaces {
 
   fun update(context: Context) {
     val application = context.applicationContext
-    runCatching { TileService.getUpdater(application).requestUpdate(OpenBotTileService::class.java) }
+    runCatching { TileService.getUpdater(application).requestUpdate(KiyaCodBotsTileService::class.java) }
     runCatching {
       ComplicationDataSourceUpdateRequester.create(
         application,
-        ComponentName(application, OpenBotComplicationService::class.java),
+        ComponentName(application, KiyaCodBotsComplicationService::class.java),
       ).requestUpdateAll()
     }
   }

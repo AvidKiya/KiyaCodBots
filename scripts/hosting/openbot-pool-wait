@@ -4,8 +4,8 @@ export LC_ALL=C
 umask 077
 
 STATE=/etc/openbot-pool
-INSTALL=/opt/OpenBot/hosted
-STAGED_READY=/opt/OpenBot/staged.ready
+INSTALL=/opt/KiyaCodBots/hosted
+STAGED_READY=/opt/KiyaCodBots/staged.ready
 WORK=${RUNTIME_DIRECTORY:-/run/openbot-pool}
 INTERVAL=10
 MOVE=$(dirname "$(readlink -f "$0")")/move-from-boat.sh
@@ -51,7 +51,7 @@ install_staged_release() {
   if [ "$staged" = "$tried_release" ] && [ "$SECONDS" -lt "$retry_at" ]; then return 0; fi
   tried_release=$staged
   retry_at=$((SECONDS + UPDATE_RETRY_SECONDS))
-  bash "$MOVE" update || echo "OpenBot $staged is staged and not installed. The machine tries again in $((UPDATE_RETRY_SECONDS / 60)) minutes." >&2
+  bash "$MOVE" update || echo "KiyaCodBots $staged is staged and not installed. The machine tries again in $((UPDATE_RETRY_SECONDS / 60)) minutes." >&2
 }
 
 tried_release=""
@@ -93,7 +93,7 @@ report_restore() {
       "$url/v2/hosting/pool/assignment" || true)
     if [ "$status" = 200 ] && grep -q '"state":"restored"' "$answer"; then return 0; fi
     if [ "$status" = 401 ]; then
-      fail "The account service took server $server back. Its data is on this machine. Do not start OpenBot."
+      fail "The account service took server $server back. Its data is on this machine. Do not start KiyaCodBots."
     fi
     sleep "$INTERVAL"
   done

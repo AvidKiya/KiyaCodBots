@@ -1,8 +1,8 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type {
   AgentMemorySelectionState,
+  KiyaCodBotsDesktopApi,
   MemoryEntry,
-  OpenBotDesktopApi,
   SetAgentMemoryInclusionInput,
 } from "@openbot/contracts/ipc";
 
@@ -24,7 +24,7 @@ export interface MemoriesPort {
 }
 
 export type AgentMemoriesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   | "listMemories"
   | "getMemorySelection"
   | "setMemoryInclusion"
@@ -67,7 +67,7 @@ export function agentMemoriesPort(
 }
 
 export type ChannelMemoriesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   | "listChannelMemories"
   | "createChannelMemory"
   | "updateChannelMemory"

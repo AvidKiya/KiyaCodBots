@@ -1,8 +1,8 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { type MessagingHistoryStore, matchesHistoryFilter, type ThreadedEntry } from "../messaging-history-store";
 import type { ContextEntry, HistoryFilter } from "../messaging-types";
 
-const logger = createOpenBotLogger("telegram");
+const logger = createKiyaCodBotsLogger("telegram");
 
 const RECENT_MESSAGES = 200;
 const THREAD_ENTRIES = 2_000;

@@ -7,7 +7,7 @@ import type { AgentProviderId } from "@openbot/contracts/agent-providers";
 import type { McpServerConfig } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -16,7 +16,7 @@ import type { McpFormAnswer } from "../src/backend/mcp-approval-relay";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import type { McpApprovalPrompt } from "../src/backend/mcp-oauth-proxy";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-proxy-approval-e2e");
@@ -81,7 +81,7 @@ const approvalSchema = {
   properties: {
     approval_choice: {
       type: "string",
-      title: "Allow OpenBot to delete this event?",
+      title: "Allow KiyaCodBots to delete this event?",
       enum: ["ALLOW_ONCE", "DENY_ONCE"],
       enumNames: ["Allow once", "Deny"],
     },
@@ -280,7 +280,7 @@ globalThis.fetch = Object.assign(
   { preconnect: realFetch.preconnect },
 );
 const folder = await mkdtemp(join(tmpdir(), "openbot-mcp-proxy-approval-"));
-const database = new OpenBotDatabase(folder);
+const database = new KiyaCodBotsDatabase(folder);
 const steps: Step[] = [];
 const failures: string[] = [];
 const agents: Array<{ id: string; name: string; provider: AgentProviderId }> = [
@@ -303,13 +303,13 @@ try {
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(
     database,
-    createOpenBotLogger("mcp-server-store", () => undefined),
+    createKiyaCodBotsLogger("mcp-server-store", () => undefined),
   );
   gateway = new McpGateway({
     servers: store,
     credentials: { ...NO_PROVIDER_CREDENTIALS, mcpOAuth: oauth, appVersion: "9.9.9-e2e" },
     computerUseMcpServer: () => null,
-    logger: createOpenBotLogger("mcp-gateway", () => undefined),
+    logger: createKiyaCodBotsLogger("mcp-gateway", () => undefined),
     agents: () => agents,
     providerVersion: () => "1.0.0",
     hooks: {
@@ -523,7 +523,7 @@ try {
     assert.equal(sent.length, 1, "no approval call from the proxy");
     assert.deepEqual(meta(sent[0] ?? {})[CAPABILITIES_META], { elicitation: { form: {} }, sampling: {} });
     assert.equal(result(answer).resultType, "input_required", "the provider gets the form");
-    assert.equal(asked.length, askedBefore, "no OpenBot card");
+    assert.equal(asked.length, askedBefore, "no KiyaCodBots card");
     return String(result(answer).resultType);
   });
 

@@ -207,7 +207,7 @@ try {
     lastToolResult(userRequest).includes("tools.opencode.read_mcp_resource"),
     "The global pattern did not keep opencode.read_mcp_resource.",
   );
-  assert.ok(!report.userRules.skills.includes("opencode"), "OpenBot's rule for the opencode skill is gone.");
+  assert.ok(!report.userRules.skills.includes("opencode"), "KiyaCodBots's rule for the opencode skill is gone.");
   assert.ok(
     !lastToolResult(userRequest).includes("tools.opencode.list_mcp_resources"),
     "The catalog lists list_mcp_resources again.",

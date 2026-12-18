@@ -728,7 +728,7 @@ export class RemoteTeamDirectoryClient {
                     ...accountBookmarkHeaders(url),
                     ...(bearer === null ? {} : { Authorization: `Bearer ${bearer}` }),
                     ...(browser
-                      ? { "X-OpenBot-Browser": "1", "Content-Type": "application/json" }
+                      ? { "X-KiyaCodBots-Browser": "1", "Content-Type": "application/json" }
                       : options.body
                         ? { "Content-Type": "application/json" }
                         : {}),

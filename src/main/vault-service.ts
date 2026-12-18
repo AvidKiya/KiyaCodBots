@@ -28,7 +28,7 @@ import {
 } from "@openbot/contracts/two-step-code";
 import { vaultPrimaryWebsite, vaultWebsiteAddresses as websiteAddresses } from "@openbot/contracts/vault-website";
 import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, replaceSecretValueGroup } from "@openbot/logging";
+import { createKiyaCodBotsLogger, replaceSecretValueGroup } from "@openbot/logging";
 import { Effect, Semaphore } from "effect";
 import {
   isWebProtocol,
@@ -334,7 +334,7 @@ function replaceOrAdd<T extends { id: string }>(items: readonly T[], item: T): T
 
 export const VAULT_CSV_LIMIT = 4 * 1024 * 1024;
 
-const logger = createOpenBotLogger("vault");
+const logger = createKiyaCodBotsLogger("vault");
 
 export interface VaultServiceOptions {
   store: VaultStore;

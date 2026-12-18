@@ -8,8 +8,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { CRM_TABLES_AFTER_MIGRATION } from "./crm/crm-schema";
 import { runCauseEffect } from "./effect-boundary";
 import { THREAD_EVENT_COMPACTION_TABLES_AFTER_MIGRATION } from "./migrations/0065-thread-event-compaction";
-import { OpenBotDatabase } from "./openbot-database";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { KiyaCodBotsDatabase } from "./openbot-database";
+import { migrateKiyaCodBotsDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 const roots: string[] = [];
@@ -31,7 +31,7 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateKiyaCodBotsDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
 }
 
@@ -133,7 +133,7 @@ describe("mailbox reconcile cleanup migration", () => {
       seed(db);
       if (version < 38) migrateUpTo(db, 38);
       const before = contents(db);
-      migrateOpenBotDatabase(db);
+      migrateKiyaCodBotsDatabase(db);
       expect(contents(db)).toEqual(withoutRepeats(before));
       expect(db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get()).toEqual({ version: 84 });
       expect(db.prepare("SELECT name FROM sqlite_temp_master").all()).toEqual([]);
@@ -149,12 +149,12 @@ describe("mailbox reconcile cleanup migration", () => {
     const before = contents(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=39
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 39 failed");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("migration to version 39 failed");
     expect(contents(db)).toEqual(before);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version=39").all()).toEqual([]);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(contents(db)).toEqual(withoutRepeats(before));
   });
 
@@ -163,16 +163,16 @@ describe("mailbox reconcile cleanup migration", () => {
     seed(db);
     const before = contents(db);
     db.exec("INSERT INTO schema_migrations VALUES(85,'now')");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("newer than this application supports");
     db.exec("DELETE FROM schema_migrations WHERE version= 85; DELETE FROM schema_migrations WHERE version=20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("missing version 20");
     expect(contents(db)).toEqual(before);
   });
 
   it("keeps the messages and what a replay rebuilds from the writes of a page read", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-mailbox-reconcile-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new KiyaCodBotsDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     database.replaceAgents("mailbox-reconcile-agents", [agent], "agents.imported");
@@ -205,7 +205,7 @@ describe("mailbox reconcile cleanup migration", () => {
       "DELETE FROM schema_migrations WHERE version IN (38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84)",
     );
     legacy.close();
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new KiyaCodBotsDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(migrated.connection.prepare("SELECT * FROM projection_thread_messages ORDER BY ordinal").all()).toEqual(
       rows,

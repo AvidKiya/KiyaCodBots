@@ -29,7 +29,7 @@ assert.ok(Number.isFinite(latencyMs) && latencyMs >= 0, "--latency must be a num
 const reducedMotion = process.argv.includes("--reduced-motion");
 
 const REMOTE_ID = "team";
-const REMOTE_NAME = "OpenBot team";
+const REMOTE_NAME = "KiyaCodBots team";
 const LOCAL_NAME = "Local";
 const REMOTE_ONLY_AGENT = "Oh My Pi helper";
 const SHARED_AGENT = "Chief";

@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import { HistoryTools } from "../src/backend/agent/history-tools";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/history-question-status-e2e");
 const AGENT_ID = "asker";
@@ -87,7 +87,7 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 mkdirSync(userData, { recursive: true });
 mkdirSync(home, { recursive: true });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 try {
   await runCauseEffect(database.initialize());
   database.replaceAgents("history-question-status", [agent], "agents.imported");

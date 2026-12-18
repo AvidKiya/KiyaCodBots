@@ -27,7 +27,7 @@ skills for the component patterns, not the imports.
   together. `bun run dev:api` is for API-only debugging.
 - `bun run storybook` verifies isolated components. CI builds it; do not run `build-storybook`.
 - `bun run check:ui` is the design-system guard for this directory: shared primitives over native
-  controls, OpenBot icons, Kobalte only inside `@openbot/ui`, and palette tokens instead of colour,
+  controls, KiyaCodBots icons, Kobalte only inside `@openbot/ui`, and palette tokens instead of colour,
   size, radius and transition literals. The pre-commit hook runs it on each commit that stages
   code, so do not run it by hand — its budgets only ever go down. All of them sit at zero.
 - Nothing here imports `src/main`, `src/backend` or `src/preload`. `biome.json` rejects it by path,
@@ -129,7 +129,7 @@ reusable. The [Zaidan catalog](https://zaidan.carere.dev/docs/components) is a s
 *patterns*, not a dependency — it is not installed here; adapt its source to this repository's
 SolidJS conventions, tokens, typography, spacing, icons and accessibility requirements.
 
-A story that shows a feature in context renders the real `App` (`OpenBotPlayground`, or
+A story that shows a feature in context renders the real `App` (`KiyaCodBotsPlayground`, or
 `PrototypeApp` from `stories/prototype-support.tsx`) or the real container, such as
 `ServerSettingsStory` from `stories/server-settings-story.tsx` or `StoryConversation`. Do not
 hand-build the shell, a header, a sidebar, a settings menu, or a composer: a copy keeps the old
@@ -137,7 +137,7 @@ design when the app changes. Delete a concept or prototype story when its decisi
 
 ## Design system
 
-Use OpenBot icons from `@openbot/ui` or `@openbot/ui/icons`. Reuse an existing icon if possible.
+Use KiyaCodBots icons from `@openbot/ui` or `@openbot/ui/icons`. Reuse an existing icon if possible.
 Explain the need for a new icon in the PR. The `:root` properties in
 `packages/brand/src/tokens.css` are the palette, shared with the web and mobile apps: use the
 closest semantic `--openbot-*` token, including opacity variants, instead of a colour literal, and
@@ -151,7 +151,7 @@ their boundaries.
   `.ui-dialog-content`. Only a panel that slides over content can cast a shadow onto that content.
 - Focus is neutral: `--openbot-border-focus` and `--openbot-focus-ring`, never an accent colour or a
   3px halo. A focused text field changes only its border colour. An invalid field keeps its danger ring.
-- Do not size an OpenBot icon in a text `Button` with feature CSS or a `size` prop. The default
+- Do not size an KiyaCodBots icon in a text `Button` with feature CSS or a `size` prop. The default
   `.ui-button > svg[width="24"]` rule in `packages/ui/src/styles/primitives.css` makes it 16px
   (14px for `xs` and `sm`).
 - When a primitive looks wrong in one feature, fix its base rule in `packages/ui/src/styles/` and

@@ -10,7 +10,7 @@ import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -47,7 +47,7 @@ const graphOf = (text: string, output: WorkflowNode["fields"]): WorkflowGraph =>
 });
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-channel-output-"));
-let database = new OpenBotDatabase(directory);
+let database = new KiyaCodBotsDatabase(directory);
 let channels: ChannelService | null = null;
 let service: WorkflowsHandle | null = null;
 
@@ -217,7 +217,7 @@ try {
   const posted = await outputStep(opened.workflows, run.id);
   const notesBefore = notesOf(opened.channels).length;
   await close();
-  database = new OpenBotDatabase(directory);
+  database = new KiyaCodBotsDatabase(directory);
   await Effect.runPromise(database.initialize());
   database.connection
     .prepare("UPDATE workflow_steps SET status = 'running', ended_at = NULL, output = NULL WHERE step_id = ?")
@@ -226,7 +226,7 @@ try {
     .prepare("UPDATE workflow_runs SET status = 'running', ended_at = NULL WHERE run_id = ?")
     .run(run.id);
   database.close();
-  database = new OpenBotDatabase(directory);
+  database = new KiyaCodBotsDatabase(directory);
   opened = await open();
   await runCauseEffect(opened.workflows.sweep());
   step = await outputStep(opened.workflows, run.id);

@@ -36,7 +36,7 @@ const { AgentRoutineStore } = await import("../src/backend/agent-routine-store")
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { routineFlowRoutines } = await import("../src/backend/routine-flows/routine-flow-routines");
 const { RoutineFlowStore } = await import("../src/backend/routine-flows/routine-flow-store");
 const { createRoutineFlows } = await import("../src/backend/routine-flows/routine-flows");
@@ -155,7 +155,7 @@ const answer = (message) => {
       const answered = text.includes("This replies to message:") ? /<<REPLY([\\s\\S]*?)REPLY>>/.exec(task) : null;
       const named = answered || /<<CALLS([\\s\\S]*?)CALLS>>/.exec(task);
       const next = /<<NEXT([\\s\\S]*?)NEXT>>/.exec(task);
-      const request = !named && task.includes("TEAMMATE-REQUEST") ? /Message from OpenBot teammate .*? \\(([^()\\s]+)\\)\\.\\nMessage ID: (\\S+)/.exec(task) : null;
+      const request = !named && task.includes("TEAMMATE-REQUEST") ? /Message from KiyaCodBots teammate .*? \\(([^()\\s]+)\\)\\.\\nMessage ID: (\\S+)/.exec(task) : null;
       const requestReply = request && { tool: "send_message", arguments: { recipientAgentIds: [request[1]], replyToMessageId: request[2], text: "Status: done\\nResult: The build passed.\\nEvidence: none", expectsReply: false } };
       const textOnly = task.includes("TEAMMATE-REQUEST-TEXT") || task.includes("TEAMMATE-REQUEST-FILLER");
       const filler = task.includes("FILLER") ? "(empty)" : null;
@@ -281,7 +281,7 @@ function pass(name: string, condition: boolean, detail?: unknown) {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -628,7 +628,7 @@ try {
   });
   const unansweredDelivery = mailbox.completedDeliveriesOfTurn(checker.id, unanswered.turn.turnId)[0]?.delivery;
   pass(
-    "A teammate request with no reply keeps its answer in the chat after OpenBot sent it to the teammate",
+    "A teammate request with no reply keeps its answer in the chat after KiyaCodBots sent it to the teammate",
     unanswered.event.type === "turn-completed" &&
       unanswered.event.quiet !== true &&
       unanswered.answers.every((message) => message.itemType !== ROUTINE_QUIET_ANSWER_ITEM_TYPE) &&

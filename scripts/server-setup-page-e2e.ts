@@ -5,14 +5,14 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { CentralAuthState, HostStatus } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { chromium, type Page } from "playwright-core";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ServerMode, type ServerModeOptions } from "../src/main/server-mode";
 import { ServerSetupPage } from "../src/main/server-setup-page";
 
-const logger = createOpenBotLogger("server-setup-page-e2e");
+const logger = createKiyaCodBotsLogger("server-setup-page-e2e");
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/server-setup-page-e2e");
 const browserExecutable = process.argv.find((value) => value.startsWith("--browser-executable="))?.split("=")[1];
@@ -27,7 +27,7 @@ const EMAIL = "owner@example.com";
 const CODE = "K7PQ-R2MX";
 const WRONG_CODE = "22222222";
 const CHALLENGE = "challenge-e2e";
-const SERVER_NAME = "OpenBot";
+const SERVER_NAME = "KiyaCodBots";
 
 let account: CentralAuthState = { status: "signed_out" };
 let session = false;
@@ -222,7 +222,7 @@ try {
       }
     });
     await tab.goto(`${origin}/`);
-    await tab.getByRole("heading", { name: "Sign in to OpenBot" }).waitFor();
+    await tab.getByRole("heading", { name: "Sign in to KiyaCodBots" }).waitFor();
     await tab.getByLabel("Email").fill(EMAIL);
     await settledScreenshot(tab, join(OUT, "1-email.png"));
     await tab.getByRole("button", { name: "Send sign-in code" }).click();
@@ -246,7 +246,7 @@ try {
     await codeInput.fill(CODE.replace("-", ""));
     await tab.getByRole("heading", { name: `${SERVER_NAME} is online` }).waitFor({ timeout: 30_000 });
     await tab.getByText(`Signed in as ${EMAIL}`).waitFor();
-    const appLink = await tab.getByRole("link", { name: "Open OpenBot" }).getAttribute("href");
+    const appLink = await tab.getByRole("link", { name: "Open KiyaCodBots" }).getAttribute("href");
     assert.equal(appLink, "https://openbot.run/app");
     await settledScreenshot(tab, join(OUT, "3-online.png"));
     assert.equal(hostStatus.serverName, SERVER_NAME);

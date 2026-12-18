@@ -1,7 +1,7 @@
 import type { ConversationMessage, ConversationTurnTrace } from "@openbot/contracts/ipc";
 import type { WebRuntimeFactory } from "../features/web-client/web-client-context";
 import type { WebWorkspaceRuntime } from "../features/web-client/web-runtime";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 import { mockWebRuntimeFor } from "./mock-web-runtime";
 
 interface WebBench {
@@ -138,7 +138,7 @@ const nextTask = () =>
   });
 
 export const createBenchWebRuntime: WebRuntimeFactory = (_accountId, events) => {
-  const mock = createMockOpenBot();
+  const mock = createMockKiyaCodBots();
   const base = mockWebRuntimeFor(mock, events);
   const calls: Record<string, number> = {};
   let running = 0;

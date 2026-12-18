@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Worker } from "node:worker_threads";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 
-const logger = createOpenBotLogger("wal-checkpointer");
+const logger = createKiyaCodBotsLogger("wal-checkpointer");
 
 const IDLE = 0;
 const RUNNING = 1;

@@ -8,7 +8,7 @@ import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase, type ProviderHistoryCompactionBatch } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase, type ProviderHistoryCompactionBatch } from "../src/backend/openbot-database";
 import { compactImportedProviderHistory } from "../src/backend/provider-history-import";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-history-compaction-large");
@@ -56,7 +56,7 @@ interface ChildResult {
 }
 
 async function runCompactionChild(root: string, pauseMs: number): Promise<ChildResult> {
-  const database = new OpenBotDatabase(root);
+  const database = new KiyaCodBotsDatabase(root);
   await runCauseEffect(database.initialize());
   const batchTimes: number[] = [];
   let slowestBatch = { index: -1, rows: 0, bytes: 0 };
@@ -171,7 +171,7 @@ interface Generated {
 
 async function generate(): Promise<Generated> {
   const started = performance.now();
-  const database = new OpenBotDatabase(root);
+  const database = new KiyaCodBotsDatabase(root);
   const agentStore = new AgentStore(root, home, database);
   await runCauseEffect(agentStore.initialize());
   const agent = await runCauseEffect(agentStore.getOrCreate("compaction-agent", "Compaction", "Compaction"));

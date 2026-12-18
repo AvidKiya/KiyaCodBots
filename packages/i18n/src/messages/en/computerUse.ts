@@ -2,18 +2,18 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("computerUse", {
   "computerUse.permission.screenRecording.title": "Screen Recording",
-  "computerUse.permission.screenRecording.description": "Lets OpenBot see app windows.",
+  "computerUse.permission.screenRecording.description": "Lets KiyaCodBots see app windows.",
   "computerUse.permission.screenRecording.stillMissing":
-    "If the switch is already on, remove OpenBot from Screen & System Audio Recording with − and add it again. Then restart OpenBot.",
+    "If the switch is already on, remove KiyaCodBots from Screen & System Audio Recording with − and add it again. Then restart KiyaCodBots.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "Accessibility",
-  "computerUse.permission.accessibility.description": "Lets OpenBot click and type.",
+  "computerUse.permission.accessibility.description": "Lets KiyaCodBots click and type.",
   "computerUse.permission.accessibility.stillMissing":
-    "If the switch is already on, remove OpenBot from Accessibility with − and add it again.",
+    "If the switch is already on, remove KiyaCodBots from Accessibility with − and add it again.",
   "computerUse.permission.accessibility.pane": "Accessibility",
-  "computerUse.error.check": "OpenBot could not check Computer Use.",
-  "computerUse.error.openSettings": "OpenBot could not open System Settings.",
-  "computerUse.error.startDriver": "OpenBot could not start the Computer Use driver.",
+  "computerUse.error.check": "KiyaCodBots could not check Computer Use.",
+  "computerUse.error.openSettings": "KiyaCodBots could not open System Settings.",
+  "computerUse.error.startDriver": "KiyaCodBots could not start the Computer Use driver.",
   "computerUse.checkAgain": "Check again",
   "computerUse.checking": "Checking Computer Use",
   "computerUse.unavailable.title": "Computer Use isn’t available yet",
@@ -21,15 +21,15 @@ export const messages = defineMessages("computerUse", {
   "computerUse.permissions.description": "Permissions are managed by macOS.",
   "computerUse.ready.title": "Computer Use is ready",
   "computerUse.ready.description":
-    "OpenBot can see and interact with apps on this computer. This system asks for no extra permission.",
+    "KiyaCodBots can see and interact with apps on this computer. This system asks for no extra permission.",
   "computerUse.limited.title": "Computer Use is limited on this desktop",
   "computerUse.openSettingsFailed.title": "Couldn’t open System Settings",
   "computerUse.restartRequired.title": "Restart needed",
   "computerUse.restartRequired.description":
-    "macOS still blocks clicks and typing. If this comes back after a restart, remove OpenBot from Accessibility and add it again.",
-  "computerUse.restartRequired.action": "Restart OpenBot",
+    "macOS still blocks clicks and typing. If this comes back after a restart, remove KiyaCodBots from Accessibility and add it again.",
+  "computerUse.restartRequired.action": "Restart KiyaCodBots",
   "computerUse.compact.title": "Enable Computer Use",
-  "computerUse.compact.description": "Let OpenBot see and interact with apps on this computer.",
+  "computerUse.compact.description": "Let KiyaCodBots see and interact with apps on this computer.",
   "computerUse.granted": "Granted",
   "computerUse.opening": "Opening…",
   "computerUse.manage": "Manage",
@@ -46,5 +46,5 @@ export const messages = defineMessages("computerUse", {
   "computerUse.help.showInFinder": "Show in Finder",
   "computerUse.help.revealFailed": "The application could not be shown in Finder.",
   "computerUse.help.dragFailed": "The application could not be dragged.",
-  "computerUse.highlight.working": "OpenBot is working in {title}",
+  "computerUse.highlight.working": "KiyaCodBots is working in {title}",
 });

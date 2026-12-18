@@ -190,7 +190,7 @@ function verifyReport(report: Report) {
   return replay;
 }
 
-async function runOpenBot(report: Report) {
+async function runKiyaCodBots(report: Report) {
   const cli = report.provider === "codex" ? await runCauseEffect(resolveCodexCli()) : null;
   const temp = await mkdtemp(join(out, "run-"));
   const path = join(out, `report-${Date.now()}.json`);
@@ -254,6 +254,6 @@ process.stdout.write(`Verified ${tasks.length} task fixtures.\n`);
 const live = process.argv.includes("--live");
 if (live && report.rows.length < tasks.length) {
   verifyReport(report);
-  await runOpenBot(report);
+  await runKiyaCodBots(report);
 }
 if (input || live) summarize(report, verifyReport(report));

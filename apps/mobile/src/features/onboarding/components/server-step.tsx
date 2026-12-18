@@ -10,11 +10,11 @@ import { useBloubStageRequest } from "@/shared/components/bloub-stage/bloub-stag
 import { BLOUB_PRIORITY } from "@/shared/components/bloub-stage/bloub-stage-store";
 import { useText } from "@/shared/lib/text";
 import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
-import { ChevronRight, Cloud, Mail, Monitor, type OpenBotIcon } from "@/shared/ui/icons";
+import { ChevronRight, Cloud, type KiyaCodBotsIcon, Mail, Monitor } from "@/shared/ui/icons";
 
 interface ServerOption {
   id: string;
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   title: string;
   description: string;
   onPress: () => void;

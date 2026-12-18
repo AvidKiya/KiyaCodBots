@@ -1,8 +1,11 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface AgentDockPort {
-  agentDock: OpenBotDesktopApi["agentDock"];
-  agent: Pick<OpenBotDesktopApi["agent"], "respondToBrowserSecret" | "importAttachmentData" | "discardDraftAttachment">;
+  agentDock: KiyaCodBotsDesktopApi["agentDock"];
+  agent: Pick<
+    KiyaCodBotsDesktopApi["agent"],
+    "respondToBrowserSecret" | "importAttachmentData" | "discardDraftAttachment"
+  >;
 }
 
 export function agentDockPort(): AgentDockPort {

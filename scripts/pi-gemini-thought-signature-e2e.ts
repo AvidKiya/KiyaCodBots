@@ -15,7 +15,7 @@ const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-gemini-thought-si
 const PI_VERSION = process.env.OPENBOT_REAL_PI_VERSION ?? "1.8.0";
 const PI =
   process.env.OPENBOT_REAL_PI_PATH ??
-  join(homedir(), `.config/OpenBot/provider-runtimes/pi/linux-x64/${PI_VERSION}/bin/pi`);
+  join(homedir(), `.config/KiyaCodBots/provider-runtimes/pi/linux-x64/${PI_VERSION}/bin/pi`);
 const GEMINI_HOST = "generativelanguage.googleapis.com";
 const MODEL = "gemini-3.8-flash";
 const API_KEY = "gemini-e2e-key";
@@ -127,7 +127,7 @@ function makeCertificates(directory: string): { ca: string; key: string; cert: s
     "-days",
     "1",
     "-subj",
-    "/CN=OpenBot e2e CA",
+    "/CN=KiyaCodBots e2e CA",
     "-addext",
     "basicConstraints=critical,CA:TRUE",
     "-addext",

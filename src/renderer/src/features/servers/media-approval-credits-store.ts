@@ -1,12 +1,12 @@
 import type {
+  KiyaCodBotsDesktopApi,
   MediaApprovalCreditsSetting,
   MediaApprovalCreditsUpdate,
-  OpenBotDesktopApi,
 } from "@openbot/contracts/ipc";
 import { createStore } from "solid-js";
 
 export type HostMediaApprovalCreditsCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getMediaApprovalCredits" | "setMediaApprovalCredits"
 >;
 

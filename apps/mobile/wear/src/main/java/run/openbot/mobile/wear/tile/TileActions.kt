@@ -179,7 +179,7 @@ object TileActions {
       val until = System.currentTimeMillis() + if (success) SUCCESS_MS else FAILURE_MS
       outcome = TileOutcome(click.agent, message, success, until)
     }
-    runCatching { TileService.getUpdater(context).requestUpdate(OpenBotTileService::class.java) }
+    runCatching { TileService.getUpdater(context).requestUpdate(KiyaCodBotsTileService::class.java) }
   }
 
   private fun handled(): List<String> =

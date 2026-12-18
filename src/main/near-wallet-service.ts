@@ -35,7 +35,7 @@ import {
 } from "@openbot/contracts/ipc";
 import type { NearWalletSigningPage, NearWalletSigningReturn } from "@openbot/contracts/team-protocol/near-wallet-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, registerSecretValue, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText, registerSecretValue, toLogValue } from "@openbot/logging";
 import { Context, Duration, Effect, Exit, Fiber, Result, Scope, Semaphore } from "effect";
 import {
   type NearPaymentPlan,
@@ -56,7 +56,7 @@ import {
 } from "./near-wallet-signing";
 import type { NearOwner, NearStoredPayment, NearWalletRecord, NearWalletStore } from "./near-wallet-store";
 
-const logger = createOpenBotLogger("near-wallet");
+const logger = createKiyaCodBotsLogger("near-wallet");
 
 export interface NearMemberSigning {
   opened: () => void;
@@ -80,7 +80,7 @@ const REPLAY_WINDOW_MS = 60 * 60_000;
 const SEND_ATTEMPTS = 3;
 const MAX_PREPARED = 32;
 const MAX_ACTIONS_PER_HOUR = 20;
-const AGENT_NAME = "OpenBot";
+const AGENT_NAME = "KiyaCodBots";
 const GATEWAY_API_KEY = "openbot-gateway";
 
 const NEAR_ACCOUNT =

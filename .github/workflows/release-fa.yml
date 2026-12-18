@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing release tag to build and upload downloadable files to (e.g. fa-v0.91.0)
+        description: Existing release tag to build and upload downloadable files to (e.g. fa-v0.93.0)
         required: true
         type: string
-        default: fa-v0.91.0
+        default: fa-v0.93.0
 
 permissions: {}
 
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   companions:
+    if: ${{ vars.RELEASE_FA_FULL == 'true' }}
     name: Build & upload companion apps (Extension, Obsidian, Web, Status)
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -89,6 +90,7 @@ jobs:
           gh release upload "$TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
 
   linux:
+    if: ${{ vars.RELEASE_FA_FULL == 'true' }}
     name: Build & upload Linux ${{ matrix.arch }} AppImage
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
@@ -125,7 +127,7 @@ jobs:
           VER="${TAG#fa-v}"
           EXISTING=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name] | join("\n")' 2>/dev/null || true)
           if grep -qx "latest-${{ matrix.suffix }}.yml" <<< "$EXISTING" \
-            && grep -qx "OpenBot-${VER}-${{ matrix.appimage_arch }}.AppImage" <<< "$EXISTING"; then
+            && grep -qx "KiyaCodBots-${VER}-${{ matrix.appimage_arch }}.AppImage" <<< "$EXISTING"; then
             echo "Linux ${{ matrix.arch }} assets already uploaded; skipping rebuild."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
@@ -188,7 +190,7 @@ jobs:
         run: |
           $ver = $env:TAG -replace '^fa-v', ''
           $existing = (gh release view $env:TAG --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' 2>$null) -split "`n"
-          if (($existing -contains "OpenBot-$ver-x64.exe") -and ($existing -contains "latest.yml")) {
+          if (($existing -contains "KiyaCodBots-$ver-x64.exe") -and ($existing -contains "latest.yml")) {
             Write-Host "Windows x64 assets already uploaded; skipping rebuild."
             "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           } else {
@@ -250,6 +252,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   macos:
+    if: ${{ vars.RELEASE_FA_FULL == 'true' }}
     name: Build & upload macOS ${{ matrix.label }} DMG & ZIP
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -284,8 +287,8 @@ jobs:
           set -euo pipefail
           VER="${TAG#fa-v}"
           EXISTING=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name] | join("\n")' 2>/dev/null || true)
-          if grep -qx "OpenBot-${VER}-${{ matrix.arch }}.dmg" <<< "$EXISTING" \
-            && grep -qx "OpenBot-${VER}-${{ matrix.arch }}.zip" <<< "$EXISTING" \
+          if grep -qx "KiyaCodBots-${VER}-${{ matrix.arch }}.dmg" <<< "$EXISTING" \
+            && grep -qx "KiyaCodBots-${VER}-${{ matrix.arch }}.zip" <<< "$EXISTING" \
             && grep -qx "latest-mac-${{ matrix.arch }}.yml" <<< "$EXISTING"; then
             echo "macOS ${{ matrix.arch }} assets already uploaded; skipping rebuild."
             echo "skip=true" >> "$GITHUB_OUTPUT"

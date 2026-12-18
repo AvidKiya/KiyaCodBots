@@ -279,9 +279,11 @@ const Auth = createSimpleContext({
       return trackMobileConnect("revoked", () => accountPort().auth.revokeMobileConnectedDevice(sessionId));
     }
 
+    const localAccount = { id: "local", email: "", name: "KiyaCodBots", avatarUrl: null } as const;
     const signedInAccount = createMemo(() => {
+      // KiyaCodBots: sign-in and sign-up are removed — run fully local without an account.
       const state = centralAuth();
-      return state.status === "signed_in" ? state.user : null;
+      return state.status === "signed_in" ? state.user : localAccount;
     });
     const visibleSignedInAccount = createMemo(() => (authSuccessVisible() ? null : signedInAccount()));
 

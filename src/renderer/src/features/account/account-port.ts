@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface AccountPort {
-  agent: Pick<OpenBotDesktopApi["agent"], "getUsage">;
+  agent: Pick<KiyaCodBotsDesktopApi["agent"], "getUsage">;
   auth: Pick<
-    OpenBotDesktopApi["auth"],
+    KiyaCodBotsDesktopApi["auth"],
     | "cancelAccountDeletion"
     | "cancelMobileConnect"
     | "createMobileConnect"

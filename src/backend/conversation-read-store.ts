@@ -15,7 +15,7 @@ import {
 } from "./database/conversation-queries";
 import { supersedeAggregateEvents } from "./database/database-core";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 
 export type { ConversationMarkerExclusions } from "./database/conversation-queries";
 
@@ -36,7 +36,7 @@ interface ThreadUnreadMemo {
 export class ConversationReadStore {
   readonly #unreadMemo = new Map<string, ThreadUnreadMemo>();
 
-  constructor(readonly database: OpenBotDatabase) {}
+  constructor(readonly database: KiyaCodBotsDatabase) {}
 
   listStates(
     memberId: string,

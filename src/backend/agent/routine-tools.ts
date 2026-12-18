@@ -139,7 +139,7 @@ export function localTimezone(): string {
   }
 }
 
-export interface OpenBotToolResponse {
+export interface KiyaCodBotsToolResponse {
   success: boolean;
   contentItems: Array<{ type: "inputText"; text: string }>;
 }
@@ -161,14 +161,17 @@ export function routineListInstruction(instruction: string) {
   } as const;
 }
 
-export function openBotToolResult(value: unknown): OpenBotToolResponse {
+export function openBotToolResult(value: unknown): KiyaCodBotsToolResponse {
   return {
     success: true,
     contentItems: [{ type: "inputText", text: JSON.stringify(value) }],
   };
 }
 
-export function openBotToolFailure(message: string, details?: Readonly<Record<string, number>>): OpenBotToolResponse {
+export function openBotToolFailure(
+  message: string,
+  details?: Readonly<Record<string, number>>,
+): KiyaCodBotsToolResponse {
   return {
     success: false,
     contentItems: [{ type: "inputText", text: JSON.stringify({ ...details, error: message }) }],

@@ -2,16 +2,16 @@ import {
   type GithubSkillSource,
   type InstalledSkill,
   type InstallSkillInput,
+  type KiyaCodBotsDesktopApi,
   type LibrarySkill,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type SetEnabledSkillInput,
   type UninstallSkillInput,
 } from "@openbot/contracts/ipc";
 
 export interface SkillsPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    KiyaCodBotsDesktopApi["agent"],
     | "addMarketplaceAgent"
     | "cancelMcpSignIn"
     | "completeMcpSignInRelay"
@@ -42,12 +42,12 @@ export interface SkillsPort {
     | "testMcpServer"
     | "uninstallAgentSkill"
   >;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess">;
-  marketplaceAgents: Pick<OpenBotDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
-  macAutomation: Pick<OpenBotDesktopApi["macAutomation"], "request">;
-  t3Code: Pick<OpenBotDesktopApi["t3Code"], "find">;
+  hostAdmin: Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getAgentAccess">;
+  marketplaceAgents: Pick<KiyaCodBotsDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
+  macAutomation: Pick<KiyaCodBotsDesktopApi["macAutomation"], "request">;
+  t3Code: Pick<KiyaCodBotsDesktopApi["t3Code"], "find">;
   skills: Pick<
-    OpenBotDesktopApi["skills"],
+    KiyaCodBotsDesktopApi["skills"],
     | "get"
     | "getBySlug"
     | "install"

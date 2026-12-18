@@ -66,7 +66,7 @@ import {
 } from "@openbot/contracts/team-protocol";
 import type { WatchCommand } from "@openbot/contracts/watch-protocol";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { createRemoteTeamPeer } from "@openbot/team-client/remote-peer";
 import { TeamRelay } from "@openbot/team-client/team-relay";
 import { decodeJwt, exportJWK, type JWTPayload, SignJWT } from "jose";
@@ -75,7 +75,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/signal-security-e2e");
 const WAIT_MS = 10_000;
 
-const logger = createOpenBotLogger("signal-security-e2e");
+const logger = createKiyaCodBotsLogger("signal-security-e2e");
 
 const BOT_ID = "777000111";
 const BOT_TOKEN_SECRET = `AAH-${randomBytes(18).toString("base64url")}`;
@@ -709,7 +709,11 @@ const update = (chatId: string, text: string) =>
 const postAuthEvent = (body: string, timestamp: string, signature: string) =>
   fetch(`${base}/internal/auth-events`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "OpenBot-Timestamp": timestamp, "OpenBot-Signature": signature },
+    headers: {
+      "Content-Type": "application/json",
+      "KiyaCodBots-Timestamp": timestamp,
+      "KiyaCodBots-Signature": signature,
+    },
     body,
   });
 const postSlack = (body: string, timestamp: string, signature: string) =>
@@ -1407,7 +1411,7 @@ try {
     return "the next socket got the kept link with linked=true, and the next update of the chat";
   });
 
-  await check("Only a Telegram update that can address OpenBot asks to start a hosted server", async () => {
+  await check("Only a Telegram update that can address KiyaCodBots asks to start a hosted server", async () => {
     const message = <Fields extends object>(fields: Fields) => ({ message_id: 1, from: { id: 5 }, ...fields });
     const cases: Array<{ chatId: string; wake: boolean; body: object }> = [
       { chatId: "-600", wake: false, body: { message: message({ chat: { id: -600, type: "group" }, text: "hi" }) } },
@@ -2377,8 +2381,8 @@ try {
       withDeadline(fetch(`${base}${path}`, { method: "POST", headers, body: endless() }), path);
     const event = await post("/internal/auth-events", {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": nowSeconds(),
-      "OpenBot-Signature": "v1=bad",
+      "KiyaCodBots-Timestamp": nowSeconds(),
+      "KiyaCodBots-Signature": "v1=bad",
     });
     const slack = await post(SLACK_EVENTS_PATH, {
       "Content-Type": "application/json",

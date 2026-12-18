@@ -3,14 +3,14 @@ import { chmodSync, constants, copyFileSync, existsSync, mkdirSync, writeFileSyn
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { cliPathEnvironment, cliSpawnTarget } from "./cli";
 import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./process-confinement";
 import { ProviderClientOperationError } from "./provider-client-effects";
 
 const execFileAsync = promisify(execFile);
-const logger = createOpenBotLogger("kimi-code-carry-over");
+const logger = createKiyaCodBotsLogger("kimi-code-carry-over");
 
 const KIMI_MIGRATE_TIMEOUT_MS = 5 * 60_000;
 const KIMI_CLI_SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;

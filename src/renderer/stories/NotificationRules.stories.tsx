@@ -9,7 +9,7 @@ import { LayoutProvider } from "../src/layout";
 import { PlatformProvider } from "../src/platform";
 import { requireFixture, STORY_SERVERS } from "../src/preview/fixtures";
 import type { MockChannelSeed } from "../src/preview/mock-channels";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 import { SettingsPageStory } from "./settings-page-story";
 
 const storyLocalServer = requireFixture(STORY_SERVERS[0], "local server");
@@ -67,7 +67,7 @@ function NotificationRulesStory(props: {
   load?: RulesLoad;
 }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ channels: storyChannels });
+  const mock = createMockKiyaCodBots({ channels: storyChannels });
   const load = props.load ?? "ready";
   const getRules = mock.api.agent.getNotificationRules;
   window.openbot = {
@@ -98,7 +98,7 @@ function NotificationRulesStory(props: {
               open
               value={value()}
               onValueChange={setValue}
-              appInfo={{ name: "OpenBot", version: "0.2.1", platform: "darwin", variant: "dev" }}
+              appInfo={{ name: "KiyaCodBots", version: "0.2.1", platform: "darwin", variant: "dev" }}
               servers={props.servers}
               onSetServerNotificationLevel={async () => undefined}
               onSetServerMuted={async () => undefined}

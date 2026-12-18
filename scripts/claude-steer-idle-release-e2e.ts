@@ -46,7 +46,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -284,7 +284,7 @@ const events = (): StandInEvent[] =>
   existsSync(eventLog) ? completeLines(readFileSync(eventLog, "utf8")).map((line) => JSON.parse(line)) : [];
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -395,7 +395,10 @@ try {
     const lateAnswer = report.events.findIndex((event) => event.event === "late-answer" && event.pid === workerPid);
     const closed = report.events.findIndex((event) => event.event === "stdin-end" && event.pid === workerPid);
     assert.ok(lateAnswer >= 0, "The worker's Claude answers the late steer.");
-    assert.ok(closed < 0 || closed > lateAnswer, "OpenBot keeps the worker's Claude open until it answers the steer.");
+    assert.ok(
+      closed < 0 || closed > lateAnswer,
+      "KiyaCodBots keeps the worker's Claude open until it answers the steer.",
+    );
   }
   report.passed = true;
 } catch (error) {

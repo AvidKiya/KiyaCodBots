@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { Page } from "playwright-core";
 import { argument } from "./channel-e2e-support";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -9,12 +9,12 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-duplicate-references";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "KiyaCodBots Local Dev Host";
 const PICTURE_SIDE = 64;
 const REFERENCES = 2;
 const SOURCE = "image-original";
 const WAIT_MS = 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const clients = (argument("clients") ?? "local").split(",").filter(Boolean);
 const allowMutations = process.argv.includes("--allow-mutations");

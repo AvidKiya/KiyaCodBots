@@ -75,7 +75,7 @@ that the app can use and the reasons that a store can refuse the app.
 CarPlay (entitlement from Apple, one category in each app; only EV charging
 and fueling can be combined):
 
-| Category | Entitlement | Minimum iOS | Fit for OpenBot |
+| Category | Entitlement | Minimum iOS | Fit for KiyaCodBots |
 | --- | --- | --- | --- |
 | Voice-based conversational | `com.apple.developer.carplay-voice-based-conversation` | 26.4 | Talk to an agent. Must start in voice at launch. Must not show text or images as an answer. Holds the audio session only while voice is in use. Records audio only while the voice control template is on the screen. |
 | Communication | `com.apple.developer.carplay-communication` | 14 | Short text messages between people (channels). Needs the SiriKit intents `INSendMessageIntent`, `INSearchForMessagesIntent` and `INSetMessageAttributeIntent`. Never shows the content of a message on the screen; Siri reads it. |
@@ -90,7 +90,7 @@ locked.
 
 Android Auto (manifest category on the `CarAppService`, Car App Library):
 
-| Category | Manifest | Fit for OpenBot |
+| Category | Manifest | Fit for KiyaCodBots |
 | --- | --- | --- |
 | Messaging notifications | none (`MessagingStyle` notifications, `<uses name="notification"/>`) | Messages from agents and channels with voice reply and mark as read, and no app screen. Rule `MF-5`: the app must be a peer-to-peer messaging service. |
 | Templated messaging | `androidx.car.app.category.MESSAGING`, Car API level 7 | Conversations with `ConversationItem` in a list. Beta: Google Play permits it only on internal and closed testing tracks. Needs the notification experience too. |
@@ -296,7 +296,7 @@ Rules for the build table:
     sixth Android Auto step;
   - a template that the category does not permit, for example a contact or
     now playing template in a voice-based conversational CarPlay app;
-  - a wake word ("Hey OpenBot"): the driver must open the app or tap a
+  - a wake word ("Hey KiyaCodBots"): the driver must open the app or tap a
     control;
   - an action on the phone screen while the car is connected;
   - an animation on Android Auto while driving;

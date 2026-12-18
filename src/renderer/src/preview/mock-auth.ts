@@ -8,8 +8,8 @@ import type {
   CentralAuthState,
   CentralAuthUser,
   CompanySignInSettings,
+  KiyaCodBotsDesktopApi,
   MobileConnectLink,
-  OpenBotDesktopApi,
 } from "@openbot/contracts/ipc";
 import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
 import { sourceText } from "@openbot/i18n/source";
@@ -95,7 +95,7 @@ export function createMockAuth(options: MockAuthOptions, { emit }: MockRuntime) 
     emit(authListeners, state);
   }
 
-  const auth: OpenBotDesktopApi["auth"] = {
+  const auth: KiyaCodBotsDesktopApi["auth"] = {
     getState: async () => clone(authState),
     retry: async () => clone(authState),
     requestEmailCode: async (email) => {

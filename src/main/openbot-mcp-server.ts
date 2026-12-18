@@ -12,16 +12,16 @@ import {
   type McpManagementState,
 } from "@openbot/contracts/openbot-mcp";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, registerSecretValue } from "@openbot/logging";
 import { Cause, Effect, Exit, Scope } from "effect";
 import { mcpTaskSenderId, readMcpTaskGrant } from "../backend/agent/mcp-task-access";
 import { mcpCall, mcpSync } from "../backend/mcp-effects";
 import { readBodyWithin } from "./http-body";
 import { listenLoopbackExact } from "./listen-loopback";
 import { digest, McpAccess } from "./openbot-mcp-access";
-import { type McpLinkResponse, type OpenBotMcpOptions, OpenBotMcpTools } from "./openbot-mcp-tools";
+import { type KiyaCodBotsMcpOptions, KiyaCodBotsMcpTools, type McpLinkResponse } from "./openbot-mcp-tools";
 
-const logger = createOpenBotLogger("openbot-mcp");
+const logger = createKiyaCodBotsLogger("openbot-mcp");
 const LINK_PATH = /^\/link\/([A-Za-z0-9-]{1,64})\/mcp$/;
 const LINK_BODY_LIMIT = 512 * 1024;
 
@@ -43,30 +43,30 @@ function reject(response: ServerResponse, status: number): void {
   response.end();
 }
 
-export class OpenBotMcpServer {
+export class KiyaCodBotsMcpServer {
   readonly #root: string;
   readonly #access: McpAccess;
-  readonly #tools: OpenBotMcpTools;
+  readonly #tools: KiyaCodBotsMcpTools;
   readonly #scope = Scope.makeUnsafe();
   #server: Server | null = null;
   #port = 0;
   #stopped = false;
 
-  readonly #options: OpenBotMcpOptions;
+  readonly #options: KiyaCodBotsMcpOptions;
 
-  constructor(root: string, options: OpenBotMcpOptions) {
+  constructor(root: string, options: KiyaCodBotsMcpOptions) {
     this.#root = root;
     this.#options = options;
     this.#access = new McpAccess(root, options);
-    this.#tools = new OpenBotMcpTools(this.#access);
+    this.#tools = new KiyaCodBotsMcpTools(this.#access);
   }
 
   linkAllowed(peerHostId: string): Effect.Effect<boolean> {
     return this.#access.linkGrant(peerHostId).pipe(Effect.map((entry) => !this.#stopped && entry !== null));
   }
 
-  readonly handleLink = Effect.fn("OpenBotMcpServer.handleLink")(function* (
-    this: OpenBotMcpServer,
+  readonly handleLink = Effect.fn("KiyaCodBotsMcpServer.handleLink")(function* (
+    this: KiyaCodBotsMcpServer,
     peerHostId: string,
     body: string,
   ): Effect.fn.Return<McpLinkResponse, unknown> {
@@ -97,8 +97,8 @@ export class OpenBotMcpServer {
     return response;
   }).bind(this);
 
-  readonly #forwardLink = Effect.fn("OpenBotMcpServer.forwardLink")(function* (
-    this: OpenBotMcpServer,
+  readonly #forwardLink = Effect.fn("KiyaCodBotsMcpServer.forwardLink")(function* (
+    this: KiyaCodBotsMcpServer,
     hostId: string,
     request: IncomingMessage,
     response: ServerResponse,
@@ -133,7 +133,7 @@ export class OpenBotMcpServer {
     );
   }
 
-  readonly start = Effect.fn("OpenBotMcpServer.start")(function* (this: OpenBotMcpServer) {
+  readonly start = Effect.fn("KiyaCodBotsMcpServer.start")(function* (this: KiyaCodBotsMcpServer) {
     if (this.#stopped || this.#server) return;
     const portText = yield* mcpCall(() => readFile(join(this.#root, "port"), "utf8")).pipe(
       Effect.orElseSucceed(() => null),
@@ -141,7 +141,7 @@ export class OpenBotMcpServer {
     if (portText === null || this.#stopped) return;
     const port = Number(portText.trim());
     if (!Number.isInteger(port) || port < 1024 || port > 65535) {
-      logger.warn("The OpenBot MCP port is invalid.");
+      logger.warn("The KiyaCodBots MCP port is invalid.");
       return;
     }
     const server = createServer((request, response) => {
@@ -166,14 +166,14 @@ export class OpenBotMcpServer {
     );
     if (bound === null) {
       this.#server = null;
-      logger.warn("The OpenBot MCP port is unavailable.");
+      logger.warn("The KiyaCodBots MCP port is unavailable.");
       return;
     }
     this.#port = bound;
-    logger.info(`OpenBot MCP listens on loopback port ${bound}.`);
+    logger.info(`KiyaCodBots MCP listens on loopback port ${bound}.`);
   }).bind(this);
 
-  readonly stop = Effect.fn("OpenBotMcpServer.stop")(function* (this: OpenBotMcpServer) {
+  readonly stop = Effect.fn("KiyaCodBotsMcpServer.stop")(function* (this: KiyaCodBotsMcpServer) {
     this.#stopped = true;
     const server = this.#server;
     this.#server = null;
@@ -186,8 +186,8 @@ export class OpenBotMcpServer {
     yield* Scope.close(this.#scope, Exit.void);
   }).bind(this);
 
-  readonly #handle = Effect.fn("OpenBotMcpServer.handle")(function* (
-    this: OpenBotMcpServer,
+  readonly #handle = Effect.fn("KiyaCodBotsMcpServer.handle")(function* (
+    this: KiyaCodBotsMcpServer,
     request: IncomingMessage,
     response: ServerResponse,
   ) {

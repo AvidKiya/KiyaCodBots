@@ -43,7 +43,7 @@ import {
 } from "./database/database-rows";
 import { withTransaction } from "./database/sqlite-transaction";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 import { hasWebhookReceipt, insertWebhookReceipt, revokeRoutineWebhooks } from "./webhook-route-store";
 import {
   parseEventFilters,
@@ -193,7 +193,7 @@ export function routineHoldUntilStart(
 
 export class RoutineStore {
   constructor(
-    protected readonly database: OpenBotDatabase,
+    protected readonly database: KiyaCodBotsDatabase,
     protected readonly tables: RoutineTables,
   ) {}
 
@@ -1139,7 +1139,7 @@ export class RoutineStore {
   }
 
   #insertRun(
-    db: OpenBotDatabase["connection"],
+    db: KiyaCodBotsDatabase["connection"],
     runId: string,
     routine: RunSource,
     triggerId: string | null,
@@ -1270,7 +1270,7 @@ export class RoutineStore {
     return { runIn };
   }
 
-  #writeRunIn(db: OpenBotDatabase["connection"], routineId: string, runIn: RoutineRunPlace): void {
+  #writeRunIn(db: KiyaCodBotsDatabase["connection"], routineId: string, runIn: RoutineRunPlace): void {
     if (!this.tables.runInColumn) return;
     db.prepare(`UPDATE ${this.tables.routineTable} SET run_in = ? WHERE routine_id = ?`).run(runIn, routineId);
   }
@@ -1288,7 +1288,7 @@ export class RoutineStore {
     }
   }
 
-  #writeCheckScript(db: OpenBotDatabase["connection"], routineId: string, checkScript: string | null): void {
+  #writeCheckScript(db: KiyaCodBotsDatabase["connection"], routineId: string, checkScript: string | null): void {
     if (!this.tables.checkScriptColumn) return;
     db.prepare(`UPDATE ${this.tables.routineTable} SET check_script = ? WHERE routine_id = ?`).run(
       checkScript,
@@ -1385,7 +1385,7 @@ export class RoutineStore {
   #mutateRun(
     runId: string,
     eventType: string,
-    mutate: (db: OpenBotDatabase["connection"], sequence: number, now: string) => void,
+    mutate: (db: KiyaCodBotsDatabase["connection"], sequence: number, now: string) => void,
   ): OwnedRoutineRun {
     const current = this.#requireRun(runId);
     return this.database.dispatch(
@@ -1399,7 +1399,7 @@ export class RoutineStore {
   }
 
   #insertTrigger(
-    db: OpenBotDatabase["connection"],
+    db: KiyaCodBotsDatabase["connection"],
     routineId: string,
     timezone: string,
     schedule: RoutineSchedule,

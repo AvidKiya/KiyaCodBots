@@ -1,11 +1,11 @@
-import { type OpenBotDesktopApi, SCREEN_ASK_FILE } from "@openbot/contracts/ipc";
+import { type KiyaCodBotsDesktopApi, SCREEN_ASK_FILE } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 
 export interface ScreenAskPort {
-  screenAsk: OpenBotDesktopApi["screenAsk"];
-  agent: Pick<OpenBotDesktopApi["agent"], "importAttachmentData" | "discardDraftAttachment" | "sendMessage">;
-  openChatWindow: OpenBotDesktopApi["openChatWindow"];
-  openUrl: OpenBotDesktopApi["openUrl"];
+  screenAsk: KiyaCodBotsDesktopApi["screenAsk"];
+  agent: Pick<KiyaCodBotsDesktopApi["agent"], "importAttachmentData" | "discardDraftAttachment" | "sendMessage">;
+  openChatWindow: KiyaCodBotsDesktopApi["openChatWindow"];
+  openUrl: KiyaCodBotsDesktopApi["openUrl"];
 }
 
 export function screenAskPort(): ScreenAskPort {

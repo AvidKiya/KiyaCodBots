@@ -40,7 +40,7 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { nodeTimezone } from "./workflow-graph";
 import { workflowTransaction } from "./workflow-transaction";
 
@@ -87,13 +87,13 @@ export interface ScheduledWorkflowTrigger {
 }
 
 export interface WorkflowStoreOptions {
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   createId?: () => string;
   nextDueAt?: (schedule: RoutineSchedule, timezone: string | null, now: Date) => string | null;
 }
 
 export class WorkflowStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #createId: () => string;
   readonly #nextDueAt: (schedule: RoutineSchedule, timezone: string | null, now: Date) => string | null;
 

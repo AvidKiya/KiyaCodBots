@@ -140,11 +140,11 @@ try {
     ["hades"],
     "An unknown registry must not stop Pi.",
   );
-  assert.equal(foreign.snapshot, null, "OpenBot must not write into a registry version it does not know.");
+  assert.equal(foreign.snapshot, null, "KiyaCodBots must not write into a registry version it does not know.");
 
   const taken = await runChild(runner, extension.path, "taken-session", asyncEnvironment);
-  assert.deepEqual(taken.snapshot, [], "OpenBot must not replace a registration of another host.");
-  assert.equal(taken.afterShutdown, true, "OpenBot must not remove a registration of another host.");
+  assert.deepEqual(taken.snapshot, [], "KiyaCodBots must not replace a registration of another host.");
+  assert.equal(taken.afterShutdown, true, "KiyaCodBots must not remove a registration of another host.");
 
   const parallel = await Promise.all(
     Array.from({ length: 6 }, () => runCauseEffect(createPiCustomEndpointExtension([endpoint], stateDirectory))),

@@ -151,7 +151,7 @@ async function checkImageAfterTable(page: Page) {
   await page.getByRole("img", { name: "logo.svg" }).waitFor();
   const body = [
     TABLE,
-    "See `/data/OpenBot/Shared/demo/maczeciarz/` and `banner.svg`.",
+    "See `/data/KiyaCodBots/Shared/demo/maczeciarz/` and `banner.svg`.",
     "",
     "~~~txt",
     "Example",
@@ -169,10 +169,10 @@ async function checkImageAfterTable(page: Page) {
   const files = [
     "    | Document | Ready |",
     "    | --- | --- |",
-    "    | [guide.pdf](/data/OpenBot/Shared/guide.pdf) | Yes |",
+    "    | [guide.pdf](/data/KiyaCodBots/Shared/guide.pdf) | Yes |",
     "",
     "~~~md",
-    "[sample.pdf](/data/OpenBot/Shared/sample.pdf)",
+    "[sample.pdf](/data/KiyaCodBots/Shared/sample.pdf)",
     "~~~",
   ].join("\n");
   await updateStoryArgs(page, story, {

@@ -19,7 +19,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WorkspacePathRefused } from "../src/backend/workspace-paths";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -154,7 +154,7 @@ mkdirSync(join(addedFolder, "plans"), { recursive: true });
 writeFileSync(join(addedFolder, "plans", "launch.md"), "# launch plan\n");
 writeFileSync(outsideFile, OUTSIDE_TEXT);
 
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const agentStore = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

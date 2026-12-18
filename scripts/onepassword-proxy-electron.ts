@@ -47,7 +47,7 @@ async function main(): Promise<void> {
   const signIn = (signInAddress: string) =>
     sdk.createClient({
       auth: unusableServiceAccountToken(signInAddress),
-      integrationName: "OpenBot",
+      integrationName: "KiyaCodBots",
       integrationVersion: "0.0.0",
     });
 

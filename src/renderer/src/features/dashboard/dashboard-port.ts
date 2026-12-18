@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface DashboardPort {
   storage: Pick<
-    OpenBotDesktopApi["storage"],
+    KiyaCodBotsDesktopApi["storage"],
     "getDashboard" | "changeDashboard" | "listDashboardPages" | "getDashboardPage" | "changeDashboardPages"
   >;
   onDashboardChanged: (serverId: string, listener: (cards: number | null) => void) => () => void;

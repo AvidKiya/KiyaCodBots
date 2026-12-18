@@ -42,7 +42,7 @@ export const messages = {
   "mobile.browser.status.ended": "نمای زنده پایان یافت.",
   "mobile.browser.status.offline": "سرور متصل نیست.",
   "mobile.browser.status.noTab": "{name} تب بازی در مرورگر ندارد.",
-  "mobile.browser.status.unsupported": "این سرور نمی‌تواند مرورگر را روی گوشی نشان دهد. OpenBot سرور را به‌روز کنید.",
+  "mobile.browser.status.unsupported": "این سرور نمی‌تواند مرورگر را روی گوشی نشان دهد. KiyaCodBots سرور را به‌روز کنید.",
   "mobile.browser.status.off": "مرورگر در این نسخه برنامه در دسترس نیست.",
   "mobile.browser.notice.copied": "در گوشی کپی شد.",
   "mobile.browser.notice.nothingSelected": "چیزی در صفحه انتخاب نشده است.",

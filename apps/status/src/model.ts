@@ -17,7 +17,7 @@ export const SERVICES: readonly ServiceInfo[] = [
     name: "اتصال‌ها",
     description: "گوشی‌ها، مرورگرها و هم‌تیمی‌هایی که به رایانه شما متصل می‌شوند",
   },
-  { id: "hosted", name: "سرورهای میزبانی‌شده", description: "سرورهای ابری که OpenBot برای شما اجرا می‌کند" },
+  { id: "hosted", name: "سرورهای میزبانی‌شده", description: "سرورهای ابری که KiyaCodBots برای شما اجرا می‌کند" },
   { id: "updates", name: "به‌روزرسانی برنامه", description: "دانلود به‌روزرسانی‌های دسکتاپ" },
   { id: "marketplace", name: "مارکت‌پلیس", description: "عامل‌ها، مهارت‌ها و افزونه‌ها" },
 ];

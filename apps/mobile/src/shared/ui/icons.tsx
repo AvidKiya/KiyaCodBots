@@ -35,7 +35,7 @@ function createIcon(parts: readonly shapes.IconShape[]) {
       />
     );
   });
-  return function OpenBotIcon({
+  return function KiyaCodBotsIcon({
     size = 24,
     color = "currentColor",
     strokeWidth = 1.5,
@@ -65,7 +65,7 @@ function createIcon(parts: readonly shapes.IconShape[]) {
   };
 }
 
-export type OpenBotIcon = ReturnType<typeof createIcon>;
+export type KiyaCodBotsIcon = ReturnType<typeof createIcon>;
 
 export const AlarmClock = /*#__PURE__*/ createIcon(shapes.AlarmClock);
 export const AppWindow = /*#__PURE__*/ createIcon(shapes.AppWindow);

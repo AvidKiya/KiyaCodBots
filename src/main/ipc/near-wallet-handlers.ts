@@ -25,7 +25,7 @@ import {
   type NearWalletSigningReturn,
 } from "@openbot/contracts/team-protocol/near-wallet-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { NearWalletService } from "../near-wallet-service";
@@ -37,7 +37,7 @@ import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 
 const OWNER_ACTION_TIMEOUT_MS = 75_000;
-const logger = createOpenBotLogger("near-wallet");
+const logger = createKiyaCodBotsLogger("near-wallet");
 
 type NearWalletBody =
   | NearWalletCreateInput

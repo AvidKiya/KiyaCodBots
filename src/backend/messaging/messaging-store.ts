@@ -11,7 +11,7 @@ import {
 } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 
 export interface MessagingConnectionRecord {
   connectionId: string;
@@ -79,9 +79,9 @@ export interface MessagingLinkInput {
 const LINK_LIST_LIMIT = 200;
 
 export class MessagingStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: KiyaCodBotsDatabase) {
     this.#database = database;
   }
 

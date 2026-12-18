@@ -44,7 +44,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -199,7 +199,7 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -285,7 +285,7 @@ try {
     report.cases.push(result);
     assert.notEqual(result.statusDuringRetries, "ended", `${entry.name}: the turn ended before the check`);
     assert.equal(result.finalStatus, "completed", `${entry.name}: the turn did not complete`);
-    assert.equal(result.turnStarts, 1, `${entry.name}: OpenBot started the turn again`);
+    assert.equal(result.turnStarts, 1, `${entry.name}: KiyaCodBots started the turn again`);
     assert.deepEqual(
       result.retryLogLines.map((line) => line.includes('"atCapacity":true')),
       entry.retries.filter(isRetry).map((retry) => retry !== reset),

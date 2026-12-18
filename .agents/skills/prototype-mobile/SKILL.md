@@ -63,7 +63,7 @@ continue without the user.
 
 Before you write UI, list the parts that already exist:
 
-- OpenBot components in `src/shared/components/` and
+- KiyaCodBots components in `src/shared/components/` and
   `src/features/*/components/`.
 - HeroUI Native components (`heroui-native`) and `Typography`.
 - Native chrome: Expo Router `Stack`, `Stack.Toolbar`, `Stack.SearchBar`,

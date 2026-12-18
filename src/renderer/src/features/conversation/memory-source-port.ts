@@ -2,13 +2,13 @@ import {
   agentMemoryAppConfig,
   agentMemoryChoice,
   type ClientAgentSummary,
+  type KiyaCodBotsDesktopApi,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
 } from "@openbot/contracts/ipc";
 import type { AgentMemorySourceApi, AgentMemorySourceRelay } from "@openbot/ui/features/conversation/AgentMemorySource";
 
 type MemorySourceCalls = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   | "getAgentMemorySource"
   | "updateAgentMemorySource"
   | "signInMcpServer"

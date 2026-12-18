@@ -9,7 +9,7 @@ import { onSettled, untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { useI18n } from "../src/i18n-context";
 import { STORY_AGENTS, STORY_SERVERS, STORY_SNAPSHOTS } from "../src/preview/fixtures";
-import type { MockOpenBotOptions } from "../src/preview/mock-openbot";
+import type { MockKiyaCodBotsOptions } from "../src/preview/mock-openbot";
 import { PrototypeApp } from "./prototype-support";
 
 const meta = {
@@ -21,7 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 type Example = "empty" | "busy" | "offline" | "many";
 
-function example(scenario: Example): MockOpenBotOptions {
+function example(scenario: Example): MockKiyaCodBotsOptions {
   const now = new Date();
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const at = (days: number, hour: number) => {

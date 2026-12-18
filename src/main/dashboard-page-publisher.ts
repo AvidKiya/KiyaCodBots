@@ -11,7 +11,7 @@ import {
   type PublishHostedSiteInput,
   type ReplaceHostedSiteInput,
 } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { DashboardPageChangeRefused, type DashboardPagesStore } from "../backend/dashboard-pages-store";
 import { causeHelpers } from "../backend/effect-boundary";
@@ -26,7 +26,7 @@ import type { HostedSiteFailure } from "./hosted-site-service";
 
 export const DASHBOARD_PAGE_PUBLISH_FOLDER = "dashboard-artifacts";
 
-const logger = createOpenBotLogger("dashboard-page-publisher");
+const logger = createKiyaCodBotsLogger("dashboard-page-publisher");
 
 export interface DashboardPageSites {
   publish(

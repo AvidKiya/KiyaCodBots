@@ -29,14 +29,14 @@ import {
   voiceTranscriptionPrompt,
 } from "@openbot/contracts/voice-server";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactSecrets, registerSecretValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactSecrets, registerSecretValue } from "@openbot/logging";
 import { Effect, Schema } from "effect";
 import { readLimitedBody } from "../backend/limited-body";
 import { PreferenceStore } from "./preference-file";
 import type { VoiceApiKeyStore } from "./voice-api-key-store";
 import { VoiceOperationError } from "./voice-model-service";
 
-const logger = createOpenBotLogger("voice-server-service");
+const logger = createKiyaCodBotsLogger("voice-server-service");
 
 const PROBE_TIMEOUT_MS = 8_000;
 const TRANSCRIPTION_TIMEOUT_MS = 120_000;

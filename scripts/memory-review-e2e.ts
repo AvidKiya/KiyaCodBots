@@ -47,7 +47,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { USER_BROWSING_RETENTION_MS, UserBrowsingLog } = await import("../src/backend/user-browsing-log");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 interface FakeCall {
   tool: "remember" | "search_memories" | "revise_skill";
@@ -116,7 +116,7 @@ const answer = (message) => {
       write({ id: message.id, result: { turn: { id: turnId, status: "inProgress", items: [] } } });
       write({ method: "turn/started", params: { threadId: params.threadId, turn: { id: turnId } } });
       const turn = { threadId: params.threadId, turnId, calls: [] };
-      if (text.includes("OpenBot note, not a message from the user.")) {
+      if (text.includes("KiyaCodBots note, not a message from the user.")) {
         log({method:"check-in",text,result:turnId});
         if (text.includes("Visit the venue by taxi")) {
           return write({method:"turn/completed", params:{threadId:turn.threadId,turn:{id:turnId,status:"failed",error:{message:"Provider rejected the check-in."}}}});
@@ -340,7 +340,7 @@ let browsingNow = Date.now();
 const userBrowsing = new UserBrowsingLog(browsingFile, () => browsingNow);
 
 function open() {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const service = new AgentService({

@@ -6,10 +6,10 @@ import {
   type AppThemePalette,
   isAppThemePaletteId,
 } from "@openbot/contracts/app-appearance";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Option, Schema } from "effect";
 
-const logger = createOpenBotLogger("theme-palette-files");
+const logger = createKiyaCodBotsLogger("theme-palette-files");
 
 export const THEME_PALETTE_DIRECTORY = "themes";
 

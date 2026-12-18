@@ -10,7 +10,7 @@ import {
 import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
 import { isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText } from "@openbot/logging";
 import { Deferred, Effect, Exit, Fiber, Option, Result, Schema, Scope } from "effect";
 import { ACP_SESSION_PROCESS_START_TIMEOUT_MS } from "./acp-client";
 import { shownFailureDetail } from "./acp-flavor";
@@ -132,7 +132,7 @@ interface MuseThread {
   backgroundWork: boolean;
 }
 
-const logger = createOpenBotLogger("muse-client");
+const logger = createKiyaCodBotsLogger("muse-client");
 const MUSE_FAILURE_REASON_LIMIT = 500;
 const MUSE_WAITING_EVENTS = new Set(["view/gap", "approval/requested", "approval/updated", "userInput/requested"]);
 const MUSE_SCHEMA_CHECK_WAIT_MS = 15_000;
@@ -548,7 +548,7 @@ export class MuseAgentClient extends EventEmitter<ClientEvents> implements Agent
   }
   #notificationFailed(method: string, params: unknown, error: unknown): void {
     if (this.#stopping || !this.#running) return;
-    logger.warn("OpenBot could not handle a Muse event.", { method, reason: this.#failureReason(error) });
+    logger.warn("KiyaCodBots could not handle a Muse event.", { method, reason: this.#failureReason(error) });
     if (MUSE_WAITING_EVENTS.has(method)) this.#fail(error);
     else if (method === "turn/completed") this.#endFailedTurn(params, false);
     else if (method.startsWith("item/")) this.#endFailedTurn(params, true);

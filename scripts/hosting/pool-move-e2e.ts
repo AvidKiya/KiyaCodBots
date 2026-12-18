@@ -3,11 +3,11 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { z } from "zod";
 import { hostingCopy, MACHINE_HOSTING } from "./pool-machine";
 
-const logger = createOpenBotLogger("pool-move-e2e");
+const logger = createKiyaCodBotsLogger("pool-move-e2e");
 const ROOT = resolve(import.meta.dirname, "../..");
 const OUT = join(ROOT, ".openbot-build", "pool-move-e2e");
 const STATE = join(OUT, "state.json");
@@ -149,7 +149,7 @@ async function browser(token: string, method: "GET" | "POST", path: string, body
     method,
     headers: {
       Cookie: `__Host-openbot-web=${token}`,
-      ...(method === "GET" ? {} : { Origin: API, "X-OpenBot-Browser": "1", "Content-Type": "application/json" }),
+      ...(method === "GET" ? {} : { Origin: API, "X-KiyaCodBots-Browser": "1", "Content-Type": "application/json" }),
       ...headers,
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -249,7 +249,7 @@ async function start() {
   const before = secrets(address);
   record(
     "start",
-    "OpenBot keeps a secret encrypted with the keyring, and test sign-ins of providers are in the home",
+    "KiyaCodBots keeps a secret encrypted with the keyring, and test sign-ins of providers are in the home",
     lineOf(before, "record-decrypts") !== "record-decrypts -" &&
       !/ (no|failed)$/u.test(lineOf(before, "record-decrypts")) &&
       before.filter((line) => /\/(auth|\.credentials|oauth_creds)\.json [0-9a-f]{64}$/u.test(line)).length === 3,
@@ -454,7 +454,7 @@ async function verify() {
   const marker = ssh(address, `cat ${MARKER}`);
   const active = ssh(address, "systemctl is-active openbot.service || true");
   record("verify", "the marker file moved with the server", marker === state.marker, { file: MARKER });
-  record("verify", "OpenBot runs on the new machine", active === "active", { active });
+  record("verify", "KiyaCodBots runs on the new machine", active === "active", { active });
   const after = secrets(address);
   const files = (lines: string[]) => lines.filter((line) => line.startsWith("file "));
   const signIns = (lines: string[]) =>
@@ -467,13 +467,13 @@ async function verify() {
   );
   record(
     "verify",
-    "the encrypted stores of OpenBot (vault, keys, credentials) moved byte for byte",
+    "the encrypted stores of KiyaCodBots (vault, keys, credentials) moved byte for byte",
     files(after).join("\n") === files(state.secrets).join("\n"),
     { before: files(state.secrets), after: files(after) },
   );
   record(
     "verify",
-    "the moved keyring decrypts the secret that OpenBot encrypted before the move",
+    "the moved keyring decrypts the secret that KiyaCodBots encrypted before the move",
     lineOf(after, "record-decrypts") === lineOf(state.secrets, "record-decrypts") &&
       /^record-decrypts [0-9a-f]{64}$/u.test(lineOf(after, "record-decrypts")),
     { before: lineOf(state.secrets, "record-decrypts"), after: lineOf(after, "record-decrypts") },

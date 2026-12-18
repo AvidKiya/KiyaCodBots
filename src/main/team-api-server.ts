@@ -519,7 +519,7 @@ import {
 import { WORKFLOWS_CONCURRENCY_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-concurrency-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/workspace-only-process-limit-v1";
 import { isFixedSourceText, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Cause, Deferred, Effect, Exit, Scope } from "effect";
 import type * as Ws from "ws";
 import { devinSignInPageRelayed } from "../backend/acp-sign-in";
@@ -699,7 +699,7 @@ import { routeModelVisibility } from "./team-api/route-model-visibility";
 import { routeNearWallet } from "./team-api/route-near-wallet";
 import { routeNotificationRules, visibleNotificationRules } from "./team-api/route-notification-rules";
 import { routeOnePasswordConnector } from "./team-api/route-onepassword-connector";
-import { routeOpenBotMcp } from "./team-api/route-openbot-mcp";
+import { routeKiyaCodBotsMcp } from "./team-api/route-openbot-mcp";
 import { routePasswordManagers } from "./team-api/route-password-managers";
 import { routePendingApproval } from "./team-api/route-pending-approval";
 import { routePendingPrompts } from "./team-api/route-pending-prompts";
@@ -803,7 +803,7 @@ const TEST_LEGACY_SNAPSHOT_PROTOCOL = "openbot-events-v2";
 const requireModule = createRequire(import.meta.url);
 const webSockets: typeof Ws = requireModule(join(dirname(requireModule.resolve("ws/package.json")), "index.js"));
 
-const logger = createOpenBotLogger("team-api-server");
+const logger = createKiyaCodBotsLogger("team-api-server");
 
 type AccessMember = Pick<TeamMemberSummary, "id" | "role">;
 
@@ -1758,7 +1758,7 @@ export class TeamApiServer {
       if ((await this.#routeBrowser(context)) === "handled") return;
       if ((await this.#routeFiles(context)) === "handled") return;
       if ((await routeChannels(context, this.#options.channels, this.#options.agents, hidden)) === "handled") return;
-      if ((await routeOpenBotMcp(context, this.#options.openbotMcp)) === "handled") return;
+      if ((await routeKiyaCodBotsMcp(context, this.#options.openbotMcp)) === "handled") return;
       const { mcpServers } = this.#options;
       const mcpServerOwners = this.#mcpServerOwners();
       if (

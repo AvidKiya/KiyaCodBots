@@ -11,7 +11,7 @@ import { ProviderAccountStore } from "../src/backend/agent/provider-account-stor
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { ProviderCredentialStore } from "../src/main/provider-credential-store";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
@@ -61,7 +61,7 @@ const cipher = {
   decrypt: (value: Buffer) => Buffer.from([...value].map((byte) => byte ^ 0x5a)).toString("utf8"),
 };
 
-const database = new OpenBotDatabase(join(root, "profile"));
+const database = new KiyaCodBotsDatabase(join(root, "profile"));
 const agents = new AgentStore(join(root, "profile"), join(root, "home"), database);
 const errors: string[] = [];
 

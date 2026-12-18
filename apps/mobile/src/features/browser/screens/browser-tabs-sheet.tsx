@@ -19,8 +19,8 @@ import {
   ChevronRight,
   CircleX,
   Globe,
+  type KiyaCodBotsIcon,
   Link2,
-  type OpenBotIcon,
   Plus,
   RotateCw,
   Share2,
@@ -279,7 +279,7 @@ function SheetTile({
   disabled,
   onPress,
 }: {
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   iconColor: string;
   label: string;
   disabled: boolean;

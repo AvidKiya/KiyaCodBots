@@ -4,13 +4,13 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ScheduledUpdateRestart, UpdatePreference, UpdateStatus } from "@openbot/contracts/ipc";
 import type { HostRestartState } from "@openbot/contracts/team-protocol/host-update-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { IdleRestart } from "../src/main/idle-restart";
 import { RequestedUpdate } from "../src/main/requested-update";
 import { checkRestartReadiness, type RestartReadinessInput } from "../src/main/update-readiness";
 
-const logger = createOpenBotLogger("hosted-update-idle-wait-e2e");
+const logger = createKiyaCodBotsLogger("hosted-update-idle-wait-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/hosted-update-idle-wait-e2e");
 const RELEASE = "0.99.0";
 const POLL_MS = 20;

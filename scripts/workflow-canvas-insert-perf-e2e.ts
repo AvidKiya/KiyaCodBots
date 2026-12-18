@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { CDPSession, Page } from "playwright-core";
 import { argument } from "./channel-e2e-support";
 import { type Spread, spread } from "./dev-automation/bench-stats";
@@ -10,12 +10,12 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-canvas-insert-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "KiyaCodBots Local Dev Host";
 const PHOTO_WIDTH = 2400;
 const PHOTO_HEIGHT = 1800;
 const WAIT_MS = 120_000;
 const FILMSTRIP_MARKS = [0, 100, 250, 500, 1000, 2000, 3000, 5000];
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const photoCount = Number(argument("pictures") ?? "6");
 const runs = Number(argument("runs") ?? "3");

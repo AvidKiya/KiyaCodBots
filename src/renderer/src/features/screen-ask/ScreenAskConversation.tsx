@@ -1,4 +1,4 @@
-import { type AgentDockAgent, type ScreenAskReplies, withOpenBotSource } from "@openbot/contracts/ipc";
+import { type AgentDockAgent, type ScreenAskReplies, withKiyaCodBotsSource } from "@openbot/contracts/ipc";
 import { Bubble, BubbleContent, Button, CopyButton } from "@openbot/ui";
 import { createScrollFades } from "@openbot/ui/components/createScrollFades";
 import { TypingDots } from "@openbot/ui/components/TypingDots";
@@ -102,7 +102,7 @@ export function ScreenAskConversation(props: {
                         remoteContent={false}
                         onSelectAgent={props.onOpenChat}
                         onOpenAttachment={() => props.onOpenChat()}
-                        onOpenLink={(url) => void screenAskPort().openUrl(withOpenBotSource(url))}
+                        onOpenLink={(url) => void screenAskPort().openUrl(withKiyaCodBotsSource(url))}
                       />
                     </div>
                     <Show when={!own() && message().attachments.length > 0}>

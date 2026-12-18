@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
@@ -21,7 +21,7 @@ const SYNC_FILE = "dev-sync-profile.ndjson";
 const SETTLE_GAP_MS = 500;
 const POLL_MS = 250;
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");

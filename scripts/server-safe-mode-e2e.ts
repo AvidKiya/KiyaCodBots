@@ -51,7 +51,7 @@ import { sourceText } from "@openbot/i18n/source";
 import { gc, plugin } from "bun";
 import { Effect, Exit } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/server-safe-mode-e2e");
@@ -411,7 +411,7 @@ const peers: InstanceType<typeof TeamWebRtcHostPeer>[] = [];
 
 try {
   mkdirSync(userData, { recursive: true });
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   await runCauseEffect(database.initialize());
   const databaseFile = relative(userData, database.path);
   database.close();
@@ -814,7 +814,7 @@ try {
     return { files: Object.keys(after).sort() };
   });
 
-  await step("openbot-hosted-update check: the marker of the safe mode starts OpenBot again", async () => {
+  await step("openbot-hosted-update check: the marker of the safe mode starts KiyaCodBots again", async () => {
     const results: { name: string; calls: string[]; exitCode: number }[] = [];
     for (const entry of CHECK_CASES) {
       const result = runCheck(entry);

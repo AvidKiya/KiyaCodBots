@@ -2,7 +2,7 @@ import type {
   AgentAccessChange,
   AgentAccessRole,
   AgentAccessSnapshot,
-  OpenBotDesktopApi,
+  KiyaCodBotsDesktopApi,
 } from "@openbot/contracts/ipc";
 import { AGENT_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-access-v1";
 import { Alert, AlertContent, AlertDescription } from "@openbot/ui";
@@ -18,7 +18,7 @@ import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
-export type HostAgentAccessCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess" | "setAgentAccess">;
+export type HostAgentAccessCalls = Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getAgentAccess" | "setAgentAccess">;
 
 export interface ServerAgentAccessOptions {
   calls?: HostAgentAccessCalls;

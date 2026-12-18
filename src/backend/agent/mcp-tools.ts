@@ -26,7 +26,7 @@ import { redactMcpSecrets } from "../mcp-redaction";
 import type { DynamicToolResult } from "../protocol";
 import type { McpGateway, McpGatewayFailed } from "./mcp-gateway";
 import { profileToolErrorMessage } from "./profile-tools";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 import { ToolOperationFailed, toolStep } from "./tool-operation";
 
 const serverName = z
@@ -80,17 +80,17 @@ const setEnabledSchema = z.strictObject({ name: serverName, enabled: z.boolean()
 
 const MCP_SCOPE = "The user selects which agents get each server, in Marketplace, Apps.";
 const MCP_APPROVAL =
-  "The user's request is the permission: do not ask first. OpenBot asks the user to approve when your access needs it.";
+  "The user's request is the permission: do not ask first. KiyaCodBots asks the user to approve when your access needs it.";
 
 export const MCP_SERVER_TOOL_DEFINITIONS = [
   {
     name: "list_mcp_servers",
-    description: `List the MCP servers of this OpenBot server: name, transport, on or off, address or command, the names of its headers and environment variables, sign-in, and forYou: you get its tools when it is on. Values are never shown. ${MCP_SCOPE} Read-only.`,
+    description: `List the MCP servers of this KiyaCodBots server: name, transport, on or off, address or command, the names of its headers and environment variables, sign-in, and forYou: you get its tools when it is on. Values are never shown. ${MCP_SCOPE} Read-only.`,
     shape: {},
   },
   {
     name: "save_mcp_server",
-    description: `Add an MCP server, or change one by its name, only when the user asks for it. ${MCP_SCOPE} ${MCP_APPROVAL} Then OpenBot connects to the server and saves it when it answers or needs only a sign-in or a key. The result is ready with its tools, needs_sign_in (a Sign in card is in the conversation: wait for the user), needs_key (save again with the key in headers when the user gave it; else the user enters it in Marketplace, Apps; never ask for a key in the chat), or the error. Keep a given address with its query; other keys go in headers. Environment values are not set here: a stdio server that cannot start without a key in its environment is added by the user in Marketplace, Apps. A server keeps the keys it holds only on its transport, address origin, command, arguments and folder. New tools reach the agents from their next turn.`,
+    description: `Add an MCP server, or change one by its name, only when the user asks for it. ${MCP_SCOPE} ${MCP_APPROVAL} Then KiyaCodBots connects to the server and saves it when it answers or needs only a sign-in or a key. The result is ready with its tools, needs_sign_in (a Sign in card is in the conversation: wait for the user), needs_key (save again with the key in headers when the user gave it; else the user enters it in Marketplace, Apps; never ask for a key in the chat), or the error. Keep a given address with its query; other keys go in headers. Environment values are not set here: a stdio server that cannot start without a key in its environment is added by the user in Marketplace, Apps. A server keeps the keys it holds only on its transport, address origin, command, arguments and folder. New tools reach the agents from their next turn.`,
     shape: saveMcpServerToolSchema.shape,
   },
   {
@@ -293,8 +293,8 @@ const runMarketplaceAppStatus = Effect.fn("McpServerTools.marketplaceAppStatus")
 
 function asToolResult(
   servers: AgentMcpServers,
-  effect: Effect.Effect<OpenBotToolResponse, ToolOperationFailed>,
-): Effect.Effect<OpenBotToolResponse> {
+  effect: Effect.Effect<KiyaCodBotsToolResponse, ToolOperationFailed>,
+): Effect.Effect<KiyaCodBotsToolResponse> {
   const failed = (error: unknown) => Effect.succeed(openBotToolFailure(servers.redact(profileToolErrorMessage(error))));
   return effect.pipe(
     Effect.catch((failure) => failed(failure.cause)),
@@ -444,10 +444,10 @@ const findServer = (servers: AgentMcpServers, name: string) => {
 };
 
 const SIGN_IN_NEXT =
-  "A Sign in card is in this conversation. Only the user sees it: do not check it, and do not test again in this turn. Tell the user to press Sign in on it, end your turn, and test again when the user says it is done. Another needs_sign_in means only that the sign-in is not done; it is not an OpenBot fault. If the user sees no card, tell them to sign in from Marketplace, Apps, the server's page, and end your turn. Do not send openbot.send_feedback about the card unless the user asks for it, or says that the sign-in there failed too.";
+  "A Sign in card is in this conversation. Only the user sees it: do not check it, and do not test again in this turn. Tell the user to press Sign in on it, end your turn, and test again when the user says it is done. Another needs_sign_in means only that the sign-in is not done; it is not an KiyaCodBots fault. If the user sees no card, tell them to sign in from Marketplace, Apps, the server's page, and end your turn. Do not send openbot.send_feedback about the card unless the user asks for it, or says that the sign-in there failed too.";
 
 const SIGN_IN_ENDED_NEXT =
-  "The sign-in that this address is from ended, so the address cannot finish it. Call openbot.test_mcp_server again without signInAddress: OpenBot then shows a new Sign in card.";
+  "The sign-in that this address is from ended, so the address cannot finish it. Call openbot.test_mcp_server again without signInAddress: KiyaCodBots then shows a new Sign in card.";
 
 function signInAddressSecrets(address: string): string[] {
   const at = address.indexOf("?");
@@ -457,7 +457,7 @@ function signInAddressSecrets(address: string): string[] {
 }
 
 const NO_TOOLS_NEXT =
-  "The server answers, but it lists no tools. Tell the user this in plain words: check which tools are turned on for this connection in the service's own settings, then test it again. It is not an OpenBot fault.";
+  "The server answers, but it lists no tools. Tell the user this in plain words: check which tools are turned on for this connection in the service's own settings, then test it again. It is not an KiyaCodBots fault.";
 
 const SIGN_IN_APP_NEXT =
   "The tools that need a sign-in fail until the user adds a sign-in app to this server. Tell the user what the error says, in plain words. Do not offer a Sign in card or ask the user to sign in before the sign-in app is there.";
@@ -527,7 +527,7 @@ const report = Effect.fnUntraced(function* (
   config: McpServerConfig,
   outcome: McpProbeOutcome,
   justSaved: boolean,
-): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+): Effect.fn.Return<KiyaCodBotsToolResponse, ToolOperationFailed> {
   const saved = servers.list().find((candidate) => candidate.name === config.name) ?? config;
   const server = describeServer(saved, servers.signIns());
   if (outcome.error === null && !awaitsSignIn(servers, saved))

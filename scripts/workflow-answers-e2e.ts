@@ -8,7 +8,7 @@ import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -105,7 +105,7 @@ const findingsGraph = (): WorkflowGraph => ({
 });
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-answers-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function runUntil(

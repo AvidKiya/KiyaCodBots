@@ -1,4 +1,4 @@
-import type { HostMemoryReview, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { HostMemoryReview, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -14,7 +14,7 @@ import {
 import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
-export type HostMemoryReviewCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getMemoryReview" | "setMemoryReview">;
+export type HostMemoryReviewCalls = Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getMemoryReview" | "setMemoryReview">;
 
 export interface ServerMemoryReviewOptions {
   calls?: HostMemoryReviewCalls;

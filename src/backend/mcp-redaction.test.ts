@@ -132,7 +132,7 @@ describe("redactMcpRecord", () => {
         apiKey: "studio-key-5e6f7a8b9c",
         headers: [
           { name: "Content-Type", value: "application/json" },
-          { name: "X-Title", value: "OpenBotStudio" },
+          { name: "X-Title", value: "KiyaCodBotsStudio" },
           { name: "HTTP-Referer", value: "https://studio.example.test/app" },
           { name: "X-Portkey-Provider", value: "anthropic" },
           { name: "X-Tenant-Token", value: "tenant-c93e18f2a7" },
@@ -141,11 +141,11 @@ describe("redactMcpRecord", () => {
       },
     ]);
     const text =
-      "App OpenBotStudio from https://studio.example.test/app sends application/json to anthropic. Tenant tenant-c93e18f2a7";
+      "App KiyaCodBotsStudio from https://studio.example.test/app sends application/json to anthropic. Tenant tenant-c93e18f2a7";
     expect(redactMcpRecord({ item: { type: "agentMessage", text } }, values)).toEqual({
       item: {
         type: "agentMessage",
-        text: "App OpenBotStudio from https://studio.example.test/app sends application/json to anthropic. Tenant •••",
+        text: "App KiyaCodBotsStudio from https://studio.example.test/app sends application/json to anthropic. Tenant •••",
       },
     });
   });
@@ -209,9 +209,9 @@ describe("mcpSecretValues", () => {
       ...(process.platform === "win32" ? [] : [home]),
       "header-value",
     ]);
-    const text = `Wrote ${home}/OpenBot/Shared/demo/report.md with tok_9f8e7d6c5b4a`;
+    const text = `Wrote ${home}/KiyaCodBots/Shared/demo/report.md with tok_9f8e7d6c5b4a`;
     expect(redactMcpRecord({ text }, mcpSecretValues([{ ...server, env: server.env.slice(0, 1) }]))).toEqual({
-      text: `Wrote ${home}/OpenBot/Shared/demo/report.md with •••`,
+      text: `Wrote ${home}/KiyaCodBots/Shared/demo/report.md with •••`,
     });
   });
 

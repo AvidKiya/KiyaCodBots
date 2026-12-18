@@ -32,7 +32,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -199,7 +199,7 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 await writeFile(controlPath, JSON.stringify({}));
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -289,7 +289,7 @@ try {
       assert.equal(result.turnStarts.length, 2, `${entry.name}: the message did not run exactly twice`);
       assert.notEqual(result.turnStarts[1]?.threadId, firstSession, `${entry.name}: the retry kept the full session`);
       assert.ok(result.turnStarts[1]?.carriesHandoff, `${entry.name}: the new session had no chat history`);
-      assert.equal(result.compactStarts, 0, `${entry.name}: OpenBot compacted the full session`);
+      assert.equal(result.compactStarts, 0, `${entry.name}: KiyaCodBots compacted the full session`);
       assert.deepEqual(result.warnings, [restartedText], `${entry.name}: the restart notice`);
       assert.ok(
         !JSON.stringify(result).includes("Start a new thread"),
@@ -297,7 +297,7 @@ try {
       );
       if (entry.status === "failed") assert.equal(result.deliveryError, fullText, `${entry.name}: the failure text`);
     } else {
-      assert.equal(result.turnStarts.length, 1, `${entry.name}: OpenBot sent the message again`);
+      assert.equal(result.turnStarts.length, 1, `${entry.name}: KiyaCodBots sent the message again`);
       assert.deepEqual(result.warnings, [], `${entry.name}: a restart notice showed`);
       assert.ok(!JSON.stringify(result).includes(fullText), `${entry.name}: the chat-full text showed`);
     }

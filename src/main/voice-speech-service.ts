@@ -19,7 +19,7 @@ import {
   type XaiSpeechVoice,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Exit, Scope, Semaphore } from "effect";
 import type { SpeechPreferenceStore } from "./speech-preference-store";
 import { savedKeyError, type VoiceApiKeyStore } from "./voice-api-key-store";
@@ -33,7 +33,7 @@ import {
 } from "./voice-model-service";
 import type { VoiceSpeechFailure, VoiceSpeechHostProcess, VoiceSpeechResponse } from "./voice-speech-protocol";
 
-const logger = createOpenBotLogger("voice-speech-service");
+const logger = createKiyaCodBotsLogger("voice-speech-service");
 
 const SPEECH_TIMEOUT_MS = 120_000;
 const HOST_IDLE_MS = 60_000;

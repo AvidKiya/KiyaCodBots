@@ -74,10 +74,10 @@ import {
   ChevronDown,
   CircleX,
   EyeOff,
+  type KiyaCodBotsIcon,
   LayoutDashboard,
   ListChecks,
   ListRestart,
-  type OpenBotIcon,
   Plus,
   Search,
   Settings,
@@ -888,7 +888,7 @@ function TargetChip({ agent, onPress }: { agent: MobileAgent; onPress: () => voi
 interface Shortcut {
   id: string;
   label: string;
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   href: Href;
 }
 

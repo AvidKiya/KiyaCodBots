@@ -26,9 +26,9 @@ import {
 } from "@openbot/contracts/ipc";
 import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Cause, Deferred, Effect, Exit, Fiber, Schema, type Scope, Semaphore } from "effect";
-import { googleSignInByOpenBot, startAcpAuthentication } from "./../acp-sign-in";
+import { googleSignInByKiyaCodBots, startAcpAuthentication } from "./../acp-sign-in";
 import type { AgentClient } from "./../agent-client";
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "./../cli";
 import type { ProcessLaunch } from "../process-launch";
@@ -44,7 +44,7 @@ import type { ProviderTempOptions } from "./../provider-temp";
 import { shortenDiagnostic } from "./../stderr-diagnostics";
 import { stopProcessTree } from "../windows-process-tree";
 import { type ModelAccountUsage, readFailedUsageLimit, UsageReadFailed, usageWindowResetSince } from "./account-usage";
-import { captureBrowser, signInPageByOpenBot } from "./browser-capture";
+import { captureBrowser, signInPageByKiyaCodBots } from "./browser-capture";
 import { type CliCodeLogin, type CliCodePrompt, pasteCodeLoginSupported, startCliCodeLogin } from "./cli-code-login";
 import { signInCodexAccountWithAppServer } from "./codex-account-login";
 import type { ProviderAccountStore, StoredProviderAccount, StoredProviderAccountPool } from "./provider-account-store";
@@ -52,7 +52,7 @@ import { ProviderProcessFailed, waitForSignInProcess, waitForSuccessfulProcess }
 import { providerLabel } from "./thread-items";
 import { UsageReadGate } from "./usage-read-gate";
 
-const logger = createOpenBotLogger("provider-accounts");
+const logger = createKiyaCodBotsLogger("provider-accounts");
 
 const ACCOUNT_CHECK_TTL_MS = 5 * 60_000;
 const ACCOUNT_CLI_CONCURRENCY = 4;
@@ -305,7 +305,7 @@ export class ProviderAccounts {
     }
     const command = support.signIn;
     const codeSignIn = code ? support.codeSignIn : undefined;
-    const addedFromBrowserAccount = added && !code && "kind" in command && !googleSignInByOpenBot(onHost);
+    const addedFromBrowserAccount = added && !code && "kind" in command && !googleSignInByKiyaCodBots(onHost);
     if (!added && !codeSignIn && "kind" in command) {
       if (this.#host.isAccountBusy(provider, account.id))
         return yield* accountFailure(sourceText("error.provider.cliBusyReconnect", { provider: name }));
@@ -366,7 +366,7 @@ export class ProviderAccounts {
             ...(added ? {} : { logout: true }),
             privateTemp: this.#host.signInTemp(provider),
             launchProcess: this.#host.launchProcess,
-            ...(googleSignInByOpenBot(onHost)
+            ...(googleSignInByKiyaCodBots(onHost)
               ? {
                   openSignInPage: {
                     site: "google",
@@ -393,7 +393,7 @@ export class ProviderAccounts {
             openExternal,
             command.timeoutMs,
           ).pipe(Effect.mapError((error) => signInCause(error) ?? new ProviderAccountFailed({ cause: error.cause })));
-        const browser = signInPageByOpenBot(onHost, command) ? yield* captureBrowser(openExternal) : {};
+        const browser = signInPageByKiyaCodBots(onHost, command) ? yield* captureBrowser(openExternal) : {};
         const target = cliSpawnTarget(cli.executable, command.argv);
         const child = yield* Effect.acquireRelease(
           Effect.sync(() =>

@@ -31,7 +31,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { encodeVoiceServerWav } from "@openbot/contracts/voice-server";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Exit, Fiber, Scope, Semaphore } from "effect";
 import { savedKeyError, type VoiceApiKeyStore } from "./voice-api-key-store";
 import {
@@ -59,7 +59,7 @@ import type {
   VoiceTranscriptionResponse,
 } from "./voice-transcription-protocol";
 
-const logger = createOpenBotLogger("voice-transcription-service");
+const logger = createKiyaCodBotsLogger("voice-transcription-service");
 
 const TRANSCRIPTION_TIMEOUT_MS = 180_000;
 const TRANSCRIPTION_TIMEOUT_PER_AUDIO_SECOND_MS = 1_500;

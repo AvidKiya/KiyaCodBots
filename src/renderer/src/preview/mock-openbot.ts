@@ -163,6 +163,7 @@ import {
   isPromptCacheTtl,
   isReleasedRoutineSchedule,
   isSkillLearningMode,
+  type KiyaCodBotsDesktopApi,
   LOCAL_SERVER_ID,
   type MachineAlertSettings,
   type MacPermissionId,
@@ -179,7 +180,6 @@ import {
   nextBrowserProfileHue,
   normalizeMcpConfig,
   type OpenAttachmentInput,
-  type OpenBotDesktopApi,
   type OpenSharedFileInput,
   type OpenWorkspaceFileInput,
   type PinnedMessage,
@@ -326,7 +326,7 @@ import { createMockVault } from "./mock-vault";
 import { createMockVoice, type MockVoiceOptions } from "./mock-voice";
 import { type MockWorkflowSeed, mockWorkflows } from "./mock-workflows";
 
-export interface MockOpenBotOptions
+export interface MockKiyaCodBotsOptions
   extends MockProviderRuntimeOptions,
     MockVoiceOptions,
     MockAuthOptions,
@@ -451,8 +451,8 @@ function mockCustomProviderModels(provider: CustomProviderSummary): ClientAgentM
   });
 }
 
-export interface MockOpenBotControls {
-  api: OpenBotDesktopApi;
+export interface MockKiyaCodBotsControls {
+  api: KiyaCodBotsDesktopApi;
   emitAgentEvent: (event: AgentEvent) => void;
   onLatestConversationOpened: (listener: (agentId: string) => void) => () => void;
   onLatestDirectConversationOpened: (listener: (memberId: string) => void) => () => void;
@@ -502,7 +502,7 @@ function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
   return {
     name: folder.split("/").at(-1) ?? folder,
     path: folder,
-    root: "/Users/demo/OpenBot/Agents/research",
+    root: "/Users/demo/KiyaCodBots/Agents/research",
     parentPath: folder === "." ? null : folder.split("/").slice(0, -1).join("/") || ".",
     entries: [
       { name: "sources", path: child("sources"), kind: "directory", size: 0, modifiedAt },
@@ -545,7 +545,7 @@ const MOCK_MCP_TOOL_COUNTS: Record<string, number> = { "Local SQLite": 12, Linea
 const MOCK_MCP_SIGN_IN_URL = "https://mcp.granola.ai/mcp";
 const MOCK_THREAD_NAMING_MS = 2_400;
 
-export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBotControls {
+export function createMockKiyaCodBots(options: MockKiyaCodBotsOptions = {}): MockKiyaCodBotsControls {
   const appInfo = clone(options.appInfo ?? STORY_APP_INFO);
   let setupState = clone<AppSetupState>(
     options.setupState ?? { completed: true, preferredProvider: "codex", preferredModel: null },
@@ -557,7 +557,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     {
       id: "48210:1",
       pid: 48210,
-      command: "node /mock/OpenBot/Agents/research/site/node_modules/.bin/vite --port 5173",
+      command: "node /mock/KiyaCodBots/Agents/research/site/node_modules/.bin/vite --port 5173",
       startedAt: Date.now() - 2 * 60 * 60_000,
       ports: [5173],
       agentId: "research",
@@ -999,7 +999,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     const agent = requireMockAgent(agentId);
     return {
       workspace: agent.workspacePath,
-      shared: "/mock/OpenBot/Shared",
+      shared: "/mock/KiyaCodBots/Shared",
       folders: (agent.additionalFolders ?? []).map((path) => ({ path, found: !path.endsWith("(missing)") })),
       excluded: agent.excludedFolders ?? [],
     };
@@ -1284,8 +1284,8 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     return { agentId: WORKFLOW_BUILDER_AGENT_ID, ...builderRuntime, task: task ? clone(task) : null };
   };
   const workflowBuilder = (
-    workflows: OpenBotDesktopApi["workflows"],
-  ): Pick<OpenBotDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> => ({
+    workflows: KiyaCodBotsDesktopApi["workflows"],
+  ): Pick<KiyaCodBotsDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> => ({
     builderOpen: async (input) => {
       await workflows.get(input.workflowId);
       return builderSession(input.workflowId);
@@ -1432,7 +1432,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       computerUse: input.computerUse ?? true,
       ...(input.allowAutomation ? { allowAutomation: true } : {}),
       threadId: input.threadId ?? `thread-${id}`,
-      workspacePath: input.workspacePath ?? `/mock/OpenBot/Agents/${id}`,
+      workspacePath: input.workspacePath ?? `/mock/KiyaCodBots/Agents/${id}`,
       preview: input.preview ?? "No messages yet",
       updatedAt: input.updatedAt ?? null,
       avatarSeed: input.avatarSeed ?? id,
@@ -1537,7 +1537,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     () => emitAgentEvent({ type: "dashboard-pages-changed" }),
   );
 
-  const api: OpenBotDesktopApi = {
+  const api: KiyaCodBotsDesktopApi = {
     getAppInfo: async () => clone(appInfo),
     getSetupState: async () => clone(setupState),
     saveSetup: async ({ preferredProvider, preferredModel }) => {
@@ -1731,7 +1731,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     terminal: {
       open: async ({ agentId }) => ({
         agentId,
-        cwd: "~/OpenBot/Agents/preview",
+        cwd: "~/KiyaCodBots/Agents/preview",
         data: "$ ",
         seq: terminalSeq,
         running: true,
@@ -1996,7 +1996,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
         limit: 3,
         used: hostedSites.filter((site) => site.status === "active").length,
       }),
-      chooseDirectory: async () => "/mock/OpenBot/Sites/launch-notes",
+      chooseDirectory: async () => "/mock/KiyaCodBots/Sites/launch-notes",
       publish: async (input) => {
         const hostname = `${input.title.toLowerCase().replaceAll(/[^a-z0-9]+/gu, "-")}.openbot.site`;
         const site: HostedSiteSummary = {
@@ -2992,7 +2992,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
         const { agent } = await api.agentTemplates.install(input);
         return { id: agent.id, name: agent.name };
       },
-      manageOpenBotMcp: async () => ({
+      manageKiyaCodBotsMcp: async () => ({
         grants: [],
         agents: [],
         activity: [],

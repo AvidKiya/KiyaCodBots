@@ -26,7 +26,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { HostAnalytics } = await import("../src/main/analytics");
 const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events-service");
 const { webhookFailureCode } = await import("../src/renderer/src/webhook-failure-code");
@@ -180,7 +180,7 @@ const DELIVERY_KEYS = new Set([
 ]);
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 let principal: string | null = "account-1";

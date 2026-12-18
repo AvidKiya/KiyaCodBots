@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { KiyaCodBotsMigration } from "./migration";
 import { isDynamicRecord, isString } from "./runtime-values";
 
 export const V72_MAILBOX_IDEMPOTENCY_SQL = `
@@ -8,7 +8,7 @@ export const V72_MAILBOX_IDEMPOTENCY_SQL = `
   );
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: KiyaCodBotsMigration = {
   version: 72,
   name: "mailbox-idempotency",
   up: (db) => {

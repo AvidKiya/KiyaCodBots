@@ -4,10 +4,10 @@ ARG BASE=pinned-base
 FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS pinned-base
 
 FROM ${BASE} AS release
-COPY OpenBot.AppImage /tmp/OpenBot.AppImage
+COPY KiyaCodBots.AppImage /tmp/KiyaCodBots.AppImage
 WORKDIR /tmp
-RUN chmod 0700 OpenBot.AppImage \
-  && ./OpenBot.AppImage --appimage-extract >/dev/null \
+RUN chmod 0700 KiyaCodBots.AppImage \
+  && ./KiyaCodBots.AppImage --appimage-extract >/dev/null \
   && chmod -R u+rwX,go=rX squashfs-root \
   && test -x squashfs-root/resources/hosting/openbot-container
 
@@ -24,14 +24,14 @@ RUN userdel --remove ubuntu \
   && useradd --uid 1000 --user-group --home-dir /data --create-home --shell /bin/bash openbot \
   && install -d -o openbot -g openbot -m 0700 /run/openbot
 RUN install -d -m 0755 /var/lib/openbot-update/requests /var/lib/openbot-update/status
-COPY --from=release /tmp/squashfs-root /opt/OpenBot/app
-RUN install -d -m 0755 /opt/OpenBot/hosted \
-  && printf 'container\n' >/opt/OpenBot/hosted/mode \
-  && ln -s /opt/OpenBot/app/resources/hosting/openbot /usr/local/bin/openbot
+COPY --from=release /tmp/squashfs-root /opt/KiyaCodBots/app
+RUN install -d -m 0755 /opt/KiyaCodBots/hosted \
+  && printf 'container\n' >/opt/KiyaCodBots/hosted/mode \
+  && ln -s /opt/KiyaCodBots/app/resources/hosting/openbot /usr/local/bin/openbot
 
 ARG VERSION=unknown
 ARG REVISION=unknown
-LABEL org.opencontainers.image.title=OpenBot \
+LABEL org.opencontainers.image.title=KiyaCodBots \
   org.opencontainers.image.source=https://github.com/nightly-labs/openbot \
   org.opencontainers.image.licenses=PolyForm-Noncommercial-1.0.0 \
   org.opencontainers.image.version=${VERSION} \
@@ -42,4 +42,4 @@ USER openbot
 WORKDIR /data
 VOLUME /data
 STOPSIGNAL SIGTERM
-ENTRYPOINT ["/usr/bin/tini", "--", "/opt/OpenBot/app/resources/hosting/openbot-container"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/opt/KiyaCodBots/app/resources/hosting/openbot-container"]

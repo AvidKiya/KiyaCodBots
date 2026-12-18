@@ -17,8 +17,8 @@ export const messages = {
   "notification.channelMessage": "پیامی ارسال کرد.",
   "notification.usageLimit.title": "سهمیه حساب {provider} به پایان رسید",
   "notification.usageLimit.body": {
-    one: "{count} عامل در انتظار است. OpenBot بعداً دوباره تلاش می‌کند.",
-    other: "{count} عامل در انتظار هستند. OpenBot بعداً دوباره تلاش می‌کند.",
+    one: "{count} عامل در انتظار است. KiyaCodBots بعداً دوباره تلاش می‌کند.",
+    other: "{count} عامل در انتظار هستند. KiyaCodBots بعداً دوباره تلاش می‌کند.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} عامل در انتظار است. بازنشانی در {reset}.",
@@ -29,7 +29,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: مصرف پردازنده {percent} است",
   "notification.machineAlert.body": "از سطح هشدار {level} عبور کرده است. به تنظیمات سرور › فضای ذخیره‌سازی بروید.",
   "notification.test": "اعلان‌ها به‌درستی کار می‌کنند.",
-  "notification.welcome": "هر زمان عاملی به شما نیاز داشته باشد، OpenBot اینجا اطلاع می‌دهد.",
+  "notification.welcome": "هر زمان عاملی به شما نیاز داشته باشد، KiyaCodBots اینجا اطلاع می‌دهد.",
   "notification.toast.region": "اعلان‌ها",
   "notification.toast.close": "بستن اعلان",
 } as const satisfies PartialTranslation<typeof source>;

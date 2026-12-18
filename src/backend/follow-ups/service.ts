@@ -21,7 +21,7 @@ import {
 import { followUpInstant, followUpLocalDate } from "@openbot/team-client/follow-ups";
 import { Effect, Result } from "effect";
 import type { ReminderReference } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import type { ForkRoutineRun, RoutineDueSource } from "../routine-timer";
 import { statedTimeWithinSevenDays } from "./date-evidence";
 import {
@@ -80,7 +80,7 @@ import {
 } from "./store";
 
 export interface FollowUpsOptions {
-  database: Pick<OpenBotDatabase, "connection" | "readLatestConversation" | "readConversationMessages">;
+  database: Pick<KiyaCodBotsDatabase, "connection" | "readLatestConversation" | "readConversationMessages">;
   agent(id: string): AgentSummary | undefined;
   agents(): readonly AgentSummary[];
   timezone?: (() => string | null) | undefined;
@@ -109,7 +109,7 @@ export interface FollowUpPost {
 
 type Listener = (memberId: string, event: FollowUpsEvent, posts: readonly FollowUpPost[]) => void;
 const PROACTIVITY_NOTE =
-  "OpenBot Proactivity is on. Acknowledge a shared or changed plan in one short line. Handle explicit reminder requests separately.";
+  "KiyaCodBots Proactivity is on. Acknowledge a shared or changed plan in one short line. Handle explicit reminder requests separately.";
 const NO_PROMISE = `${PROACTIVITY_NOTE} Don't promise a check-in or say you saved a reminder.`;
 const POST_HISTORY = 20;
 const POST_ITEMS = 4;

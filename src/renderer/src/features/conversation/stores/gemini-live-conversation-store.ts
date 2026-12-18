@@ -1,4 +1,4 @@
-import type { GeminiLiveEvent, GeminiLiveLine, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { GeminiLiveEvent, GeminiLiveLine, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { toast } from "@openbot/ui";
 import type { VoicePhase, VoiceTalkMode } from "@openbot/ui/features/conversation/VoicePill";
 import { currentText } from "@openbot/ui/text";
@@ -23,7 +23,7 @@ const RECONNECT_LIMIT = 3;
 const REFUSED_CLOSE_CODES: ReadonlySet<number> = new Set([1007, 1008]);
 
 export type GeminiLivePort = Pick<
-  OpenBotDesktopApi["voice"],
+  KiyaCodBotsDesktopApi["voice"],
   "startGeminiLive" | "askGeminiLive" | "stopGeminiLive" | "onGeminiLiveEvent"
 >;
 

@@ -17,7 +17,7 @@ export const messages = {
   "status.remote.stageCompatibility": "در حال بررسی سازگاری دسکتاپ: {reason}",
   "status.remote.stageAgents": "در حال بارگذاری عامل‌ها: {reason}",
   "status.remote.stageReads": "در حال بارگذاری وضعیت خوانده‌شده: {reason}",
-  "status.remote.suspendedDetail": "پیش از اتصال، اپلیکیشن موبایل یا دسکتاپ OpenBot را به‌روزرسانی کنید.\n{detail}",
+  "status.remote.suspendedDetail": "پیش از اتصال، اپلیکیشن موبایل یا دسکتاپ KiyaCodBots را به‌روزرسانی کنید.\n{detail}",
   "status.remote.cooldownDetail": "اتصال پس از {limit} تلاش ناموفق بود. تلاش مجدد در {minutes}:{seconds}.\n{detail}",
   "status.remote.cooldown": "اتصال پس از {limit} تلاش ناموفق بود. تلاش مجدد در {minutes}:{seconds}.",
   "status.remote.connectionLostDetail": {

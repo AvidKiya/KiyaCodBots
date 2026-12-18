@@ -76,7 +76,7 @@ import {
   waitForAnimations,
 } from "./openbot-dynamic-island-motion";
 
-export interface OpenBotDynamicIslandProps {
+export interface KiyaCodBotsDynamicIslandProps {
   presentation: DynamicIslandPresentation;
   state: DynamicIslandViewState;
   displayMode?: "notch" | "island";
@@ -165,7 +165,7 @@ type StatusMode = Extract<
   "working" | "message" | "question" | "approval" | "takeover" | "failed"
 >;
 
-interface OpenBotIslandModeConfig {
+interface KiyaCodBotsIslandModeConfig {
   label: AppTextKey;
   ariaLive?: "polite";
   badge?: {
@@ -191,7 +191,7 @@ const STATUS_SHARED_TRAILING: SharedLeadingMotion = {
   island: { x: 124, y: 51, scale: 1.08 },
 };
 
-const OPENBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], OpenBotIslandModeConfig> = {
+const OPENBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], KiyaCodBotsIslandModeConfig> = {
   idle: {
     label: "island.label.idle",
   },
@@ -402,7 +402,7 @@ function measureCompactText(text: string, weight: number, fontSize: number): num
   return (estimatedWidth * fontSize) / STATUS_COMPACT_NAME_FONT_SIZE;
 }
 
-export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Element {
+export function KiyaCodBotsDynamicIsland(props: KiyaCodBotsDynamicIslandProps): JSX.Element {
   const { t } = useText();
   const initialPresentation = untrack(() => props.presentation);
   const [visiblePresentation, setVisiblePresentation] = createSignal(initialPresentation);
@@ -1236,7 +1236,7 @@ export function ApprovalContent(props: {
   onAction: (action: DynamicIslandAction) => Promise<boolean> | undefined;
 }): JSX.Element {
   const { t, sourceText } = useText();
-  const openInOpenBot = () =>
+  const openInKiyaCodBots = () =>
     props.onAction({
       type: "review-attention",
       serverId: props.serverId,
@@ -1272,8 +1272,8 @@ export function ApprovalContent(props: {
       <div class="dynamic-island-surface-actions" data-island-motion-content>
         <IslandActionError message={props.actionError} />
         <Show when={props.allowDesktopReview !== false}>
-          <Button size="sm" variant="ghost" onClick={openInOpenBot}>
-            {t("island.action.reviewInOpenBot")}
+          <Button size="sm" variant="ghost" onClick={openInKiyaCodBots}>
+            {t("island.action.reviewInKiyaCodBots")}
           </Button>
         </Show>
         <Show when={props.allowDesktopReview === false && props.item.truncated}>
@@ -1359,7 +1359,7 @@ function QuestionContent(props: {
     const question = currentQuestion();
     return question ? pickedLabels(question).includes(label) : false;
   };
-  const openInOpenBot = () =>
+  const openInKiyaCodBots = () =>
     props.onAction({
       type: "review-attention",
       serverId: props.serverId,
@@ -1531,8 +1531,8 @@ function QuestionContent(props: {
         <Button size="sm" variant="ghost" onClick={props.onClose}>
           {t("island.action.later")}
         </Button>
-        <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInOpenBot}>
-          {t("island.action.answerInOpenBot")}
+        <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInKiyaCodBots}>
+          {t("island.action.answerInKiyaCodBots")}
         </Button>
         <Show when={choosingSeveral()}>
           <Button size="sm" disabled={currentPickCount() === 0} onClick={submitPicks}>

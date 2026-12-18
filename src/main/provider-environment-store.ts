@@ -15,7 +15,7 @@ import { PreferenceStore } from "./preference-file";
 import {
   CredentialFileTooLarge,
   type CredentialStoreFailure,
-  type OpenBotSecretName,
+  type KiyaCodBotsSecretName,
   type ProviderCredentialStore,
 } from "./provider-credential-store";
 
@@ -29,7 +29,7 @@ interface StoredEnvironment {
   providers: Partial<Record<ProviderEnvironmentProvider, StoredVariable[]>>;
 }
 
-export function providerEnvironmentSecret(provider: ProviderEnvironmentProvider, name: string): OpenBotSecretName {
+export function providerEnvironmentSecret(provider: ProviderEnvironmentProvider, name: string): KiyaCodBotsSecretName {
   return `openbot:provider-env:${provider}:${name}`;
 }
 

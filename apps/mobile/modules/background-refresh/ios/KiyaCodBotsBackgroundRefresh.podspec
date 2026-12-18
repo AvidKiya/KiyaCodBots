@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotAppIcon'
+  s.name           = 'KiyaCodBotsBackgroundRefresh'
   s.version        = '1.0.0'
-  s.summary        = 'App icon selection for OpenBot'
-  s.description    = 'Reads and selects the alternate app icon that the user selects in Settings.'
+  s.summary        = 'Background App Refresh for KiyaCodBots'
+  s.description    = 'Schedules iOS app refresh tasks and gives each run to JavaScript, so the app reads its servers in the background.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

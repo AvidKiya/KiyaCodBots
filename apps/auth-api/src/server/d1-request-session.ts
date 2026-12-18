@@ -293,7 +293,7 @@ function withBookmarks(
 function sentByAccountClient(request: Request): boolean {
   return (
     request.headers.has("Authorization") ||
-    request.headers.has("X-OpenBot-Browser") ||
+    request.headers.has("X-KiyaCodBots-Browser") ||
     request.headers.has(ACCOUNT_BOOKMARK_HEADER) ||
     request.headers.has(ACCOUNT_HOST_BOOKMARK_HEADER)
   );

@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotAppLock'
+  s.name           = 'KiyaCodBotsShareFiles'
   s.version        = '1.0.0'
-  s.summary        = 'App lock signals for OpenBot'
-  s.description    = 'Measures the time that the app is away and tells when the phone locks, so the app can lock itself.'
+  s.summary        = 'Share many files at once'
+  s.description    = 'Opens one share sheet with all the images of a chat gallery.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

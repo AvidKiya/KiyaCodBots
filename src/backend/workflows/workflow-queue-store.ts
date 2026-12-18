@@ -1,7 +1,7 @@
 import type { WorkflowQueuedEvent } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 
 const QUEUED_TRIGGER_SOURCES = ["webhook", "discord", "telegram", "slack", "email", "schedule"] as const;
 export type QueuedTriggerSource = (typeof QUEUED_TRIGGER_SOURCES)[number];
@@ -59,10 +59,10 @@ export function publicQueuedEvent(entry: StoredQueuedEvent): WorkflowQueuedEvent
 }
 
 export class WorkflowQueueStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #createId: () => string;
 
-  constructor(options: { database: OpenBotDatabase; createId?: () => string }) {
+  constructor(options: { database: KiyaCodBotsDatabase; createId?: () => string }) {
     this.#database = options.database;
     this.#createId = options.createId ?? (() => crypto.randomUUID());
   }

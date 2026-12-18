@@ -189,7 +189,7 @@ import {
   getStorageUsage,
   listHostBackgroundProcesses,
   listHostedSites,
-  manageOpenBotMcp,
+  manageKiyaCodBotsMcp,
   meetModelSettings,
   requestHostRestart,
   setHostAgentAccess,
@@ -541,7 +541,7 @@ const CONNECTING_STATUS: AgentStatus = {
   message: null,
   fullAccess: true,
 };
-const WEB_APP_INFO: AppInfo = { name: "OpenBot", version: "web", platform: "darwin", variant: "production" };
+const WEB_APP_INFO: AppInfo = { name: "KiyaCodBots", version: "web", platform: "darwin", variant: "production" };
 const QUEUE_EDIT_ACCOUNT_KEY = "openbot.web.queue-edit-account";
 const SEARCH_ROUTINE_REQUESTS = 4;
 const SIDEBAR_WAIT_MS = 5000;
@@ -3743,7 +3743,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 <>
                   <ServerMenu
                     rail
-                    serverName={workspace.state.host?.name ?? "OpenBot"}
+                    serverName={workspace.state.host?.name ?? "KiyaCodBots"}
                     servers={shownServers()}
                     hiddenServers={hiddenServers()}
                     view={layout.serverView()}
@@ -4160,7 +4160,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             !pausedAgentIds().has(agent.id) && (workspace.state.reads[agent.id]?.unreadCount ?? 0) > 0,
                         ) || channels.hasUnread()
                       }
-                      serverName={workspace.state.host?.name ?? "OpenBot"}
+                      serverName={workspace.state.host?.name ?? "KiyaCodBots"}
                       serverUpdate={(() => {
                         const id = server()?.id;
                         const badge = id ? serverUpdateBadge(id) : null;
@@ -4587,9 +4587,9 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         linkServers={servers}
                         openbotMcp={{
                           listAgents: () => workspace.listShownAgents(),
-                          manageOpenBotMcp: (input, serverId) =>
+                          manageKiyaCodBotsMcp: (input, serverId) =>
                             runTeamEffect(
-                              manageOpenBotMcp(hostRequest(serverId), input).pipe(
+                              manageKiyaCodBotsMcp(hostRequest(serverId), input).pipe(
                                 Effect.mapError((error) => error.cause),
                               ),
                             ),

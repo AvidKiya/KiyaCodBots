@@ -1,12 +1,12 @@
 import type { EmailAuthKind, EmailErrorCode } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText } from "@openbot/logging";
 import { Cause } from "effect";
 import type { Logger as ImapLogger } from "imapflow";
 import { EmailError } from "./email-operations";
 
-const logger = createOpenBotLogger("email");
+const logger = createKiyaCodBotsLogger("email");
 const REPLY_LOG_LIMIT = 300;
 const loggedReplies = new WeakSet<object>();
 const countedThrottles = new WeakSet<object>();

@@ -1,11 +1,11 @@
-import type { AttachmentDownloadProgress, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { AttachmentDownloadProgress, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface FilesPort {
-  agent: Pick<OpenBotDesktopApi["agent"], "listAgents">;
-  storage: Pick<OpenBotDesktopApi["storage"], "clear" | "deleteFile" | "getUsage" | "openFile"> &
+  agent: Pick<KiyaCodBotsDesktopApi["agent"], "listAgents">;
+  storage: Pick<KiyaCodBotsDesktopApi["storage"], "clear" | "deleteFile" | "getUsage" | "openFile"> &
     Partial<
       Pick<
-        OpenBotDesktopApi["storage"],
+        KiyaCodBotsDesktopApi["storage"],
         | "getRemovableRuntimes"
         | "removeRemovableRuntimes"
         | "getMachineMetrics"
@@ -14,8 +14,8 @@ export interface FilesPort {
         | "changeLibraryFolders"
       >
     >;
-  hostAdmin?: Pick<OpenBotDesktopApi["hostAdmin"], "getMachineAlerts" | "setMachineAlerts">;
-  backgroundProcesses?: Pick<OpenBotDesktopApi["backgroundProcesses"], "list" | "stop">;
+  hostAdmin?: Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getMachineAlerts" | "setMachineAlerts">;
+  backgroundProcesses?: Pick<KiyaCodBotsDesktopApi["backgroundProcesses"], "list" | "stop">;
   onLibraryFoldersChanged?: (serverId: string, listener: () => void) => () => void;
   onFileTransfer?: (listener: (progress: AttachmentDownloadProgress) => void) => () => void;
 }

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { UpdateStatus } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Option, Schema } from "effect";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
 import {
@@ -16,7 +16,7 @@ import {
   UpdateService,
 } from "../src/main/update-service";
 
-const logger = createOpenBotLogger("mac-staged-update-quit-e2e");
+const logger = createKiyaCodBotsLogger("mac-staged-update-quit-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mac-staged-update-quit-e2e");
 const CURRENT = "1.0.0";
 const RELEASE = "1.1.0";
@@ -187,7 +187,7 @@ async function runMissingDownloadScenario(
 ): Promise<MissingDownloadResult> {
   const events: string[] = [];
   const directory = await mkdtemp(join(tmpdir(), "openbot-missing-update-"));
-  const downloadedFile = join(directory, `OpenBot-${RELEASE}-arm64-mac.zip`);
+  const downloadedFile = join(directory, `KiyaCodBots-${RELEASE}-arm64-mac.zip`);
   const updater = new ProbeUpdater(events, downloadedFile);
   const phases: string[] = [];
   const service = new UpdateService(updater, {

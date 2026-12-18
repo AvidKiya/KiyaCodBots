@@ -21,7 +21,7 @@ import {
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
 import { refreshThreadOrder } from "../database/thread-message-order";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 
 const AGENT_THREAD_ORIGINS = ["user", "agent"] as const;
 export type AgentThreadOrigin = (typeof AGENT_THREAD_ORIGINS)[number];
@@ -86,9 +86,9 @@ export function agentThreadCreationKey(threadId: string): string {
 export const HIDDEN_ROUTINE_THREAD = "hidden-until-opened";
 
 export class AgentThreadStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: KiyaCodBotsDatabase) {
     this.#database = database;
   }
 
@@ -648,7 +648,7 @@ export function copyBranchMessages(
 
 const BY_TASK_ID = "(legacy_task_id = ? OR (legacy_task_id IS NULL AND thread_id = ?))";
 
-type Connection = OpenBotDatabase["connection"];
+type Connection = KiyaCodBotsDatabase["connection"];
 
 function deleteThreadRows(db: Connection, threads: readonly AgentThreadRecord[]): void {
   deleteAggregateHistory(

@@ -1,8 +1,8 @@
-import type { AgentModelId, AgentProviderId, HostDefaultProvider, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { AgentModelId, AgentProviderId, HostDefaultProvider, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { createEffect, createSignal, untrack } from "solid-js";
 
 type HostDefaultProviderCalls = Pick<
-  OpenBotDesktopApi["providerAdmin"],
+  KiyaCodBotsDesktopApi["providerAdmin"],
   "hostDefaultProvider" | "setHostDefaultProvider"
 >;
 

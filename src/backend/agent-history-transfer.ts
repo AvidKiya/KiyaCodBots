@@ -5,7 +5,7 @@ import type { AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-
 import { copyBranchMessages } from "./agent-threads/agent-thread-store";
 import { databaseRows, decodeConversationMessageJson, requiredStringColumn } from "./database/database-rows";
 import type { MailboxStore } from "./mailbox-store";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 
 export const HISTORY_IMPORTED_EVENT = "thread.history-imported";
 const IMPORT_BATCH = 200;
@@ -42,7 +42,7 @@ export class AgentHistoryTransferFailed extends Schema.TaggedError<AgentHistoryT
 ) {}
 
 export interface AgentHistoryTransferOptions {
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   threads: AgentThreadStore;
   mailbox: Pick<
     MailboxStore,

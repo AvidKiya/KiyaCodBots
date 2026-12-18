@@ -4,7 +4,7 @@ import { DatabaseSync, type SQLInputValue, type SQLOutputValue } from "node:sqli
 import type { DynamicRecord } from "@openbot/contracts/runtime-values";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { Schema } from "effect";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { migrateKiyaCodBotsDatabase } from "./openbot-database-schema";
 
 export const HARNESS_APPLIED_AT = "2026-11-01T09:00:00.000Z";
 
@@ -91,7 +91,7 @@ export function buildReleasedDatabase(db: DatabaseSync, released: ReleasedDataba
 
 export function buildDatabaseAtVersion(db: DatabaseSync, version: number): void {
   db.exec("CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)");
-  migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: version });
+  migrateKiyaCodBotsDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: version });
 }
 
 export function latestAppliedVersion(db: DatabaseSync): number {

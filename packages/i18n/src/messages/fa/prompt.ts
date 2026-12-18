@@ -28,12 +28,12 @@ export const messages = {
   "prompt.approval.allowForRequest": "اجازه برای این درخواست",
   "prompt.approval.deny": "رد کردن",
   "prompt.approval.cut":
-    "این کارت فقط ابتدای درخواست را نشان می‌دهد. اگر گزینه اجازه ظاهر نشد، OpenBot سرور را به‌روزرسانی کنید.",
+    "این کارت فقط ابتدای درخواست را نشان می‌دهد. اگر گزینه اجازه ظاهر نشد، KiyaCodBots سرور را به‌روزرسانی کنید.",
   "prompt.approval.report.bugHeadline": "اشکالی پیدا کردید؟ بیایید رفعش کنیم.",
   "prompt.approval.report.ideaHeadline": "ایده‌ای دارید؟ بیایید بسازیمش.",
   "prompt.approval.report.dontSend": "فعلاً نه",
-  "prompt.approval.report.send": "ارسال به تیم OpenBot",
-  "prompt.approval.report.phoneOnly": "این گفتگو را در برنامه موبایل OpenBot باز کنید و گزارش را آنجا بفرستید.",
+  "prompt.approval.report.send": "ارسال به تیم KiyaCodBots",
+  "prompt.approval.report.phoneOnly": "این گفتگو را در برنامه موبایل KiyaCodBots باز کنید و گزارش را آنجا بفرستید.",
   "prompt.approval.title.command": "اجرای یک دستور",
   "prompt.approval.title.fileChange": "تغییر فایل‌ها",
   "prompt.approval.title.permissions": "اعطای دسترسی‌ها",
@@ -50,7 +50,7 @@ export const messages = {
   "prompt.browser.title.pending": "مرحله را در {host} کامل کنید",
   "prompt.browser.cancelled": "لغو شد",
   "prompt.browser.reload":
-    "OpenBot نتوانست وارد کردن گذرواژه یا کد را تمام کند. مقادیر را دوباره وارد کنید، ورود را کامل کنید و صفحه مرورگر را پیش از زدن «انجام دادم» تازه کنید.",
+    "KiyaCodBots نتوانست وارد کردن گذرواژه یا کد را تمام کند. مقادیر را دوباره وارد کنید، ورود را کامل کنید و صفحه مرورگر را پیش از زدن «انجام دادم» تازه کنید.",
   "prompt.browser.continuing": "{name} در حال ادامه دادن است.",
   "prompt.browser.cancelledBody": "مرحله مرورگر لغو شد.",
   "prompt.browser.pendingBody": "صفحه را باز کنید تا ورود، تایید یا اجازه کامل شود و سپس به {name} اجازه ادامه دهید.",
@@ -62,9 +62,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} ورود از {server} را مسدود کرد",
   "prompt.browser.signInBlocked.cancelledTitle": "ورود به {host} لغو شد",
   "prompt.browser.signInBlocked.body":
-    "روی این رایانه وارد شوید. OpenBot فقط نشست {host} را به {server} می‌فرستد تا {name} ادامه دهد.",
+    "روی این رایانه وارد شوید. KiyaCodBots فقط نشست {host} را به {server} می‌فرستد تا {name} ادامه دهد.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} ورود از سرور را نمی‌پذیرد. این گفتگو را در برنامه دسکتاپ OpenBot باز کنید و آنجا وارد شوید تا {name} ادامه دهد.",
+    "{host} ورود از سرور را نمی‌پذیرد. این گفتگو را در برنامه دسکتاپ KiyaCodBots باز کنید و آنجا وارد شوید تا {name} ادامه دهد.",
   "prompt.browser.signInBlocked.cancelledBody": "ورود لغو شد.",
   "prompt.browser.signInBlocked.waiting": "منتظر ورود",
   "prompt.browser.signInBlocked.waitingButton": "در انتظار ورود…",

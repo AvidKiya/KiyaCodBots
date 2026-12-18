@@ -4,19 +4,19 @@ import { resolve } from "node:path";
 import {
   type CreateRoutineInput,
   canAdministerServer,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
   type UpdateRoutineInput,
 } from "@openbot/contracts/ipc";
 import type { SaveEventRoutineInput } from "@openbot/contracts/ipc-events";
 import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
 import { ROUTINE_RUN_PLACE_CAPABILITY } from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: KiyaCodBotsDesktopApi;
   }
 }
 
@@ -40,7 +40,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("routine-run-place-e2e");
+const logger = createKiyaCodBotsLogger("routine-run-place-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,

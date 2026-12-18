@@ -1,10 +1,10 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import type { ProviderSwitchSetting } from "@openbot/ui/features/settings/ProviderSettingsPage";
 import { useText } from "@openbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostPromptSuggestionsCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getPromptSuggestions" | "setPromptSuggestions"
 >;
 

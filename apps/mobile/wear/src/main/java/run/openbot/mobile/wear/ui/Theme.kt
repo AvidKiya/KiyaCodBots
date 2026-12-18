@@ -64,7 +64,7 @@ val LocalActionScope = staticCompositionLocalOf<CoroutineScope> { error("Corouti
 val watchText: WatchText
   @Composable get() = LocalWatchState.current.text
 
-private val OpenBotColors =
+private val KiyaCodBotsColors =
   ColorScheme(
     primary = Color(0xFFA8C8FF),
     primaryDim = Color(0xFF8AB4F8),
@@ -77,6 +77,6 @@ private val OpenBotColors =
   )
 
 @Composable
-fun OpenBotTheme(content: @Composable () -> Unit) {
-  MaterialTheme(colorScheme = OpenBotColors, content = content)
+fun KiyaCodBotsTheme(content: @Composable () -> Unit) {
+  MaterialTheme(colorScheme = KiyaCodBotsColors, content = content)
 }

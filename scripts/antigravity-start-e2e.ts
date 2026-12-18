@@ -11,7 +11,7 @@ import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
 import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
@@ -61,7 +61,7 @@ function handle(message) {
     const opener = path.join((process.env.PATH || "").split(path.delimiter)[0] || "", process.platform === "darwin" ? "open" : "xdg-open");
     if (path.basename(path.dirname(opener)).startsWith("openbot-sign-in-") && fs.existsSync(opener)) {
       require("node:child_process").spawn(opener, ["https://accounts.google.com/o/oauth2/auth?state=fake"], { stdio: "ignore" });
-    } else process.stderr.write("OpenBot's opener is not first on PATH." + NL);
+    } else process.stderr.write("KiyaCodBots's opener is not first on PATH." + NL);
     return;
   }
   if (message.method === "session/new" && process.env.FAKE_AGY_AUTH_REQUIRED && fs.existsSync(process.env.FAKE_AGY_AUTH_REQUIRED)) {
@@ -218,7 +218,11 @@ function runtime(
   firstInstall = false,
   savedKey: string | null = null,
 ): { providers: ProviderRuntime; store: AgentStore } {
-  const store = new AgentStore(join(root, "profile"), join(root, "home"), new OpenBotDatabase(join(root, "profile")));
+  const store = new AgentStore(
+    join(root, "profile"),
+    join(root, "home"),
+    new KiyaCodBotsDatabase(join(root, "profile")),
+  );
   const providers = new ProviderRuntime({
     offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter((id) => id !== "antigravity"),
     conversation: new ConversationRuntime(
@@ -303,7 +307,7 @@ try {
     unpackedWhileRunning,
     leftAfterStop: await entries(tempRoot),
   };
-  assert.ok(envInRoot, "TMP, TEMP and TMPDIR point into OpenBot's temporary root");
+  assert.ok(envInRoot, "TMP, TEMP and TMPDIR point into KiyaCodBots's temporary root");
   assert.ok(unpackedWhileRunning, "the fake server unpacked while it ran");
 
   process.env.FAKE_AGY_MODE = "crash";

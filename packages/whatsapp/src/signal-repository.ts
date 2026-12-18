@@ -44,7 +44,7 @@ import {
 
 type ILogger = SocketConfig["logger"];
 
-export function makeOpenBotSignalRepository(
+export function makeKiyaCodBotsSignalRepository(
   auth: SignalAuthState,
   logger: ILogger,
   pnToLIDFunc?: (jids: string[]) => Promise<LIDMapping[] | undefined>,

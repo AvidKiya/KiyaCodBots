@@ -54,10 +54,10 @@ import {
   isRoutine,
   isRoutinePausedByRun,
   isRoutineRun,
+  type KiyaCodBotsDesktopApi,
   type ListArchivedAgentTasksInput,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
-  type OpenBotDesktopApi,
   type PinnedMessagesSnapshot,
   type QueuedMessageReceipt,
   type ReadAgentTaskAroundInput,
@@ -468,7 +468,7 @@ export const startAgentTask = Effect.fn("TeamClient.startAgentTask")(function* (
 export function workflowBuilderRequests(
   request: TeamApiRequest,
   supported: () => boolean,
-): Pick<OpenBotDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> {
+): Pick<KiyaCodBotsDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> {
   const post = <T>(path: string, decode: (value: unknown) => T, body: TeamProtocolV2Json): Promise<T> => {
     if (!supported()) return Promise.reject(new Error(sourceText("error.workflow.serverTooOld")));
     return request("POST", path, decode, body);
@@ -1015,7 +1015,7 @@ export const respondToBrowserSecret = Effect.fn("TeamClient.respondToBrowserSecr
 });
 
 export type TeamChannelsApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   | "listChannels"
   | "readChannel"
   | "channelCommand"
@@ -1088,7 +1088,7 @@ const decodeRoutines = guardedListDecoder(isRoutine, "routine list");
 const decodeRoutineRuns = guardedListDecoder(isRoutineRun, "routine run list");
 
 export type TeamAgentRoutinesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  KiyaCodBotsDesktopApi["agent"],
   "listRoutines" | "createRoutine" | "updateRoutine" | "deleteRoutine" | "testRoutine" | "listRoutineRuns"
 >;
 

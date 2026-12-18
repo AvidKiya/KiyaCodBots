@@ -214,8 +214,8 @@ export const sendAuthEvent = Effect.fn("AuthEventPush.send")(function* (
   );
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "OpenBot-Timestamp": timestamp,
-    "OpenBot-Signature": signature,
+    "KiyaCodBots-Timestamp": timestamp,
+    "KiyaCodBots-Signature": signature,
   };
   if (store) headers[AUTH_EVENT_STORE_HEADER] = AUTH_EVENT_STORE_VERSION;
   const response = yield* Effect.tryPromise({

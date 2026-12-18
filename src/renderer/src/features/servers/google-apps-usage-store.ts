@@ -1,9 +1,9 @@
 import type { GoogleAppsUsage } from "@openbot/contracts/google-apps-usage";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { createStore } from "solid-js";
 
 export type HostGoogleAppsUsageCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getGoogleAppsUsage" | "setGoogleAppsLimit"
 >;
 

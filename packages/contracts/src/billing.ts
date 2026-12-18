@@ -104,9 +104,10 @@ export const LEGACY_MEMBER_LIMITS: Readonly<Record<BillingPlanId, number>> = {
 };
 
 const BILLING_PLAN_MONTHLY_PRICES: Readonly<Record<BillingPlanId, Readonly<Record<BillingCurrency, number>>>> = {
-  starter: { eur: 3000, usd: 3600, pln: 12000, brl: 18000 },
-  standard: { eur: 5000, usd: 6000, pln: 20000, brl: 30000 },
-  pro: { eur: 10000, usd: 12000, pln: 40000, brl: 60000 },
+  // KiyaCodBots: the whole project is free — all plans cost zero in every currency.
+  starter: { eur: 0, usd: 0, pln: 0, brl: 0 },
+  standard: { eur: 0, usd: 0, pln: 0, brl: 0 },
+  pro: { eur: 0, usd: 0, pln: 0, brl: 0 },
 };
 
 export function billingListPrices(plan: BillingPlanId, interval: BillingInterval): Record<BillingCurrency, number> {

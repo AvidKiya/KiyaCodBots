@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import type { ServerSummary } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { formatLocalServerReady, LOCAL_SERVER_ENVIRONMENT } from "../local-server-child";
@@ -87,11 +87,11 @@ function servers(
   spawned: Spawned[],
   platform: NodeJS.Platform = "darwin",
 ): LocalServers {
-  const logger = createOpenBotLogger("local-servers", onLine);
+  const logger = createKiyaCodBotsLogger("local-servers", onLine);
   const options: LocalServersOptions = {
     registryPath: join(root, LOCAL_SERVERS_FILE),
     userDataRoot: join(root, "local-servers"),
-    agentRoot: join(root, "OpenBot", "Servers"),
+    agentRoot: join(root, "KiyaCodBots", "Servers"),
     runtimeRoot: join(root, "provider-runtimes"),
     cipher: {
       encrypt: (value) => Buffer.from(`sealed:${value}`).reverse(),
@@ -115,7 +115,7 @@ function servers(
       requestAuthorized: () => Effect.succeed(null),
       downloadAuthorized: () => Effect.succeed(new Uint8Array()),
     },
-    command: { executable: "/Applications/OpenBot.app/Contents/MacOS/OpenBot", args: [] },
+    command: { executable: "/Applications/KiyaCodBots.app/Contents/MacOS/KiyaCodBots", args: [] },
     trash: () => Promise.resolve(),
     log: {
       info: (message) => logger.info(message),

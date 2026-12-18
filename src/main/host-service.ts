@@ -60,7 +60,7 @@ import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-app
 import type { HostRestartState } from "@openbot/contracts/team-protocol/host-update-v1";
 import type { WorkflowSpotEvent, WorkflowSpotInput } from "@openbot/contracts/team-protocol/workflow-presence-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import {
   Cause,
   Context,
@@ -127,7 +127,7 @@ import { windowsSessionDisconnected } from "./windows-session-state";
 
 export const DEVELOPMENT_REMOTE_CLIENT_USERNAME = "openbot-dev-client";
 
-const logger = createOpenBotLogger("host-service");
+const logger = createKiyaCodBotsLogger("host-service");
 const REMOTE_CONTROL_QUESTION_MS = 30_000;
 
 interface HostEvents {
@@ -1088,7 +1088,7 @@ export class HostService extends EventEmitter<HostEvents> {
   readonly register = Effect.fn("HostService.register")(function* (this: HostService) {
     if (this.#options.defaultServerDeleted || this.#boundAccountId !== this.#signedInAccountId()) return;
     if (!this.#options.store.configured) {
-      yield* this.configure({ serverName: "OpenBot" }, true);
+      yield* this.configure({ serverName: "KiyaCodBots" }, true);
       return;
     }
     const register = this.#options.registerRemoteHost;
@@ -1258,7 +1258,7 @@ export class HostService extends EventEmitter<HostEvents> {
     function* (this: HostService): Effect.fn.Return<HostStatus, RemoteWorkflowError, HostApiRuntime> {
       if (!this.#options.store.configured)
         return yield* new RemoteWorkflowError({
-          cause: new Error("Name this OpenBot before starting local development."),
+          cause: new Error("Name this KiyaCodBots before starting local development."),
         });
       if (this.#status.phase === "online") return this.getStatus();
       const apiPort = yield* HostApiRuntime.use((api) => api.start());

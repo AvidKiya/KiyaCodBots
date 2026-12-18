@@ -1,8 +1,8 @@
 import { lstatSync, statSync } from "node:fs";
 import { win32 } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createKiyaCodBotsLogger("provider-runtime");
 
 const DEFAULT_PATH_EXTENSIONS = ".COM;.EXE;.BAT;.CMD";
 

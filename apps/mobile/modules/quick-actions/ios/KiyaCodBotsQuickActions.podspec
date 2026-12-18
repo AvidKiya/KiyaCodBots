@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotCarPlay'
+  s.name           = 'KiyaCodBotsQuickActions'
   s.version        = '1.0.0'
-  s.summary        = 'The OpenBot CarPlay app and its link to JavaScript'
-  s.description    = 'Shows the agents, channels and workflows on the CarPlay screen and gives the requests of the car to JavaScript.'
+  s.summary        = 'Home Screen quick actions for KiyaCodBots'
+  s.description    = 'Sets the quick actions of the app icon and gives each chosen action to JavaScript.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
@@ -12,7 +12,6 @@ Pod::Spec.new do |s|
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
-  s.frameworks = 'CarPlay', 'AVFoundation'
 
   s.source_files = "**/*.swift"
   s.pod_target_xcconfig = {

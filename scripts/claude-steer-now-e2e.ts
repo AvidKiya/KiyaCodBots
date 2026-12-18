@@ -81,7 +81,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -384,7 +384,7 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 }
 
 function startService() {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const agents = new AgentService({
@@ -505,7 +505,7 @@ try {
   );
   assert.ok(
     report.turns.every((turn) => turn.status === "completed"),
-    "No OpenBot turn ends as interrupted for a steer.",
+    "No KiyaCodBots turn ends as interrupted for a steer.",
   );
   assert.ok(
     report.deliveries.every((delivery) => delivery.status === "completed"),

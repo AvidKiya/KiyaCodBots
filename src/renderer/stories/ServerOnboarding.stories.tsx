@@ -99,7 +99,7 @@ export const ProviderSetup: StoryEntry = {
         failGrokOnce
         render={(settings) => (
           <ServerOnboarding
-            serverName="OpenBot"
+            serverName="KiyaCodBots"
             setup={hostSetupProviderProps(settings)}
             onContinue={args.onContinue}
             onClose={args.onClose}
@@ -130,7 +130,12 @@ export const CustomProviderDownload: StoryEntry = {
             }),
           );
           return (
-            <ServerOnboarding serverName="OpenBot" setup={setup} onContinue={args.onContinue} onClose={args.onClose} />
+            <ServerOnboarding
+              serverName="KiyaCodBots"
+              setup={setup}
+              onContinue={args.onContinue}
+              onClose={args.onClose}
+            />
           );
         }}
       />

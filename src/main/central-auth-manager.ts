@@ -82,7 +82,7 @@ import { WATCH_TICKET_AUDIENCE, type WatchTicketClaims } from "@openbot/contract
 import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
 import { normalizeEmailAddress } from "@openbot/contracts/validation";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { AccountAccessTokens, isAccountAccessTokenExpired } from "@openbot/team-client/account-access-token";
 import { ListedOwnerTransfers } from "@openbot/team-client/listed-owner-transfers";
 import { referenceFrom, safeReference } from "@openbot/user-errors";
@@ -154,7 +154,7 @@ interface StoredMobileConnectLink {
 
 const MOBILE_CONNECT_LINK_TOKEN = /^[A-Za-z0-9_-]{32,128}$/u;
 
-const logger = createOpenBotLogger("central-auth");
+const logger = createKiyaCodBotsLogger("central-auth");
 
 type StoredSessionStage = "read" | "decrypt" | "decode" | "encrypt" | "write";
 
@@ -1860,7 +1860,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
         `/v2/remote/hosts/${encodeURIComponent(hostId)}/logo`,
         {
           method: "PUT",
-          headers: { "Content-Type": image.mimeType, ...(version ? { "OpenBot-Logo-Version": version } : {}) },
+          headers: { "Content-Type": image.mimeType, ...(version ? { "KiyaCodBots-Logo-Version": version } : {}) },
           body: Buffer.from(image.bytes),
         },
         (value) => requiredString(decodeRecord(value, "remote host logo"), "logoKey"),

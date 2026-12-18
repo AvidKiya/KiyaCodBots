@@ -12,14 +12,14 @@ import {
   CircleAlert,
   CircleArrowUp,
   ImageOff,
+  type KiyaCodBotsIcon,
   Lock,
   MapPinOff,
   MicOff,
-  type OpenBotIcon,
   WifiOff,
 } from "@/shared/ui/icons";
 
-export const PERMISSION_ICON: Record<StatePermission, OpenBotIcon> = {
+export const PERMISSION_ICON: Record<StatePermission, KiyaCodBotsIcon> = {
   camera: Camera,
   microphone: MicOff,
   photos: ImageOff,
@@ -37,7 +37,7 @@ const PERMISSION_TITLE = {
 
 export type UnavailableCause = "permission" | "update" | "offline";
 
-const CAUSE_ICON: Record<UnavailableCause, OpenBotIcon> = {
+const CAUSE_ICON: Record<UnavailableCause, KiyaCodBotsIcon> = {
   permission: Lock,
   update: CircleArrowUp,
   offline: WifiOff,
@@ -74,7 +74,7 @@ export function InlineAction({
   );
 }
 
-function StateTile({ icon: Icon }: { icon: OpenBotIcon }) {
+function StateTile({ icon: Icon }: { icon: KiyaCodBotsIcon }) {
   const muted = String(useCSSVariable("--openbot-text-muted") ?? "#979797");
   return (
     <View className="size-16 items-center justify-center rounded-3xl bg-control">
@@ -90,7 +90,7 @@ function CenteredState({
   footer,
   action,
 }: {
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   title: string;
   message?: string | null;
   footer?: ReactNode;
@@ -128,7 +128,7 @@ export function LoadFailedView({
   error?: unknown;
   onRetry?: () => void;
   retrying?: boolean;
-  icon?: OpenBotIcon;
+  icon?: KiyaCodBotsIcon;
 }) {
   const { t } = useText();
   return (

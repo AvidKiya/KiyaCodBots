@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 const NAMES = [
   "Local",
-  "OpenBot team",
+  "KiyaCodBots team",
   "Research server",
   "Studio Mac mini",
   "Hetzner VPS",

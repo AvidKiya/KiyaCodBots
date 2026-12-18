@@ -14,7 +14,7 @@ import {
 import type { InboundAction, InboundFile, InboundMessage, MessageTarget } from "../messaging-types";
 import { WHATSAPP_HISTORY_KEEP_MS } from "./whatsapp-archive";
 import type { WhatsAppChatState } from "./whatsapp-chats";
-import { isOtherOpenBotPost } from "./whatsapp-loop-guard";
+import { isOtherKiyaCodBotsPost } from "./whatsapp-loop-guard";
 import { answersEveryMessage, type SenderDecision, senderDecision, type WhatsAppSenderRules } from "./whatsapp-senders";
 
 export const WHATSAPP_DIRECT_THREAD = "dm";
@@ -48,7 +48,7 @@ export type WhatsAppEvent =
   | { type: "message"; message: InboundMessage; chatJid: string; isGroup: boolean }
   | { type: "action"; action: InboundAction }
   | { type: "pairing"; chatJid: string; senderId: string; name: string }
-  | { type: "otherOpenBot"; chatJid: string };
+  | { type: "otherKiyaCodBots"; chatJid: string };
 
 export interface WhatsAppUpsertWindow {
   openedAt: number;
@@ -141,7 +141,7 @@ export async function whatsAppInbound(
     (repliesToPost ||
       (contextInfo?.participant ? isMe(jidNormalizedUser(contextInfo.participant), context.me) : false));
   const text = textOf(shown);
-  if (isSelfChat && isOtherOpenBotPost(text)) return historyOnly ? null : { type: "otherOpenBot", chatJid };
+  if (isSelfChat && isOtherKiyaCodBotsPost(text)) return historyOnly ? null : { type: "otherKiyaCodBots", chatJid };
   const files = filesOf(shown, chatJid, id);
   context.chats.rememberKey(id, { fromMe: Boolean(key.fromMe), participant: key.participant ?? null, text });
   if (files[0])
@@ -175,7 +175,7 @@ export async function whatsAppInbound(
       };
   }
 
-  const addressed = !isGroup || namesMe || (everyMessage && !isOtherOpenBotPost(text));
+  const addressed = !isGroup || namesMe || (everyMessage && !isOtherKiyaCodBotsPost(text));
   const remembered = {
     id,
     chatJid,

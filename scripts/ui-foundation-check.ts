@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 
 function filesUnder(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -79,7 +79,7 @@ export function checkUiFoundation(
     const label = relative(labelRoot, file);
 
     if (/from\s+["'](?:lucide-solid|solid-icons)(?:\/[^"']*)?["']/u.test(source)) {
-      failures.push(`${label}: use OpenBot icons instead of an external icon library`);
+      failures.push(`${label}: use KiyaCodBots icons instead of an external icon library`);
     }
     if (insideUi(file)) continue;
     if (/<(?:button|input|textarea|select)\b/u.test(source)) {
@@ -179,7 +179,7 @@ export function checkUiFoundation(
 }
 
 if (import.meta.main) {
-  const logger = createOpenBotLogger("ui-foundation-check");
+  const logger = createKiyaCodBotsLogger("ui-foundation-check");
   const projectRoot = fileURLToPath(new URL("..", import.meta.url));
   const { failures, manualCompositeCount } = checkUiFoundation(
     resolve(projectRoot, "src/renderer/src"),

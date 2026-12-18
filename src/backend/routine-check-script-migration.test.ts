@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { migrateKiyaCodBotsDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -21,7 +21,7 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateKiyaCodBotsDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
 }
 
@@ -98,7 +98,7 @@ describe("agent routine check script migration", () => {
       seed(db);
       if (source < 74) migrateUpTo(db, 74);
       const before = contents(db);
-      migrateOpenBotDatabase(db);
+      migrateKiyaCodBotsDatabase(db);
       expect(contents(db)).toEqual(withNoCheckScript(before));
       expect(columns(db, "projection_agent_routines")).toContain("check_script");
       expect(columns(db, "projection_channel_routines")).not.toContain("check_script");
@@ -113,13 +113,13 @@ describe("agent routine check script migration", () => {
     const columnsBefore = columns(db, "projection_agent_routines");
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=75
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 75 failed");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("migration to version 75 failed");
     expect(contents(db)).toEqual(before);
     expect(columns(db, "projection_agent_routines")).toEqual(columnsBefore);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version=75").all()).toEqual([]);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(contents(db)).toEqual(withNoCheckScript(before));
     expectHealthy(db);
   });
@@ -129,7 +129,7 @@ describe("agent routine check script migration", () => {
     seed(db);
     db.exec("ALTER TABLE projection_agent_routines ADD COLUMN check_script TEXT");
     db.exec("UPDATE projection_agent_routines SET check_script='inbox-changed.sh'");
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     expect(columns(db, "projection_agent_routines").filter((name) => name === "check_script")).toEqual([
       "check_script",
     ]);
@@ -145,9 +145,9 @@ describe("agent routine check script migration", () => {
     const before = contents(db);
     const columnsBefore = columns(db, "projection_agent_routines");
     db.exec("INSERT INTO schema_migrations VALUES(85,'now')");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("newer than this application supports");
     db.exec("DELETE FROM schema_migrations WHERE version= 85; DELETE FROM schema_migrations WHERE version=73");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 73");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("missing version 73");
     expect(contents(db)).toEqual(before);
     expect(columns(db, "projection_agent_routines")).toEqual(columnsBefore);
   });
@@ -155,21 +155,21 @@ describe("agent routine check script migration", () => {
   it("refuses to open a version 75 database in an older application", () => {
     const db = databaseAt(74);
     seed(db);
-    migrateOpenBotDatabase(db);
+    migrateKiyaCodBotsDatabase(db);
     db.exec("UPDATE projection_agent_routines SET check_script='inbox-changed.sh'");
     const after = contents(db);
     db.exec("INSERT INTO schema_migrations VALUES(85,'now')");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateKiyaCodBotsDatabase(db)).toThrow("newer than this application supports");
     expect(contents(db)).toEqual(after);
   });
 
   it("stores and removes a check script in an upgraded and in a new database", () => {
     const upgraded = databaseAt(74);
     seed(upgraded);
-    migrateOpenBotDatabase(upgraded);
+    migrateKiyaCodBotsDatabase(upgraded);
     const created = new DatabaseSync(":memory:");
     databases.push(created);
-    migrateOpenBotDatabase(created);
+    migrateKiyaCodBotsDatabase(created);
     seed(created);
     for (const db of [upgraded, created]) {
       expect(db.prepare("SELECT check_script FROM projection_agent_routines").all()).toEqual([{ check_script: null }]);

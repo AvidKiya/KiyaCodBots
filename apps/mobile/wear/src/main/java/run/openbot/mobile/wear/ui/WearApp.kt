@@ -37,7 +37,7 @@ fun WearApp(store: WatchStore) {
   val state by store.state.collectAsStateWithLifecycle()
   val scope = rememberCoroutineScope()
   CompositionLocalProvider(LocalStore provides store, LocalWatchState provides state, LocalActionScope provides scope) {
-    OpenBotTheme {
+    KiyaCodBotsTheme {
       AppScaffold {
         when (state.phase) {
           WatchPhase.Starting -> StartingScreen()

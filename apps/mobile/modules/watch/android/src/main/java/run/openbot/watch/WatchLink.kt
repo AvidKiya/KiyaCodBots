@@ -28,7 +28,7 @@ object WatchLink {
   private const val FAILED_REPLY = """{"ok":false,"error":"failed","message":""}"""
   private const val ASLEEP_REPLY = """{"ok":false,"error":"asleep","message":""}"""
   private const val TIMEOUT_REPLY = """{"ok":false,"error":"timeout","message":""}"""
-  private const val TAG = "OpenBotWatch"
+  private const val TAG = "KiyaCodBotsWatch"
 
   private data class LinkState(
     val supported: Boolean,

@@ -1,7 +1,7 @@
 import type { LinkAccountState, LinkAccountStatus } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 import {
-  createOpenBotLogger,
+  createKiyaCodBotsLogger,
   redactText,
   registerSecretValue,
   registerSecretValues,
@@ -35,7 +35,7 @@ import {
 } from "./link-auth";
 import { LinkOperationError, linkCall, linkDecode } from "./link-effects";
 
-const logger = createOpenBotLogger("link-account");
+const logger = createKiyaCodBotsLogger("link-account");
 
 const REFRESH_MARGIN_MS = 60_000;
 const APPROVAL_POLL_MS = 2_000;

@@ -232,7 +232,7 @@ async function main(): Promise<void> {
       "above-apps-xwayland-over-launcher",
     ]);
     const [parent, child] = afterRestartClick;
-    assert.equal(parent?.restarted, true, "the Restart choice starts OpenBot again on XWayland");
+    assert.equal(parent?.restarted, true, "the Restart choice starts KiyaCodBots again on XWayland");
     assert.equal(child?.reason, "above-apps");
     assert.equal(child?.platform, "x11", "the new start runs on XWayland");
     assert.equal(child?.overrideKept, true, "turning the island on again on XWayland keeps the Restart choice");
@@ -273,10 +273,10 @@ async function main(): Promise<void> {
       client(MAIN_WINDOW, shown.pid, [1000, 700], false),
       client(OTHER_APP, shown.pid + 1, overlaySize, false),
     ];
-    events.write(`openwindow>>${OTHER_APP},1,other,Other\nopenwindow>>${MAIN_WINDOW},1,openbot,OpenBot\n`);
+    events.write(`openwindow>>${OTHER_APP},1,other,Other\nopenwindow>>${MAIN_WINDOW},1,openbot,KiyaCodBots\n`);
     await until(() => fake?.requests.filter((request) => request === "j/clients").length === 2, "two client reads");
     const dispatches = () => fake?.requests.filter((request) => request.startsWith("dispatch")) ?? [];
-    events.write(`openwindow>>${OVERLAY},1,openbot,OpenBot\n`);
+    events.write(`openwindow>>${OVERLAY},1,openbot,KiyaCodBots\n`);
     await until(() => dispatches().length === 3, "three commands with a Lua config");
     assert.deepEqual(
       dispatches(),
@@ -285,7 +285,7 @@ async function main(): Promise<void> {
     );
 
     fake.config = "classic";
-    events.write(`openwindow>>${OVERLAY},1,openbot,OpenBot\n`);
+    events.write(`openwindow>>${OVERLAY},1,openbot,KiyaCodBots\n`);
     await until(() => dispatches().length === 7, "four commands with a classic config");
     assert.deepEqual(
       dispatches().slice(3),
@@ -295,12 +295,12 @@ async function main(): Promise<void> {
         `dispatch setprop address:0x${OVERLAY} no_blur 1`,
         `dispatch setprop address:0x${OVERLAY} no_shadow 1`,
       ],
-      "with a classic config, OpenBot falls back to the classic commands",
+      "with a classic config, KiyaCodBots falls back to the classic commands",
     );
 
     fake.clients = [client(OVERLAY, shown.pid, overlaySize, true)];
     fake.refuse.add(`dispatch setprop address:0x${OVERLAY} no_shadow 1`);
-    events.write(`openwindow>>${OVERLAY},1,openbot,OpenBot\n`);
+    events.write(`openwindow>>${OVERLAY},1,openbot,KiyaCodBots\n`);
     await until(() => dispatches().length === 10, "three more commands");
     assert.deepEqual(
       dispatches().slice(7),
@@ -312,7 +312,7 @@ async function main(): Promise<void> {
       "with a classic config, a pinned window is not unpinned",
     );
     await until(() => log.includes("Hyprland refused"), "the refused command in the log");
-    assert.equal(harness.exitCode, null, "a refused command does not stop OpenBot");
+    assert.equal(harness.exitCode, null, "a refused command does not stop KiyaCodBots");
 
     fake.monitors = [monitor([0, 26, 0, 0])];
     harness.stdin?.write("watch\n");

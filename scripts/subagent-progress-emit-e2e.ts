@@ -7,7 +7,7 @@ import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@ope
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/subagent-progress-emit-e2e");
 const SEEDED_MESSAGES = 150;
@@ -61,7 +61,7 @@ function shownText(event: AgentEvent): string | null {
 
 async function runCase(name: CaseName, result: CaseReport): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "openbot-subagent-progress-"));
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const published: string[] = [];
   const waiters: Array<{ text: string; resolve: () => void }> = [];

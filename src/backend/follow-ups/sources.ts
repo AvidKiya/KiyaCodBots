@@ -7,7 +7,7 @@ import {
 } from "@openbot/contracts/team-protocol/follow-ups-v1";
 import { sourceText } from "@openbot/i18n/source";
 import type { Effect } from "effect";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { DAY, HOUR, iso, MINUTE } from "./policy";
 import { insertEntry, itemCapacity, safeItem } from "./review";
 import type { FollowUpMail, FollowUpPull, FollowUpSignal, FollowUpState } from "./store";
@@ -191,7 +191,7 @@ export function signalKey(signal: FollowUpSignal): string {
 }
 
 export function recentSignals(
-  database: Pick<OpenBotDatabase, "readLatestConversation">,
+  database: Pick<KiyaCodBotsDatabase, "readLatestConversation">,
   senders: readonly string[],
   agents: readonly AgentSummary[],
   now: number,

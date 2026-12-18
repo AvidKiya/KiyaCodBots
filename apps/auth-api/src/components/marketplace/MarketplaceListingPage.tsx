@@ -1,7 +1,7 @@
 import type { MarketplaceAgentSkill, MarketplaceSkillSummary } from "@openbot/contracts/ipc";
 import type { SkillCategory } from "@openbot/contracts/ipc-skills";
 import {
-  createOpenBotMarketplaceUrl,
+  createKiyaCodBotsMarketplaceUrl,
   createWebAppMarketplacePath,
   type MarketplaceListingLink,
 } from "@openbot/contracts/marketplace-links";
@@ -156,9 +156,9 @@ function ListingActions(props: { link: MarketplaceListingLink; name: string }) {
   return (
     <div class="marketplace-site-actions">
       <PluginOpenButtons
-        href={createOpenBotMarketplaceUrl(props.link)}
+        href={createKiyaCodBotsMarketplaceUrl(props.link)}
         browserHref={createWebAppMarketplacePath(props.link)}
-        label={t("sitePage.marketplace.addToOpenBot")}
+        label={t("sitePage.marketplace.addToKiyaCodBots")}
         downloadCopy={t("sitePage.marketplace.addFromApp", { name: props.name })}
         text={buttonText()}
       />

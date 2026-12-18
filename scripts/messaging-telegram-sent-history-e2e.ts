@@ -23,7 +23,7 @@ import {
   TelegramCallError,
 } from "../src/backend/messaging/messaging-types";
 import { telegramDriver } from "../src/backend/messaging/telegram/telegram-driver";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-place-history-e2e");
@@ -135,7 +135,7 @@ const credentials: MessagingCredentials = {
 };
 
 async function boot<T>(use: (threads: MessagingThreads) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -240,7 +240,7 @@ try {
       const own = messages.find((message) => message.id === reportId);
       assert.ok(own, `The sent post is missing from the history: ${JSON.stringify(messages)}`);
       assert.equal(own.text, "Daily report: 3 tasks done.");
-      assert.equal(own.author, "OpenBot");
+      assert.equal(own.author, "KiyaCodBots");
       return { messages };
     });
 

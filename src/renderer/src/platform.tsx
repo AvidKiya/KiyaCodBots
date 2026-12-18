@@ -32,7 +32,7 @@ const Platform = createSimpleContext({
           })
           .catch(() =>
             setAppInfo({
-              name: "OpenBot",
+              name: "KiyaCodBots",
               version: "unavailable",
               platform: "darwin",
               variant: "production",

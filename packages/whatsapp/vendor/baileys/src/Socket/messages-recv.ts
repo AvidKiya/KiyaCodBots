@@ -1965,7 +1965,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			}
 		}
 
-	// OPENBOT PATCH: WhatsApp now sends contacts' statuses as a top-level <status> stanza. OpenBot does not
+	// OPENBOT PATCH: WhatsApp now sends contacts' statuses as a top-level <status> stanza. KiyaCodBots does not
 	// read statuses, but each one needs an ack: else WhatsApp ends the stream about 50 minutes later
 	// ("Stream Errored (ack)"), sends the stanza again at each connect, and holds new messages behind it
 	// (upstream #2858, PR #2883).

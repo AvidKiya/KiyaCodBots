@@ -5,8 +5,8 @@ import type {
   AskSideQuestionInput,
   AttachmentSummary,
   FilePreview,
+  KiyaCodBotsDesktopApi,
   NearWalletDesktopApi,
-  OpenBotDesktopApi,
   ResetAgentSessionSettingInput,
   RetryTurnInput,
   SaveSkillSuggestionInput,
@@ -34,7 +34,7 @@ import type { GeminiLivePort } from "./stores/gemini-live-conversation-store";
 
 export interface ConversationRuntime {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    KiyaCodBotsDesktopApi["agent"],
     | "discardDraftAttachment"
     | "importAttachmentData"
     | "downloadAttachments"
@@ -51,12 +51,12 @@ export interface ConversationRuntime {
     | "respondToBrowserSecret"
     | "setMessageReaction"
   > &
-    Partial<Pick<OpenBotDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "testMcpServer">>;
+    Partial<Pick<KiyaCodBotsDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
+    Partial<Pick<KiyaCodBotsDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
+    Partial<Pick<KiyaCodBotsDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
+    Partial<Pick<KiyaCodBotsDesktopApi["agent"], "testMcpServer">>;
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    KiyaCodBotsDesktopApi["browser"],
     | "capturePreview"
     | "closePictureInPicture"
     | "closeWindow"
@@ -81,7 +81,7 @@ export interface ConversationRuntime {
     | "takeControl"
   >;
   voice: Pick<
-    OpenBotDesktopApi["voice"],
+    KiyaCodBotsDesktopApi["voice"],
     | "getSettings"
     | "setSettings"
     | "getServer"
@@ -95,7 +95,7 @@ export interface ConversationRuntime {
     | "cancelStream"
     | "onStreamTranscript"
   >;
-  openUrl: OpenBotDesktopApi["openUrl"];
+  openUrl: KiyaCodBotsDesktopApi["openUrl"];
   askSideQuestion?: ((input: AskSideQuestionInput) => Promise<string>) | undefined;
   sideQuestionThreads?: boolean | undefined;
   dictation?: boolean | undefined;
@@ -130,7 +130,7 @@ export interface ConversationRuntime {
         eventRoutines?: EventRoutinesApi | undefined;
         memorySource?: AgentMemorySourceApi | undefined;
         emailSend?: AgentEmailSendCalls | undefined;
-        meetModelSettings?: OpenBotDesktopApi["agent"]["meetModelSettings"] | undefined;
+        meetModelSettings?: KiyaCodBotsDesktopApi["agent"]["meetModelSettings"] | undefined;
         sessionSettings?:
           | {
               read(agentId: string): Promise<AgentSessionSettings>;

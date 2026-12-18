@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const { appendFileSync, existsSync, readFileSync, rmSync } = require("node:fs");
@@ -195,7 +195,7 @@ function consumed(): { idempotencyKey: unknown; outcome: string }[] {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -392,10 +392,10 @@ try {
   writeFileSync(switchedFlag, "");
   await runCauseEffect(agents.updateAgent({ agentId: backup.id, model: "gpt-6-luna" }));
   const returnFrom = turnModels().length;
-  await runCauseEffect(agents.sendMessage({ agentId: backup.id, text: "Reset outside OpenBot." }));
+  await runCauseEffect(agents.sendMessage({ agentId: backup.id, text: "Reset outside KiyaCodBots." }));
   await waitFor("the message to run on the model that the limit held", done);
   const returned = turnModels().slice(returnFrom);
-  assert.deepEqual(returned, ["gpt-6-luna"], "After a reset outside OpenBot, the message runs on the held model.");
+  assert.deepEqual(returned, ["gpt-6-luna"], "After a reset outside KiyaCodBots, the message runs on the held model.");
   assert.equal(modelOf(), "gpt-6-luna", "The agent stays on the model that it tried.");
   assert.ok(
     !agents.getRuntimeSnapshot().usageLimitedModels?.some((limit) => limit.model === "gpt-6-luna"),

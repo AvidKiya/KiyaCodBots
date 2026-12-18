@@ -31,14 +31,14 @@ import run.openbot.mobile.wear.surface.SurfaceServers
 import run.openbot.mobile.wear.surface.WearSurfaces
 import androidx.wear.watchface.complications.data.ComplicationData as WearComplication
 
-class OpenBotComplicationService : SuspendingComplicationDataSourceService() {
+class KiyaCodBotsComplicationService : SuspendingComplicationDataSourceService() {
   override fun getPreviewData(type: ComplicationType): WearComplication? =
     ComplicationContent(this, PREVIEW, tappable = false).build(type)
 
   override suspend fun onComplicationRequest(request: ComplicationRequest): WearComplication? =
     withContext(Dispatchers.Default) {
       val data = ComplicationData.load(SurfaceServers.complicationServer(request.complicationInstanceId))
-      ComplicationContent(this@OpenBotComplicationService, data, tappable = true).build(request.complicationType)
+      ComplicationContent(this@KiyaCodBotsComplicationService, data, tappable = true).build(request.complicationType)
     }
 
   override fun onComplicationDeactivated(complicationInstanceId: Int) {
@@ -121,7 +121,7 @@ private class ComplicationContent(private val context: Context, private val data
     Uri.Builder().scheme(SCHEME).authority(HOST).appendQueryParameter("server", agent.serverId).appendQueryParameter("agent", agent.id).build()
 
   private companion object {
-    const val BRAND = "OpenBot"
+    const val BRAND = "KiyaCodBots"
     const val SEPARATOR = " · "
     const val PICTURE_PX = 96
     const val ICON_PX = 72

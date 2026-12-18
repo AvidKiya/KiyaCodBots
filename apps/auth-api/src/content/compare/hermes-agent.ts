@@ -6,8 +6,8 @@ const HERMES_DOCS = "https://hermes-agent.nousresearch.com/docs";
 export const HERMES_AGENT_COMPARISON: Comparison = {
   rival: { name: "Hermes Agent", mark: "hermes-agent" },
   answer:
-    "Both apps run AI agents on your own computer. Choose OpenBot if you want Codex, Claude Code, Gemini and Grok CLI to work as a team with the plans you already pay for, including Claude Pro or Max and Google AI Pro, and to reach them from iPhone and Android apps. Choose Hermes Agent if you want an open-source agent under the MIT license that learns skills over time and talks to you in Signal, SMS, email and many other messaging apps.",
-  chooseOpenBot: [
+    "Both apps run AI agents on your own computer. Choose KiyaCodBots if you want Codex, Claude Code, Gemini and Grok CLI to work as a team with the plans you already pay for, including Claude Pro or Max and Google AI Pro, and to reach them from iPhone and Android apps. Choose Hermes Agent if you want an open-source agent under the MIT license that learns skills over time and talks to you in Signal, SMS, email and many other messaging apps.",
+  chooseKiyaCodBots: [
     "You pay for Claude Pro or Max, or Google AI Pro or Ultra, and want your agents to use that plan.",
     "You want Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, GitHub Copilot CLI, Cline, Pi and Muse Code as agents in one team, each with its own job.",
     "You want iPhone and Android apps that connect to your own computer.",
@@ -33,7 +33,7 @@ export const HERMES_AGENT_COMPARISON: Comparison = {
     {
       icon: "laptop",
       topic: "Where agents work",
-      openbot: "On the computer that runs OpenBot.",
+      openbot: "On the computer that runs KiyaCodBots.",
       rival:
         "On your computer, a server, or in Docker. On Hermes Cloud, Nous Research bills daily for uptime and storage, with separate charges for model and tool use.",
     },
@@ -126,7 +126,7 @@ export const HERMES_AGENT_COMPARISON: Comparison = {
     },
   ],
   intro:
-    "OpenBot and Hermes Agent are close: both run AI agents on the computer that you choose, keep your chats there, and publish their source code. The difference is what an agent is. In OpenBot, each agent is a coding tool from the provider whose plan you pay for, and the agents work as a team. Hermes Agent is its own agent that calls a model through an API, learns skills as it works, and can run several named Bots.",
+    "KiyaCodBots and Hermes Agent are close: both run AI agents on the computer that you choose, keep your chats there, and publish their source code. The difference is what an agent is. In KiyaCodBots, each agent is a coding tool from the provider whose plan you pay for, and the agents work as a team. Hermes Agent is its own agent that calls a model through an API, learns skills as it works, and can run several named Bots.",
   sections: [
     {
       title: "Models and the plans you pay for",
@@ -164,38 +164,38 @@ export const HERMES_AGENT_COMPARISON: Comparison = {
   ],
   faq: [
     {
-      question: "Is OpenBot an alternative to Hermes Agent?",
+      question: "Is KiyaCodBots an alternative to Hermes Agent?",
       answer:
-        "Yes. Both run AI agents on your own computer and keep your chats there. OpenBot runs the coding tools of the providers you pay for, such as Codex and Claude Code, as a team. Hermes Agent is its own agent loop that calls a model through an API.",
+        "Yes. Both run AI agents on your own computer and keep your chats there. KiyaCodBots runs the coding tools of the providers you pay for, such as Codex and Claude Code, as a team. Hermes Agent is its own agent loop that calls a model through an API.",
     },
     {
-      question: "What is the main difference between OpenBot and Hermes Agent?",
+      question: "What is the main difference between KiyaCodBots and Hermes Agent?",
       answer:
-        "What an agent is. An OpenBot agent is a provider's own coding tool, such as Codex with your ChatGPT plan or Claude Code with your Claude plan, and several agents work as a team. Hermes Agent is its own agent loop over many model providers. It learns skills as it works, and it talks to you in messaging apps.",
+        "What an agent is. An KiyaCodBots agent is a provider's own coding tool, such as Codex with your ChatGPT plan or Claude Code with your Claude plan, and several agents work as a team. Hermes Agent is its own agent loop over many model providers. It learns skills as it works, and it talks to you in messaging apps.",
     },
     {
       question: "Can I use my Claude subscription with Hermes Agent?",
       answer:
-        "As the model of Hermes Agent itself, only on Claude Max, and then it uses only the extra usage credits that you buy, not your plan's own usage. With Claude Pro, you need an API key. Its bundled Claude Code skill can also give coding work to Claude Code with your Pro or Max plan. In OpenBot, Claude Code is the agent itself and uses your Claude plan.",
+        "As the model of Hermes Agent itself, only on Claude Max, and then it uses only the extra usage credits that you buy, not your plan's own usage. With Claude Pro, you need an API key. Its bundled Claude Code skill can also give coding work to Claude Code with your Pro or Max plan. In KiyaCodBots, Claude Code is the agent itself and uses your Claude plan.",
     },
     {
-      question: "Can I use my ChatGPT, Claude or Gemini subscription with OpenBot?",
+      question: "Can I use my ChatGPT, Claude or Gemini subscription with KiyaCodBots?",
       answer: OPENBOT_TEXT.plansFaq,
     },
     {
       question: "Can I use local models?",
       answer:
-        "Yes, with both. In OpenBot, an agent can use any OpenAI-compatible server through OpenCode, also a model on your own computer. Hermes Agent works with any OpenAI-compatible server, such as Ollama, vLLM or llama.cpp.",
+        "Yes, with both. In KiyaCodBots, an agent can use any OpenAI-compatible server through OpenCode, also a model on your own computer. Hermes Agent works with any OpenAI-compatible server, such as Ollama, vLLM or llama.cpp.",
     },
     {
       question: "Is Hermes Agent open source?",
       answer:
-        "Yes. Hermes Agent is on GitHub under the MIT License, which also allows commercial use. OpenBot's source code is on GitHub under the PolyForm Noncommercial License 1.0.0, and commercial use needs a separate license.",
+        "Yes. Hermes Agent is on GitHub under the MIT License, which also allows commercial use. KiyaCodBots's source code is on GitHub under the PolyForm Noncommercial License 1.0.0, and commercial use needs a separate license.",
     },
     {
       question: "Does Hermes Agent have a mobile app?",
       answer:
-        "Hermes has a waitlist for its iPhone and Android beta. You can already reach Hermes Agent from your phone through messaging apps such as Telegram, WhatsApp or Signal. OpenBot has apps for iPhone and Android that connect to your own computer over an encrypted connection.",
+        "Hermes has a waitlist for its iPhone and Android beta. You can already reach Hermes Agent from your phone through messaging apps such as Telegram, WhatsApp or Signal. KiyaCodBots has apps for iPhone and Android that connect to your own computer over an encrypted connection.",
     },
     {
       question: "Do my chats leave my computer?",
@@ -205,16 +205,16 @@ export const HERMES_AGENT_COMPARISON: Comparison = {
     {
       question: "Do agents keep working when my laptop is closed?",
       answer:
-        "Yes, with both, when they run on a computer that stays on. With OpenBot, run it on a desktop, a server or a hosted OpenBot server, and connect from your laptop or phone. Hermes Agent can run on a server or in Hermes Cloud, which bills daily for uptime and storage.",
+        "Yes, with both, when they run on a computer that stays on. With KiyaCodBots, run it on a desktop, a server or a hosted KiyaCodBots server, and connect from your laptop or phone. Hermes Agent can run on a server or in Hermes Cloud, which bills daily for uptime and storage.",
     },
     {
-      question: "How much do OpenBot and Hermes Agent cost?",
+      question: "How much do KiyaCodBots and Hermes Agent cost?",
       answer:
-        "Both apps are free. OpenBot is free for noncommercial use, and commercial use needs a separate license. Hermes Agent is free under the MIT License. With both, you pay your model provider. Hermes Cloud bills daily for uptime and storage. Model and tool use are billed separately.",
+        "Both apps are free. KiyaCodBots is free for noncommercial use, and commercial use needs a separate license. Hermes Agent is free under the MIT License. With both, you pay your model provider. Hermes Cloud bills daily for uptime and storage. Model and tool use are billed separately.",
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
+    { label: "KiyaCodBots hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Hermes Agent on GitHub", url: "https://github.com/NousResearch/hermes-agent" },
     { label: "Hermes Agent AI providers", url: `${HERMES_DOCS}/integrations/providers` },
     { label: "Hermes Agent FAQ", url: `${HERMES_DOCS}/reference/faq` },
@@ -249,8 +249,8 @@ export const HERMES_AGENT_COMPARISON: Comparison = {
       label: "Hermes Agent supported providers and Labs integrations",
       url: "https://hermes-agent.nousresearch.com/docs/user-guide/supported-providers",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "KiyaCodBots privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "KiyaCodBots source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

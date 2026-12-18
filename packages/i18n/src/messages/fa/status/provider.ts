@@ -16,10 +16,11 @@ export const messages = {
   "status.provider.modelRetryOutOfMemory":
     "حافظه سرور مدل برای این گفتگو پر شد. تلاش مجدد {provider}: {attempt}. گفتگوی جدید حافظه کمتری می‌برد.",
   "status.provider.modelRetryRateLimited": "محدودیت نرخ درخواست ارائه‌دهنده مدل. تلاش مجدد {provider}: {attempt}.",
-  "status.provider.endpointRetryNotFound": "OpenBot نشانی {host} برای «{provider}» را پیدا نکرد. تلاش مجدد: {attempt}.",
+  "status.provider.endpointRetryNotFound":
+    "KiyaCodBots نشانی {host} برای «{provider}» را پیدا نکرد. تلاش مجدد: {attempt}.",
   "status.provider.endpointRetryRefused": "«{provider}» در {host} اتصال را نمی‌پذیرد. تلاش مجدد: {attempt}.",
   "status.provider.endpointRetryCertificate": "گواهی امنیتی «{provider}» در {host} معتبر نیست. تلاش مجدد: {attempt}.",
-  "status.provider.endpointRetryUnreachable": "OpenBot به «{provider}» در {host} متصل نشد. تلاش مجدد: {attempt}.",
+  "status.provider.endpointRetryUnreachable": "KiyaCodBots به «{provider}» در {host} متصل نشد. تلاش مجدد: {attempt}.",
   "status.provider.modelRetryRecovered": "ارائه‌دهنده مدل دوباره پاسخ می‌دهد.",
   "status.provider.modelAttemptRetried": "مدل پیش از اتمام متوقف شد. {provider} دوباره تلاش کرد.",
   "status.provider.retryRecovered": "{provider} دوباره از سرور پاسخ می‌گیرد.",

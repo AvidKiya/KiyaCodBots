@@ -8,7 +8,7 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 
 export interface BrowserProxyAddressRecord {
   kind: "address";
@@ -49,9 +49,9 @@ export interface BrowserProxyRow {
 }
 
 export class BrowserProxyStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: KiyaCodBotsDatabase) {
     this.#database = database;
   }
 

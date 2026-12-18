@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { open, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Message, type MessageBus, MessageFlag, MessageType, sessionBus, Variant } from "@particle/dbus-next";
 import { Effect, Schema } from "effect";
 
-const logger = createOpenBotLogger("linux-screenshot-portal");
+const logger = createKiyaCodBotsLogger("linux-screenshot-portal");
 
 const PORTAL = "org.freedesktop.portal.Desktop";
 const PORTAL_PATH = "/org/freedesktop/portal/desktop";

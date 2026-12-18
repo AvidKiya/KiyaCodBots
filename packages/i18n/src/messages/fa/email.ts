@@ -37,7 +37,7 @@ export const messages = {
   "email.scope.removed": "{address} حذف شد",
   "email.scope.removedHint": "ایمیل‌ها روی سرور ایمیل باقی می‌مانند.",
   "email.scope.removeTitle": "{address} حذف شود؟",
-  "email.scope.removeBody": "OpenBot دیگر این صندوق را نمی‌خواند. ایمیل‌ها روی سرور اصلی می‌مانند.",
+  "email.scope.removeBody": "KiyaCodBots دیگر این صندوق را نمی‌خواند. ایمیل‌ها روی سرور اصلی می‌مانند.",
   "email.scope.removeConfirm": "حذف صندوق",
   "email.aliases.menu": "نام‌های مستعار",
   "email.aliases.title": "نام‌های مستعار {address}",
@@ -297,7 +297,8 @@ export const messages = {
   "email.link.copied": "پیوند کپی شد",
   "email.link.copyFailed": "کپی پیوند ممکن نشد.",
   "email.link.unavailable": "این ایمیل شناسهٔ پیام ندارد؛ بنابراین پیوندی هم ندارد.",
-  "email.link.notFound": "OpenBot این ایمیل را پیدا نمی‌کند. حذف شده یا در صندوق پستی است که شما به آن دسترسی ندارید.",
+  "email.link.notFound":
+    "KiyaCodBots این ایمیل را پیدا نمی‌کند. حذف شده یا در صندوق پستی است که شما به آن دسترسی ندارید.",
   "email.link.openFailed": "باز کردن ایمیل ممکن نشد.",
-  "email.link.noServer": "شما عضو سرور OpenBot این ایمیل نیستید.",
+  "email.link.noServer": "شما عضو سرور KiyaCodBots این ایمیل نیستید.",
 } as const satisfies PartialTranslation<typeof source>;

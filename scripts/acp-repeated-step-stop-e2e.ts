@@ -13,8 +13,8 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeAgy = join(root, "antigravity", "1.5.15", "bin", "antigravity");
 const noUpdateLog = join(root, "no-update.jsonl");
-const REPEAT_STOP = "repeated the same step many times, so OpenBot stopped this turn";
-const FAILURE_STOP = "repeated a failed step many times, so OpenBot stopped this turn";
+const REPEAT_STOP = "repeated the same step many times, so KiyaCodBots stopped this turn";
+const FAILURE_STOP = "repeated a failed step many times, so KiyaCodBots stopped this turn";
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
@@ -25,7 +25,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_AGY = `#!/usr/bin/env node
 const NL = String.fromCharCode(10);
@@ -182,7 +182,7 @@ const report: {
 
 await mkdir(join(root, "antigravity", "1.5.15", "bin"), { recursive: true });
 await writeFile(fakeAgy, FAKE_AGY, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { claudeHistoryReader } from "../src/backend/claude-history";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { importProviderHistory } from "../src/backend/provider-history-import";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-history-resume-e2e");
@@ -99,7 +99,7 @@ async function run(): Promise<void> {
   const projectDirectory = join(root, "claude", "projects", PROJECT);
   mkdirSync(projectDirectory, { recursive: true });
   const transcript = join(projectDirectory, `${SESSION}.jsonl`);
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   try {
     const agentStore = new AgentStore(join(root, "state"), join(root, "home"), database);
     await runCauseEffect(agentStore.initialize());
@@ -161,7 +161,7 @@ async function run(): Promise<void> {
     appendFileSync(transcript, turns("n", 5));
     const added = await start("five new turns");
     assert.equal(added.sentTurns, 6, "the newest earlier turn and the five new turns are sent");
-    assert.ok(answers().includes("Answer n4"), "a turn made while OpenBot was closed imports");
+    assert.ok(answers().includes("Answer n4"), "a turn made while KiyaCodBots was closed imports");
     assert.equal(added.chatMessages, TURNS + 5);
 
     parent = `a-t${TURNS - 10}-final`;

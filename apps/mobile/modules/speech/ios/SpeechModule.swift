@@ -1326,7 +1326,7 @@ public class SpeechModule: Module {
   }
 
   public func definition() -> ModuleDefinition {
-    Name("OpenBotSpeech")
+    Name("KiyaCodBotsSpeech")
 
     Events(
       "onSpeechStart",

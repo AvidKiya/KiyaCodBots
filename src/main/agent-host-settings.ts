@@ -18,11 +18,11 @@ import {
   agentAutomationAllowed,
   agentComputerUseEnabled,
   agentFastModeSettings,
+  agentKiyaCodBotsMemoryActive,
   agentMemoryAppOwnsUrl,
   agentMemoryAppServerId,
   agentMemoryChoice,
   agentNewChatAllowed,
-  agentOpenBotMemoryActive,
   agentQuickAcknowledgementEnabled,
   agentSpeed,
   isAgentMemoryApp,
@@ -205,7 +205,7 @@ export function createAgentHostSettings({
     return yield* readEmailSend(agentId);
   });
   const builtinMemory = (agent: AgentSummary): AgentBuiltinMemorySettings => ({
-    memory: agentOpenBotMemoryActive(agent),
+    memory: agentKiyaCodBotsMemoryActive(agent),
   });
   const updateBuiltinMemory = Effect.fn("AgentHostSettings.updateBuiltinMemory")(function* ({
     agentId,

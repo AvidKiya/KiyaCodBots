@@ -1,5 +1,5 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { HostSharedInstructions, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { HostSharedInstructions, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import { Item, SwitchField, Text } from "@openbot/ui";
 import { ResizableTextarea } from "@openbot/ui/components/ResizableTextarea";
 import { SettingsField } from "@openbot/ui/components/SettingsPanel";
@@ -9,7 +9,7 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
 export type HostSharedInstructionsCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getSharedInstructions" | "setSharedInstructions"
 >;
 

@@ -27,7 +27,7 @@ import {
 } from "@/features/servers/model/openbot-mcp-connection";
 import { roleFolderGroups } from "@/features/servers/model/role-folders";
 import { useLockedAction } from "@/features/servers/model/use-locked-action";
-import { useOpenBotMcp } from "@/features/servers/model/use-openbot-mcp";
+import { useKiyaCodBotsMcp } from "@/features/servers/model/use-openbot-mcp";
 import {
   SettingsContent,
   SettingsNote,
@@ -48,11 +48,11 @@ function backToMcpAccess(serverId: string) {
   router.dismissTo({ pathname: "/server-settings/openbot-mcp", params: { serverId } });
 }
 
-export function ServerOpenBotMcpNewScreen() {
+export function ServerKiyaCodBotsMcpNewScreen() {
   const { t } = useText();
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state } = useOpenBotMcp(serverId);
+  const { state } = useKiyaCodBotsMcp(serverId);
   const draft = useConnectionFlow((flow) => (flow.draft?.serverId === serverId ? flow.draft : null));
   const update = useConnectionFlow((flow) => flow.update);
   useDiscardGuard(Boolean(draft?.name));
@@ -106,12 +106,12 @@ export function ServerOpenBotMcpNewScreen() {
   );
 }
 
-export function ServerOpenBotMcpAgentsScreen() {
+export function ServerKiyaCodBotsMcpAgentsScreen() {
   const { t } = useText();
   const accent = String(useCSSVariable("--openbot-accent"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state } = useOpenBotMcp(serverId);
+  const { state } = useKiyaCodBotsMcp(serverId);
   const draft = useConnectionFlow((flow) => (flow.draft?.serverId === serverId ? flow.draft : null));
   const update = useConnectionFlow((flow) => flow.update);
   const layout = useMobileWorkspaceSelector(({ sidebarByServer }) => sidebarByServer[serverId]?.layout);
@@ -216,13 +216,13 @@ export function ServerOpenBotMcpAgentsScreen() {
   );
 }
 
-export function ServerOpenBotMcpPermissionsScreen() {
+export function ServerKiyaCodBotsMcpPermissionsScreen() {
   const { t, errorMessage } = useText();
   const { theme } = useUniwind();
   const dark = theme === "dark";
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state, manage } = useOpenBotMcp(serverId);
+  const { state, manage } = useKiyaCodBotsMcp(serverId);
   const draft = useConnectionFlow((flow) => (flow.draft?.serverId === serverId ? flow.draft : null));
   const update = useConnectionFlow((flow) => flow.update);
   const finish = useConnectionFlow((flow) => flow.finish);
@@ -358,7 +358,7 @@ export function ServerOpenBotMcpPermissionsScreen() {
   );
 }
 
-export function ServerOpenBotMcpCreatedScreen() {
+export function ServerKiyaCodBotsMcpCreatedScreen() {
   const { t } = useText();
   const success = String(useCSSVariable("--openbot-success"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();

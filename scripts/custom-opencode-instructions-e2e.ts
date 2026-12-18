@@ -127,7 +127,7 @@ try {
       turnStatus: turn.status,
     };
     assert.equal(turn.error, null, `The turn of ${id} failed: ${turn.error}`);
-    assert.ok(sent, `${id} must get the OpenBot instructions with its first prompt.`);
+    assert.ok(sent, `${id} must get the KiyaCodBots instructions with its first prompt.`);
   }
 
   const builtIn = instructionsFor("opencode", "spark/agent-model", workspace, false);

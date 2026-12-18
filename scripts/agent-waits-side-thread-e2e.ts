@@ -10,7 +10,7 @@ import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { deliveryPromptInput } from "../src/backend/agent/delivery-content";
 import { RoutineScheduler } from "../src/backend/agent/routine-scheduler";
-import type { OpenBotToolResponse } from "../src/backend/agent/routine-tools";
+import type { KiyaCodBotsToolResponse } from "../src/backend/agent/routine-tools";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentTasks, AgentThreadLimitError } from "../src/backend/agent-tasks/agent-tasks";
@@ -19,7 +19,7 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits, AWAIT_EVENT_TOOL } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
 import { parseCreateRoutine } from "../src/main/ipc/agent-inputs";
 
@@ -47,7 +47,7 @@ async function step<T>(name: string, run: () => Promise<T>): Promise<T> {
   }
 }
 
-function body(response: OpenBotToolResponse | null): { success: boolean; value: DynamicRecord } {
+function body(response: KiyaCodBotsToolResponse | null): { success: boolean; value: DynamicRecord } {
   assert.ok(response, "AgentWaits answers the tool.");
   const item = response.contentItems[0];
   assert.ok(item && item.type === "inputText", "The answer is text.");
@@ -57,7 +57,7 @@ function body(response: OpenBotToolResponse | null): { success: boolean; value: 
 }
 
 const root = await mkdtemp(join(tmpdir(), "openbot-agent-waits-side-thread-"));
-const database = new OpenBotDatabase(join(root, "state"));
+const database = new KiyaCodBotsDatabase(join(root, "state"));
 const store = new AgentStore(join(root, "state"), join(root, "home"), database);
 const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
 const conversation = new ConversationRuntime(

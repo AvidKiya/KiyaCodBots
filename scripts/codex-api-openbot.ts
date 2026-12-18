@@ -77,11 +77,11 @@ export async function openbotAttempt(
   const { AgentService } = await import("../src/backend/agent-service");
   const { AgentStore } = await import("../src/backend/agent-store");
   const { MailboxStore } = await import("../src/backend/mailbox-store");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
   const temp = await mkdtemp(join(root, "case-"));
   const home = join(temp, "home");
   await mkdir(home);
-  const database = new OpenBotDatabase(join(temp, "data"));
+  const database = new KiyaCodBotsDatabase(join(temp, "data"));
   const store = new AgentStore(database.userDataPath, home, database);
   const mailbox = new MailboxStore(database.userDataPath, store.sharedRoot, database);
   const requests: RequestUsage[] = [];
@@ -180,12 +180,12 @@ export async function openbotAttempt(
         break;
       }
       if (deliveries.some((d) => d.status === "failed" || d.status === "interrupted"))
-        throw new Error(redactText(deliveries.find((d) => d.error)?.error ?? "OpenBot delivery failed."));
-      if (Date.now() > deadline) throw new Error("OpenBot turn timed out.");
+        throw new Error(redactText(deliveries.find((d) => d.error)?.error ?? "KiyaCodBots delivery failed."));
+      if (Date.now() > deadline) throw new Error("KiyaCodBots turn timed out.");
       await new Promise((resolve) => setTimeout(resolve, 100));
     }
     if (!started || ended < started || (target === "codex" && (!reply || !requests.length)))
-      throw new Error("Missing OpenBot turn data.");
+      throw new Error("Missing KiyaCodBots turn data.");
     return {
       effort: agent.reasoningEffort,
       declinedRequests,

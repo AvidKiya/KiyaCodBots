@@ -7,7 +7,7 @@ import {
   ATTACHMENT_PREVIEW_SOURCE_BYTES,
   ATTACHMENT_PREVIEW_SOURCE_PIXELS,
 } from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Deferred, Effect } from "effect";
 import { type NativeImage, nativeImage } from "electron";
 import { rgbaToThumbHash } from "thumbhash";
@@ -114,7 +114,7 @@ function hash(value: string): string {
 
 export class AttachmentPreviews {
   readonly #root: string;
-  readonly #logger = createOpenBotLogger("attachment-previews");
+  readonly #logger = createKiyaCodBotsLogger("attachment-previews");
   readonly #known = new Map<string, PreviewFile | "source">();
   readonly #pending = new Map<string, Deferred.Deferred<PreviewFile | "source">>();
   #written = 0;

@@ -13,7 +13,7 @@ import { type DynamicToolCallParams, isRecord } from "../protocol";
 import type { AgentMcpServers } from "./mcp-tools";
 import { searchMemoriesArguments } from "./memory-tool-inputs";
 import { profileToolErrorMessage } from "./profile-tools";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type KiyaCodBotsToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
 
 const EXTERNAL_MEMORY_TEXT_LIMIT = 4_000;
 const EXTERNAL_MEMORY_RESULT_LIMIT = 16_000;
@@ -75,7 +75,7 @@ function answerText(answer: unknown): string {
   return (texts.length > 0 ? texts.join("\n") : JSON.stringify(answer ?? null)).slice(0, EXTERNAL_MEMORY_RESULT_LIMIT);
 }
 
-function requestCall(request: ExternalMemoryRequest): ExternalMemoryCall | OpenBotToolResponse {
+function requestCall(request: ExternalMemoryRequest): ExternalMemoryCall | KiyaCodBotsToolResponse {
   const { params, agentId, source, redact } = request;
   const scope = agentMemoryAppAccountId(agentId);
   const tools = EXTERNAL_MEMORY_TOOLS[source.app];

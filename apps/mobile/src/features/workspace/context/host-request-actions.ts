@@ -389,7 +389,7 @@ import {
   listProviderAccountsWithModels,
   listRoutineResultOptions,
   listSharedTables,
-  manageOpenBotMcp,
+  manageKiyaCodBotsMcp,
   meetModelSettings,
   messagingConnectorAddOrchestrator,
   messagingConnectorComplete,
@@ -808,7 +808,7 @@ type HostRequestActions = Pick<
   | "loadHostedSites"
   | "deleteHostedSite"
   | "providerAdmin"
-  | "manageOpenBotMcp"
+  | "manageKiyaCodBotsMcp"
   | "listMcpServers"
   | "saveMcpServer"
   | "removeMcpServer"
@@ -1494,9 +1494,9 @@ export function createHostRequestActions({
         capabilityApi(serverId, PROVIDERS_ADMIN_CAPABILITY, "mobile.server.providers.unsupported"),
         capabilities.get(serverId) ?? [],
       ),
-    manageOpenBotMcp: async (input, serverId) =>
+    manageKiyaCodBotsMcp: async (input, serverId) =>
       runTeamRequest(
-        manageOpenBotMcp(capabilityApi(serverId, OPENBOT_MCP_CAPABILITY, "mobile.server.mcp.unsupported"), input),
+        manageKiyaCodBotsMcp(capabilityApi(serverId, OPENBOT_MCP_CAPABILITY, "mobile.server.mcp.unsupported"), input),
       ),
     listMcpServers: async (serverId) => runTeamRequest(listMcpServers(mcpAdmin(serverId))),
     saveMcpServer: async (config, serverId) => runTeamRequest(saveMcpServer(mcpAdmin(serverId), { config })),

@@ -8,11 +8,11 @@ import {
   Command,
   Hand,
   Keyboard,
+  type KiyaCodBotsIcon,
   List,
   Monitor,
   MousePointer2,
   Move,
-  type OpenBotIcon,
   SquareMousePointer,
   ZoomIn,
 } from "@/shared/ui/icons";
@@ -20,7 +20,7 @@ import {
 export function RemoteDesktopHelpScreen() {
   const { t } = useText();
   const foreground = String(useThemeColor("foreground"));
-  const row = (Icon: OpenBotIcon, title: string, body: string) => (
+  const row = (Icon: KiyaCodBotsIcon, title: string, body: string) => (
     <SettingsRow leading={<Icon color={foreground} size={20} />} supportingText={body}>
       <Typography.Paragraph>{title}</Typography.Paragraph>
     </SettingsRow>

@@ -3,12 +3,12 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { type Browser, type CDPSession, chromium, type Page } from "playwright-core";
 import { type Spread, spread } from "./dev-automation/bench-stats";
 import { startRenderRecording } from "./dev-automation/render-metrics";
 
-const logger = createOpenBotLogger("long-transcript-perf-e2e");
+const logger = createKiyaCodBotsLogger("long-transcript-perf-e2e");
 const ROOT = resolve(import.meta.dirname, "..");
 const STORY = "web-workspace--long-conversation";
 const SCROLL = ".conversation-scroll";

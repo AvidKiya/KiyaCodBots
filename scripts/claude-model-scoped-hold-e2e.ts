@@ -60,7 +60,7 @@ const { decodeAccountRateLimitsReadResult } = await import("../src/backend/proto
 const { normalizeAccountUsage } = await import("../src/backend/agent/account-usage");
 const { UsageLimitGate } = await import("../src/backend/agent/usage-limit-gate");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { ProviderAccounts } = await import("../src/backend/agent/provider-accounts");
 
 interface FakeWindow {
@@ -125,7 +125,7 @@ client.start();
 const read = (model: string) => client.request("account/rateLimits/read", { model }, decodeAccountRateLimitsReadResult);
 
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-model-scoped-hold-"));
-const database = new OpenBotDatabase(join(root, "user-data"));
+const database = new KiyaCodBotsDatabase(join(root, "user-data"));
 const store = new AgentStore(join(root, "user-data"), join(root, "home"), database);
 await runCauseEffect(store.initialize());
 const created = await runCauseEffect(

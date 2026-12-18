@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Nagrywanie ekranu",
-  "computerUse.permission.screenRecording.description": "Pozwala OpenBot widzieć okna aplikacji.",
+  "computerUse.permission.screenRecording.description": "Pozwala KiyaCodBots widzieć okna aplikacji.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Jeśli przełącznik jest już włączony, usuń OpenBot z Nagrywania ekranu i dźwięku systemowego przyciskiem − i dodaj go ponownie. Następnie uruchom ponownie OpenBot.",
+    "Jeśli przełącznik jest już włączony, usuń KiyaCodBots z Nagrywania ekranu i dźwięku systemowego przyciskiem − i dodaj go ponownie. Następnie uruchom ponownie KiyaCodBots.",
   "computerUse.permission.screenRecording.pane": "Nagrywanie ekranu i dźwięku systemowego",
   "computerUse.permission.accessibility.title": "Dostępność",
-  "computerUse.permission.accessibility.description": "Pozwala OpenBot klikać i pisać.",
+  "computerUse.permission.accessibility.description": "Pozwala KiyaCodBots klikać i pisać.",
   "computerUse.permission.accessibility.stillMissing":
-    "Jeśli przełącznik jest już włączony, usuń OpenBot z Dostępności przyciskiem − i dodaj go ponownie.",
+    "Jeśli przełącznik jest już włączony, usuń KiyaCodBots z Dostępności przyciskiem − i dodaj go ponownie.",
   "computerUse.permission.accessibility.pane": "Dostępność",
-  "computerUse.error.check": "OpenBot nie mógł sprawdzić Sterowania komputerem.",
-  "computerUse.error.openSettings": "OpenBot nie mógł otworzyć Ustawień systemowych.",
-  "computerUse.error.startDriver": "OpenBot nie mógł uruchomić sterownika Sterowania komputerem.",
+  "computerUse.error.check": "KiyaCodBots nie mógł sprawdzić Sterowania komputerem.",
+  "computerUse.error.openSettings": "KiyaCodBots nie mógł otworzyć Ustawień systemowych.",
+  "computerUse.error.startDriver": "KiyaCodBots nie mógł uruchomić sterownika Sterowania komputerem.",
   "computerUse.checkAgain": "Sprawdź ponownie",
   "computerUse.checking": "Sprawdzanie Sterowania komputerem",
   "computerUse.unavailable.title": "Sterowanie komputerem nie jest jeszcze dostępne",
@@ -22,15 +22,15 @@ export const messages = {
   "computerUse.permissions.description": "Uprawnieniami zarządza macOS.",
   "computerUse.ready.title": "Sterowanie komputerem jest gotowe",
   "computerUse.ready.description":
-    "OpenBot widzi aplikacje na tym komputerze i może ich używać. Ten system nie wymaga dodatkowych uprawnień.",
+    "KiyaCodBots widzi aplikacje na tym komputerze i może ich używać. Ten system nie wymaga dodatkowych uprawnień.",
   "computerUse.limited.title": "Sterowanie komputerem jest ograniczone na tym pulpicie",
   "computerUse.openSettingsFailed.title": "Nie udało się otworzyć Ustawień systemowych",
   "computerUse.restartRequired.title": "Wymagane ponowne uruchomienie",
   "computerUse.restartRequired.description":
-    "macOS nadal blokuje klikanie i pisanie. Jeśli to wróci po ponownym uruchomieniu, usuń OpenBot z Dostępności i dodaj go ponownie.",
-  "computerUse.restartRequired.action": "Uruchom ponownie OpenBot",
+    "macOS nadal blokuje klikanie i pisanie. Jeśli to wróci po ponownym uruchomieniu, usuń KiyaCodBots z Dostępności i dodaj go ponownie.",
+  "computerUse.restartRequired.action": "Uruchom ponownie KiyaCodBots",
   "computerUse.compact.title": "Włącz Sterowanie komputerem",
-  "computerUse.compact.description": "Pozwól OpenBot widzieć aplikacje na tym komputerze i ich używać.",
+  "computerUse.compact.description": "Pozwól KiyaCodBots widzieć aplikacje na tym komputerze i ich używać.",
   "computerUse.granted": "Przyznano",
   "computerUse.opening": "Otwieranie…",
   "computerUse.manage": "Zarządzaj",
@@ -47,5 +47,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Pokaż w Finderze",
   "computerUse.help.revealFailed": "Nie udało się pokazać aplikacji w Finderze.",
   "computerUse.help.dragFailed": "Nie udało się przeciągnąć aplikacji.",
-  "computerUse.highlight.working": "OpenBot pracuje w: {title}",
+  "computerUse.highlight.working": "KiyaCodBots pracuje w: {title}",
 } as const satisfies PartialTranslation<typeof source>;

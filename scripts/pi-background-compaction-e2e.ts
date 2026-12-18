@@ -32,7 +32,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {
@@ -196,7 +196,7 @@ async function runCase(enabled: boolean): Promise<CaseReport> {
   mkdirSync(userData, { recursive: true });
   await installFakeAgent(executable, "pi-background-compaction", { FAKE_LOG: logPath, FAKE_DIR: dir });
   const result: CaseReport = { enabled, prepareCalls: [], copyCompactions: 0, failures: [] };
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const agents = new AgentService({
@@ -265,7 +265,7 @@ async function runCase(enabled: boolean): Promise<CaseReport> {
   if (!result.liveCompaction) failures.push("The live Pi got no compact command.");
   if (enabled) {
     if (result.prepareCalls.length !== 1)
-      failures.push(`OpenBot asked ${result.prepareCalls.length} times to prepare.`);
+      failures.push(`KiyaCodBots asked ${result.prepareCalls.length} times to prepare.`);
     if (result.prepareCalls[0] !== 700_000)
       failures.push(`The prepared compaction limit is ${result.prepareCalls[0]}, not 700000.`);
     if (result.copyCompactions !== 1) failures.push(`The copy got ${result.copyCompactions} compact commands, not 1.`);
@@ -278,7 +278,7 @@ async function runCase(enabled: boolean): Promise<CaseReport> {
       failures.push("The live compaction did not use the prepared summary.");
   } else {
     if (result.prepareCalls.length !== 0)
-      failures.push(`OpenBot asked ${result.prepareCalls.length} times to prepare.`);
+      failures.push(`KiyaCodBots asked ${result.prepareCalls.length} times to prepare.`);
     if (result.copyCompactions !== 0) failures.push(`A copy compacted ${result.copyCompactions} times.`);
     if (result.liveCompaction?.prepared !== false || !result.liveCompaction.modelCall)
       failures.push("The live compaction did not make its own model call.");

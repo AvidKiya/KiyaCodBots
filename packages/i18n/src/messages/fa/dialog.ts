@@ -21,9 +21,9 @@ export const messages = {
   "dialog.saveExportSkill": "ذخیره مهارت خروجی",
   "dialog.saveTransfer": "ذخیره فایل انتقال",
   "dialog.chooseTransfer": "انتخاب فایل انتقال",
-  "dialog.filter.transfer": "فایل‌های انتقال OpenBot",
+  "dialog.filter.transfer": "فایل‌های انتقال KiyaCodBots",
   "dialog.saveWorkflow": "ذخیره فایل گردش‌کار",
-  "dialog.filter.workflow": "فایل‌های گردش‌کار OpenBot",
+  "dialog.filter.workflow": "فایل‌های گردش‌کار KiyaCodBots",
   "dialog.chooseExternalLinkApp": "انتخاب مرورگر",
   "dialog.filter.applications": "برنامه‌ها",
 } as const satisfies PartialTranslation<typeof source>;

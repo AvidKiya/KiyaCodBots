@@ -1,9 +1,9 @@
 import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Schema } from "effect";
 
-const logger = createOpenBotLogger("umbrel-app");
+const logger = createKiyaCodBotsLogger("umbrel-app");
 const ROOT = resolve(import.meta.dirname, "..");
 const TEMPLATE = join(ROOT, "docker/umbrel/openbot");
 const IMAGE = "openbot-hub/openbot";

@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { LibraryFoldersStore } = await import("../src/backend/library-folders-store");
 const { createAgentFolders } = await import("../src/main/agent-folders");
@@ -194,7 +194,7 @@ const report: {
 } = { calls: [], checks: [], passed: false };
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -343,8 +343,8 @@ try {
     folders: [root],
   });
   pass(
-    "A folder that holds OpenBot data is refused",
-    !withProtected.success && withProtected.text.includes("OpenBot data"),
+    "A folder that holds KiyaCodBots data is refused",
+    !withProtected.success && withProtected.text.includes("KiyaCodBots data"),
     withProtected.text,
   );
   const covered = await callFromChat("add a shared folder", chief.id, {

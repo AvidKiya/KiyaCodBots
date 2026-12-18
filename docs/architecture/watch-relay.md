@@ -241,7 +241,7 @@ app, and it works when the phone app is closed.
   of the phone app ([versionCode ranges](../../apps/mobile/README.md#github-actions-google-play-release)). The EAS profile `wear-production` builds the AAB, and the Fastlane lane `wear`
   uploads it to `wear:internal` (internal) or `wear:alpha`. `com.google.android.wearable.standalone` is
   `false`, because the watch pairs only through the Android app.
-- Phone side: the Android part of the native module `OpenBotWatch`
+- Phone side: the Android part of the native module `KiyaCodBotsWatch`
   (`apps/mobile/modules/watch/android`) has the same JavaScript API as the iOS part.
   - Capabilities: the phone app declares `openbot_phone_app`, the watch app `openbot_wear_app`.
   - Command: the watch calls `MessageClient.sendRequest(node, "/openbot/watch/command", command)`.

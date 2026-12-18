@@ -39,7 +39,7 @@ async function main(): Promise<void> {
   if (!account) throw new Error("the app has no mailbox");
   const address = account.address;
   const original = account.name;
-  const name = `OpenBot rename smoke ${randomBytes(4).toString("hex")}`;
+  const name = `KiyaCodBots rename smoke ${randomBytes(4).toString("hex")}`;
   const steps: Step[] = [];
 
   async function step(title: string, run: () => Promise<void>): Promise<boolean> {

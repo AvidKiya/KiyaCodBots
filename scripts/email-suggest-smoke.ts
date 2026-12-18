@@ -54,7 +54,7 @@ async function main(): Promise<void> {
   );
   const inbox = roleFolders.find((folder) => folder.role === "inbox");
   if (!inbox) throw new Error("the account has no inbox");
-  const marker = `OpenBot suggest smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `KiyaCodBots suggest smoke ${randomBytes(4).toString("hex")}`;
   const body = `${marker}\n\nHi,\n\nCan we meet on Thursday at 10:00 to review the launch plan? Please tell me if another time is better.\n\nThanks`;
   const steps: Step[] = [];
 

@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { mcpConfigIsValid, type SaveMcpServerInput } from "@openbot/contracts/ipc";
 import { resolveLocale, translateFor } from "@openbot/i18n";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, registerSecretValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { McpTaskGrant } from "../backend/agent/mcp-task-access";
@@ -49,8 +49,8 @@ function consent(response: ServerResponse, grant: McpTaskGrant, redirect: string
     "referrer-policy": "strict-origin",
     "x-content-type-options": "nosniff",
   });
-  response.end(`<!doctype html><html lang="${locale}" dir="auto"><title>OpenBot MCP</title>
-<h1>OpenBot MCP · ${t("prompt.approval.title.permissions")}</h1>
+  response.end(`<!doctype html><html lang="${locale}" dir="auto"><title>KiyaCodBots MCP</title>
+<h1>KiyaCodBots MCP · ${t("prompt.approval.title.permissions")}</h1>
 <p>${t("server.companySignIn.clientId")} · <bdi>${display(grant.name)}</bdi></p>
 <p>${t("server.companySignIn.redirectUrl")} · <bdi>${display(redirect)}</bdi></p>
 <p>${t("prompt.approval.permissions")} · <bdi>${display(grant.actions.join(", "))}</bdi></p>
@@ -62,7 +62,7 @@ function consent(response: ServerResponse, grant: McpTaskGrant, redirect: string
   return true;
 }
 
-export class OpenBotMcpRemote {
+export class KiyaCodBotsMcpRemote {
   readonly origin: string;
   readonly challenge: string;
   readonly #issue: Issue;
@@ -71,10 +71,12 @@ export class OpenBotMcpRemote {
   static configure(origin: string, issue: Issue) {
     const url = URL.parse(origin);
     if (url?.protocol !== "https:" || url.origin !== origin || origin.length + INVITE.length > INPUT_LIMITS.mcpUrl) {
-      createOpenBotLogger("openbot-mcp").warn("The OpenBot MCP HTTPS origin is invalid. Remote access stays off.");
+      createKiyaCodBotsLogger("openbot-mcp").warn(
+        "The KiyaCodBots MCP HTTPS origin is invalid. Remote access stays off.",
+      );
       return undefined;
     }
-    return new OpenBotMcpRemote(origin, issue);
+    return new KiyaCodBotsMcpRemote(origin, issue);
   }
 
   private constructor(origin: string, issue: Issue) {
@@ -98,7 +100,7 @@ export class OpenBotMcpRemote {
       /[\s\\]/u.test(redirectUri) ||
       ["code", "state", "iss", "error"].some((key) => url.searchParams.has(key))
     )
-      throw new Error("Invalid OpenBot MCP redirect.");
+      throw new Error("Invalid KiyaCodBots MCP redirect.");
     return this.#prepare(grant, { kind: "approval", redirect: redirectUri });
   }
 
@@ -115,8 +117,8 @@ export class OpenBotMcpRemote {
     return secret;
   }
 
-  readonly handle = Effect.fn("OpenBotMcpRemote.handle")(function* (
-    this: OpenBotMcpRemote,
+  readonly handle = Effect.fn("KiyaCodBotsMcpRemote.handle")(function* (
+    this: KiyaCodBotsMcpRemote,
     request: IncomingMessage,
     response: ServerResponse,
   ) {
@@ -241,7 +243,7 @@ export class OpenBotMcpRemote {
   }).bind(this);
 }
 
-export const redeemOpenBotMcpInvite = Effect.fn("redeemOpenBotMcpInvite")(function* (
+export const redeemKiyaCodBotsMcpInvite = Effect.fn("redeemKiyaCodBotsMcpInvite")(function* (
   link: string,
   name: string,
 ): Effect.fn.Return<SaveMcpServerInput, McpOperationError> {

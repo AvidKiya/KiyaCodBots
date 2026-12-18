@@ -30,7 +30,7 @@ import {
 import { createBenchWebRuntime } from "../src/preview/bench-web-runtime";
 import { mockAccountCatalogFetch } from "../src/preview/mock-account-catalog";
 import { MOCK_HOSTED_SERVER_CATALOG } from "../src/preview/mock-hosted-servers";
-import { createMockOpenBot } from "../src/preview/mock-openbot";
+import { createMockKiyaCodBots } from "../src/preview/mock-openbot";
 import { createMockWebRuntime, mockWebRuntimeFor } from "../src/preview/mock-web-runtime";
 import { AGENT_ID, routineThreadOptions, TABS_KEY, THREAD_OPTIONS } from "./agent-threads-fixtures";
 import "../src/features/web-client/web-client.css";
@@ -108,7 +108,7 @@ const incompatibleRuntime: WebRuntimeFactory = (...args) => ({
 const SLOW_CONNECT_MS = 6_000;
 
 const savedFrameSlowRuntime: WebRuntimeFactory = (accountId, events) => {
-  const mock = createMockOpenBot();
+  const mock = createMockKiyaCodBots();
   const runtime = mockWebRuntimeFor(mock, events);
   const saved = mock.api.agent.listAgents().then((agents) => {
     saveRemoteWorkspaceFrame(accountId, "preview-host", { agents, selectedAgentId: agents[0]?.id ?? null });
@@ -167,7 +167,7 @@ const NEW_SERVER_ID = "cloud-server";
 
 const newServerRuntime: WebRuntimeFactory = (accountId, events, accountFetch) => {
   const base = createMockWebRuntime(accountId, events, accountFetch);
-  const team = createMockOpenBot();
+  const team = createMockKiyaCodBots();
   let status: AgentStatus = {
     phase: "blocked",
     cliVersion: null,
@@ -255,7 +255,7 @@ export const NewServer: Story = {
 };
 
 function threadsRuntime(events: WebRuntimeEvents, options = THREAD_OPTIONS): WebWorkspaceRuntime {
-  const mock = createMockOpenBot(options);
+  const mock = createMockKiyaCodBots(options);
   const base = mockWebRuntimeFor(mock, events);
   const agent = mock.api.agent;
   const answers: Record<string, (body: Record<string, string>) => Promise<unknown>> = {

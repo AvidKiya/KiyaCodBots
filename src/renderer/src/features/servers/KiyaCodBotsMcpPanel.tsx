@@ -1,4 +1,4 @@
-import type { ClientAgentSummary, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ClientAgentSummary, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import {
   MCP_GRANT_AGENT_LIMIT,
   type McpManagementInput,
@@ -28,10 +28,10 @@ import {
 import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
 import { useText } from "@openbot/ui/text";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
-import { type LinkServer, OpenBotMcpLinks } from "./OpenBotMcpLinks";
+import { KiyaCodBotsMcpLinks, type LinkServer } from "./KiyaCodBotsMcpLinks";
 
-export type OpenBotMcpCalls = Pick<OpenBotDesktopApi["agent"], "manageOpenBotMcp" | "listAgents">;
-export type { LinkServer } from "./OpenBotMcpLinks";
+export type KiyaCodBotsMcpCalls = Pick<KiyaCodBotsDesktopApi["agent"], "manageKiyaCodBotsMcp" | "listAgents">;
+export type { LinkServer } from "./KiyaCodBotsMcpLinks";
 
 const ACTION_LABELS = new Map<string, AppTextKey>([
   ["tasks", "server.mcp.tasks"],
@@ -80,9 +80,9 @@ function initialGrant() {
   };
 }
 
-export function OpenBotMcpPanel(props: {
+export function KiyaCodBotsMcpPanel(props: {
   serverId: string;
-  calls: OpenBotMcpCalls;
+  calls: KiyaCodBotsMcpCalls;
   onCopyError: () => void;
   servers?: readonly LinkServer[] | undefined;
 }) {
@@ -153,7 +153,7 @@ export function OpenBotMcpPanel(props: {
       s.revoke = "";
     });
     try {
-      const state = await props.calls.manageOpenBotMcp(input, props.serverId);
+      const state = await props.calls.manageKiyaCodBotsMcp(input, props.serverId);
       setPanel((s) => {
         s.state = state;
         if (input.action === "redeem") s.invite = "";
@@ -252,7 +252,7 @@ export function OpenBotMcpPanel(props: {
       </Show>
       <Show when={!panel.creating && props.servers && panel.state?.hostId} keyed>
         {(hostId) => (
-          <OpenBotMcpLinks
+          <KiyaCodBotsMcpLinks
             serverId={props.serverId}
             hostId={hostId}
             links={panel.state?.links?.map((link) => link.hostId) ?? []}

@@ -1,10 +1,10 @@
 import {
   isMeetModelId,
+  type KiyaCodBotsDesktopApi,
   type MeetModelChoice,
   type MeetModelId,
   type MeetModelSettings,
   meetModelChoices,
-  type OpenBotDesktopApi,
   VOICE_MODELS,
 } from "@openbot/contracts/ipc";
 import {
@@ -30,7 +30,7 @@ import { createEffect, createMemo, createSignal, For, Show, untrack } from "soli
 import { actionToast } from "../../action-toast";
 import type { SettingsVoiceStore } from "./settings-voice-store";
 
-export type MeetModelCall = OpenBotDesktopApi["agent"]["meetModelSettings"];
+export type MeetModelCall = KiyaCodBotsDesktopApi["agent"]["meetModelSettings"];
 
 interface MeetModelSettingProps {
   serverId: string;

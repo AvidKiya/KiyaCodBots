@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotBrowserKeys'
+  s.name           = 'KiyaCodBotsShortcuts'
   s.version        = '1.0.0'
-  s.summary        = 'Hardware keyboard input for the OpenBot browser view'
-  s.description    = 'Gives the keys of a hardware keyboard to JavaScript while the browser view shows no screen keyboard.'
+  s.summary        = 'The link between the KiyaCodBots shortcuts and JavaScript'
+  s.description    = 'Gives the requests of the App Intents to JavaScript and the card of a shortcut session to the snippet.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

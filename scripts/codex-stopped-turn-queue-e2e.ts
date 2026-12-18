@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -217,7 +217,7 @@ function startedThreads(): string[] {
 let late = 0;
 await writeFile(controlPath, JSON.stringify({ late }));
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new KiyaCodBotsDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -260,7 +260,7 @@ try {
     assert(queuedId, `${ending}: the queued message has no delivery`);
     const startsBefore = codexStarts();
     await runCauseEffect(agents.interrupt(audio.id, stoppedTurnId));
-    await waitFor(`${ending}: the stopped turn ends in OpenBot`, async () => (await activeTurn(audio.id)) === null);
+    await waitFor(`${ending}: the stopped turn ends in KiyaCodBots`, async () => (await activeTurn(audio.id)) === null);
     const blocked = await waitFor(`${ending}: the queue shows the hold`, () => agents.listQueue(audio.id).hold, 15_000);
     await new Promise((done) => setTimeout(done, 12_000));
     const blockedQueue = agents.listQueue(audio.id);
@@ -328,7 +328,7 @@ try {
   const audioThread = store.activeProviderSession(audio.id)?.externalSessionId;
   assert.ok(audioThread, "routine: the agent has no thread");
   await runCauseEffect(agents.interrupt(audio.id, stoppedTurnId));
-  await waitFor("routine: the stopped turn ends in OpenBot", async () => (await activeTurn(audio.id)) === null);
+  await waitFor("routine: the stopped turn ends in KiyaCodBots", async () => (await activeTurn(audio.id)) === null);
   const routine = agents.createRoutine({
     agentId: audio.id,
     name: "Mix check",

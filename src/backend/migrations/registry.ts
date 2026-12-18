@@ -75,10 +75,10 @@ import { migration as migration0081 } from "./0081-query-indexes";
 import { migration as migration0082 } from "./0082-proactive-follow-ups";
 import { migration as migration0083 } from "./0083-channel-message-turns";
 import { migration as migration0084 } from "./0084-deferred-message-search";
-import type { OpenBotMigration } from "./migration";
+import type { KiyaCodBotsMigration } from "./migration";
 
 /** Every migration, in order. A new migration is a new file with the next version, added at the end. */
-export const MIGRATIONS: readonly OpenBotMigration[] = [
+export const MIGRATIONS: readonly KiyaCodBotsMigration[] = [
   migration0008,
   migration0009,
   migration0010,

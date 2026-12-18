@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
 
 export interface ServersPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    KiyaCodBotsDesktopApi["agent"],
     | "getStatus"
     | "listAgents"
     | "listConversationReads"
@@ -26,20 +26,20 @@ export interface ServersPort {
     | "saveMcpSignInApp"
     | "removeMcpSignInApp"
   >;
-  events: OpenBotDesktopApi["events"];
-  auth: Pick<OpenBotDesktopApi["auth"], "onEvent">;
-  browser: Pick<OpenBotDesktopApi["browser"], "setVisible">;
+  events: KiyaCodBotsDesktopApi["events"];
+  auth: Pick<KiyaCodBotsDesktopApi["auth"], "onEvent">;
+  browser: Pick<KiyaCodBotsDesktopApi["browser"], "setVisible">;
   hostAdmin: Pick<
-    OpenBotDesktopApi["hostAdmin"],
+    KiyaCodBotsDesktopApi["hostAdmin"],
     "cancelUpdate" | "getUpdateStatus" | "restartHost" | "rotateHostKey" | "startUpdate" | "updateIdentity"
   >;
   hostedServers: Pick<
-    OpenBotDesktopApi["hostedServers"],
+    KiyaCodBotsDesktopApi["hostedServers"],
     "list" | "openCheckout" | "openCustomCheckout" | "restart" | "wake"
   >;
-  localServers: OpenBotDesktopApi["localServers"];
+  localServers: KiyaCodBotsDesktopApi["localServers"];
   host: Pick<
-    OpenBotDesktopApi["host"],
+    KiyaCodBotsDesktopApi["host"],
     | "configure"
     | "getRemoteControlPolicy"
     | "getStatus"
@@ -52,13 +52,13 @@ export interface ServersPort {
     | "stopRemoteControl"
     | "updateIdentity"
   >;
-  notifications: Pick<OpenBotDesktopApi["notifications"], "onOpened" | "onWorkflowOpened">;
+  notifications: Pick<KiyaCodBotsDesktopApi["notifications"], "onOpened" | "onWorkflowOpened">;
   remoteDesktop: Pick<
-    OpenBotDesktopApi["remoteDesktop"],
+    KiyaCodBotsDesktopApi["remoteDesktop"],
     "checkSetup" | "connect" | "disconnect" | "list" | "openSetup" | "test"
   >;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    KiyaCodBotsDesktopApi["servers"],
     | "getPresenceFor"
     | "join"
     | "list"
@@ -80,7 +80,7 @@ export function serversPort(): ServersPort {
 }
 
 export type ServerAdminPort = Pick<
-  OpenBotDesktopApi["host"],
+  KiyaCodBotsDesktopApi["host"],
   "getPresence" | "listMembers" | "listInvites" | "createInvite" | "updateMember" | "removeMember" | "revokeInvite"
 >;
 

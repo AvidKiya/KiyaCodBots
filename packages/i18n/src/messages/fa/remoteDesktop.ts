@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "کنترل از راه دور",
   "remoteDesktop.displayLabel": "نمایشگر از راه دور",
   "remoteDesktop.selectDisplay": "انتخاب نمایشگر",
-  "remoteDesktop.backToOpenBot": "بازگشت به OpenBot",
+  "remoteDesktop.backToKiyaCodBots": "بازگشت به KiyaCodBots",
   "remoteDesktop.disconnect": "قطع اتصال",
   "remoteDesktop.viewerTitle": "دسکتاپ از راه دور Sunshine",
   "remoteDesktop.viewerLoadFailed": "بارگذاری نمایشگر Moonlight ممکن نشد.",
@@ -19,7 +19,7 @@ export const messages = {
   "remoteDesktop.openFailed": "باز کردن دسکتاپ ممکن نشد",
   "remoteDesktop.notSharingTitle": "{name} صفحه خود را به اشتراک نمی‌گذارد",
   "remoteDesktop.notSharingDescription":
-    "سرور اجازه ضبط صفحه را به OpenBot نمی‌دهد. روی آن سرور از مسیر System Settings ← Privacy & Security ← Screen Recording گزینه OpenBot را فعال کنید و دوباره تلاش نمایید.",
+    "سرور اجازه ضبط صفحه را به KiyaCodBots نمی‌دهد. روی آن سرور از مسیر System Settings ← Privacy & Security ← Screen Recording گزینه KiyaCodBots را فعال کنید و دوباره تلاش نمایید.",
   "remoteDesktop.setup.check.screenRecording": "ضبط صفحه نمایش",
   "remoteDesktop.setup.check.accessibility": "دسترسی‌پذیری",
   "remoteDesktop.setup.check.service": "سرویس Sunshine",
@@ -39,7 +39,7 @@ export const messages = {
   "remoteDesktop.setup.startFailed": "شروع آزمایش دسکتاپ از راه دور ممکن نشد.",
   "remoteDesktop.setup.connectionLost": "اتصال آزمایشی قطع شد.",
   "remoteDesktop.setup.hostUpdateRequired":
-    "برای بررسی مجوزها و آزمایش دسکتاپ از راه دور، OpenBot را روی سرور به‌روزرسانی کنید.",
+    "برای بررسی مجوزها و آزمایش دسکتاپ از راه دور، KiyaCodBots را روی سرور به‌روزرسانی کنید.",
   "remoteDesktop.setup.permissions": "دسترسی‌ها",
   "remoteDesktop.setup.checked": "بررسی‌شده",
   "remoteDesktop.setup.checkAgain": "بررسی دوباره",
@@ -77,7 +77,7 @@ export const messages = {
   "remoteDesktop.host.deny": "رد کردن",
   "remoteDesktop.host.startedTitle": "کنترل از راه دور شروع شد",
   "remoteDesktop.host.startedBody": "{name} اکنون این رایانه را کنترل می‌کند.",
-  "remoteDesktop.host.trayTooltip": "OpenBot: کنترل از راه دور روشن است",
+  "remoteDesktop.host.trayTooltip": "KiyaCodBots: کنترل از راه دور روشن است",
   "remoteDesktop.host.trayControlledBy": "{name} این رایانه را کنترل می‌کند",
   "remoteDesktop.host.stopAll": "توقف همه کنترل‌های از راه دور",
 } as const satisfies PartialTranslation<typeof source>;

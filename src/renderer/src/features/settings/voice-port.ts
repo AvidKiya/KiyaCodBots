@@ -1,7 +1,7 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface VoicePort {
-  voice: OpenBotDesktopApi["voice"];
+  voice: KiyaCodBotsDesktopApi["voice"];
 }
 
 export function voicePort(): VoicePort {

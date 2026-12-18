@@ -7,7 +7,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type AgentAnalytics, analyticsRange } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
 import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
 import { LessonCalendar, TARGET_LESSON } from "./browser-lesson-calendar-fixture";
@@ -19,7 +19,7 @@ import { readScriptArguments } from "./script-arguments";
 import { NO_SCALE } from "./seed-dev-scale";
 import { seedDevelopmentState } from "./seed-dev-state";
 
-const logger = createOpenBotLogger("browser-tools-bench", (line) => process.stderr.write(`${line}\n`), "info");
+const logger = createKiyaCodBotsLogger("browser-tools-bench", (line) => process.stderr.write(`${line}\n`), "info");
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT_ROOT = join(PROJECT_ROOT, ".openbot-build", "browser-tools-bench");
@@ -30,7 +30,7 @@ const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
 const READY_TIMEOUT_MS = 90 * SECOND;
 const TURN_TIMEOUT_MS = 10 * MINUTE;
-const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) OpenBotBench/1.0";
+const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) KiyaCodBotsBench/1.0";
 const PLAYWRIGHT_MCP_NAME = "bench_playwright";
 const DEVTOOLS_MCP_NAME = "bench_devtools";
 const HARNESS_DIR = `/tmp/openbot-bench-harness-${process.pid}`;
@@ -622,7 +622,7 @@ const EXTERNAL_TAB = (tab: { url: string } | null) =>
   (tab
     ? `The page is already open in a tab whose URL is ${tab.url}. Select that tab first. `
     : "Open the page in a new tab. ") +
-  "Never use or change a page whose URL starts with openbot-app://: it is the OpenBot app window.";
+  "Never use or change a page whose URL starts with openbot-app://: it is the KiyaCodBots app window.";
 const OWN_TAB = (tab: { id: string; url: string } | null) =>
   tab ? `The page is already open in tab ${tab.id} at ${tab.url}; use that tab.` : "No browser tab is open.";
 

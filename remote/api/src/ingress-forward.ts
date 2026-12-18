@@ -9,12 +9,12 @@ import { Effect, Option } from "effect";
 import type { IngressHome } from "./ingress-queue";
 import { sameSecret } from "./same-secret";
 
-const INGRESS_FORWARD_TIME_HEADER = "OpenBot-Signal-Forward-Time";
-const INGRESS_FORWARD_ADDRESS_HEADER = "OpenBot-Signal-Forward-Address";
-const INGRESS_FORWARD_SIGNATURE_HEADER = "OpenBot-Signal-Forward-Signature";
-const INGRESS_FORWARD_HOME_HEADER = "OpenBot-Signal-Forward-Home";
+const INGRESS_FORWARD_TIME_HEADER = "KiyaCodBots-Signal-Forward-Time";
+const INGRESS_FORWARD_ADDRESS_HEADER = "KiyaCodBots-Signal-Forward-Address";
+const INGRESS_FORWARD_SIGNATURE_HEADER = "KiyaCodBots-Signal-Forward-Signature";
+const INGRESS_FORWARD_HOME_HEADER = "KiyaCodBots-Signal-Forward-Home";
 const ENTRY_HOME = "@entry";
-const INGRESS_FORWARD_REFUSED_HEADER = "OpenBot-Signal-Forward";
+const INGRESS_FORWARD_REFUSED_HEADER = "KiyaCodBots-Signal-Forward";
 const INGRESS_FORWARD_REFUSED = "refused";
 
 const KEY_DOMAIN = "openbot-signal-ingress-forward-key-v1";

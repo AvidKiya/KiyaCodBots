@@ -55,7 +55,7 @@ writeFileSync(
   resolve(EXTENSION, "manifest.json"),
   JSON.stringify({
     manifest_version: 3,
-    name: "OpenBot take control test",
+    name: "KiyaCodBots take control test",
     version: "1.0.0",
     permissions: ["debugger", "tabs", "tabGroups"],
     background: { service_worker: "background.js", type: "module" },

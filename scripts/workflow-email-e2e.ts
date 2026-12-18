@@ -7,7 +7,7 @@ import type { WorkflowGraph, WorkflowNode, WorkflowRunDetail } from "@openbot/co
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { EXTERNAL_EVENT_START } from "../src/backend/webhook-trigger";
 import {
   type WorkflowEmailArrival,
@@ -118,7 +118,7 @@ const arrivalOf = (
 };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-email-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function open() {

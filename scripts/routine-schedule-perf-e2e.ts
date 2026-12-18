@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
 import { type Browser, chromium, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
@@ -32,7 +32,7 @@ const SYNC_FILE = "dev-sync-profile.ndjson";
 const QUIET_MS = 1_500;
 const POLL_MS = 100;
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 
 const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
@@ -47,7 +47,7 @@ assert.ok(Number.isInteger(webLatencyMs) && webLatencyMs >= 0, "--latency takes 
 const browserExecutable = argument("browser-executable");
 const allowMutations = process.argv.includes("--allow-mutations");
 const comparePath = argument("compare");
-const hostName = argument("host-name") ?? "OpenBot Local Dev Host";
+const hostName = argument("host-name") ?? "KiyaCodBots Local Dev Host";
 
 interface Sample {
   shownMs: number;

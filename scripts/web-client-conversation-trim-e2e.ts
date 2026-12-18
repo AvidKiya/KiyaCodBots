@@ -75,7 +75,7 @@ async function openAgent(page: Page, name: string): Promise<void> {
 
 async function searchWhileReceiving(page: Page) {
   const modifier = (await page.evaluate(() => navigator.platform.includes("Mac"))) ? "Meta" : "Control";
-  const dialog = page.getByRole("dialog", { name: "Search OpenBot" });
+  const dialog = page.getByRole("dialog", { name: "Search KiyaCodBots" });
   await page.keyboard.down(modifier);
   await page.keyboard.down("k");
   await dialog.waitFor();

@@ -9,14 +9,14 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 
 export class AgentWaitError extends Error {}
 
 export class AgentWaitLimitError extends AgentWaitError {}
 
 export interface AgentWaitStoreOptions {
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   createId?: () => string;
   now?: () => Date;
 }
@@ -30,7 +30,7 @@ export interface OpenAgentWaitInput {
 }
 
 export class AgentWaitStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #createId: () => string;
   readonly #now: () => Date;
 

@@ -1,8 +1,8 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { SecretCipher } from "./provider-credential-store";
 import { loadStoredP256Key, type StoredP256Key } from "./stored-p256-key";
 
-const logger = createOpenBotLogger("ingress-queue-key");
+const logger = createKiyaCodBotsLogger("ingress-queue-key");
 
 export type IngressQueueKey = StoredP256Key;
 

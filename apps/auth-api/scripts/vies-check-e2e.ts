@@ -632,7 +632,7 @@ try {
   assert.equal(pendingInvalid.addressLocked, false);
   assert.match(
     pendingInvalid.alerts[0] ?? "",
-    /^VAT check: VIES says that VAT ID .* is not valid, so OpenBot removed it/,
+    /^VAT check: VIES says that VAT ID .* is not valid, so KiyaCodBots removed it/,
   );
   checkoutCases.push(pendingInvalid);
 
@@ -707,7 +707,7 @@ try {
   checkoutCases.push(stripeInvalid);
 
   const stripeInvalidConfirmed = await runStripeCheckCase(
-    "Stripe finds an ID that VIES confirmed invalid: OpenBot's VIES check stays",
+    "Stripe finds an ID that VIES confirmed invalid: KiyaCodBots's VIES check stays",
     "unverified",
     { ...pendingCustomer(), metadata: { openbot_vat_id: VAT_ID, openbot_vat_checked_at: "2026-11-01" } },
   );

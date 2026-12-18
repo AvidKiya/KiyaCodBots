@@ -22,14 +22,14 @@ class IconSettings extends PluginSettingTab {
           this.app.saveLocalStorage(ICON_ANIMATIONS, on);
           document.body.toggleClass("openbot-still-icons", !on);
           for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) {
-            if (leaf.view instanceof OpenBotView) leaf.view.setIconAnimations(on);
+            if (leaf.view instanceof KiyaCodBotsView) leaf.view.setIconAnimations(on);
           }
         }),
       );
   }
 }
 
-export default class OpenBotPlugin extends Plugin {
+export default class KiyaCodBotsPlugin extends Plugin {
   session: Session | null = null;
 
   override onload(): void {
@@ -40,7 +40,7 @@ export default class OpenBotPlugin extends Plugin {
     document.body.toggleClass("openbot-still-icons", this.app.loadLocalStorage(ICON_ANIMATIONS) === false);
     this.register(() => document.body.removeClass("openbot-still-icons"));
     this.addSettingTab(new IconSettings(this.app, this));
-    this.registerView(VIEW, (leaf) => new OpenBotView(leaf, this));
+    this.registerView(VIEW, (leaf) => new KiyaCodBotsView(leaf, this));
     this.addRibbonIcon(CHAT_ICON, this.manifest.name, () => void this.open()).addClass("openbot-ribbon");
     this.addCommand({ id: "open-chat", name: t("extension.obsidian.open"), callback: () => void this.open() });
     this.addCommand({
@@ -60,24 +60,24 @@ export default class OpenBotPlugin extends Plugin {
     this.session = session;
     protectSession(session);
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) {
-      if (leaf.view instanceof OpenBotView) leaf.view.showSession(session, previous?.apiUrl);
+      if (leaf.view instanceof KiyaCodBotsView) leaf.view.showSession(session, previous?.apiUrl);
     }
     if (previous) void revokeSession(previous).catch(() => new Notice(t("account.menu.signOutFailed")));
   }
 
   private async open(note?: NoteContext | null): Promise<void> {
     const leaf = await this.app.workspace.ensureSideLeaf(VIEW, "right", { active: true });
-    if (leaf.view instanceof OpenBotView && note !== undefined) leaf.view.attach(note);
+    if (leaf.view instanceof KiyaCodBotsView && note !== undefined) leaf.view.attach(note);
   }
 }
 
-class OpenBotView extends ItemView {
+class KiyaCodBotsView extends ItemView {
   private panel: ServerPanel | null = null;
   private pendingNote: NoteContext | null = null;
 
   constructor(
     leaf: WorkspaceLeaf,
-    private readonly plugin: OpenBotPlugin,
+    private readonly plugin: KiyaCodBotsPlugin,
   ) {
     super(leaf);
   }

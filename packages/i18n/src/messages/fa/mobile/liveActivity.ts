@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "OpenBot",
+  "mobile.liveActivity.appName": "KiyaCodBots",
   "mobile.liveActivity.badge.working": "در حال کار",
   "mobile.liveActivity.badge.message": "پیام",
   "mobile.liveActivity.badge.question": "پرسش‌ها",
@@ -22,7 +22,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "تایید",
   "mobile.liveActivity.button.openDetails": "باز کردن جزئیات",
   "mobile.liveActivity.stale.label": "قدیمی",
-  "mobile.liveActivity.stale.detail": "برای دیدن وضعیت فعلی OpenBot را باز کنید.",
+  "mobile.liveActivity.stale.detail": "برای دیدن وضعیت فعلی KiyaCodBots را باز کنید.",
   "mobile.liveActivity.confirm.title": "این دستور تایید شود؟",
   "mobile.liveActivity.confirm.cancel": "لغو",
   "mobile.liveActivity.confirm.approve": "تایید",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "درخواست را روی دسکتاپ باز کنید.",
   "mobile.liveActivity.island.taskWorking": "در حال انجام درخواست شما",
   "mobile.liveActivity.island.questionHeader": "پرسش از عامل شما",
-  "mobile.liveActivity.island.questionText": "برای پاسخ به این پرسش OpenBot را باز کنید.",
+  "mobile.liveActivity.island.questionText": "برای پاسخ به این پرسش KiyaCodBots را باز کنید.",
   "mobile.liveActivity.island.optionFallback": "گزینه {number}",
   "mobile.liveActivity.island.takeoverTitle": "مرحله مرورگر نیازمند شماست",
   "mobile.liveActivity.island.takeoverDetail": "ورود، تایید یا رضایت را در مرورگر کامل کنید.",

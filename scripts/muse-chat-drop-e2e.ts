@@ -225,7 +225,7 @@ try {
   assert.equal((await turn(first, "after-compaction")).status, "completed", "The chat answers after it.");
 
   const waiting = await turn(second, "bad-approval");
-  assert.equal(waiting.status, "failed", "An approval that OpenBot cannot read ends that chat's turn.");
+  assert.equal(waiting.status, "failed", "An approval that KiyaCodBots cannot read ends that chat's turn.");
   assert.deepEqual(report.archived, ["second", "second"], "Only that chat is unloaded again.");
   assert.equal((await turn(first, "five")).status, "completed", "The other chat keeps working.");
   await runCauseEffect(client.request("thread/resume", { threadId: second, ...params }, (value) => value));
@@ -238,8 +238,8 @@ try {
     "A review update that comes after the approval decision does not stop the chat.",
   );
   report.approvalDecisions = (await readFile(join(home, "decisions.jsonl"), "utf8")).trim().split("\n");
-  assert.equal(report.approvalRequests, 1, "OpenBot asks once for one approval.");
-  assert.equal(report.approvalDecisions.length, 1, "OpenBot decides the approval once.");
+  assert.equal(report.approvalRequests, 1, "KiyaCodBots asks once for one approval.");
+  assert.equal(report.approvalDecisions.length, 1, "KiyaCodBots decides the approval once.");
   assert.equal(report.archived.length, archivedBefore, "The chat stays loaded.");
   assert.equal(report.clientExits, 0, "The Muse client never exits.");
   report.passed = true;

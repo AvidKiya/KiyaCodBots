@@ -12,7 +12,6 @@ import { useSetupProviderProps } from "./features/onboarding/setup-provider-prop
 import { useServerScope } from "./features/servers/server-scope";
 import { useServerSelection } from "./features/servers/server-selection";
 import { useServers } from "./features/servers/servers-context";
-import { LicenseReminder } from "./features/settings/LicenseReminder";
 import { useSettings } from "./features/settings/settings-context";
 import { useUpdates } from "./features/updates/updates-context";
 import { WhatsNewOverlay } from "./features/updates/WhatsNewOverlay";
@@ -47,7 +46,7 @@ export function AppAccessGate() {
   const detection = useProviderDetection();
   const settings = useSettings();
   const { joinRemoteDuringSetup, openServerDuringSetup } = useServerSelection();
-  const { servers, activeServerId } = useServers();
+  const { servers } = useServers();
   const accountServers = createMemo(() =>
     servers().filter((server) => server.kind === "remote" && server.thisComputer !== true),
   );
@@ -219,29 +218,6 @@ export function AppAccessGate() {
           (setup.setupState()?.completed === true || !scope.connection.hasContent)
         }
       />
-      <Show
-        when={
-          !platform.secondaryWindow &&
-          !platform.landingPreview &&
-          !updateRequired() &&
-          !splashShown() &&
-          workspaceReady() &&
-          setup.setupState()?.completed &&
-          auth.visibleSignedInAccount()
-        }
-      >
-        {(account) => (
-          <LicenseReminder
-            accountId={account().id}
-            email={account().email}
-            serverId={scope.loaded() ? activeServerId() : ""}
-            readHistory={(serverId) => appPort().agent.getMemberMessageStats(serverId)}
-            license={appPort().license}
-            billing={appPort().billing}
-            onContactUs={() => void appPort().openExternal("hosted-server-contact")}
-          />
-        )}
-      </Show>
       <QuitShortcutHint />
       <Show when={splashShown()}>
         <AppLoadingScreen

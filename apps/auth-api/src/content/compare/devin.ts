@@ -6,8 +6,8 @@ const DEVIN_DOCS = "https://docs.devin.ai";
 export const DEVIN_COMPARISON: Comparison = {
   rival: { name: "Devin", mark: "devin" },
   answer:
-    "Choose OpenBot if you want coding agents on your own computer that use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok. The app is free for noncommercial use. Choose Devin if you want an autonomous software engineer that works in Cognition's cloud, with no computer of yours on, and starts from Slack, GitHub or Linear.",
-  chooseOpenBot: [
+    "Choose KiyaCodBots if you want coding agents on your own computer that use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok. The app is free for noncommercial use. Choose Devin if you want an autonomous software engineer that works in Cognition's cloud, with no computer of yours on, and starts from Slack, GitHub or Linear.",
+  chooseKiyaCodBots: [
     "You already pay for ChatGPT, Claude, Gemini, Grok, Cursor, Cline or Muse Code, and want your agents to use that plan.",
     "Your code and chats must stay on your own computer, not in Cognition's cloud.",
     "You want no app vendor to keep your code or train models on it.",
@@ -32,7 +32,7 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "laptop",
       topic: "Where agents work",
-      openbot: "On the computer that runs OpenBot.",
+      openbot: "On the computer that runs KiyaCodBots.",
       rival:
         "In virtual machines in Cognition's cloud, or on your computer with Devin Desktop or the Devin CLI. The agent's planning always runs in Cognition's cloud.",
     },
@@ -127,7 +127,7 @@ export const DEVIN_COMPARISON: Comparison = {
     },
   ],
   intro:
-    "Devin is Cognition's autonomous AI software engineer: it can write, run and test code, and open the pull request. In 2025 Cognition acquired Windsurf, and in June 2026 Windsurf became Devin Desktop. Devin now has four parts: Devin Cloud, Devin Desktop, the Devin CLI and Devin Review. OpenBot's agents are coding agents too. The difference is where they run and whose plan pays for them. Devin works mainly in Cognition's cloud, paid through a Devin plan. OpenBot runs a team of agents on your own computer, with the AI plans you choose.",
+    "Devin is Cognition's autonomous AI software engineer: it can write, run and test code, and open the pull request. In 2025 Cognition acquired Windsurf, and in June 2026 Windsurf became Devin Desktop. Devin now has four parts: Devin Cloud, Devin Desktop, the Devin CLI and Devin Review. KiyaCodBots's agents are coding agents too. The difference is where they run and whose plan pays for them. Devin works mainly in Cognition's cloud, paid through a Devin plan. KiyaCodBots runs a team of agents on your own computer, with the AI plans you choose.",
   sections: [
     {
       title: "Models and the plans you pay for",
@@ -164,17 +164,17 @@ export const DEVIN_COMPARISON: Comparison = {
   ],
   faq: [
     {
-      question: "Is OpenBot an alternative to Devin?",
+      question: "Is KiyaCodBots an alternative to Devin?",
       answer:
-        "Yes, if you want your coding agents on your own computer. Both give you agents that write, run and test code. OpenBot runs a team of agents on your computer with the AI plans you choose. Devin is an autonomous software engineer that works mainly in Cognition's cloud, paid through a Devin plan.",
+        "Yes, if you want your coding agents on your own computer. Both give you agents that write, run and test code. KiyaCodBots runs a team of agents on your computer with the AI plans you choose. Devin is an autonomous software engineer that works mainly in Cognition's cloud, paid through a Devin plan.",
     },
     {
-      question: "Why choose OpenBot over Devin?",
+      question: "Why choose KiyaCodBots over Devin?",
       answer:
-        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. OpenBot keeps your code, chats and files on your own computer, and OpenBot does not train models on them. It has native apps for iPhone and Android. The app is free for noncommercial use, and its source code is on GitHub. Devin is the better fit when you want agents in the cloud that start from Slack, GitHub or Linear.",
+        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. KiyaCodBots keeps your code, chats and files on your own computer, and KiyaCodBots does not train models on them. It has native apps for iPhone and Android. The app is free for noncommercial use, and its source code is on GitHub. Devin is the better fit when you want agents in the cloud that start from Slack, GitHub or Linear.",
     },
     {
-      question: "Can I use my ChatGPT, Claude or Gemini subscription with OpenBot?",
+      question: "Can I use my ChatGPT, Claude or Gemini subscription with KiyaCodBots?",
       answer: OPENBOT_TEXT.plansFaq,
     },
     {
@@ -190,21 +190,21 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       question: "Does Devin train on my code?",
       answer:
-        "It can. Cognition's terms say that it may use customer data for model training, and that customers on a paid plan can opt out. On Enterprise, Cognition trains only with your written consent. OpenBot does not train models; your provider's own terms apply to the requests you send it.",
+        "It can. Cognition's terms say that it may use customer data for model training, and that customers on a paid plan can opt out. On Enterprise, Cognition trains only with your written consent. KiyaCodBots does not train models; your provider's own terms apply to the requests you send it.",
     },
     {
       question: "Do agents keep working when my laptop is closed?",
       answer:
-        "Yes, with both. Devin Cloud works in Cognition's cloud, so no computer of yours must stay on. OpenBot agents work on the computer or server that runs OpenBot: keep that computer on, or use a hosted OpenBot server, and connect from your laptop or phone.",
+        "Yes, with both. Devin Cloud works in Cognition's cloud, so no computer of yours must stay on. KiyaCodBots agents work on the computer or server that runs KiyaCodBots: keep that computer on, or use a hosted KiyaCodBots server, and connect from your laptop or phone.",
     },
     {
-      question: "How much do OpenBot and Devin cost?",
+      question: "How much do KiyaCodBots and Devin cost?",
       answer:
-        "OpenBot is free for noncommercial use, and commercial use needs a separate license. Devin has a free plan with a light quota. Pro costs $20 a month and Max costs $200 a month. Teams costs $80 a month in shared on-demand credits for up to 100 users.",
+        "KiyaCodBots is free for noncommercial use, and commercial use needs a separate license. Devin has a free plan with a light quota. Pro costs $20 a month and Max costs $200 a month. Teams costs $80 a month in shared on-demand credits for up to 100 users.",
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
+    { label: "KiyaCodBots hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Devin", url: "https://devin.ai" },
     { label: "Devin pricing", url: "https://devin.ai/pricing" },
     { label: "Devin Cloud", url: "https://devin.ai/cloud" },
@@ -237,8 +237,8 @@ export const DEVIN_COMPARISON: Comparison = {
     { label: "Devin with your ChatGPT plan", url: "https://docs.devin.ai/admin/billing/chatgpt" },
     { label: "Devin secrets and site cookies", url: "https://docs.devin.ai/product-guides/secrets" },
     { label: "Devin voice mode", url: "https://docs.devin.ai/work-with-devin/voice-mode" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "KiyaCodBots privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "KiyaCodBots source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

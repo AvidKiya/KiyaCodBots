@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotShareFiles'
+  s.name           = 'KiyaCodBotsShareExtension'
   s.version        = '1.0.0'
-  s.summary        = 'Share many files at once'
-  s.description    = 'Opens one share sheet with all the images of a chat gallery.'
+  s.summary        = 'Share extension data for KiyaCodBots'
+  s.description    = 'Gives the share extension the session of the app, and offers agents in the share sheet.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'KiyaCodBots'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
@@ -14,6 +14,7 @@ Pod::Spec.new do |s|
   s.dependency 'ExpoModulesCore'
 
   s.source_files = "**/*.swift"
+  s.frameworks = 'Intents', 'Security'
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule'

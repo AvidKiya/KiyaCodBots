@@ -26,7 +26,7 @@ import {
 import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { ContextResetBusyError } from "@openbot/contracts/team-protocol/context-reset-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type LogValue, registerSecretValue, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, type LogValue, registerSecretValue, toLogValue } from "@openbot/logging";
 import { RoutineInputError } from "@openbot/team-client/routine-schedule";
 import { Effect, Exit, Schema, Scope, Semaphore } from "effect";
 import { AgentSettingsRefused } from "../backend/agent/agent-settings-refused";
@@ -49,7 +49,7 @@ import { listenLoopback } from "./listen-loopback";
 import { HttpError } from "./team-api/http-error";
 import { approvalDecision, promptAnswers } from "./team-api/request-helpers";
 
-const logger = createOpenBotLogger("automation");
+const logger = createKiyaCodBotsLogger("automation");
 
 const HOUR_MS = 60 * 60 * 1000;
 const BODY_LIMIT_BYTES = 32 * 1024;
@@ -283,7 +283,7 @@ export class AutomationServer {
         ...pending,
         prompts: pending.prompts.map((prompt) => ({
           ...prompt,
-          questions: prompt.requiresOpenBot
+          questions: prompt.requiresKiyaCodBots
             ? []
             : prompt.questions.map(({ id, header, question, detail, options, multiSelect }) => ({
                 id,

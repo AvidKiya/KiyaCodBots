@@ -1,10 +1,10 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Exit, Fiber } from "effect";
 import type { AgentClient } from "../agent-client";
 
 const BACKGROUND_COMPACTION_SHARE = 0.65;
 
-const logger = createOpenBotLogger("context-compaction");
+const logger = createKiyaCodBotsLogger("context-compaction");
 
 interface BackgroundCompactionOptions {
   enabled?: (() => boolean) | undefined;

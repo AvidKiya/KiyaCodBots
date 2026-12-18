@@ -29,7 +29,7 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { webhookReceiptCutoff } from "../webhook-route-store";
 import { WorkflowQueueStore } from "./workflow-queue-store";
 import { workflowTransaction } from "./workflow-transaction";
@@ -131,11 +131,11 @@ export interface WorkflowStepEnd {
 }
 
 export class WorkflowRunStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #createId: () => string;
   readonly queue: WorkflowQueueStore;
 
-  constructor(options: { database: OpenBotDatabase; createId?: () => string }) {
+  constructor(options: { database: KiyaCodBotsDatabase; createId?: () => string }) {
     this.#database = options.database;
     this.#createId = options.createId ?? (() => crypto.randomUUID());
     this.queue = new WorkflowQueueStore(options);

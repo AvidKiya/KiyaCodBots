@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { ControlChannel } from "./mobile-probe-control";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -11,7 +11,7 @@ const OUT = join(ROOT, ".openbot-build", "mobile-routines-perf");
 const DEFAULT_LATENCIES = [0, 150, 400];
 const DEFAULT_PREFETCH_MS = 700;
 
-const logger = createOpenBotLogger("mobile-routines-perf-e2e");
+const logger = createKiyaCodBotsLogger("mobile-routines-perf-e2e");
 const run = promisify(execFile);
 
 function option(name: string): string | null {

@@ -19,7 +19,7 @@ export const messages = {
   "plugin.uninstallDialog.appsLabel": "برنامه‌های آماده حذف، {number}",
   "plugin.uninstallDialog.appsTitle": "برنامه‌های حذف‌شده از این میزبان",
   "plugin.uninstallDialog.appsNote":
-    "ابزارهای آن‌ها دیگر در دسترس نخواهد بود و اطلاعات ورود ذخیره‌شده در OpenBot پاک می‌شود.",
+    "ابزارهای آن‌ها دیگر در دسترس نخواهد بود و اطلاعات ورود ذخیره‌شده در KiyaCodBots پاک می‌شود.",
   "plugin.uninstallDialog.skillsLabel": "مهارت‌های آماده حذف، {number}",
   "plugin.uninstallDialog.skillsTitle": "مهارت‌های حذف‌شده از {agentName}",
 } as const satisfies PartialTranslation<typeof source>;

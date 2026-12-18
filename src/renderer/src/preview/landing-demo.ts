@@ -22,7 +22,7 @@ import {
   type LandingSceneStep,
 } from "./landing-demo-scripts";
 import { LANDING_CONTEXT_TOKENS, LANDING_LEAD_AGENT_ID, landingRuntimeSnapshot } from "./landing-fixtures";
-import type { MockOpenBotControls, MockSentMessage } from "./mock-openbot";
+import type { MockKiyaCodBotsControls, MockSentMessage } from "./mock-openbot";
 
 interface LandingDemoControllerOptions {
   agents: readonly ClientAgentSummary[];
@@ -86,7 +86,7 @@ function isBarrier(step: LandingSceneStep): boolean {
 }
 
 export function createLandingDemoController(
-  mock: MockOpenBotControls,
+  mock: MockKiyaCodBotsControls,
   options: LandingDemoControllerOptions,
 ): { activate: () => void; dispose: () => void } {
   const scenes = options.scenes ?? LANDING_DEMO_SCENES;

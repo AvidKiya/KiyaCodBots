@@ -962,14 +962,14 @@ try {
     );
     assert.equal(
       answer.secureInput,
-      "OpenBot could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
+      "KiyaCodBots could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
     );
     return answer;
   });
 
   await step("a failed fill with another error tells the agent no page text", async () => {
     const answer = await failedFill("turn-10", new Error(`ERR_ABORTED loading https://example.test/?code=${SECRET}`));
-    assert.equal(answer.secureInput, "OpenBot could not finish entering the value. The page went to the user.");
+    assert.equal(answer.secureInput, "KiyaCodBots could not finish entering the value. The page went to the user.");
     return answer;
   });
 
@@ -990,7 +990,7 @@ try {
       cliInstall: null,
       openExternal: async () => {},
       createClient: async () => ({
-        vaults: { list: async () => [{ id: "test", title: "Shared with OpenBot" }] },
+        vaults: { list: async () => [{ id: "test", title: "Shared with KiyaCodBots" }] },
         items: {
           list: async () => [login],
           get: async () => {
@@ -1149,7 +1149,7 @@ try {
             token: "fixture-token",
             encryptionKey: "fixture-key",
             agentName: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with KiyaCodBots"],
             method: "key",
             expiresAt: 1,
             connectedAt: 0,
@@ -1178,7 +1178,7 @@ try {
         ...registryOptions,
         passwordVault: passwordVaultRouter([
           { prefix: "protonpass:", name: "Proton Pass", vault: protonPass },
-          { prefix: "openbot:", name: "the OpenBot Vault", vault: openBotVault },
+          { prefix: "openbot:", name: "the KiyaCodBots Vault", vault: openBotVault },
         ]),
       });
       try {
@@ -1475,7 +1475,7 @@ try {
   );
 
   await step(
-    "a routine's saved login that OpenBot cannot fill goes back to the agent, with no card (#16283)",
+    "a routine's saved login that KiyaCodBots cannot fill goes back to the agent, with no card (#16283)",
     async () => {
       const vaultEvents: AgentEvent[] = [];
       const attention: string[] = [];
@@ -1506,7 +1506,7 @@ try {
               vaultFillable: true,
               submit: () =>
                 routineFillFails
-                  ? Effect.fail(browserFailure("The secure field changed before OpenBot could enter the value."))
+                  ? Effect.fail(browserFailure("The secure field changed before KiyaCodBots could enter the value."))
                   : Effect.succeed("submitted" as const),
             })),
           beginTakeover: () => Effect.succeed(false),

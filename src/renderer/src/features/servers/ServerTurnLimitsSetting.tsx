@@ -4,7 +4,7 @@ import {
   type HostTurnLimit,
   type HostTurnLimits,
   type HostTurnLimitsInput,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
 } from "@openbot/contracts/ipc";
 import {
   Item,
@@ -22,7 +22,7 @@ import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, onSettled, Show, untrack } from "solid-js";
 import { ServerSettingPendingControl } from "./ServerSettingPendingControl";
 
-export type HostTurnLimitsCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getTurnLimits" | "setTurnLimits">;
+export type HostTurnLimitsCalls = Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getTurnLimits" | "setTurnLimits">;
 
 export interface ServerTurnLimitsOptions {
   calls?: HostTurnLimitsCalls;

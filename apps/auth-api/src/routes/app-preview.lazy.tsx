@@ -6,11 +6,11 @@ import { createSignal, lazy, onSettled, Show } from "solid-js";
 
 const loadPlayground = createClientOnlyFn(() => import("@openbot/renderer-preview"));
 
-const OpenBotPlayground = lazy(() =>
+const KiyaCodBotsPlayground = lazy(() =>
   Promise.all([
     loadPlayground(),
     loadLocale(resolveLocale(DEFAULT_APP_LANGUAGE, navigator.language)).catch(() => undefined),
-  ]).then(([module]) => ({ default: module.OpenBotPlayground })),
+  ]).then(([module]) => ({ default: module.KiyaCodBotsPlayground })),
 );
 
 export const Route = createLazyFileRoute("/app-preview")({ component: AppPreviewPage });
@@ -25,9 +25,9 @@ export function AppPreviewPage() {
     <div id="root" class="openbot-playground-root" data-preview-variant="landing">
       <Show
         when={mounted()}
-        fallback={<div class="openbot-playground-loading" role="status" aria-label="Loading OpenBot preview" />}
+        fallback={<div class="openbot-playground-loading" role="status" aria-label="Loading KiyaCodBots preview" />}
       >
-        <OpenBotPlayground variant="landing" />
+        <KiyaCodBotsPlayground variant="landing" />
       </Show>
     </div>
   );

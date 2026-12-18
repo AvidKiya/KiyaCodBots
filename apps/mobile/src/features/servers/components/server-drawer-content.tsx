@@ -62,10 +62,10 @@ import {
   ChevronRight,
   Folder,
   GalleryVerticalEnd,
+  type KiyaCodBotsIcon,
   LayoutDashboard,
   ListChecks,
   Monitor,
-  type OpenBotIcon,
   Pin,
   PinOff,
   Plus,
@@ -696,7 +696,7 @@ export const ServerDrawerContent = memo(function ServerDrawerContent({
 });
 
 interface DrawerTool {
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   label: string;
   value?: string | null;
   accentValue?: boolean;
@@ -915,7 +915,7 @@ function DrawerEditRow({
   onMove,
   onPinnedChange,
 }: {
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   label: string;
   pinned: boolean;
   canMoveUp: boolean;
@@ -1025,7 +1025,7 @@ function DrawerDivider() {
 }
 
 interface DrawerRowProps {
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   label: string;
   value?: string | null;
   accentValue?: boolean;

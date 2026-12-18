@@ -90,7 +90,7 @@ import type {
 } from "../settings/provider-prompt-suggestions";
 import type { HostVoiceAudioOptions, ProviderVoiceAudioSource } from "../settings/provider-voice-audio";
 import { type ServerVaultOptions, ServerVaultPanel } from "../vault/ServerVaultPanel";
-import { type LinkServer, type OpenBotMcpCalls, OpenBotMcpPanel } from "./OpenBotMcpPanel";
+import { type KiyaCodBotsMcpCalls, KiyaCodBotsMcpPanel, type LinkServer } from "./KiyaCodBotsMcpPanel";
 import type { ServerAgentLimitOptions } from "./ServerAgentLimitSetting";
 import { createServerAgentsSection, type ServerAgentDefaultsOptions } from "./ServerAgentsSection";
 import { createServerAuditSection, type ServerAuditOptions } from "./ServerAuditSection";
@@ -200,7 +200,7 @@ export interface ServerSettingsModalProps {
   hostModelVisibility?: HostModelVisibilityOptions | undefined;
   hostDefaultProvider?: HostDefaultProviderOptions | undefined;
   agentAccess?: ServerAgentAccessOptions | undefined;
-  openbotMcp?: OpenBotMcpCalls | undefined;
+  openbotMcp?: KiyaCodBotsMcpCalls | undefined;
   linkServers?: (() => readonly LinkServer[]) | undefined;
   serverAudit?: ServerAuditOptions | undefined;
   agentDefaults?: ServerAgentDefaultsOptions | undefined;
@@ -979,7 +979,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
               {(serverId) => (
                 <Show when={props.openbotMcp}>
                   {(calls) => (
-                    <OpenBotMcpPanel
+                    <KiyaCodBotsMcpPanel
                       serverId={serverId}
                       calls={calls()}
                       onCopyError={host.showCopyError}

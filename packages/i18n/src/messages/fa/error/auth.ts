@@ -3,10 +3,10 @@ import type { messages as source } from "../../en/error/auth";
 
 export const messages = {
   "error.auth.serviceUnavailable": "دسترسی به سرویس حساب ممکن نشد. از اجرای API مطمئن شوید.",
-  "error.auth.sessionTimeout": "OpenBot در زمان مقرر پاسخ نداد. اتصال اینترنت را بررسی کنید.",
+  "error.auth.sessionTimeout": "KiyaCodBots در زمان مقرر پاسخ نداد. اتصال اینترنت را بررسی کنید.",
   "error.auth.networkBlocked":
     "فایروال یا پروکسی دسترسی به {host} را مسدود کرده است. از مدیر شبکه بخواهید {host} را مجاز کند.",
-  "error.auth.signInFirst": "ابتدا وارد OpenBot شوید.",
+  "error.auth.signInFirst": "ابتدا وارد KiyaCodBots شوید.",
   "error.auth.signInRequired": "ورود به حساب الزامی است.",
   "error.auth.chatColorUnavailable": "سرویس حساب هنوز از رنگ گفتگو پشتیبانی نمی‌کند.",
   "error.auth.accountChangedDuringRegister": "حساب فعال حین ثبت این سرور تغییر کرد.",

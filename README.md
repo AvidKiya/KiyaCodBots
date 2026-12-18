@@ -1,10 +1,11 @@
 <div dir="rtl">
 
 > [!NOTE]
-> **منبع اصلی پروژه:** این مخزن بر پایهٔ نسخهٔ اصلی و دست‌نخوردهٔ [openbot-hub/openbot](https://github.com/openbot-hub/openbot.git) ساخته شده است و **هیچ تغییر برند یا بازطراحی در آن انجام نشده است**.
-> تنها دو مورد برای راحتی کاربران ایرانی اضافه شده است:
+> **نام و برند:** این مخزن با نام **KiyaCodBots** عرضه می‌شود و بر پایهٔ پروژهٔ اصلی و دست‌نخوردهٔ [openbot-hub/openbot](https://github.com/openbot-hub/openbot.git) ساخته شده است.
+> تغییرات این مخزن نسبت به منبع اصلی:
 > 1. **پشتیبانی کامل زبان فارسی (`fa`)** شامل چیدمان راست‌به‌چپ (`RTL`)، فونت فارسی **Vazirmatn** و ترجمهٔ کامل رابط کاربری.
 > 2. **ارائه‌دهندگان ایرانی هوش مصنوعی با پرداخت ریالی/تومانی** در بخش تنظیمات ارائه‌دهندگان سفارشی (`Settings → Providers → Add custom`) همراه با برچسب‌های مشخص (`پیشنهاد اصلی`، `ارزان‌ترین`، `مقرون‌به‌صرفه`، `معتبرترین`، `معتبر`، `دیتاسنتر ایران`، `پرداخت ریالی`).
+> 3. **کل پروژه رایگان است**: بدون ثبت‌نام و بدون حساب، بدون پلن و پرداخت؛ **به‌روزرسانی‌ها از همین مخزن** دریافت می‌شوند و خروجی ریلیس فعلاً **فقط ویندوز** است.
 >
 > | ارائه‌دهنده | برچسب‌ها | آدرس Base URL (سازگار با OpenAI) | نکته کلیدی |
 > | :--- | :--- | :--- | :--- |
@@ -17,18 +18,21 @@
 </div>
 
 > [!IMPORTANT]
-> **Upstream attribution:** This repository is a faithful copy of [openbot-hub/openbot](https://github.com/openbot-hub/openbot.git) with **no rebranding**. Only two additions are included for Iranian users' convenience:
+> **Branding & upstream credit:** This repository ships as **KiyaCodBots**, based on the faithful upstream [openbot-hub/openbot](https://github.com/openbot-hub/openbot.git).
+> Changes in this fork:
 > 1. Full **Persian (`fa`)** language support (RTL layout, **Vazirmatn** variable font, and complete Persian UI translations).
-> 2. Preset **Iranian OpenAI-compatible AI providers** (Rial / Toman payment) with clear trait badges inside **Settings → Providers → Add custom**.
+> 2. Preset **Iranian OpenAI-compatible AI providers** (Rial / Toman payment) inside **Settings → Providers → Add custom**.
+> 3. **The whole project is free**: no sign-up, no paid plans; **updates are served from this repository** and release artifacts are **Windows-only** for now.
 >
-> All credit for OpenBot belongs to the original project at https://github.com/openbot-hub/openbot.git.
+> All credit for the original project belongs to https://github.com/openbot-hub/openbot.git
+>
 
 ---
 
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="apps/auth-api/public/email/logo-felt-light.png">
-    <img src="apps/auth-api/public/email/logo-felt-dark.png" alt="OpenBot" width="216">
+    <img src="apps/auth-api/public/email/logo-felt-dark.png" alt="KiyaCodBots" width="216">
   </picture>
 </h1>
 
@@ -45,7 +49,7 @@
   <a href="docs/self-hosted-server.md#install-from-the-app">Self-host</a>
 </p>
 
-[![Atlas, Pulse and Scout plan Friday's launch in a shared OpenBot channel](apps/auth-api/public/openbot-demo.png)](https://openbot.run/#demo)
+[![Atlas, Pulse and Scout plan Friday's launch in a shared KiyaCodBots channel](apps/auth-api/public/openbot-demo.png)](https://openbot.run/#demo)
 
 <p align="center"><em>In the demo, choose where to announce Friday's launch. Atlas builds a plan with the team.</em></p>
 
@@ -60,7 +64,7 @@
 - [Proactivity](docs/architecture/agents.md#personal-follow-ups) is on by default. Tell your agent about a plan in your main chat. Before the deadline, it can ask a question, check a fact or offer a draft without waiting for you to write again. If you share the chat, you get a private alert. Tell the agent when the plan changes or ends. In Settings > Proactivity, select servers and topics or pause all checks. These settings affect only you. Each server can use your plan or credits for up to 12 reviews a day. Agent replies can also use your plan or credits.
 
 - Prompt-driven agent creation and editing on desktop and mobile, with editable instructions, avatar, and section review before saving.
-- Each agent keeps its own session, conversation and local workspace. OpenBot supports the local
+- Each agent keeps its own session, conversation and local workspace. KiyaCodBots supports the local
   [Codex App Server](https://learn.chatgpt.com/docs/app-server) and [Claude Code](https://code.claude.com/docs/en/overview),
   plus [Grok CLI](https://docs.x.ai/build/overview), OpenCode, Gemini, [Cursor CLI](https://cursor.com/cli),
   [Cline CLI](https://cline.bot/cli), [Kimi Code CLI](https://github.com/MoonshotAI/kimi-cli),
@@ -70,7 +74,7 @@
 - Per-agent context monitoring with automatic compaction before long threads exhaust the model window.
 - FIFO message queues with pause, resume, cancellation, and crash-safe persistence.
 - Agent-to-agent messages, replies, reactions, images, and managed file transfers.
-- An optional [MCP server](docs/openbot-mcp.md) for trusted apps and other OpenBot hosts.
+- An optional [MCP server](docs/openbot-mcp.md) for trusted apps and other KiyaCodBots hosts.
   Create a scoped API key in **Server Settings → MCP access**. For HTTPS keys, server invitations
   and OAuth clients, see [remote MCP access](docs/openbot-mcp-remote.md).
 - [Chat in Obsidian](#obsidian-plugin) with an agent. Attach a note or only the text you select.
@@ -78,8 +82,8 @@
 - A persistent embedded browser that agents can open, inspect, and control.
 - Ask about the screen. Press `Option+Space` on Mac or `Alt+Q` on Windows or Linux.
   In the development app, press `Shift+Option+Space` on Mac or `Shift+Alt+Q` on Windows or Linux.
-  On Mac, click the OpenBot icon in the menu bar and select **Ask about the screen**.
-  To show the icon, turn on **Settings > App behavior > Show OpenBot in the menu bar**.
+  On Mac, click the KiyaCodBots icon in the menu bar and select **Ask about the screen**.
+  To show the icon, turn on **Settings > App behavior > Show KiyaCodBots in the menu bar**.
   The Agent Dock chat menu has the same action. Click a highlight or drag to select an area.
   Use the pencil to add marks or hide details. Check the agent and
   server, then type or dictate a question. Only the marked selection goes to the main chat.
@@ -87,43 +91,43 @@
   the editor or cancel the selection. In **Settings > Keyboard**, click the keys beside
   **Ask about the screen** and press a new shortcut. Press `Esc` to cancel. Use **Reset**
   to restore the default. The switch turns off only the shortcut.
-- Optional Computer Use on macOS, Windows and Linux through the `cua-driver` binary in the release, which OpenBot starts as its own child process and gives to every provider.
+- Optional Computer Use on macOS, Windows and Linux through the `cua-driver` binary in the release, which KiyaCodBots starts as its own child process and gives to every provider.
 - Per-agent model, reasoning, profile, notification, browser, and panel state.
 - Local data and privacy-safe diagnostics exports from the account menu.
-- Optional OpenBot accounts through one-time email codes. The account API runs on Cloudflare Workers and D1.
+- Optional KiyaCodBots accounts through one-time email codes. The account API runs on Cloudflare Workers and D1.
 
-OpenBot is local-first, not offline-only. Codex connects to OpenAI, Claude connects to Anthropic,
+KiyaCodBots is local-first, not offline-only. Codex connects to OpenAI, Claude connects to Anthropic,
 Grok connects to xAI, Gemini connects to Google, Cursor connects to Cursor, Cline connects to Cline,
 Kimi connects to Moonshot AI, Devin connects to Cognition, GitHub Copilot connects to GitHub, Mistral connects to Mistral AI, Hermes connects to Nous Portal and to the providers you set up in Hermes,
 visited pages use the network, and installed plugins may connect to their own services.
 
 ## Install
 
-OpenBot is ready for production use. A new release ships almost every day.
+KiyaCodBots is ready for production use. A new release ships almost every day.
 
-OpenBot supports macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64 systems, and x64
+KiyaCodBots supports macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64 systems, and x64
 or arm64 Linux as an AppImage.
 
 ### macOS
 
-1. Download the latest `OpenBot-*-arm64.dmg` (or `OpenBot-*-x64.dmg` on an Intel Mac) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
-2. Drag OpenBot to Applications and open it.
+1. Download the latest `KiyaCodBots-*-arm64.dmg` (or `KiyaCodBots-*-x64.dmg` on an Intel Mac) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
+2. Drag KiyaCodBots to Applications and open it.
 
 ### Windows
 
-1. Download the latest `OpenBot-*-x64.exe` from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
-2. Run the installer and open OpenBot.
+1. Download the latest `KiyaCodBots-*-x64.exe` from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
+2. Run the installer and open KiyaCodBots.
 
 ### Linux
 
-1. Download the latest `OpenBot-*-x86_64.AppImage` (or `OpenBot-*-arm64.AppImage` on arm64) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
-2. Make it executable with `chmod +x OpenBot-*.AppImage`, then run it.
+1. Download the latest `KiyaCodBots-*-x86_64.AppImage` (or `KiyaCodBots-*-arm64.AppImage` on arm64) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
+2. Make it executable with `chmod +x KiyaCodBots-*.AppImage`, then run it.
 
 The AppImage does not need libfuse2, so it also runs on Arch Linux and Omarchy. It mounts itself
 with `fusermount3` from the `fuse3` package.
 
 On Ubuntu 23.10 or newer and on Debian 13, unprivileged user namespaces are restricted by AppArmor
-and OpenBot exits during launch until you install an AppArmor profile:
+and KiyaCodBots exits during launch until you install an AppArmor profile:
 
 ```bash
 sudo install -m 0644 build/linux/openbot.apparmor /etc/apparmor.d/openbot
@@ -131,10 +135,10 @@ sudo systemctl reload apparmor
 ```
 
 The same file ships inside the AppImage at `resources/linux/openbot.apparmor`. Edit the attachment
-path in the profile if you keep the AppImage outside the usual locations. Do not start OpenBot with
+path in the profile if you keep the AppImage outside the usual locations. Do not start KiyaCodBots with
 `--no-sandbox`: that removes the boundary between a renderer and the rest of the computer.
 
-At each start of a release build (the AppImage, or an extracted AppImage), OpenBot writes
+At each start of a release build (the AppImage, or an extracted AppImage), KiyaCodBots writes
 `~/.local/share/applications/openbot.desktop` and
 `~/.local/share/icons/hicolor/256x256/apps/openbot.png`, and makes the entry the `openbot://` handler with `xdg-mime` (the `x-scheme-handler/openbot` line in
 `~/.config/mimeapps.list`). An extracted AppImage keeps an entry that starts another installed copy.
@@ -145,10 +149,10 @@ and the `mimeapps.list` line to undo it.
 
 #### Theme palette files
 
-OpenBot reads each `<name>.json` file in the `themes` folder of its data folder
-(`~/.config/OpenBot/themes/` on Linux) and lists it under Settings > Appearance > Theme. Another
-program, such as an Omarchy theme script, can write the file. OpenBot follows each change to the
-file with no restart. Replace the file with a rename, so that OpenBot never reads half of it:
+KiyaCodBots reads each `<name>.json` file in the `themes` folder of its data folder
+(`~/.config/KiyaCodBots/themes/` on Linux) and lists it under Settings > Appearance > Theme. Another
+program, such as an Omarchy theme script, can write the file. KiyaCodBots follows each change to the
+file with no restart. Replace the file with a rename, so that KiyaCodBots never reads half of it:
 
 ```json
 {
@@ -175,8 +179,8 @@ The file name is the palette id: lowercase letters, digits and `-`. `appearance`
 `dark`, and selects the base that the colors go over. In a dark palette, `surface` colors cards and
 controls. A light palette makes them lighter than `canvas`, as the light base does, because a light
 theme's `surface` is usually darker than its background. Each color is `#rrggbb` or `#rrggbbaa`.
-OpenBot ignores a file with a missing or different color, and then shows the saved light, dark or
-system choice. While no theme choice is saved, OpenBot shows the first palette.
+KiyaCodBots ignores a file with a missing or different color, and then shows the saved light, dark or
+system choice. While no theme choice is saved, KiyaCodBots shows the first palette.
 
 Remote desktop works on Linux x64 in an X11 session,
 such as Xorg or Xvfb. It does not work under Wayland, and the arm64 AppImage does not include it.
@@ -188,7 +192,7 @@ desktop session on the same host or VM. Google sends the callback to that host t
 
 #### Linux server with no screen
 
-To run OpenBot as an always-on server of your account on a VPS or home server (Ubuntu 24.04 or
+To run KiyaCodBots as an always-on server of your account on a VPS or home server (Ubuntu 24.04 or
 26.04 with systemd), install it from a terminal and sign in with an email code:
 
 ```bash
@@ -225,9 +229,9 @@ nix run github:openbot-hub/openbot
 nix profile install github:openbot-hub/openbot
 ```
 
-`overlays.default` adds `pkgs.openbot`. OpenBot is not free software, so your nixpkgs must allow it,
+`overlays.default` adds `pkgs.openbot`. KiyaCodBots is not free software, so your nixpkgs must allow it,
 for example with `nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "openbot";`.
-Nix installs OpenBot updates. OpenBot does not update itself from the Nix store. On Linux, the Nix
+Nix installs KiyaCodBots updates. KiyaCodBots does not update itself from the Nix store. On Linux, the Nix
 package does not include the remote desktop runtime, because nixpkgs does not have a library that it
 needs.
 
@@ -238,9 +242,9 @@ needs.
 
 ### Agent setup
 
-OpenBot can download a supported provider runtime when you select `Download` in onboarding,
-Settings, agent setup, or the model picker. OpenBot prefers its managed CLI. Explicit `OPENBOT_*_PATH` overrides take precedence; a compatible
-system CLI is used when no managed copy is available. OpenBot checks for a newer provider CLI
+KiyaCodBots can download a supported provider runtime when you select `Download` in onboarding,
+Settings, agent setup, or the model picker. KiyaCodBots prefers its managed CLI. Explicit `OPENBOT_*_PATH` overrides take precedence; a compatible
+system CLI is used when no managed copy is available. KiyaCodBots checks for a newer provider CLI
 release at startup and every hour, and `Check for updates` in a provider's actions menu checks at
 once. Updates install the latest upstream release without changing the user’s system CLI; the
 version in `native-runtime.lock.json` is only the first-install fallback.
@@ -260,87 +264,87 @@ curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 Install Grok CLI following the [Grok Build documentation](https://docs.x.ai/build/overview), then
-authenticate with `grok login` or set `XAI_API_KEY` in the environment used to launch OpenBot.
+authenticate with `grok login` or set `XAI_API_KEY` in the environment used to launch KiyaCodBots.
 
-OpenBot downloads and pins the OpenCode CLI, like Codex, Claude, and Grok. OpenCode's free models
-need no account and no sign-in: select OpenCode, click Connect, and OpenBot reads the models that
+KiyaCodBots downloads and pins the OpenCode CLI, like Codex, Claude, and Grok. OpenCode's free models
+need no account and no sign-in: select OpenCode, click Connect, and KiyaCodBots reads the models that
 the CLI advertises. To use the paid OpenCode Go models, click Sign in on the OpenCode row and
-paste a Go key from [opencode.ai/auth](https://opencode.ai/auth). OpenBot encrypts the key on this
-computer and gives it only to the local CLI. OpenBot supports OpenCode Go only: the Zen models a
+paste a Go key from [opencode.ai/auth](https://opencode.ai/auth). KiyaCodBots encrypts the key on this
+computer and gives it only to the local CLI. KiyaCodBots supports OpenCode Go only: the Zen models a
 Go key does not buy stay out of the picker. Models with the Free label in the model picker need no
 sign-in. Other models need a sign-in with their provider: a Go key for the `opencode-go/` models, or
 `opencode auth login` in a terminal for OpenCode Zen and third-party providers. Without it, the turn
-fails with an error that names the provider. If you installed OpenCode yourself, OpenBot
+fails with an error that names the provider. If you installed OpenCode yourself, KiyaCodBots
 keeps that install and offers no download. Set `OPENBOT_OPENCODE_PATH` to select an executable
 outside your shell's search path. Remote OpenCode agents require Team API v4; older clients do not
 show these agents.
 
-Gemini uses a Google AI Pro or Ultra plan. OpenBot downloads Google's Antigravity CLI on this
-computer when you select Download on the Gemini row, because Google's license does not let OpenBot
-include it. Sign in opens Google's sign-in page in your browser. OpenBot never uses an
+Gemini uses a Google AI Pro or Ultra plan. KiyaCodBots downloads Google's Antigravity CLI on this
+computer when you select Download on the Gemini row, because Google's license does not let KiyaCodBots
+include it. Sign in opens Google's sign-in page in your browser. KiyaCodBots never uses an
 `antigravity` command on your search path, because the Antigravity editor installs a command with
 that name. Set `OPENBOT_ANTIGRAVITY_PATH` to select an Antigravity CLI 1.5.3 or later executable
-yourself. OpenBot reads its version with `--version`. When that path is set, OpenBot uses only
+yourself. KiyaCodBots reads its version with `--version`. When that path is set, KiyaCodBots uses only
 it. Connect remains available in the host's local Server settings > Providers screen. Remote
 settings cannot perform Google sign-in; use a browser on the host. See
 [Gemini setup and download recovery](docs/architecture/providers.md#gemini) for the required
 layout, the reported IPv6 download failure, and checks that do not change host networking.
 
-Cursor uses a Cursor plan or a Cursor API key. OpenBot downloads and pins the Cursor CLI
+Cursor uses a Cursor plan or a Cursor API key. KiyaCodBots downloads and pins the Cursor CLI
 (`cursor-agent`) when you select Download on the Cursor row in More providers, and starts it with
 `cursor-agent acp`. Sign in opens Cursor's sign-in page in your browser. You can also set
-`CURSOR_API_KEY` in the environment used to launch OpenBot. If you installed `cursor-agent`
-yourself, OpenBot uses it until a download exists. OpenBot never uses the `cursor` command, which
+`CURSOR_API_KEY` in the environment used to launch KiyaCodBots. If you installed `cursor-agent`
+yourself, KiyaCodBots uses it until a download exists. KiyaCodBots never uses the `cursor` command, which
 starts the Cursor editor. Set `OPENBOT_CURSOR_PATH` to select an executable yourself. Cursor
 agents stay on this computer: team members do not see them.
 
 Cline uses a Cline account, which has free models with limits for each model. The provider of a
 free model can use your prompts to train models. With a ClinePass subscription, select a model with
-"(ClinePass)" in its name: it runs on the subscription, and other paid models use Cline Credits. OpenBot downloads and pins the Cline CLI (`cline`) when you
+"(ClinePass)" in its name: it runs on the subscription, and other paid models use Cline Credits. KiyaCodBots downloads and pins the Cline CLI (`cline`) when you
 select Download on the Cline row in More providers, and starts it with `cline --acp`. Sign in opens
 Cline's sign-in page in your browser. You can also set `CLINE_API_KEY` in the environment used to
-launch OpenBot. If you installed `cline` 3.0.68 or newer yourself, OpenBot uses it until a download
+launch KiyaCodBots. If you installed `cline` 3.0.68 or newer yourself, KiyaCodBots uses it until a download
 exists. Set `OPENBOT_CLINE_PATH` to select an executable yourself. Cline agents stay on this
 computer: team members do not see them.
 
-Kimi uses a Kimi Code account. OpenBot downloads and pins the Kimi Code CLI (`kimi`) when you select
+Kimi uses a Kimi Code account. KiyaCodBots downloads and pins the Kimi Code CLI (`kimi`) when you select
 Download on the Kimi row in More providers, and starts it with `kimi acp`. Sign in runs `kimi login`,
 which opens Kimi's sign-in page in your browser. If you installed `kimi` 1.52.0 or newer yourself,
-OpenBot uses it until a download exists. Set `OPENBOT_KIMI_PATH` to select an executable yourself.
+KiyaCodBots uses it until a download exists. Set `OPENBOT_KIMI_PATH` to select an executable yourself.
 When a Full access Kimi agent changes its model, the CLI saves that model as its default in
 `~/.kimi/config.toml`, so a Kimi session that you start in a terminal also uses it. Kimi agents run
 on this computer. Team members see them when their app supports Kimi.
 
-Devin uses a Devin account. OpenBot downloads and pins the Devin CLI (`devin`) when you select
+Devin uses a Devin account. KiyaCodBots downloads and pins the Devin CLI (`devin`) when you select
 Download on the Devin row in More providers, and starts it with `devin acp`. Sign in opens Devin's
-sign-in page in your browser. If you installed `devin` yourself, OpenBot uses it until a download
+sign-in page in your browser. If you installed `devin` yourself, KiyaCodBots uses it until a download
 exists. Set `OPENBOT_DEVIN_PATH` to select an executable yourself. Devin agents run on this computer.
 Team members see them when their app supports Devin.
 
-GitHub Copilot uses a GitHub account with a Copilot plan. OpenBot downloads and pins the GitHub
+GitHub Copilot uses a GitHub account with a Copilot plan. KiyaCodBots downloads and pins the GitHub
 Copilot CLI (`copilot`) when you select Download on the GitHub Copilot row in More providers, and
 starts it with `copilot --acp`. Sign in opens GitHub's sign-in page in your browser. The CLI keeps
 the sign-in in the system keychain. If `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` is set
-for OpenBot, the CLI uses that token instead, and Disconnect cannot remove it. If you installed
-`copilot` yourself, OpenBot uses it until a download exists. Set `OPENBOT_COPILOT_PATH` to select
+for KiyaCodBots, the CLI uses that token instead, and Disconnect cannot remove it. If you installed
+`copilot` yourself, KiyaCodBots uses it until a download exists. Set `OPENBOT_COPILOT_PATH` to select
 an executable yourself. Copilot agents run on this computer. Team members see them when their app
 supports GitHub Copilot.
 
-Mistral uses a Mistral account or a Mistral API key. OpenBot downloads and pins Mistral Vibe's ACP
+Mistral uses a Mistral account or a Mistral API key. KiyaCodBots downloads and pins Mistral Vibe's ACP
 server (`vibe-acp`) when you select Download on the Mistral row in More providers. Sign in opens
 Mistral's sign-in page in your browser. Vibe saves an API key in the system keychain, or in
-`~/.vibe/.env` when there is no keychain. If `MISTRAL_API_KEY` is set for OpenBot, Vibe uses that key,
-and Disconnect cannot remove it. OpenBot turns off Vibe's telemetry, and turns on Vibe's model
+`~/.vibe/.env` when there is no keychain. If `MISTRAL_API_KEY` is set for KiyaCodBots, Vibe uses that key,
+and Disconnect cannot remove it. KiyaCodBots turns off Vibe's telemetry, and turns on Vibe's model
 catalogue, so the model picker shows the models of your Mistral account, not only Mistral Medium 3.5. If you installed `vibe-acp`
-yourself, OpenBot uses it until a download exists. Set `OPENBOT_MISTRAL_PATH` to select an executable
+yourself, KiyaCodBots uses it until a download exists. Set `OPENBOT_MISTRAL_PATH` to select an executable
 yourself. When a Full access Mistral agent changes its model or thinking level, Vibe saves it as its
 default in `~/.vibe/config.toml`. Mistral agents run on this computer. Team members see them when
 their app supports Mistral.
 
 Hermes uses the Hermes Agent (`hermes`) that you install yourself, with your own `~/.hermes` (or
-`$HERMES_HOME`): its memories, skills, sign-ins and `SOUL.md` apply to OpenBot agents too. OpenBot
+`$HERMES_HOME`): its memories, skills, sign-ins and `SOUL.md` apply to KiyaCodBots agents too. KiyaCodBots
 does not update Hermes. When it is missing on macOS, Linux or a server, Download on the Hermes row runs
-the official Hermes installer; on Windows, the row opens the installation guide. OpenBot
+the official Hermes installer; on Windows, the row opens the installation guide. KiyaCodBots
 starts it with `hermes acp`. Sign in runs `hermes auth add nous` for a Nous Portal plan, or run
 `hermes setup` in a terminal for other providers. The model menu lists the models of each provider
 that Hermes is signed in to. Hermes reads `AGENTS.md` only in a workspace with no `.hermes.md`, and
@@ -348,28 +352,28 @@ that Hermes is signed in to. Hermes reads `AGENTS.md` only in a workspace with n
 Team members see the host's Hermes agents when their app uses Team API protocol 8 or newer.
 
 On Windows, install the native CLI and make sure `codex`, `claude`, or `grok` is available in PowerShell.
-Claude Code also requires Git for Windows. Then authenticate the installed CLI and restart OpenBot.
+Claude Code also requires Git for Windows. Then authenticate the installed CLI and restart KiyaCodBots.
 
 Bun and Node.js are not required when using an installed release. Optional Computer Use works on
 macOS, Windows and Linux, and the release carries the driver, so there is nothing to install. Only
 macOS asks for a permission for it: Screen Recording and Accessibility.
 
-OpenBot uses the existing local CLI login. It does not copy provider credentials. Grok's
+KiyaCodBots uses the existing local CLI login. It does not copy provider credentials. Grok's
 `XAI_API_KEY` and per-session MCP bearer tokens are never persisted or logged. Each provider's terms
 apply to your sign-in. See [provider terms](docs/provider-terms.md) for Claude subscriptions.
 
 For setup problems, data reset, and uninstall instructions, see
-[Troubleshooting](docs/TROUBLESHOOTING.md). OpenBot's data and network behavior is documented in
+[Troubleshooting](docs/TROUBLESHOOTING.md). KiyaCodBots's data and network behavior is documented in
 [Privacy](PRIVACY.md).
 
 ## Obsidian plugin
 
-Install [OpenBot for Obsidian](https://community.obsidian.md/plugins/openbot) from **Settings → Community plugins**.
-Run **OpenBot: Open chat** in the Obsidian command palette. Sign in with an email code.
+Install [KiyaCodBots for Obsidian](https://community.obsidian.md/plugins/openbot) from **Settings → Community plugins**.
+Run **KiyaCodBots: Open chat** in the Obsidian command palette. Sign in with an email code.
 Choose a server and an agent. Type a message. Use **Attach note** or **Attach selection** to
 add text from the open Markdown note. Review the attachment before you select **Send**.
 
-You need an OpenBot account and access to a server. You can run the server on your computer
+You need an KiyaCodBots account and access to a server. You can run the server on your computer
 or a VPS. Hosting and model providers can charge for use. You do not need Obsidian Sync or
 a vault API plugin.
 
@@ -414,7 +418,7 @@ lists from the main checkout when they are missing, installs dependencies, migra
 and seeds the isolated profile. Set it as the worktree setup command of your agent harness.
 
 On macOS, a worktree's `node_modules` uses almost no new disk space. Bun clones packages from its
-cache, and the root `postinstall` clones Electron from `~/Library/Caches/OpenBot/electron-dist`.
+cache, and the root `postinstall` clones Electron from `~/Library/Caches/KiyaCodBots/electron-dist`.
 `du` still shows the full size of each clone.
 The first install of an Electron version extracts it once and saves it there. Delete the directory
 to clear the cache; an entry that nobody used for 30 days is removed by the next save.
@@ -424,11 +428,11 @@ To reset only the local development state, quit the dev app and test client, the
 The command deletes the app and test-client development profiles plus the legacy host profile,
 including `openbot.db` and its WAL files. It prints each profile before it deletes it, and it
 deletes nothing while a dev app has one of them open. It does not change the production profile,
-the worktree profiles that `bun run dev` opens (`OpenBot Dev wt-<hash>`), agent workspaces,
+the worktree profiles that `bun run dev` opens (`KiyaCodBots Dev wt-<hash>`), agent workspaces,
 `~/.codex`, or `~/.claude`.
 
 `bun run dev` seeds a development profile it creates, so a first start already shows this data.
-`bun run dev:seed` replaces the shared `OpenBot Dev` profile. To use it, quit the dev app, then run:
+`bun run dev:seed` replaces the shared `KiyaCodBots Dev` profile. To use it, quit the dev app, then run:
 
 ```bash
 bun run dev:seed
@@ -451,7 +455,7 @@ Use `bun run dev:seed --dry-run` to inspect the target and fixture counts withou
 
 ### Marketplace launch catalog
 
-Seed the approved OpenBot team catalog locally with `bun run marketplace:seed:local`, then start or reuse `bun run dev`. Search **OpenBot** in Marketplace to review its Skills and Agents. This seed adds catalog records without resetting app data.
+Seed the approved KiyaCodBots team catalog locally with `bun run marketplace:seed:local`, then start or reuse `bun run dev`. Search **KiyaCodBots** in Marketplace to review its Skills and Agents. This seed adds catalog records without resetting app data.
 
 `bun run marketplace:build` creates the launch bundles. `bun run marketplace:publish:production` is a dry run; production writes require explicit flags and admin credentials. See the [catalog and publication guide](marketplace/production-catalog/README.md).
 
@@ -473,9 +477,9 @@ Optional scripts, references, and assets follow the Codex skill folder structure
 
 ## Import agents from Grok Bot
 
-Open **Server settings → Import** on this computer, or on a joined server in the desktop app or the browser client. Every member of a server can import, not only an owner or admin. Add the [OpenBot export agent](https://x.ai/bot/pOUBH2kQK8CKvM7nW8stG) to Grok Bot and say "Export my agents for OpenBot". It saves one `.zip` file to Downloads. Choose that file in OpenBot, select the agents, and import them.
+Open **Server settings → Import** on this computer, or on a joined server in the desktop app or the browser client. Every member of a server can import, not only an owner or admin. Add the [KiyaCodBots export agent](https://x.ai/bot/pOUBH2kQK8CKvM7nW8stG) to Grok Bot and say "Export my agents for KiyaCodBots". It saves one `.zip` file to Downloads. Choose that file in KiyaCodBots, select the agents, and import them.
 
-The import adds each agent's name, instructions, avatar, skills, routines, and memories. Workspace files are copied to `imported/` in the agent's workspace if you included them. Chat history is not copied: the export agent keeps the important facts as memories. For this computer, the file is read here and is not uploaded, and it has no size limit: OpenBot reads it from disk one file at a time and skips an agent whose files do not fit in the free disk space. For a joined server, the file goes to the computer that runs that server through the encrypted host connection, in parts, so it has no size limit either; the server must have free disk space for it. A server on an older version of OpenBot takes a file of at most 100 MB. A member's import uses a skill that the server already has instead of changing it. The export skill and its format are in [`resources/agent-import/grok-bot/SKILL.md`](resources/agent-import/grok-bot/SKILL.md).
+The import adds each agent's name, instructions, avatar, skills, routines, and memories. Workspace files are copied to `imported/` in the agent's workspace if you included them. Chat history is not copied: the export agent keeps the important facts as memories. For this computer, the file is read here and is not uploaded, and it has no size limit: KiyaCodBots reads it from disk one file at a time and skips an agent whose files do not fit in the free disk space. For a joined server, the file goes to the computer that runs that server through the encrypted host connection, in parts, so it has no size limit either; the server must have free disk space for it. A server on an older version of KiyaCodBots takes a file of at most 100 MB. A member's import uses a skill that the server already has instead of changing it. The export skill and its format are in [`resources/agent-import/grok-bot/SKILL.md`](resources/agent-import/grok-bot/SKILL.md).
 
 ## Commands
 
@@ -489,16 +493,16 @@ When a dev command or the dev app does not behave as expected, read
 
 | Command | Purpose |
 | --- | --- |
-| `bun run dev` | Start the local Auth API, Signal service, and Electron client with renderer HMR on its app profile. Ports are allocated through the dev registry, so a sibling worktree never takes one this stack won. It refuses a second stack in the same worktree unless you pass `--force`. Each worktree opens a profile of its own, keyed to its path; `--shared` opens the shared `OpenBot Dev` profile instead. The main window opens behind the active app and does not take the keyboard focus, also after each `src/main` rebuild, so a stack that an agent starts does not interrupt your work in another app. In this mode the main window is not throttled when other windows cover it, so automation stays fast; `--foreground` opens it in front with focus, as before. `--isolated` is still accepted and changes nothing. A profile that you used before stays on disk unchanged. `--hosting=test` signs the app in to the `test` account Worker, on a profile that all worktrees share, so that a hosted server is a real VM; see [docs/hosted-servers.md](docs/hosted-servers.md#real-servers-from-a-development-build). A profile that does not exist yet is seeded with the showcase data of `bun run dev:seed` before the client starts, so a first start never opens an empty app; an existing profile is left as it is. An isolated profile still shares the computer's provider CLI store, so it does not download the pinned CLIs again, and a provider CLI Delete in the dev app also removes it from the installed app. Before it starts, it runs `bun install --frozen-lockfile` and `bun run api:migrate:local` only when `bun.lock`, a workspace `package.json`, a patch, or a migration changed since their last successful run. The stamps are in `node_modules` and `apps/auth-api/.wrangler/state/v3/d1`, and each `bun install` writes the install stamp too; delete one to run its step again. |
-| `bun run preview` | Preview the built Electron client with the green preview icon. It runs the real app on the shared `OpenBot Dev` profile and applies the migrations of this checkout to its database, and `main` then cannot open that database. Do not run it from a branch that adds a migration; use Storybook or `bun run dev` to see that UI. |
+| `bun run dev` | Start the local Auth API, Signal service, and Electron client with renderer HMR on its app profile. Ports are allocated through the dev registry, so a sibling worktree never takes one this stack won. It refuses a second stack in the same worktree unless you pass `--force`. Each worktree opens a profile of its own, keyed to its path; `--shared` opens the shared `KiyaCodBots Dev` profile instead. The main window opens behind the active app and does not take the keyboard focus, also after each `src/main` rebuild, so a stack that an agent starts does not interrupt your work in another app. In this mode the main window is not throttled when other windows cover it, so automation stays fast; `--foreground` opens it in front with focus, as before. `--isolated` is still accepted and changes nothing. A profile that you used before stays on disk unchanged. `--hosting=test` signs the app in to the `test` account Worker, on a profile that all worktrees share, so that a hosted server is a real VM; see [docs/hosted-servers.md](docs/hosted-servers.md#real-servers-from-a-development-build). A profile that does not exist yet is seeded with the showcase data of `bun run dev:seed` before the client starts, so a first start never opens an empty app; an existing profile is left as it is. An isolated profile still shares the computer's provider CLI store, so it does not download the pinned CLIs again, and a provider CLI Delete in the dev app also removes it from the installed app. Before it starts, it runs `bun install --frozen-lockfile` and `bun run api:migrate:local` only when `bun.lock`, a workspace `package.json`, a patch, or a migration changed since their last successful run. The stamps are in `node_modules` and `apps/auth-api/.wrangler/state/v3/d1`, and each `bun install` writes the install stamp too; delete one to run its step again. |
+| `bun run preview` | Preview the built Electron client with the green preview icon. It runs the real app on the shared `KiyaCodBots Dev` profile and applies the migrations of this checkout to its database, and `main` then cannot open that database. Do not run it from a branch that adds a migration; use Storybook or `bun run dev` to see that UI. |
 | `bun run mobile:go` | Start the mobile app in Expo Go and clear the Metro cache. When the branch name ends in `-<number>`, such as `mobile-triage-12555`, Expo Go shows the server as `Issue #12555`; on other branches it shows the branch name. Expo Go shows only one server for each name, so each worktree gets its own name and the servers of all worktrees show. Set `OPENBOT_EXPO_SESSION_NAME` to use a different name. |
 | `bun mobile:ios` | Build and launch the iOS simulator app without RocketSim. |
-| `bun run dev:remote <ssh host> [issue number \| branch \| worktree path]` | Run the desktop dev app on this computer with the code of a worktree on another computer, for example a Mac on the same Tailscale network. With no worktree argument, it lists the open T3 Code threads of that host that have a worktree, as `WORKTREE_NAME | THREAD_TITLE` (read-only from `~/.t3/userdata/statev2.sqlite` on the host; the worktrees by branch when it cannot read them), and you choose one with ↑/↓ and Enter. Otherwise it finds the worktree on that host whose branch ends with `-<issue number>`, or that has the given branch (`--root=<folder>`, default `~/.t3/worktrees/openbot`). It fetches the commit over SSH into a local mirror worktree in the OpenBot cache folder (`~/Library/Caches/OpenBot/dev-remote/<host>/<name>` on macOS, `$XDG_CACHE_HOME/openbot/dev-remote` or `~/.cache/openbot/dev-remote` on Linux; also in `git worktree list`), copies the uncommitted files with `rsync` (without the files that git ignores on either computer), installs the dependencies and applies the migrations, and starts `bun run dev app --foreground` there. A file watcher on the host syncs each later change, so HMR shows the edits of the agent on the host. Do not edit the mirror: the next sync replaces it. Each mirror has its own dev profile. Ctrl+C stops the app and the sync. `--dry-run` shows the worktree and the mirror only. Mirrors stay after a stop, so the next start is fast. `bun run dev:remote <ssh host> --prune` removes each mirror of that host whose worktree no longer exists there: the mirror worktree, its `refs/dev-remote/<host>/<name>` ref and its dev profile. It checks the exact remote path that each mirror recorded, skips a mirror with no record or whose dev app runs, and removes nothing when it cannot reach the host; with `--dry-run` it only lists them. |
+| `bun run dev:remote <ssh host> [issue number \| branch \| worktree path]` | Run the desktop dev app on this computer with the code of a worktree on another computer, for example a Mac on the same Tailscale network. With no worktree argument, it lists the open T3 Code threads of that host that have a worktree, as `WORKTREE_NAME | THREAD_TITLE` (read-only from `~/.t3/userdata/statev2.sqlite` on the host; the worktrees by branch when it cannot read them), and you choose one with ↑/↓ and Enter. Otherwise it finds the worktree on that host whose branch ends with `-<issue number>`, or that has the given branch (`--root=<folder>`, default `~/.t3/worktrees/openbot`). It fetches the commit over SSH into a local mirror worktree in the KiyaCodBots cache folder (`~/Library/Caches/KiyaCodBots/dev-remote/<host>/<name>` on macOS, `$XDG_CACHE_HOME/openbot/dev-remote` or `~/.cache/openbot/dev-remote` on Linux; also in `git worktree list`), copies the uncommitted files with `rsync` (without the files that git ignores on either computer), installs the dependencies and applies the migrations, and starts `bun run dev app --foreground` there. A file watcher on the host syncs each later change, so HMR shows the edits of the agent on the host. Do not edit the mirror: the next sync replaces it. Each mirror has its own dev profile. Ctrl+C stops the app and the sync. `--dry-run` shows the worktree and the mirror only. Mirrors stay after a stop, so the next start is fast. `bun run dev:remote <ssh host> --prune` removes each mirror of that host whose worktree no longer exists there: the mirror worktree, its `refs/dev-remote/<host>/<name>` ref and its dev profile. It checks the exact remote path that each mirror recorded, skips a mirror with no record or whose dev app runs, and removes nothing when it cannot reach the host; with `--dry-run` it only lists them. |
 | `bun run dev:mobile` | Start or reuse this worktree's `bun run dev` stack, build and launch the iOS simulator app, and pair them without a QR scan. The desktop issues a Mobile Connect ticket over CDP, and `simctl openurl` opens the link in the development build, which accepts only loopback or private-network account services. Other arguments go to `bun mobile:ios`. `--pair-only` pairs an app that already runs; `--simulator=<udid>` chooses which of several booted simulators to pair; the build installs on the simulator that Expo chooses, so also pass `--device=<udid>` or boot only one simulator. `--tunnel` starts the dev stack with `--tunnel`. `--release` builds the Release configuration without Metro and pairs after the install; with `--release` or `--tunnel`, tap Connect in the simulator app to pair it. It stops when the Metro port is already in use, because another worktree's Metro would serve the same app id; pass `--port=<n>` then. |
 | `bun run mobile:ios:build:local` | Build a production iOS `.ipa` locally for upload with Transporter. See [TestFlight setup](apps/mobile/README.md#local-testflight-build). |
 | `bun run mobile:ios:release:testflight` | Start the GitHub Actions iOS build from `main` and upload to TestFlight. Requires authenticated GitHub CLI. See [iOS release setup](apps/mobile/README.md#github-actions-testflight-release). |
 | `bun mobile:ios:rocketsim` | Start RocketSim and build and launch the iOS simulator app with RocketSim Connect. See [mobile setup](apps/mobile/README.md#development). |
-| `bun run mobile:go:tunnel` | Start the mobile app in Expo Go through a Metro tunnel and clear the cache. The OpenBot API and Signal still need their own reachable addresses. |
+| `bun run mobile:go:tunnel` | Start the mobile app in Expo Go through a Metro tunnel and clear the cache. The KiyaCodBots API and Signal still need their own reachable addresses. |
 | `bun run dev:api` | Start the TanStack Start API and its local D1 database on `127.0.0.1:3100`. |
 | `bun run --cwd apps/obsidian-plugin build` | Package the Obsidian sidebar in `apps/obsidian-plugin/dist/openbot.zip`. |
 | `bun run test:obsidian -- --obsidian=<executable> --auth-api=<local-url> --server=<name> --agent=<name> --allow-mutations` | Test the plugin in a new vault. Send a sample selection to a development agent. |
@@ -528,7 +532,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run dev:test-client` | Start the Auth API, Signal service, local instance, and an isolated second client for team testing. |
 | `bun run dev:seed` | Replace only the app development profile with durable showcase data. `--if-missing` keeps an existing profile, which is how `bun run dev` seeds a first start. `--scale=agents:N,messages:M,channels:C,channelMessages:K,attachments:A` adds generated agents, chat history, channel history and large images to the showcase data, for memory and CPU measurements. |
 | `bun run dev:reset` | Delete the local app, test-client, and legacy host development state. It refuses while a dev app has one of these profiles open. |
-| `bun run dev:status` | Print, as JSON, every dev stack and dev app instance live on this machine: services, ports, pids, which of them belong to this worktree, and which are orphaned - a supervisor that is gone with its children still holding the ports. Each recorded process carries the state a stop command acts on: `live`, `gone` with `groupLive` for a survivor of a dead leader, and `unverified` for a pid this machine cannot date. `registryDirectory` is the directory it read: `~/Library/Caches/OpenBot/dev` on macOS, `$XDG_RUNTIME_DIR/openbot-dev` (else `~/.cache/openbot/dev`) on Linux, `%LOCALAPPDATA%\OpenBot\openbot-dev-instances` on Windows, or `OPENBOT_DEV_REGISTRY_DIR` when set. It does not depend on `TMPDIR`. |
+| `bun run dev:status` | Print, as JSON, every dev stack and dev app instance live on this machine: services, ports, pids, which of them belong to this worktree, and which are orphaned - a supervisor that is gone with its children still holding the ports. Each recorded process carries the state a stop command acts on: `live`, `gone` with `groupLive` for a survivor of a dead leader, and `unverified` for a pid this machine cannot date. `registryDirectory` is the directory it read: `~/Library/Caches/KiyaCodBots/dev` on macOS, `$XDG_RUNTIME_DIR/openbot-dev` (else `~/.cache/openbot/dev`) on Linux, `%LOCALAPPDATA%\KiyaCodBots\openbot-dev-instances` on Windows, or `OPENBOT_DEV_REGISTRY_DIR` when set. It does not depend on `TMPDIR`. |
 | `bun run dev:verify` | Print a stable JSON verification plan for this worktree: `ready`/`reasons` for safe checks, setup state, changed files and affected surfaces, nearby tests, runtime state, `qa.required`/`qa.ready`/`qa.reasons`, the renderer QA loop, safe `runnableCommands`, and all suggested `commands`. Add `--run` to execute only the safe non-mutating checks in the plan. Renderer QA follows `snapshot → action with --wait-for → snapshot → screenshot` when appearance matters. |
 | `bun run dev:extension` | Open Chrome for Testing with the browser extension for this worktree's running `bun run dev` stack: it builds the extension for the stack's Auth API, loads it in a profile of its own (`.openbot-build/dev-extension-chrome`), and signs the side panel in to the dev host's account. Chrome stays open. Run it again after an extension change: it rebuilds the extension and reloads it in the open Chrome. `--fresh` starts with an empty profile, `--signed-out` leaves the side panel signed out, `--email=<address>` signs in another account, and `--browser=<path>` names the browser (default: Playwright's Chromium; branded Chrome does not load an unpacked extension from the command line). |
 | `bun run dev:restart-client` | Restart only the test client of this worktree's `dev:test-client` stack. The host and the other services stay live. The supervisor stops its own test-client child by PID and starts it again. Not on Windows. |
@@ -542,11 +546,11 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run dev:bench` | Run repeatable RAM and CPU scenarios on the built app (`bun run build` first). Each run seeds a bench profile of its own, starts the built app, samples the process tree every second (resident memory, macOS physical footprint and CPU per process kind, provider memory per CLI) with the main-process and page heaps, drives the scenario, and reads a settled state after garbage collection. `--scenario=<id\|prefix\|all>` (required; without it the command lists the scenarios), `--runs=<n>` (default 3; the report shows the median and range), `--label=<name>`, `--compare=<report.json>`, `--cpu-profile` (records the app window's JavaScript for 15 s after the first run settles, as a `.cpuprofile` for DevTools), `--frames` (counts frames slower than 17 ms and 50 ms while the scenario runs; the loop keeps the renderer drawing, so CPU readings rise) and `--call-counts` (V8 call counts per function while the scenario runs, top 25 in a `-call-counts.json` file; slows JavaScript). Every run also reports the startup marks (`startup.*`, ms) and the app window's layout and style recalculation counts, script and task time, and long tasks (`render.*`). Reports go to `.openbot-build/dev-automation/bench/`. Turn scenarios (`s5` to `s9`) use the real claude, opencode and grok CLIs and spend model quota. `s14-agents-100` streams 96 agents at once with a fake Codex (`scripts/dev-automation/bench-fake-codex.ts`) and spends no quota; it reports main-process CPU and event-loop delay and the app window's busy time and lag while the agents stream (`stream.*`), and with `OPENBOT_BENCH_PROFILE_STREAM=1` it writes a `.cpuprofile` of the main process and of the app window for that time. It never touches a dev instance or your own profile, and `bun run dev:stop` stops an app a failed run left behind. |
 | `bun run perf:remote` | Measure how fast a remote client gets into the workspace, and which host requests it sends before and after that point. Start `OPENBOT_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first. The web runs sign in to `/app` as the dev host user and open it in a new browser context each time; the desktop run reads the cold start of the test client, and with `--allow-mutations` each further run reloads its window. `--clients=desktop-start` restarts only the test client (with `--allow-mutations`) and measures from its main process start. `--latency=<ms>` delays the web page's requests and data channel; start the stack with `OPENBOT_DEV_RTT_MS=<ms>` for the same delay in the desktop client, and with `OPENBOT_DEV_CLIENT_TRANSPORT=webrtc` to connect the test client over WebRTC as the dev host user. `--runs=<n>` (default 5), `--label=<name>`, `--clients=web,desktop,desktop-start`, `--api=<url>`, `--compare=<report.json>`, `--browser-executable=<path>`. Writes `report.json` and `waterfall.md` to `.openbot-build/remote-sync-perf/<label>/`. See [remote connect measurement](docs/architecture/servers.md#remote-connect-measurement). |
 | `bun run perf:long-transcript` | Measure the web client with a long chat in Storybook: the open time, loading all older pages with the mouse wheel, scrolling, and a reply that streams at the bottom. Start `bun run storybook` first and pass `--storybook=<url>`. `--messages=160,1000,5000` (even numbers), `--content=rich` (Markdown, code blocks, tables and turn traces; `steps` adds a thinking step to each turn and to the streamed reply; `plain` is the `perf:web` data), `--tokens=<n>` (default 2000), `--phases=history,wheel,stream` (`wheel` needs `history`), `--runs=<n>` (default 3), `--cpu=<slowdown>`, `--out=<folder>`, `--browser-executable=<path>`. Writes `report.json` to `.openbot-build/<folder>/`. |
-| `bun run perf:schedule` | Measure how fast the Schedule page of a joined server opens in the web client and in the desktop test client. Start `OPENBOT_DEV_SYNC_PROFILE=1 OPENBOT_DEV_CLIENT_TRANSPORT=webrtc bun run dev:test-client` in this worktree first; add `OPENBOT_DEV_RTT_MS=<ms>` and `OPENBOT_DEV_DOWNLINK_KBPS=<kbps>` for a slow desktop connection. The web run signs in to `/app` as the dev host user one time and keeps the session in `.openbot-build/routine-schedule-perf/web-session.json`; `--latency=<ms>` delays its data channel. The desktop run selects the joined server (`--host-name=<name>`, default `OpenBot Local Dev Host`) and needs `--allow-mutations`. Each of `--runs=<n>` (default 5) opens the page from the rail and records the time until the routines show, the team requests and bytes, and the blocked frame time. `--clients=web,desktop`, `--label=<name>`, `--compare=<report.json>`. Writes `.openbot-build/routine-schedule-perf/<label>.json`. |
+| `bun run perf:schedule` | Measure how fast the Schedule page of a joined server opens in the web client and in the desktop test client. Start `OPENBOT_DEV_SYNC_PROFILE=1 OPENBOT_DEV_CLIENT_TRANSPORT=webrtc bun run dev:test-client` in this worktree first; add `OPENBOT_DEV_RTT_MS=<ms>` and `OPENBOT_DEV_DOWNLINK_KBPS=<kbps>` for a slow desktop connection. The web run signs in to `/app` as the dev host user one time and keeps the session in `.openbot-build/routine-schedule-perf/web-session.json`; `--latency=<ms>` delays its data channel. The desktop run selects the joined server (`--host-name=<name>`, default `KiyaCodBots Local Dev Host`) and needs `--allow-mutations`. Each of `--runs=<n>` (default 5) opens the page from the rail and records the time until the routines show, the team requests and bytes, and the blocked frame time. `--clients=web,desktop`, `--label=<name>`, `--compare=<report.json>`. Writes `.openbot-build/routine-schedule-perf/<label>.json`. |
 | `bun run check` | Run Biome, both typechecks, offline tests, the browser smoke test, and the production build. |
 | `bun run typecheck` | Check all 15 projects in parallel with a separate incremental cache for each project in this worktree. |
 | `bun run knip:check` | Find unused files, exports, and types, unused or unlisted dependencies, and unresolved imports in all workspaces. CI runs it. |
-| `bun run check:ui` | Check the renderer and shared UI for shared controls, OpenBot icons and palette tokens. Allow direct Kobalte imports only in the primitives of `@openbot/ui`. |
+| `bun run check:ui` | Check the renderer and shared UI for shared controls, KiyaCodBots icons and palette tokens. Allow direct Kobalte imports only in the primitives of `@openbot/ui`. |
 | `bun run check:assets` | Fail when a tracked image or video file is outside the product asset directories. Pull request screenshots go in the pull request body. |
 | `bun run check:doc-links` | Fail when a link in a tracked Markdown file names a Markdown file that does not exist, or an anchor that the file does not have. |
 | `bun run verify:preload` | After `bun run build`, run the built preload with a fake Electron. Fail when it loads a module that a sandboxed preload cannot load, uses `import()`, or exposes a method that `IPC_ENDPOINTS` does not name. |
@@ -561,7 +565,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run test:browser-takeover-deadline` | Run the real attention registry past a provider's tool-call deadline (#9689): a password or takeover card stays open after its call gets the waiting answer, the next call for the tab waits on the same card, a result between calls reaches that call, and the end of the turn closes the card. With no provider deadline, a takeover or a question that the user does not answer in the time limit ends its call; the takeover card stays open past the turn, and the user's later result reaches the agent once as a new message. A Claude question detaches at the limit in the same way. A secret question, or a question in a chat that cannot get a late answer, stays open past the limit until the user answers it or the turn ends. A secure fill that fails gives the page to the user and tells the agent only a fixed reason (#10536). Offline; writes `.openbot-build/browser-takeover-deadline-e2e/report.json`. |
 | `bun run test:browser` | Run the complete local embedded-browser smoke test, including cross-process persistence. Use `--scenario=controls`, `--scenario=tool-boundary`, `--scenario=evaluation`, `--scenario=wait-deadlines`, or `--scenario=popups` for one isolated scenario. |
 | `bun run test:codex` | Probe the real CLI handshake and account without starting a paid turn. |
-| `bun run cua-driver:doctor` | Print, as JSON, which `cua-driver` binary OpenBot would use for Computer Use, and the driver's own `doctor` report. Read-only, and it starts no daemon. `OPENBOT_CUA_DRIVER_PATH` selects a different binary in a checkout; an installed application runs only the driver it was released with. |
+| `bun run cua-driver:doctor` | Print, as JSON, which `cua-driver` binary KiyaCodBots would use for Computer Use, and the driver's own `doctor` report. Read-only, and it starts no daemon. `OPENBOT_CUA_DRIVER_PATH` selects a different binary in a checkout; an installed application runs only the driver it was released with. |
 | `bun run prepare:cua-driver` | Write the pinned Computer Use driver to `build/cua-driver/<platform>/<arch>`, verifying every SHA-256 in `native-runtime.lock.json`. Name another target with `bun scripts/install-cua-driver.ts <platform> <arch>`. Every packaging command runs this first. |
 | `bun run pin:cua-driver <version>` | Print a new `cuaDriver` block for `native-runtime.lock.json` from a published `cua-driver` release. Downloads the release assets of all five targets and hashes each shipped file. |
 | `bun run package` | Build an unpacked local application for the architecture of this Mac. |
@@ -571,7 +575,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run package:linux` | Build an unpacked local Linux x64 application on Linux. |
 | `bun run package:linux:arm64` | Build an unpacked local Linux arm64 application on arm64 Linux. |
 | `bun run package:linux:verify` | Build and verify the Linux x64 application on Linux. Run it under `xvfb-run -a` without a display. |
-| `bun scripts/create-github-app.ts [--org <org>]` | Create the OpenBot GitHub App from `scripts/github-app/manifest.json` with the manifest flow. Prints the Client ID for `src/main/github-connector-config.ts` and writes the app secrets to `~/.config/openbot/github-app-<slug>.json` (mode 0600). Enable Device Flow in the app settings after the run. |
+| `bun scripts/create-github-app.ts [--org <org>]` | Create the KiyaCodBots GitHub App from `scripts/github-app/manifest.json` with the manifest flow. Prints the Client ID for `src/main/github-connector-config.ts` and writes the app secrets to `~/.config/openbot/github-app-<slug>.json` (mode 0600). Enable Device Flow in the app settings after the run. |
 | `bun run release:preflight` | Verify version, Git state, and GitHub release secrets before tagging. |
 | `bun run dist:mac` | Build unsigned local DMG and ZIP update artifacts for this Mac. |
 | `bun run dist:win` | Build an unsigned Windows x64 NSIS installer on Windows. |
@@ -596,7 +600,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run test:provider-detection` | Run local detection, Load models and endpoint Edit against fake OpenAI-compatible servers on this computer: no key in a scan, no redirect, the stored key only to its own origin. Offline; writes `.openbot-build/provider-detection-e2e/report.json`. |
 | `bun run test:storage-live` | **Online/manual:** verify isolated Codex and Claude turns in a temporary SQLite database. |
 
-Publishing never creates a second OpenBot instance. The host keeps its Team API on loopback. A hidden,
+Publishing never creates a second KiyaCodBots instance. The host keeps its Team API on loopback. A hidden,
 sandboxed Electron page connects it to invited clients through WebRTC, directly or through coturn.
 If the data channels take more than two seconds to open, supported peers also try an end-to-end
 encrypted [WebSocket relay](remote/README.md#team-relay) through Signal. Private network mode disables
@@ -609,7 +613,7 @@ current address. Until the restart, the desktop host also keeps the old Signal a
 Signal socket closes with code 1006 again and again.
 
 Production mobile analytics setup and required OpenPanel credentials are documented in
-[OpenBot Mobile](apps/mobile/README.md#openpanel-product-analytics).
+[KiyaCodBots Mobile](apps/mobile/README.md#openpanel-product-analytics).
 
 `mobile:go:tunnel` exposes only the Expo development server. It does not expose the local account
 API, Signal, or TURN. A phone on 5G cannot use the default LAN addresses. For a test across networks,
@@ -627,9 +631,9 @@ only the credential in secure storage for revocation retries at startup, on retu
 and on the next connection attempt. Remote revocation completes when the account API is reachable.
 
 For manual team testing, `bun run dev:test-client` starts a complete two-client harness. The second
-client uses the `OpenBot Dev Test Client wt-<hash>` profile of this worktree (`OpenBot Dev Test Client`
+client uses the `KiyaCodBots Dev Test Client wt-<hash>` profile of this worktree (`KiyaCodBots Dev Test Client`
 with `--shared`) and renderer port 5174. `dev:reset` removes the shared one and the legacy
-`OpenBot Dev Host` profile. It does not remove the downloaded
+`KiyaCodBots Dev Host` profile. It does not remove the downloaded
 provider CLIs, which the whole computer shares. Press `Ctrl+C` in the runner terminal
 to stop only the processes started by that runner, or run `bun run dev:stop` from the worktree once
 that terminal is gone. Never stop a dev stack with `pkill -f electron` or `pkill -f bun`: on a
@@ -651,8 +655,8 @@ The normal `check` command is offline and uses a fake App Server. Manual smoke s
 signed-in subscription and must not run in CI.
 
 Local agents run with the providers' unrestricted execution modes. Each agent starts in its own
-persistent `~/OpenBot/Agents/<agent-id>` workspace and also receives `~/OpenBot/Shared`; routine command
-and filesystem work in both locations runs without OpenBot adding another permission boundary.
+persistent `~/KiyaCodBots/Agents/<agent-id>` workspace and also receives `~/KiyaCodBots/Shared`; routine command
+and filesystem work in both locations runs without KiyaCodBots adding another permission boundary.
 Because these modes are intentionally unrestricted, they also permit host access outside those
 directories when the provider and operating system allow it.
 
@@ -668,7 +672,7 @@ After you publish a server on a Mac, an optional **Set up remote desktop** promp
 Use the permission buttons to open **System Settings → Privacy & Security** on the host. If Sunshine is
 missing from a list, select **Show Sunshine in Finder** and add the bundled `Sunshine.app` with the **+** button.
 macOS can attribute access to the application that starts Sunshine; enable the application named by the
-system prompt. Return to OpenBot to check again. If a restart is required, end remote sessions first.
+system prompt. Return to KiyaCodBots to check again. If a restart is required, end remote sessions first.
 A check never restarts an active session.
 
 Select **Test on this Mac** for a local test. If native checks are unavailable, it tests video only and disables viewer input. After the checks pass, it can test mouse and keyboard too. Select **Test remote desktop** from another computer for a remote test.
@@ -715,7 +719,7 @@ rules for new modules.
 ## Chat attachments
 
 Attach MP3 audio and MOV video through the file picker or drag and drop. The limits are 100 MB per
-file, 250 MB per message, and 10 files per message. OpenBot gives the agent the original file; it does
+file, 250 MB per message, and 10 files per message. KiyaCodBots gives the agent the original file; it does
 not play, decode, transcribe, or validate the recording during import. Damaged recordings can be
 attached for inspection. Analysis depends on the tools available to the agent. Other audio or video
 formats attach as files of other types do (see below). Remote hosts must advertise the
@@ -724,7 +728,7 @@ formats attach as files of other types do (see below). Remote hosts must adverti
 MP4 video uses the same limits and rules as MOV. Remote hosts must also advertise the
 `mp4-attachments` capability.
 
-ZIP archives use the same limits. OpenBot does not extract or inspect an archive: the agent gets the
+ZIP archives use the same limits. KiyaCodBots does not extract or inspect an archive: the agent gets the
 original file and extracts it with its own tools. An agent sends a ZIP archive back with
 `openbot.attach_files_to_response`, and the user downloads it from the chat. Open shows a ZIP
 archive in the file manager instead of opening it. Remote hosts must advertise the `zip-attachments`
@@ -735,25 +739,25 @@ not as an image: providers take only raster images, so the agent reads the SVG t
 in the file manager. Remote hosts must advertise the `svg-attachments` capability.
 
 Files of all other types use the same limits, for example VPN profiles, certificates, and
-infrastructure configuration. OpenBot stores the file unchanged, with no preview, and the agent gets
+infrastructure configuration. KiyaCodBots stores the file unchanged, with no preview, and the agent gets
 its path and reads it with its own tools. Open shows the file in the file manager. Remote hosts must
 advertise the `any-file-attachments` capability. An older host takes only the types above and its
 list of documents, text, data, and source files.
 
 ## Local data and network boundaries
 
-- `~/OpenBot/Agents/<agent-id>` — one working directory per agent. A profile written before the
-  bot-to-agent rename holds them under `~/OpenBot/Bots`; the app moves them on first launch, and a
+- `~/KiyaCodBots/Agents/<agent-id>` — one working directory per agent. A profile written before the
+  bot-to-agent rename holds them under `~/KiyaCodBots/Bots`; the app moves them on first launch, and a
   workspace whose move could not run stays readable where it is.
-- `~/OpenBot/Shared` — files intentionally shared between agents.
-- `~/OpenBot/Shared/Transfers` — managed message snapshots and generated files. Each transfer has
+- `~/KiyaCodBots/Shared` — files intentionally shared between agents.
+- `~/KiyaCodBots/Shared/Transfers` — managed message snapshots and generated files. Each transfer has
   an `.openbot-transfer.json` manifest with ownership, recipients, size, and SHA-256 metadata.
-- `~/OpenBot/Downloads` — embedded-browser downloads.
-- Electron `userData/openbot.db` — the canonical OpenBot event log and projections for agents,
+- `~/KiyaCodBots/Downloads` — embedded-browser downloads.
+- Electron `userData/openbot.db` — the canonical KiyaCodBots event log and projections for agents,
   conversations, provider session bindings, queues, reactions, and attachment indexes.
 - Electron `userData/legacy-backup-v1` — unchanged copies of imported `bots.json` and
   `mailbox.json` files, when these files existed before the SQLite migration.
-- `~/Library/Application Support/OpenBot/provider-runtimes` — the provider CLIs OpenBot downloads
+- `~/Library/Application Support/KiyaCodBots/provider-runtimes` — the provider CLIs KiyaCodBots downloads
   and pins. One store for the whole computer, outside any one profile, so every development profile
   and the packaged app read the same download. `--user-data-dir` keeps the store in that directory
   instead, so an explicitly named profile stays self-contained.
@@ -771,24 +775,24 @@ list of documents, text, data, and source files.
 - `~/.copilot` (or `$COPILOT_HOME`) — settings and session history managed exclusively by the GitHub
   Copilot CLI. Its sign-in is in the system keychain.
 - `~/.vibe` (or `$VIBE_HOME`) — settings, logs and session history managed exclusively by Mistral
-  Vibe. OpenBot makes an empty `trusted_folders.toml` there when it is missing. The sign-in is in the
+  Vibe. KiyaCodBots makes an empty `trusted_folders.toml` there when it is missing. The sign-in is in the
   system keychain, or in `.env`.
 - `~/.hermes` (or `$HERMES_HOME`) — your own Hermes Agent settings, memories, skills, sign-ins and
-  session history. OpenBot reads only the change time of `auth.json`, `.env` and `config.yaml`, to
+  session history. KiyaCodBots reads only the change time of `auth.json`, `.env` and `config.yaml`, to
   see a sign-in.
 
 Deleting an agent removes its workspace, owned generated attachments, and deliveries addressed only
 to that agent. A transfer remains when another agent still uses the same message.
 
-OpenBot keeps one stable local conversation when an agent changes between Codex, Grok, and Claude. Native
+KiyaCodBots keeps one stable local conversation when an agent changes between Codex, Grok, and Claude. Native
 provider session identifiers stay private and are used only to resume provider runtime state.
 
 The Electron renderer is never exposed as a public website. It communicates with local CLI processes
-over stdio. When the owner publishes OpenBot, its authenticated Team API stays on localhost. WebRTC
+over stdio. When the owner publishes KiyaCodBots, its authenticated Team API stays on localhost. WebRTC
 protocol v3 carries RPC, events, and binary files to desktop and mobile clients. Expo Go hosts the
 mobile `RTCPeerConnection` in a hidden Expo DOM component, so mobile uses the same encrypted transport
 without a custom native development build. The account flow connects to
-the configured HTTPS Cloudflare API. The client stores only an encrypted OpenBot session token. One-time codes expire after
+the configured HTTPS Cloudflare API. The client stores only an encrypted KiyaCodBots session token. One-time codes expire after
 10 minutes and are stored only as hashes. A daily maintenance task removes expired or consumed
 authentication records from D1. The embedded browser uses a separate sandboxed Electron session and
 cannot access `window.openbot` or managed local attachments.
@@ -839,14 +843,14 @@ Team for 2 to 25 users), or contact [licenses@openbot.run](mailto:licenses@openb
 available under Apache-2.0.
 See [NOTICE](NOTICE) for attribution and third-party notices.
 
-OpenBot is an independent source-available project and is not affiliated with, endorsed by, or
+KiyaCodBots is an independent source-available project and is not affiliated with, endorsed by, or
 sponsored by OpenAI. OpenAI, ChatGPT, and Codex are used only to describe compatibility with their
 respective products and services.
 
 ### Shared macOS hosts
 
-For one native Standard user per tenant, install the normal OpenBot DMG and the optional
-`OpenBot-Host-<VERSION>-arm64.pkg` from the same release. The Host package provides
+For one native Standard user per tenant, install the normal KiyaCodBots DMG and the optional
+`KiyaCodBots-Host-<VERSION>-arm64.pkg` from the same release. The Host package provides
 `sudo openbot-host setup --create-user client-acme --create-user client-bravo` and
 `sudo openbot-host verify`. `sudo openbot-host status [--json]` and `sudo openbot-host watch`
 show the update phase, the staged version, and each tenant's work state. No Git checkout, Bun,

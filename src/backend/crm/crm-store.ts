@@ -56,7 +56,7 @@ import {
 } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { CrmError } from "./crm-handle";
 
 type CrmErrorKey = Exclude<Extract<keyof SourceMessages, `error.crm.${string}`>, "error.crm.amountDecimals">;
@@ -384,12 +384,12 @@ export const CRM_PAYMENT_SELECT = `SELECT p.*, c.currency, c.number AS customer_
 const ACTIVITY_PAGE_SIZE = 100;
 
 export interface CrmStoreOptions {
-  database: OpenBotDatabase;
+  database: KiyaCodBotsDatabase;
   now: () => Date;
 }
 
 export class CrmStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #now: () => Date;
 
   constructor(options: CrmStoreOptions) {

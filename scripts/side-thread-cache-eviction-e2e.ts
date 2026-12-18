@@ -8,7 +8,7 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/side-thread-cache-eviction-e2e");
 const SIDE_THREAD_MESSAGES = 20;
@@ -47,7 +47,7 @@ const nextMillisecond = () => new Promise((done) => setTimeout(done, 2));
 
 async function runCase(name: CaseName, result: CaseReport): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "openbot-side-thread-eviction-"));
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const published: ConversationSnapshot[] = [];
   const conversation = new ConversationRuntime(

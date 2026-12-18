@@ -74,10 +74,10 @@ try {
   report.sessions = await readJsonl<SessionEntry>(sessionLog);
 
   assert.equal(report.modelListError, null, "Cursor lists its models.");
-  assert.deepEqual(report.models, ["auto"], "OpenBot shows the models that Cursor lists.");
+  assert.deepEqual(report.models, ["auto"], "KiyaCodBots shows the models that Cursor lists.");
   assert.equal(report.threadError, null, "A Cursor agent opens a chat in its own folder.");
-  assert.ok(report.agentFolderMarker, "OpenBot trusts the agent folder for Cursor.");
-  assert.equal(report.startFolderMarker, false, "OpenBot does not trust the folder that it runs in.");
+  assert.ok(report.agentFolderMarker, "KiyaCodBots trusts the agent folder for Cursor.");
+  assert.equal(report.startFolderMarker, false, "KiyaCodBots does not trust the folder that it runs in.");
   assert.ok(
     report.sessions.some((entry) => entry.cwd !== agentFolder && entry.cwd !== realpathSync(process.cwd())),
     "Cursor lists its models in a separate empty folder.",

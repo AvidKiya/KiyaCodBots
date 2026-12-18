@@ -68,7 +68,7 @@ function pluginSource(slug: string, server: PluginSourceServer): PluginSourceFil
     tagline: "Added after the release",
     description: "A plugin that the catalog adds after the client release.",
     category: "productivity",
-    creatorName: "OpenBot",
+    creatorName: "KiyaCodBots",
     iconUrl: null,
     version: "1.0.0",
     prompts: [{ id: "prompt-try", text: "Try the new app." }],

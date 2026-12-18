@@ -15,7 +15,7 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { RoutineTimer } from "../src/backend/routine-timer";
@@ -60,7 +60,7 @@ const cases: CaseResult[] = [];
 async function openFixture(access: AgentAccess = "full", limited = false): Promise<Fixture> {
   const root = await mkdtemp(join(tmpdir(), "openbot-routine-check-script-"));
   ownedRoots.push(root);
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
   await runCauseEffect(store.initialize());

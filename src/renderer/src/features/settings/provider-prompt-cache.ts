@@ -1,4 +1,4 @@
-import type { OpenBotDesktopApi, PromptCacheTtl } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi, PromptCacheTtl } from "@openbot/contracts/ipc";
 import type {
   ProviderCacheExpiryCompaction,
   ProviderPromptCache,
@@ -7,7 +7,7 @@ import { useText } from "@openbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostPromptCacheTtlCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getPromptCacheTtl" | "setPromptCacheTtl" | "getCacheExpiryCompaction" | "setCacheExpiryCompaction"
 >;
 

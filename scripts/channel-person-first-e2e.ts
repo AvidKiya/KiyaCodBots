@@ -11,7 +11,7 @@ import { ChannelService } from "../src/backend/channel-service";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-person-first-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -47,7 +47,7 @@ const workers = [agent("agent-one", "Ana"), agent("agent-two", "Ben"), agent("ag
 const agents = [lead, ...workers];
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-channel-person-first-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 let channels: ChannelService | null = null;
 
 const active = (assignment: ChannelAssignment) =>

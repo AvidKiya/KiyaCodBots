@@ -72,7 +72,7 @@ import {
 } from "@openbot/contracts/team-protocol/sync-v1";
 import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
 import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { decodeRemoteCrmCustomerPage } from "@openbot/team-client/crm-decoding";
 import { createSyncClient, type SyncClient, type SyncCollection, type SyncLog } from "@openbot/team-client/sync-client";
 import { channelPageFromSync, conversationPageFromSync } from "@openbot/team-client/sync-pages";
@@ -92,7 +92,7 @@ import { decodeConversationPageFromHost, decodeConversationReadStates } from "./
 import { decodeRemoteBody } from "./remote-server-http";
 import { addRemotePreviewUrls } from "./remote-server-urls";
 
-const logger = createOpenBotLogger("remote-sync");
+const logger = createKiyaCodBotsLogger("remote-sync");
 
 const REMOTE_SYNC_SCOPES_PER_SERVER = 8;
 export const REMOTE_SYNC_CONVERSATION_ROWS = 50;

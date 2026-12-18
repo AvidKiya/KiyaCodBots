@@ -95,7 +95,7 @@ export const messages = {
   "browser.secret.saveHintLocal": "عامل‌ها می‌توانند بدون پرسیدن دوباره وارد شوند.",
   "browser.secret.saveHintRemote": "روی {server} نگهداری می‌شود تا عامل‌ها بتوانند وارد شوند.",
   "browser.secret.saveBlockedRole": "فقط مالک یا مدیر {server} می‌تواند در صندوقچه آن ذخیره کند.",
-  "browser.secret.saveBlockedVersion": "برای ذخیره رمزها، OpenBot را روی {server} به‌روز کنید.",
+  "browser.secret.saveBlockedVersion": "برای ذخیره رمزها، KiyaCodBots را روی {server} به‌روز کنید.",
   "browser.secret.signInPage": "صفحه ورود",
   "browser.secret.openSignInPage": "باز کردن صفحه ورود در مرورگر",
   "browser.secret.openInBrowser": "باز کردن در مرورگر",

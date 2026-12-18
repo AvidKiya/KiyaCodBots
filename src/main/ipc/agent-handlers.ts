@@ -256,7 +256,7 @@ import {
 } from "@openbot/contracts/team-protocol/voice-message-audio-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/workspace-only-process-limit-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { meetActionSupported, meetCommand } from "@openbot/team-client/meet-transcript";
 import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
 import { Effect } from "effect";
@@ -373,10 +373,10 @@ const USAGE_LIMIT_MOVE_FIELDS: ReadonlySet<string> = new Set([
   "leaveUsageLimit",
 ]);
 
-const modelLogger = createOpenBotLogger("provider-models");
-const colorLogger = createOpenBotLogger("agent-colors");
+const modelLogger = createKiyaCodBotsLogger("provider-models");
+const colorLogger = createKiyaCodBotsLogger("agent-colors");
 const createOperationId = retryOperationIds(randomUUID);
-const accountLogger = createOpenBotLogger("provider-accounts");
+const accountLogger = createKiyaCodBotsLogger("provider-accounts");
 
 function taskRemoteUnsupported(): never {
   throw new Error(sourceText("error.backend.threadRemoteUnsupported"));

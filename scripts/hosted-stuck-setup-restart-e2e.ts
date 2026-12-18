@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect, Fiber, Schema } from "effect";
 import {
   restartWhenSetupIsStuck,
@@ -10,7 +10,7 @@ import {
   workBlockingStuckSetupRestart,
 } from "../src/main/stuck-setup-restart";
 
-const logger = createOpenBotLogger("hosted-stuck-setup-restart-e2e");
+const logger = createKiyaCodBotsLogger("hosted-stuck-setup-restart-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/hosted-stuck-setup-restart-e2e");
 const SERVICE_UNIT = resolve(import.meta.dirname, "hosting/openbot.service");
 const BOOT_ID_PATH = resolve(OUT, "boot_id");
@@ -69,7 +69,7 @@ const recordedBootId = (userDataPath: string) =>
   decodeRestartRecord(JSON.parse(readFileSync(resolve(userDataPath, STUCK_SETUP_RESTART_FILE), "utf8"))).bootId;
 
 const unit = readFileSync(SERVICE_UNIT, "utf8");
-assert.match(unit, /^Restart=always$/m, "The hosted service does not start OpenBot again after it stops.");
+assert.match(unit, /^Restart=always$/m, "The hosted service does not start KiyaCodBots again after it stops.");
 
 const agentServiceWork = [
   "agent-turn",
@@ -194,7 +194,7 @@ const report = {
   ok: true,
   checkedAt: new Date().toISOString(),
   delayMs: DELAY_MS,
-  serviceRestartsOpenBot: true,
+  serviceRestartsKiyaCodBots: true,
   blockingWork,
   finished,
   busy,

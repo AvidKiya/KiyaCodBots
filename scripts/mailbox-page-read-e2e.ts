@@ -18,7 +18,7 @@ import { withoutQueuePositions } from "../src/backend/database/conversation-writ
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-page-read-e2e");
@@ -165,7 +165,7 @@ const root = await mkdtemp(join(tmpdir(), "openbot-page-read-"));
 const scope = Scope.makeUnsafe();
 let cleanup = async () => {};
 try {
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   await runCauseEffect(store.initialize());
   const created: AgentSummary[] = [];

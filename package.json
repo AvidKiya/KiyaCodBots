@@ -1,8 +1,8 @@
 {
-  "name": "openbot",
-  "productName": "OpenBot",
-  "desktopName": "openbot.desktop",
-  "version": "0.92.0",
+  "name": "kiyacodbots",
+  "productName": "KiyaCodBots",
+  "desktopName": "kiyacodbots.desktop",
+  "version": "0.93.0",
   "description": "A local-first multi-agent desktop workspace for Codex, Claude, and Grok.",
   "author": {
     "name": "Norbert Bodziony",

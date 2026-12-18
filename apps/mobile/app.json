@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "OpenBot",
+    "name": "KiyaCodBots",
     "slug": "openbot",
     "platforms": ["ios", "android"],
     "version": "1.4.17",
@@ -14,15 +14,15 @@
       "supportsTablet": true,
       "associatedDomains": ["applinks:openbot.run"],
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "اجازه دهید OpenBot در طول توسعه محلی به رایانه شما متصل شود.",
+        "NSLocalNetworkUsageDescription": "اجازه دهید KiyaCodBots در طول توسعه محلی به رایانه شما متصل شود.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["fetch", "audio"],
         "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"],
-        "NSHealthShareUsageDescription": "اجازه دهید OpenBot با تأیید شما داده‌های Apple Health درخواستی عامل را بخواند و نتیجه را برای همان عامل ارسال کند.",
-        "NSHealthUpdateUsageDescription": "اجازه دهید OpenBot با تأیید شما مواردی مانند وزن، وعده غذایی یا تمرین ورزشی را در Apple Health ثبت کند."
+        "NSHealthShareUsageDescription": "اجازه دهید KiyaCodBots با تأیید شما داده‌های Apple Health درخواستی عامل را بخواند و نتیجه را برای همان عامل ارسال کند.",
+        "NSHealthUpdateUsageDescription": "اجازه دهید KiyaCodBots با تأیید شما مواردی مانند وزن، وعده غذایی یا تمرین ورزشی را در Apple Health ثبت کند."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true
@@ -80,8 +80,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "اجازه دهید OpenBot از دوربین برای اسکن کد QR استفاده کند.",
-          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند.",
+          "cameraPermission": "اجازه دهید KiyaCodBots از دوربین برای اسکن کد QR استفاده کند.",
+          "microphonePermission": "اجازه دهید KiyaCodBots از میکروفون برای تبدیل گفتار به پیام استفاده کند.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -89,16 +89,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "اجازه دهید OpenBot به عکس‌هایی که برای اشتراک‌گذاری انتخاب می‌کنید دسترسی داشته باشد.",
-          "cameraPermission": "اجازه دهید OpenBot از دوربین برای افزودن عکس استفاده کند.",
-          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند."
+          "photosPermission": "اجازه دهید KiyaCodBots به عکس‌هایی که برای اشتراک‌گذاری انتخاب می‌کنید دسترسی داشته باشد.",
+          "cameraPermission": "اجازه دهید KiyaCodBots از دوربین برای افزودن عکس استفاده کند.",
+          "microphonePermission": "اجازه دهید KiyaCodBots از میکروفون برای تبدیل گفتار به پیام استفاده کند."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "اجازه دهید OpenBot به عکس‌هایی که برای اشتراک‌گذاری انتخاب می‌کنید دسترسی داشته باشد.",
-          "savePhotosPermission": "اجازه دهید OpenBot تصاویر و ویدیوهای دانلودشده از گفتگو را در گالری شما ذخیره کند.",
+          "photosPermission": "اجازه دهید KiyaCodBots به عکس‌هایی که برای اشتراک‌گذاری انتخاب می‌کنید دسترسی داشته باشد.",
+          "savePhotosPermission": "اجازه دهید KiyaCodBots تصاویر و ویدیوهای دانلودشده از گفتگو را در گالری شما ذخیره کند.",
           "granularPermissions": ["photo"]
         }
       ],
@@ -125,13 +125,13 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "اجازه دهید OpenBot از Face ID برای باز کردن قفل برنامه استفاده کند."
+          "faceIDPermission": "اجازه دهید KiyaCodBots از Face ID برای باز کردن قفل برنامه استفاده کند."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "اجازه دهید OpenBot وقتی یک‌بار روی اشتراک‌گذاری می‌زنید موقعیت فعلی شما را برای عامل ارسال کند تا درباره مکان‌های اطراف پاسخ دهد.",
+          "locationWhenInUsePermission": "اجازه دهید KiyaCodBots وقتی یک‌بار روی اشتراک‌گذاری می‌زنید موقعیت فعلی شما را برای عامل ارسال کند تا درباره مکان‌های اطراف پاسخ دهد.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -247,15 +247,15 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند.",
-          "speechRecognitionPermission": "اجازه دهید OpenBot گفتار شما را به متن پیام تبدیل کند."
+          "microphonePermission": "اجازه دهید KiyaCodBots از میکروفون برای تبدیل گفتار به پیام استفاده کند.",
+          "speechRecognitionPermission": "اجازه دهید KiyaCodBots گفتار شما را به متن پیام تبدیل کند."
         }
       ],
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "اجازه دهید OpenBot از دوربین برای اسکن کد QR استفاده کند.",
-          "microphonePermission": "اجازه دهید OpenBot از میکروفون برای تبدیل گفتار به پیام استفاده کند."
+          "cameraPermission": "اجازه دهید KiyaCodBots از دوربین برای اسکن کد QR استفاده کند.",
+          "microphonePermission": "اجازه دهید KiyaCodBots از میکروفون برای تبدیل گفتار به پیام استفاده کند."
         }
       ],
       "./plugins/with-widget-intents",
@@ -269,7 +269,7 @@
           "enableAndroid": true,
           "widgets": [
             {
-              "name": "OpenBotNeedsYou",
+              "name": "KiyaCodBotsNeedsYou",
               "displayName": "Needs you",
               "description": "See the agents that wait for your approval or answer.",
               "ios": {
@@ -293,7 +293,7 @@
               }
             },
             {
-              "name": "OpenBotFavoriteAgents",
+              "name": "KiyaCodBotsFavoriteAgents",
               "displayName": "Agents",
               "description": "Open the chat of a pinned agent and see its state.",
               "ios": {
@@ -323,7 +323,7 @@
               }
             },
             {
-              "name": "OpenBotRecentChats",
+              "name": "KiyaCodBotsRecentChats",
               "displayName": "Recent chats",
               "description": "Read the newest replies of your agents.",
               "ios": {
@@ -340,7 +340,7 @@
               }
             },
             {
-              "name": "OpenBotRoutines",
+              "name": "KiyaCodBotsRoutines",
               "displayName": "Routines",
               "description": "See the next routine runs and the last run that failed.",
               "ios": {
@@ -357,7 +357,7 @@
               }
             },
             {
-              "name": "OpenBotCustomWidget",
+              "name": "KiyaCodBotsCustomWidget",
               "displayName": "Custom widget",
               "description": "Show a widget that an agent made for you. Ask an agent in a chat to make one.",
               "ios": {
@@ -388,7 +388,7 @@
               }
             },
             {
-              "name": "OpenBotAgentActions",
+              "name": "KiyaCodBotsAgentActions",
               "displayName": "Ask your agent",
               "description": "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.",
               "ios": {
@@ -403,7 +403,7 @@
       [
         "./plugins/with-notification-service",
         {
-          "targetName": "OpenBotNotificationService",
+          "targetName": "KiyaCodBotsNotificationService",
           "bundleIdentifier": "run.openbot.mobile.NotificationService",
           "groupIdentifier": "group.run.openbot.mobile"
         }

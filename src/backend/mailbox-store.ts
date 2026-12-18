@@ -37,7 +37,7 @@ import {
 import { type DynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { QueueEditRejectedError } from "@openbot/contracts/team-protocol/queue-edit-v1";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+import { createKiyaCodBotsLogger, redactText } from "@openbot/logging";
 import { Effect, Result, Schema } from "effect";
 import {
   AttachmentFiles,
@@ -59,11 +59,11 @@ import { withTransaction } from "./database/sqlite-transaction";
 import { type DeliveryTurnStarts, turnStartedAt } from "./delivery-turn-start";
 import { MailboxDeliveryGate } from "./mailbox-delivery-gate";
 import { runIdOrigins } from "./message-run-ids";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { KiyaCodBotsDatabase } from "./openbot-database";
 import { isRecord } from "./protocol";
 import { recordRestartActivity } from "./restart-activity";
 
-const logger = createOpenBotLogger("mailbox-store");
+const logger = createKiyaCodBotsLogger("mailbox-store");
 const MAX_ATTACHMENTS = INPUT_LIMITS.attachments;
 const FAILED_REQUEST_REASON_LIMIT = 2_000;
 const FAILED_REQUEST_KEY_PREFIX = "failed-request:";
@@ -388,7 +388,7 @@ export const MESSAGING_LANE = "\u0001messaging";
 export class MailboxStore {
   readonly #statePath: string;
   readonly #files: AttachmentFiles;
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
   readonly #queueUpdates = new Set<string>();
   readonly #draftsInUse = new Map<string, number>();
   readonly #holdEnqueueDrafts = <A, E>(effect: Effect.Effect<A, E>, input: EnqueueInput) =>
@@ -445,7 +445,7 @@ export class MailboxStore {
     idempotencyDeletes: new Set<string>(),
   };
 
-  constructor(userDataPath: string, sharedRoot: string, database: OpenBotDatabase) {
+  constructor(userDataPath: string, sharedRoot: string, database: KiyaCodBotsDatabase) {
     this.#statePath = join(userDataPath, "mailbox.json");
     this.#files = new AttachmentFiles({ userDataPath, sharedRoot });
     this.#database = database;
@@ -471,7 +471,7 @@ export class MailboxStore {
         this.#state = normalizeStoredState(persisted.state);
         for (const row of persisted.skippedRows) if (row.kind === "draft" && row.id) skippedDraftIds.push(row.id);
         if (persisted.skippedRows.length > 0) {
-          logger.warn("Stored mailbox rows that OpenBot cannot read were left out.", {
+          logger.warn("Stored mailbox rows that KiyaCodBots cannot read were left out.", {
             skippedRows: persisted.skippedRows,
           });
         } else if (JSON.stringify(this.#state) !== JSON.stringify(stored)) {
@@ -3169,12 +3169,12 @@ export class MailboxStore {
       text: [
         "Status: blocked",
         workEvidence
-          ? `Result: OpenBot note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
+          ? `Result: KiyaCodBots note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
           : outcome === "failed"
-            ? `Result: OpenBot note, not written by this teammate: the request failed before the teammate answered. ${reason}`
+            ? `Result: KiyaCodBots note, not written by this teammate: the request failed before the teammate answered. ${reason}`
             : steered
-              ? "Result: OpenBot note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
-              : "Result: OpenBot note, not written by this teammate: the teammate's turn stopped when OpenBot or its provider restarted, before the teammate answered. Part of the work can be done.",
+              ? "Result: KiyaCodBots note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
+              : "Result: KiyaCodBots note, not written by this teammate: the teammate's turn stopped when KiyaCodBots or its provider restarted, before the teammate answered. Part of the work can be done.",
         `Evidence: ${workEvidence ? workEvidence.lines.join(" ") : "none"}`,
         workEvidence
           ? `Unblock: ${workEvidence.unblock}`

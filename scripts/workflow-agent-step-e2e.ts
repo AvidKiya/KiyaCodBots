@@ -8,7 +8,7 @@ import type { WorkflowGraph, WorkflowRunDetail } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -106,7 +106,7 @@ const assetsGraph = (agentId: string, fileIds: readonly string[]): WorkflowGraph
 });
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-agent-step-"));
-let database = new OpenBotDatabase(directory);
+let database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function open() {
@@ -235,7 +235,7 @@ try {
   const writerDelivery = report.handoffs.find((handoff) => handoff.agentId === "agent-writer")?.deliveryId;
   assert.ok(runs.setRunStatus(writer.runId, "stopping", null));
   await close();
-  database = new OpenBotDatabase(directory);
+  database = new KiyaCodBotsDatabase(directory);
   ({ workflows } = await open());
   const cut = await runCauseEffect(workflows.run(writer.runId));
   check(

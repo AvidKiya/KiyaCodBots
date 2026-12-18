@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { KiyaCodBotsDatabase } = await import("../src/backend/openbot-database");
 
 type Approvals = "ask-first" | "automatic";
 
@@ -146,7 +146,7 @@ async function run(scenario: Scenario, index: number): Promise<ScenarioResult> {
   await chmod(executable, 0o755);
   process.env.OPENBOT_OPENCODE_PATH = executable;
 
-  const database = new OpenBotDatabase(join(folder, "user-data"));
+  const database = new KiyaCodBotsDatabase(join(folder, "user-data"));
   const store = new AgentStore(join(folder, "user-data"), home, database);
   const mailbox = new MailboxStore(join(folder, "user-data"), store.sharedRoot, store.database);
   const agents = new AgentService({
@@ -227,7 +227,7 @@ try {
   for (const [index, scenario] of SCENARIOS.entries()) {
     const result = await run(scenario, index + 1);
     report.scenarios.push(result);
-    assert.equal(result.permissionsAccepted, 2, `${scenario.name}: OpenBot accepts both writes.`);
+    assert.equal(result.permissionsAccepted, 2, `${scenario.name}: KiyaCodBots accepts both writes.`);
     assert.equal(
       result.approvalCards,
       scenario.approvals === "ask-first" ? 2 : 0,

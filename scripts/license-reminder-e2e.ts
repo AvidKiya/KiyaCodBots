@@ -18,7 +18,7 @@ try {
     const key = `openbot:license-reminder:v1:${auth.user.id}`;
     return { key, previous: localStorage.getItem(key), kind: server.kind };
   });
-  const reminder = page.getByRole("dialog", { name: "Using OpenBot for work?" });
+  const reminder = page.getByRole("dialog", { name: "Using KiyaCodBots for work?" });
   const buy = page.getByRole("alertdialog", { name: "Buy a license" });
   const focus = await page.context().newCDPSession(page);
   await focus.send("Emulation.setFocusEmulationEnabled", { enabled: true });

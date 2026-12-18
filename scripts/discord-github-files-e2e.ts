@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { MessagingDiscordMention } from "../src/backend/messaging/messaging-threads";
 import { type InboundFile, MessagingAdapterError } from "../src/backend/messaging/messaging-types";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -195,7 +195,7 @@ const mentionOf = (text: string, files: InboundFile[]): MessagingDiscordMention 
 };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-discord-github-files-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function runEnded(workflows: WorkflowsHandle, workflowId: string, after: string | null) {

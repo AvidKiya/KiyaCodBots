@@ -22,7 +22,7 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { KiyaCodBotsDatabase } from "../openbot-database";
 import { workflowTransaction } from "./workflow-transaction";
 
 const OPEN_RUN_STATUSES = ["running", "approval", "stopping"] as const;
@@ -83,9 +83,9 @@ export interface GitHubActionRecord {
 }
 
 export class WorkflowGitHubStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: KiyaCodBotsDatabase;
 
-  constructor(options: { database: OpenBotDatabase }) {
+  constructor(options: { database: KiyaCodBotsDatabase }) {
     this.#database = options.database;
   }
 

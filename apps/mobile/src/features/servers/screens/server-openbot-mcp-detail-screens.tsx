@@ -15,7 +15,7 @@ import {
 import { PasteButton } from "@/features/servers/components/paste-button";
 import { canInviteServer } from "@/features/servers/model/openbot-mcp-connection";
 import { useLockedAction } from "@/features/servers/model/use-locked-action";
-import { useOpenBotMcp } from "@/features/servers/model/use-openbot-mcp";
+import { useKiyaCodBotsMcp } from "@/features/servers/model/use-openbot-mcp";
 import {
   SettingsContent,
   SettingsNote,
@@ -34,11 +34,11 @@ function useActivityDate() {
   return (value: string) => format.date(new Date(value), { dateStyle: "medium", timeStyle: "short" });
 }
 
-export function ServerOpenBotMcpConnectionScreen() {
+export function ServerKiyaCodBotsMcpConnectionScreen() {
   const { t, errorMessage } = useText();
   const { serverId, name } = useLocalSearchParams<{ serverId: string; name: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state, manage } = useOpenBotMcp(serverId);
+  const { state, manage } = useKiyaCodBotsMcp(serverId);
   const summary = useGrantSummary(state);
   const date = useActivityDate();
   const action = useLockedAction();
@@ -158,7 +158,7 @@ export function ServerOpenBotMcpConnectionScreen() {
   );
 }
 
-export function ServerOpenBotMcpConnectScreen() {
+export function ServerKiyaCodBotsMcpConnectScreen() {
   const { t, errorMessage } = useText();
   const success = String(useCSSVariable("--openbot-success"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
@@ -166,7 +166,7 @@ export function ServerOpenBotMcpConnectScreen() {
   const serverName = useMobileWorkspaceSelector(
     (workspace) => workspace.servers.find((server) => server.id === serverId)?.name ?? "",
   );
-  const { manage } = useOpenBotMcp(serverId);
+  const { manage } = useKiyaCodBotsMcp(serverId);
   const action = useLockedAction();
   const [invite, setInvite] = useState("");
   const [connected, setConnected] = useState(false);
@@ -232,11 +232,11 @@ export function ServerOpenBotMcpConnectScreen() {
   );
 }
 
-export function ServerOpenBotMcpActivityScreen() {
+export function ServerKiyaCodBotsMcpActivityScreen() {
   const { t } = useText();
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state } = useOpenBotMcp(serverId);
+  const { state } = useKiyaCodBotsMcp(serverId);
   const date = useActivityDate();
   if (!available) return <McpAccessUnavailable serverId={serverId} />;
   return (

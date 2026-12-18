@@ -14,7 +14,7 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/waiting-replies-old-request-e2e");
@@ -50,7 +50,7 @@ interface Runtime {
 
 function startRuntime(
   store: AgentStore,
-  database: OpenBotDatabase,
+  database: KiyaCodBotsDatabase,
   mailbox: MailboxStore,
   scope: Scope.Scope,
 ): Runtime {
@@ -136,7 +136,7 @@ function exchangeStatus(messages: readonly ConversationMessage[], messageId: str
 async function answeredOldRequest(name: string, expectsAnswer: boolean): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "openbot-waiting-replies-old-request-"));
   const scope = Scope.makeUnsafe();
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new KiyaCodBotsDatabase(join(root, "state"));
   let runtime: Runtime | null = null;
   try {
     const store = new AgentStore(join(root, "state"), join(root, "home"), database);

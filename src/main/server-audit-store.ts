@@ -14,14 +14,14 @@ import {
   type TeamMemberSummary,
 } from "@openbot/contracts/ipc";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
 export const SERVER_AUDIT_FILE = "openbot-server-audit-v1.json";
 
-const logger = createOpenBotLogger("server-audit");
+const logger = createKiyaCodBotsLogger("server-audit");
 
 export function memberAuditName(member: Pick<TeamMemberSummary, "id" | "name" | "username">): ServerAuditName {
   return serverAuditName(member.id, member.name?.trim() || member.username);

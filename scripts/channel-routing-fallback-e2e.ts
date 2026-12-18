@@ -12,7 +12,7 @@ import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-routing-fallback-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -70,7 +70,7 @@ async function runCase(failure: RoutingFailure): Promise<void> {
   const result: CaseReport = { routingCalls: 0 };
   report.cases[failure] = result;
   const directory = await mkdtemp(join(tmpdir(), "openbot-channel-routing-fallback-"));
-  const database = new OpenBotDatabase(directory);
+  const database = new KiyaCodBotsDatabase(directory);
   let channels: ChannelService | null = null;
   try {
     await Effect.runPromise(database.initialize());

@@ -20,7 +20,7 @@ import run.openbot.mobile.wear.data.WidgetSource
 import run.openbot.mobile.wear.link.WearRefresh
 import run.openbot.mobile.wear.surface.SurfaceServers
 
-class OpenBotTileService : TileService() {
+class KiyaCodBotsTileService : TileService() {
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
   override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> =
@@ -68,7 +68,7 @@ class OpenBotTileService : TileService() {
     fun add(start: Long, build: TileLayout.() -> LayoutElementBuilders.LayoutElement) {
       val element =
         materialScopeWithResources(this, request.scope, configuration) {
-          TileLayout(this@OpenBotTileService, this, content).let { layout -> layout.build().also { ids += layout.imageIds } }
+          TileLayout(this@KiyaCodBotsTileService, this, content).let { layout -> layout.build().also { ids += layout.imageIds } }
         }
       entries += start to element
     }

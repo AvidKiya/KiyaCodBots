@@ -2,17 +2,24 @@ import { type JSX, Portal } from "@solidjs/web";
 import { createStore, onSettled, Show, untrack } from "solid-js";
 import { App } from "../src/App";
 import { skipStartupSplash } from "../src/AppView";
-import { createMockOpenBot, type MockOpenBotControls, type MockOpenBotOptions } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { KiyaCodBotsPlayground } from "../src/preview/KiyaCodBotsPlayground";
+import {
+  createMockKiyaCodBots,
+  type MockKiyaCodBotsControls,
+  type MockKiyaCodBotsOptions,
+} from "../src/preview/mock-openbot";
 
-export function PrototypeApp(props: { options?: MockOpenBotOptions; setup?: (mock: MockOpenBotControls) => void }) {
+export function PrototypeApp(props: {
+  options?: MockKiyaCodBotsOptions;
+  setup?: (mock: MockKiyaCodBotsControls) => void;
+}) {
   skipStartupSplash();
   return (
-    <OpenBotPlayground
+    <KiyaCodBotsPlayground
       options={props.options}
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockKiyaCodBots(options);
           untrack(() => props.setup)?.(mock);
           return mock;
         },

@@ -8,7 +8,7 @@ private let messageEvent = "onShortcutSend"
 /// while the app is open.
 public class ShortcutsModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("OpenBotShortcuts")
+    Name("KiyaCodBotsShortcuts")
 
     Events(openEvent, messageEvent)
 

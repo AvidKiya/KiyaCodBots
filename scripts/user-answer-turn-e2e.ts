@@ -19,7 +19,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/user-answer-turn-e2e");
@@ -365,7 +365,7 @@ async function checkHostEvents(root: string): Promise<void> {
   const { TeamApiServer } = await import("../src/main/team-api-server");
   const { TeamStore } = await import("../src/main/team-store");
   const userData = join(root, "host");
-  const database = new OpenBotDatabase(userData);
+  const database = new KiyaCodBotsDatabase(userData);
   const agentStore = new AgentStore(userData, join(root, "home"), database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
@@ -437,7 +437,7 @@ async function checkHostEvents(root: string): Promise<void> {
 
 const root = await mkdtemp(join(tmpdir(), "openbot-user-answer-turn-"));
 const path = join(root, "profile");
-const database = new OpenBotDatabase(path);
+const database = new KiyaCodBotsDatabase(path);
 try {
   const mailbox = new MailboxStore(path, join(root, "shared"), database);
   await runCauseEffect(mailbox.initialize());

@@ -15,7 +15,7 @@ import {
 } from "@openbot/contracts/ipc";
 import type { AppTextKey, AppTranslate, LayoutDirection } from "@openbot/i18n";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import {
   app,
@@ -85,7 +85,7 @@ import { followWindowGlass, glassWindowOptions } from "./window-appearance";
 import { followWindowButtonSide, WINDOW_BUTTON_INSET } from "./window-buttons";
 
 const MAIN_WINDOW_DARK_BACKGROUND = "#0b0d0e";
-const logger = createOpenBotLogger("main-window");
+const logger = createKiyaCodBotsLogger("main-window");
 
 const FIRST_LOAD_ATTEMPTS = 3;
 const SANDBOXED_RENDERER_BLOCKED_EXIT_CODE = -2147483645;

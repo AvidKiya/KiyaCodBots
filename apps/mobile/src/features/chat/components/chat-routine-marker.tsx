@@ -30,8 +30,8 @@ import {
   CirclePause,
   CircleX,
   Clock3,
+  type KiyaCodBotsIcon,
   LoaderCircle,
-  type OpenBotIcon,
   TriangleAlert,
 } from "@/shared/ui/icons";
 import {
@@ -44,7 +44,7 @@ import {
 import { ChatMarkdown } from "./chat-markdown";
 import { Spinner } from "./chat-subagents";
 
-const ROUTINE_MARKER_ICONS: Record<RoutineMarkerEvent, OpenBotIcon> = {
+const ROUTINE_MARKER_ICONS: Record<RoutineMarkerEvent, KiyaCodBotsIcon> = {
   created: CalendarPlus,
   updated: CalendarClock,
   deleted: CalendarX2,

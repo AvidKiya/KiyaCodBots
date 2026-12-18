@@ -6,7 +6,7 @@ import { ChannelRoutineStore } from "../src/backend/channel-routine-store";
 import { ChannelStore } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MessagingStore } from "../src/backend/messaging/messaging-store";
-import type { OpenBotDatabase } from "../src/backend/openbot-database";
+import type { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { RoutineFlowStore } from "../src/backend/routine-flows/routine-flow-store";
 import { RoutineResultStore } from "../src/backend/routine-results/routine-result-store";
 import type { RoutineRecordInput } from "../src/backend/routine-store";
@@ -21,7 +21,7 @@ const first = start.toISOString();
 const schedule: RoutineSchedule = { kind: "interval", amount: 1, unit: "hours", anchorAt: first };
 const fields = { name: "Hourly check", instruction: "Prepare a report.", active: true, timezone: "UTC", schedule };
 
-function webhooks(database: OpenBotDatabase, owner: { kind: "agent" | "channel"; id: string }) {
+function webhooks(database: KiyaCodBotsDatabase, owner: { kind: "agent" | "channel"; id: string }) {
   const routines = owner.kind === "agent" ? new AgentRoutineStore(database) : new ChannelRoutineStore(database);
   const routes = new WebhookRouteStore(database);
   const input: RoutineRecordInput = {
@@ -51,7 +51,13 @@ function webhooks(database: OpenBotDatabase, owner: { kind: "agent" | "channel";
   assert.equal(routines.getRecord(owner.id, id), null);
 }
 
-function results(database: OpenBotDatabase, agentId: string, routineId: string, runId: string, connectionId: string) {
+function results(
+  database: KiyaCodBotsDatabase,
+  agentId: string,
+  routineId: string,
+  runId: string,
+  connectionId: string,
+) {
   const results = new RoutineResultStore(database);
   assert.equal(results.routineOwner(routineId), agentId);
   results.setDestination(
@@ -86,7 +92,7 @@ function results(database: OpenBotDatabase, agentId: string, routineId: string, 
   assert.equal(results.destination(routineId), null);
 }
 
-function flows(database: OpenBotDatabase, agentId: string, toAgentId: string, routineId: string, runId: string) {
+function flows(database: KiyaCodBotsDatabase, agentId: string, toAgentId: string, routineId: string, runId: string) {
   const flow = new RoutineFlowStore({ database });
   const link = flow.createLink(agentId, { routineId, fromAgentId: agentId, toAgentId }, first);
   assert.equal(flow.updateLinkInstruction(link.id, "Review").instruction, "Review");
@@ -108,7 +114,7 @@ function flows(database: OpenBotDatabase, agentId: string, toAgentId: string, ro
   assert.equal(flow.deleteLink(link.id, (id) => flow.routineOwner(id)).length, 1);
 }
 
-function scheduleChanges(database: OpenBotDatabase, agentId: string, channelId: string) {
+function scheduleChanges(database: KiyaCodBotsDatabase, agentId: string, channelId: string) {
   const agents = new AgentRoutineStore(database);
   const channels = new ChannelRoutineStore(database);
   const agent = agents.create({ agentId, ...fields, checkScript: "check.sh" }, start);
@@ -176,7 +182,7 @@ function scheduleChanges(database: OpenBotDatabase, agentId: string, channelId: 
   channels.delete(channelId, channel.id);
 }
 
-function routines(database: OpenBotDatabase, agentId: string, otherId: string, connectionId: string) {
+function routines(database: KiyaCodBotsDatabase, agentId: string, otherId: string, connectionId: string) {
   const channels = new ChannelStore(database);
   const channel = channels.create("automation", {
     name: "Automation",
@@ -207,7 +213,7 @@ function routines(database: OpenBotDatabase, agentId: string, otherId: string, c
   results(database, agentId, routine.id, run.id, connectionId);
 }
 
-function github(database: OpenBotDatabase, workflowId: string, runId: string, copyId: string, stepId: string) {
+function github(database: KiyaCodBotsDatabase, workflowId: string, runId: string, copyId: string, stepId: string) {
   const events = new WorkflowGitHubStore({ database });
   const item = { repository: "fixture/project", number: 7, pullRequest: false, title: "Report" };
   const trigger = { workflowId, nodeId: "github", event: "issue.opened" } as const;
@@ -259,7 +265,7 @@ function github(database: OpenBotDatabase, workflowId: string, runId: string, co
 }
 
 function workflowRuns(
-  database: OpenBotDatabase,
+  database: KiyaCodBotsDatabase,
   workflowId: string,
   graph: WorkflowGraph,
   revision: number,
@@ -357,7 +363,7 @@ function workflowRuns(
   assert.equal(runs.page(workflowId, page.nextBefore, 2, publicStep).runs[0]?.run.id, runId);
 }
 
-function workflows(database: OpenBotDatabase, agentId: string, connectionId: string) {
+function workflows(database: KiyaCodBotsDatabase, agentId: string, connectionId: string) {
   const workflows = new WorkflowStore({ database, nextDueAt: () => at(1).toISOString() });
   const routes = new WebhookRouteStore(database);
   const graph: WorkflowGraph = {
@@ -420,7 +426,7 @@ function workflows(database: OpenBotDatabase, agentId: string, connectionId: str
   assert.equal(workflows.detail(id), null);
 }
 
-function siteEvents(database: OpenBotDatabase, agentId: string, threadId: string) {
+function siteEvents(database: KiyaCodBotsDatabase, agentId: string, threadId: string) {
   const base = { agentId, threadId, turnId: "publish", createdAt: first };
   const details = { siteId: null, title: "Report", hostname: null, url: null };
   const operationId = "report";
@@ -444,7 +450,7 @@ function siteEvents(database: OpenBotDatabase, agentId: string, threadId: string
   assert(!database.pendingHostedSiteTerminalEvents().some((entry) => entry.operationId === operationId));
 }
 
-export async function automation(_root: string, database: OpenBotDatabase, store: AgentStore) {
+export async function automation(_root: string, database: KiyaCodBotsDatabase, store: AgentStore) {
   const create = (name: string) =>
     runCauseEffect(
       store.createAgent({ name, description: "Reports", avatarSeed: name.toLowerCase(), avatarHue: null }),

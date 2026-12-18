@@ -10,7 +10,7 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
 import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
@@ -68,7 +68,7 @@ async function startWithActivationFailures(
   const store = new AgentStore(
     join(folder, "profile"),
     join(folder, "home"),
-    new OpenBotDatabase(join(folder, "profile")),
+    new KiyaCodBotsDatabase(join(folder, "profile")),
   );
   const providers = new ProviderRuntime({
     offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter((id) => id !== "opencode"),

@@ -15,15 +15,15 @@ import { callMcpServerTool, inspectMcpServer, type McpToolArguments } from "../s
 import { NO_MCP_TOOL_RUNTIMES } from "../src/backend/mcp-provider-shapes";
 import { listenLoopbackExact } from "../src/main/listen-loopback";
 import { digest } from "../src/main/openbot-mcp-access";
-import { OpenBotMcpServer } from "../src/main/openbot-mcp-server";
-import type { OpenBotMcpOptions } from "../src/main/openbot-mcp-tools";
+import { KiyaCodBotsMcpServer } from "../src/main/openbot-mcp-server";
+import type { KiyaCodBotsMcpOptions } from "../src/main/openbot-mcp-tools";
 
-export async function checkOpenBotMcp(
+export async function checkKiyaCodBotsMcp(
   root: string,
   agentId: string,
   otherId: string,
   specialist: string,
-  options: OpenBotMcpOptions,
+  options: KiyaCodBotsMcpOptions,
   pass: (name: string, passed: boolean) => void,
 ) {
   const socket = createServer();
@@ -34,7 +34,7 @@ export async function checkOpenBotMcp(
     promisify(execFile)("node", [cli, ...args], {
       env: { ...process.env, OPENBOT_MCP_DIR: root, OPENBOT_MCP_PORT: String(port) },
     });
-  let server = new OpenBotMcpServer(root, { ...options, publicOrigin: "https://openbot.invalid" });
+  let server = new KiyaCodBotsMcpServer(root, { ...options, publicOrigin: "https://openbot.invalid" });
   const setup = await manage("grant", "editor", agentId);
   await manage("grant", "peer", agentId, otherId);
   const credential = async (name: string) => `Bearer ${await readFile(join(root, "clients", name), "utf8")}`;
@@ -121,7 +121,7 @@ export async function checkOpenBotMcp(
     const stdio = await runCauseEffect(inspectMcpServer(stdioConfig));
     assert.equal(stdio.error, null);
     pass(
-      "OpenBot discovers the same MCP task tools over HTTP and stdio",
+      "KiyaCodBots discovers the same MCP task tools over HTTP and stdio",
       http.tools.includes("start_task") && JSON.stringify(http.tools) === JSON.stringify(stdio.tools),
     );
     const list = await call("list_agents", {});
@@ -133,7 +133,7 @@ export async function checkOpenBotMcp(
     });
     const { checkMcpActions } = await import("./openbot-mcp-actions-e2e");
     await checkMcpActions(server, agentId, call, pass, options.actions?.());
-    const manageGrant = async (input: Parameters<OpenBotMcpServer["manage"]>[0]) =>
+    const manageGrant = async (input: Parameters<KiyaCodBotsMcpServer["manage"]>[0]) =>
       decodeMcpManagementState(await Effect.runPromise(server.manage(parseMcpManagementInput(input))));
     const catalog = await manageGrant({ action: "list" });
     pass(
@@ -156,7 +156,7 @@ export async function checkOpenBotMcp(
     };
     await assert.rejects(
       manageGrant({ action: "create", ...sample, agentIds: Array.from({ length: 101 }, () => agentId) }),
-      /Invalid OpenBot MCP data/,
+      /Invalid KiyaCodBots MCP data/,
     );
     const issued = await manageGrant({ action: "create", ...sample });
     assert.ok(issued.connection);
@@ -549,7 +549,7 @@ export async function checkOpenBotMcp(
         !JSON.stringify(oauthList).includes(oauthCode),
     );
     await Effect.runPromise(server.stop());
-    server = new OpenBotMcpServer(root, options);
+    server = new KiyaCodBotsMcpServer(root, options);
     await Effect.runPromise(server.start());
     const restarted = await manageGrant({ action: "list" });
     pass(

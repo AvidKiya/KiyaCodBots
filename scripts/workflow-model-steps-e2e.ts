@@ -12,7 +12,7 @@ import { workflowGenerationError } from "../src/backend/agent/workflow-generatio
 import type { AgentClient } from "../src/backend/agent-client";
 import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 
@@ -107,7 +107,7 @@ const root = await mkdtemp(join(tmpdir(), "openbot-workflow-model-steps-e2e-"));
 const log = join(root, "agy.jsonl");
 process.env.FAKE_AGY_LOG = log;
 process.env.GEMINI_HOME = join(root, "gemini");
-const database = new OpenBotDatabase(join(root, "profile"));
+const database = new KiyaCodBotsDatabase(join(root, "profile"));
 const clients: AgentClient[] = [];
 
 async function readLog(): Promise<LogEntry[]> {

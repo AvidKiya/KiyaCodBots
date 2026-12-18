@@ -1,4 +1,4 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import type { WhatsAppAuthStore } from "@openbot/whatsapp/auth-store";
 import {
   type AnyMessageContent,
@@ -32,7 +32,7 @@ import {
 } from "../messaging-types";
 import type { WhatsAppUpsertWindow } from "./whatsapp-events";
 
-const logger = createOpenBotLogger("whatsapp");
+const logger = createKiyaCodBotsLogger("whatsapp");
 
 export interface WhatsAppSocket {
   ev: { on<T extends keyof BaileysEventMap>(event: T, listener: (arg: BaileysEventMap[T]) => void): void };
@@ -180,7 +180,7 @@ export class WhatsAppSession {
   #socket: WhatsAppSocket | null = null;
   #state: WhatsAppSessionState = "stopped";
   #started = false;
-  #browserName = "OpenBot";
+  #browserName = "KiyaCodBots";
   #attempt = 0;
   #restartedOnce = false;
   #codeShown = false;
@@ -247,7 +247,7 @@ export class WhatsAppSession {
     if (this.#started) return;
     this.#started = true;
     this.#historySent = this.#store.linked;
-    this.#browserName = options.codeLink ? "Chrome" : "OpenBot";
+    this.#browserName = options.codeLink ? "Chrome" : "KiyaCodBots";
     this.#attempt = 0;
     this.#stalls = [];
     this.#setState("connecting");

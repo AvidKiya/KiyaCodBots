@@ -15,11 +15,11 @@ import {
   Globe,
   Hash,
   KeyRound,
+  type KiyaCodBotsIcon,
   ListChecks,
   LogIn,
   MessageCircle,
   MessageCircleX,
-  type OpenBotIcon,
   Puzzle,
   TriangleAlert,
 } from "@/shared/ui/icons";
@@ -181,7 +181,7 @@ const NOTICE_ICONS = {
   "feedback-request": MessageCircle,
   "feedback-sent": MessageCircle,
   "feedback-withdrawn": MessageCircleX,
-} as const satisfies Record<ChatNoticeKind, OpenBotIcon>;
+} as const satisfies Record<ChatNoticeKind, KiyaCodBotsIcon>;
 
 function noticeAction(message: NoticeRow, actions: ChatEventActions): (() => void) | null {
   if (message.notice === "instructions-change") return actions.openInstructions;

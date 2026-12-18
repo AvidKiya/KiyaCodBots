@@ -10,7 +10,7 @@ import type {
 } from "@openbot/contracts/ipc";
 import { DEFAULT_VOICE_MODEL_ID } from "@openbot/contracts/ipc";
 import { sourceText, sourceTextValues } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import {
   appendMeetMessage,
   type MeetTranscript,
@@ -29,7 +29,7 @@ import { meetAvatar } from "./meet-avatar";
 import { MeetChatReplies, MeetDiscussion } from "./meet-chat";
 import type { MeetWork } from "./meet-work";
 
-const logger = createOpenBotLogger("meet");
+const logger = createKiyaCodBotsLogger("meet");
 const origin = "https://meet.google.com";
 const retry = /^(?:try again(?: now)?|retry|join again)[.!]?$/iu;
 const retryWindowMs = 30 * 60 * 1000;
@@ -583,7 +583,7 @@ export class AgentMeet {
           .replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ")
           .slice(0, 60)
           .replace(/\p{Cs}$/u, "")
-          .trim() || "OpenBot";
+          .trim() || "KiyaCodBots";
       const requestId = target ? undefined : yield* browserSync(() => this.#chat.request(agentId, text, sender));
       const publish = (status: string, parent?: string) =>
         browserSync(() => this.#chat.publish(agentId, status, false, undefined, parent));

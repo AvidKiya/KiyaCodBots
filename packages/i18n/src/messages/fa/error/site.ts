@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "یک مسیر مطلق برای پوشه سایت انتخاب کنید.",
   "error.site.rootSymlink": "لینک‌های نمادین (Symlink) در سایت‌های میزبانی‌شده مجاز نیستند.",
   "error.site.notDirectory": "منبع سایت باید یک پوشه باشد.",
-  "error.site.outsideWorkspace": "سایت باید داخل فضای کاری عامل یا پوشه مشترک OpenBot باشد.",
+  "error.site.outsideWorkspace": "سایت باید داخل فضای کاری عامل یا پوشه مشترک KiyaCodBots باشد.",
   "error.site.packageJsonInvalid": "فایل package.json سایت نامعتبر است.",
   "error.site.astroServerOutput": "Astro باید از خروجی ایستا (static) استفاده کند.",
   "error.site.astroAdapter": "آداپتورهای سروری Astro و ادغام React مجاز نیستند.",

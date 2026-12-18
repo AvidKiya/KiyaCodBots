@@ -7,7 +7,7 @@ import { TasksView } from "../src/features/tasks/TasksView";
 import { desktopTasksSource } from "../src/features/tasks/tasks-port";
 import { PlatformProvider } from "../src/platform";
 import { requireFixture, STORY_AGENTS } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 
 const MINUTE = 60_000;
 const NOW = Date.now();
@@ -187,7 +187,7 @@ function TasksPageStory(props: {
   const previousApi = window.openbot;
   const tasks: Record<string, AgentTask[]> = {};
   for (const task of props.tasks) tasks[task.agentId] = [...(tasks[task.agentId] ?? []), task];
-  const mock = createMockOpenBot({
+  const mock = createMockKiyaCodBots({
     tasks,
     taskConversations: Object.fromEntries(props.tasks.map((task) => [task.id, conversationOf(task)])),
   });
@@ -242,7 +242,7 @@ const WAITING_APPROVAL: AgentApproval = {
   turnId: "task-board-update-turn",
   kind: "file-change",
   command: null,
-  cwd: "/Users/you/OpenBot/Agents/Chief",
+  cwd: "/Users/you/KiyaCodBots/Agents/Chief",
   reason: "Save board-update.md on the Desktop",
   grantRoot: "/Users/you/Desktop",
   permissions: null,

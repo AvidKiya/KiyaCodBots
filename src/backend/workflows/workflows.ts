@@ -70,7 +70,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import {
   Cause,
   Context,
@@ -220,7 +220,7 @@ import {
   walksAlike,
 } from "./workflow-walk";
 
-const logger = createOpenBotLogger("workflows");
+const logger = createKiyaCodBotsLogger("workflows");
 
 const GITHUB_CHAIN_RUNS = 3;
 const GITHUB_CHAIN_WINDOW_MS = 10 * 60_000;
@@ -2103,7 +2103,7 @@ class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/ba
                       .map((node) => ({ node, graph })),
               );
           } catch (cause) {
-            logger.warn("OpenBot could not read the email triggers.", { cause: String(cause) });
+            logger.warn("KiyaCodBots could not read the email triggers.", { cause: String(cause) });
             return [];
           }
         };

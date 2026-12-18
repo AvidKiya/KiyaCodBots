@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { app } from "electron";
 import { isMissingFileError } from "../backend/file-errors";
 import { APP_BEHAVIOR_PREFERENCE_FILE, gpuTurnedOff } from "./app-behavior-service";
@@ -11,7 +11,7 @@ const RESTART_LOOP_WINDOW_MS = 60_000;
 const REPEATED_FAILURE_LIMIT = 6;
 const REPEATED_FAILURE_WINDOW_MS = 30 * 60_000;
 
-const logger = createOpenBotLogger("windows-gpu");
+const logger = createKiyaCodBotsLogger("windows-gpu");
 
 export interface ConfigureWindowsGpuOptions {
   ownsInstance: boolean;
@@ -90,14 +90,14 @@ export function configureWindowsGpu(options: ConfigureWindowsGpuOptions): Window
     const stopped = `The GPU process stopped (${details.reason}, exit code ${details.exitCode}).`;
     if (onCpu && restartLoop) {
       quitting = true;
-      logger.error(`${stopped} It stopped ${RESTART_LOOP_LIMIT} times in 60 s on the CPU too, so OpenBot quits.`);
+      logger.error(`${stopped} It stopped ${RESTART_LOOP_LIMIT} times in 60 s on the CPU too, so KiyaCodBots quits.`);
       app.quit();
       return;
     }
     if (softwareRestartWanted && restartLoop && !onCpu) {
       quitting = true;
       logger.error(
-        `${stopped} It still stops ${RESTART_LOOP_LIMIT} times in 60 s, so OpenBot restarts on the CPU now.`,
+        `${stopped} It still stops ${RESTART_LOOP_LIMIT} times in 60 s, so KiyaCodBots restarts on the CPU now.`,
       );
       if (restart) {
         restart.now();
@@ -113,7 +113,7 @@ export function configureWindowsGpu(options: ConfigureWindowsGpuOptions): Window
     }
     softwareRestartWanted = true;
     recentExits = exitWindow(RESTART_LOOP_WINDOW_MS);
-    logger.warn(`${stopped} It stops too often, so OpenBot restarts on the CPU when the agents are idle.`);
+    logger.warn(`${stopped} It stops too often, so KiyaCodBots restarts on the CPU when the agents are idle.`);
     restart?.whenIdle();
   });
   return recovery;

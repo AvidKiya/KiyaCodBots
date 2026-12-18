@@ -12,7 +12,7 @@ import type { ChannelAssignment } from "../src/backend/channel-store";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-large-history-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -133,7 +133,7 @@ const report: {
 } = { passed: false };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-channel-large-history-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 
 try {
   await Effect.runPromise(database.initialize());

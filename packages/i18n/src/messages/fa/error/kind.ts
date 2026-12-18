@@ -5,7 +5,7 @@ export const messages = {
   "error.kind.network": "اتصال ممکن نشد؛ اینترنت را بررسی کرده و دوباره تلاش کنید.",
   "error.kind.timeout": "درخواست بیش از حد طول کشید؛ پیش از تلاش مجدد نتیجه را بررسی کنید.",
   "error.kind.storage": "فضای ذخیره‌سازی کافی نیست؛ کمی فضا آزاد کنید.",
-  "error.kind.filePermission": "OpenBot مجوز دسترسی به فایل یا پوشه را ندارد.",
+  "error.kind.filePermission": "KiyaCodBots مجوز دسترسی به فایل یا پوشه را ندارد.",
   "error.kind.notFound": "یک فایل یا پوشه ضروری یافت نشد.",
   "error.kind.readOnly": "این پوشه فقط‌خواندنی است؛ پوشه قابل نوشتن انتخاب کنید.",
   "error.kind.conflict": "موردی با این نام از قبل وجود دارد.",

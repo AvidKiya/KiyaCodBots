@@ -8,7 +8,7 @@ import type { WorkflowGraph } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import {
   type CreditMediaGateway,
   CreditMediaGatewayFailed,
@@ -144,11 +144,11 @@ const graph: WorkflowGraph = {
 };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-paid-media-"));
-let database = new OpenBotDatabase(directory);
+let database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function open() {
-  database = new OpenBotDatabase(directory);
+  database = new KiyaCodBotsDatabase(directory);
   await Effect.runPromise(database.initialize());
   const credits = new CreditMediaWorkflows({ gateway, warn: () => undefined });
   const workflows = await Effect.runPromise(

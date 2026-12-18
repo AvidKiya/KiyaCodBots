@@ -1,5 +1,5 @@
 import type { LandingIconName } from "../../components/landing/LandingIcon";
-import type { ComparisonQuestion, ComparisonSource, OpenBotPlan } from "../compare/comparison";
+import type { ComparisonQuestion, ComparisonSource, KiyaCodBotsPlan } from "../compare/comparison";
 
 export interface ProviderAdd {
   icon: LandingIconName;
@@ -14,7 +14,7 @@ interface ProviderOfficialApp {
 }
 
 export interface ProviderPage {
-  provider: OpenBotPlan["provider"];
+  provider: KiyaCodBotsPlan["provider"];
   name: string;
   answer: string;
   connect: string;
@@ -31,7 +31,7 @@ export interface ProviderPage {
 const OPENBOT_PHONE_ADD: ProviderAdd = {
   icon: "phone",
   title: "Your agents on your phone",
-  text: "The OpenBot apps for iPhone and Android connect to the computer that runs your agents, over an encrypted connection, with no VPN. Remote access needs an OpenBot account.",
+  text: "The KiyaCodBots apps for iPhone and Android connect to the computer that runs your agents, over an encrypted connection, with no VPN. Remote access needs an KiyaCodBots account.",
 };
 
 export const OPENBOT_ADDS: readonly ProviderAdd[] = [
@@ -49,11 +49,11 @@ export const OPENBOT_ADDS: readonly ProviderAdd[] = [
   {
     icon: "lock",
     title: "Your data on your computer",
-    text: "Workspaces, chats and files stay on the computer that runs OpenBot. The provider you choose gets the requests you send.",
+    text: "Workspaces, chats and files stay on the computer that runs KiyaCodBots. The provider you choose gets the requests you send.",
   },
   {
     icon: "tag",
     title: "Use your AI plans",
-    text: "OpenBot is free for noncommercial use. Your agents use the plans you already pay for.",
+    text: "KiyaCodBots is free for noncommercial use. Your agents use the plans you already pay for.",
   },
 ];

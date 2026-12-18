@@ -27,7 +27,7 @@ struct TalkWithListedAgentIntent: AudioRecordingIntent, LiveActivityIntent {
 }
 
 @objc(ExpoWidgetsIntentButtons)
-final class OpenBotWidgetIntentButtons: NSObject, ExpoWidgetsIntentButtonProvider {
+final class KiyaCodBotsWidgetIntentButtons: NSObject, ExpoWidgetsIntentButtonProvider {
   static func button(target: String, label: AnyView) -> AnyView? {
     guard let url = URL(string: target), url.scheme == "openbot", url.host == "widget",
       let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems

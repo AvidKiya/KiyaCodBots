@@ -20,7 +20,7 @@ const cipher = {
 const websites = [{ url: ORIGIN, autofillBehavior: "AnywhereOnWebsite" }];
 
 const client: OnePasswordClient = {
-  vaults: { list: async () => [{ id: "vault-1", title: "OpenBot" }] },
+  vaults: { list: async () => [{ id: "vault-1", title: "KiyaCodBots" }] },
   items: {
     list: async () => [{ id: "login-1", title: "Example", category: "Login", websites }],
     get: async () => ({

@@ -47,7 +47,7 @@ continue without the user.
 3. Read the watch code for the feature in `apps/mobile/targets/watch/`:
    the screen (`AgentListView.swift`, `AgentPage.swift`, `QuestionViews.swift`,
    `ComposeViews.swift`, `StatusViews.swift`, and so on), the routes in
-   `OpenBotWatchApp.swift`, and the state in `WatchSession.swift`. For a
+   `KiyaCodBotsWatchApp.swift`, and the state in `WatchSession.swift`. For a
    complication, read `apps/mobile/targets/watch-complication/`. Note:
    - what the user can do now, and with which control;
    - the data that the screen shows, and its source;

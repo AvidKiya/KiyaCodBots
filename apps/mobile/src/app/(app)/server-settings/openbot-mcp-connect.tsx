@@ -1,1 +1,1 @@
-export { ServerOpenBotMcpConnectScreen as default } from "@/features/servers/screens/server-openbot-mcp-detail-screens";
+export { ServerKiyaCodBotsMcpConnectScreen as default } from "@/features/servers/screens/server-openbot-mcp-detail-screens";

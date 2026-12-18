@@ -11,7 +11,7 @@ class WatchModule : Module() {
     get() = appContext.reactContext?.applicationContext
 
   override fun definition() = ModuleDefinition {
-    Name("OpenBotWatch")
+    Name("KiyaCodBotsWatch")
 
     Events(COMMAND_EVENT, STATE_EVENT)
 

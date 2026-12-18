@@ -7,7 +7,7 @@ const ALLOWED_IMPORTS: ReadonlySet<string> = new Set(["@openbot/logging", "./run
 const TYPE_ONLY_IMPORTS: ReadonlySet<string> = new Set(["./migration"]);
 
 const MIGRATION_FILE = /^(\d{4})-([a-z0-9]+(?:-[a-z0-9]+)*)\.ts$/;
-const MIGRATION_DECLARATION = "export const migration: OpenBotMigration = {";
+const MIGRATION_DECLARATION = "export const migration: KiyaCodBotsMigration = {";
 
 export interface ReleasedMigrations {
   readonly tag: string;

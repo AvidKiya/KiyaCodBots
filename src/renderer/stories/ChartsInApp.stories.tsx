@@ -8,7 +8,7 @@ import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { KiyaCodBotsPlayground } from "../src/preview/KiyaCodBotsPlayground";
 import { STORY_SNAPSHOTS } from "./fixtures";
 import "./charts-in-app-story.css";
 
@@ -154,7 +154,7 @@ function ChartsInAppPlayground() {
     else window.localStorage.setItem(LEFT_PANEL_COLLAPSED_STORAGE_KEY, previous);
   });
   useChartsInReplies();
-  return <OpenBotPlayground options={{ snapshots: chartSnapshots() }} />;
+  return <KiyaCodBotsPlayground options={{ snapshots: chartSnapshots() }} />;
 }
 
 const meta = {

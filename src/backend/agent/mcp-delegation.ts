@@ -22,7 +22,7 @@ const roster = z.object({
   }),
 });
 
-export const delegateMcpTask = Effect.fn("OpenBotMcp.delegate")(function* (
+export const delegateMcpTask = Effect.fn("KiyaCodBotsMcp.delegate")(function* (
   store: AgentStore,
   mailbox: MailboxStore,
   servers: AgentMcpServers,

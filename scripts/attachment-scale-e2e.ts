@@ -13,7 +13,7 @@ import { createRemoteFileSender } from "../packages/team-client/src/file-upload"
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { StorageUsageScanner } from "../src/backend/storage-usage";
 import { fileResponse } from "../src/main/file-response";
 import { RemoteAttachmentCache } from "../src/main/remote-attachment-cache";
@@ -36,7 +36,7 @@ async function measure<T>(name: string, operation: () => T | Promise<T>): Promis
   return result;
 }
 
-async function mailboxReads(root: string, database: OpenBotDatabase) {
+async function mailboxReads(root: string, database: KiyaCodBotsDatabase) {
   await runCauseEffect(database.initialize());
   const shared = join(root, "shared");
   const directory = join(shared, "Transfers", "photos");
@@ -269,7 +269,7 @@ async function clientTransfers() {
 
 await mkdir(output, { recursive: true });
 const root = await mkdtemp(join(output, "run-"));
-const database = new OpenBotDatabase(root);
+const database = new KiyaCodBotsDatabase(root);
 try {
   await mailboxReads(root, database);
   await clientTransfers();

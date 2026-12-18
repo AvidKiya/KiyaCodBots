@@ -13,7 +13,7 @@ import {
 } from "@openbot/contracts/custom-server-plans";
 import { HOSTED_PLAN_SIZE, HOSTED_SERVER_SIZE_NAMES } from "@openbot/contracts/hosted-servers";
 import { isOneOf } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { z } from "zod";
 import { cloudflareAccessHeaders } from "../cloudflare-access-headers";
 import {
@@ -53,7 +53,7 @@ import {
 } from "./pool-archive";
 import { bootstrapScript, hostingCopy, MACHINE_HOSTING, prepareScript, upgradeScript } from "./pool-machine";
 
-const logger = createOpenBotLogger("leaseweb-pool");
+const logger = createKiyaCodBotsLogger("leaseweb-pool");
 const AUTH_API = resolve(import.meta.dirname, "../../apps/auth-api");
 const LEASEWEB_API = "https://api.leaseweb.com/publicCloud/v1/vps";
 const POOL_REFERENCE = "pool";
@@ -325,27 +325,27 @@ interface MachineState {
   authApi: string;
   bootstrapped: boolean;
 }
-const MACHINE_STATE = `v=$(sed -n 's/^X-AppImage-Version=//p' /opt/OpenBot/app/*.desktop 2>/dev/null | head -n 1)
+const MACHINE_STATE = `v=$(sed -n 's/^X-AppImage-Version=//p' /opt/KiyaCodBots/app/*.desktop 2>/dev/null | head -n 1)
 echo "version=$v"
-echo "user=$(cat /opt/OpenBot/hosted/service-user 2>/dev/null || true)"
+echo "user=$(cat /opt/KiyaCodBots/hosted/service-user 2>/dev/null || true)"
 echo "ids=$(id -u user 2>/dev/null || true):$(id -g user 2>/dev/null || true)"
 echo "enabled=$(systemctl is-enabled openbot.service 2>/dev/null || true)"
-if [ -e /home/user/.config/OpenBot ] || [ -e /home/user/.config/openbot-hosted ] || [ -e /srv/openbot-hosted/keyrings ] || [ -e /srv/openbot-keyring ]; then echo data=yes; else echo data=no; fi
+if [ -e /home/user/.config/KiyaCodBots ] || [ -e /home/user/.config/openbot-hosted ] || [ -e /srv/openbot-hosted/keyrings ] || [ -e /srv/openbot-keyring ]; then echo data=yes; else echo data=no; fi
 echo "hostkey=$(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
-echo "authapi=$(sed -n 's/^OPENBOT_AUTH_API_URL=//p' /opt/OpenBot/hosted/openbot.env 2>/dev/null | head -n 1)"
+echo "authapi=$(sed -n 's/^OPENBOT_AUTH_API_URL=//p' /opt/KiyaCodBots/hosted/openbot.env 2>/dev/null | head -n 1)"
 if [ -e /etc/openbot/bootstrapped ]; then echo bootstrap=yes; else echo bootstrap=no; fi`;
 
 const CUSTOM_STATE = `export LC_ALL=C
 echo "hostname=$(hostname)"
 if [ -e /etc/openbot/bootstrapped ]; then echo bootstrap=yes; else echo bootstrap=no; fi
-user=$(cat /opt/OpenBot/hosted/service-user 2>/dev/null || true)
+user=$(cat /opt/KiyaCodBots/hosted/service-user 2>/dev/null || true)
 if [ -n "$user" ] && command -v openbot >/dev/null && systemctl is-active --quiet openbot.service; then
   status=$(runuser -u "$user" -- openbot status 2>/dev/null || true)
-  echo "version=$(sed -n 's/^OpenBot //p' <<<"$status" | head -n 1)"
+  echo "version=$(sed -n 's/^KiyaCodBots //p' <<<"$status" | head -n 1)"
   echo "account=$(sed -n 's/^Account: //p' <<<"$status" | head -n 1)"
   echo "server=$(sed -n 's/^Server: //p' <<<"$status" | head -n 1)"
   home=$(getent passwd "$user" | cut -d: -f6)
-  echo "hosts=$(grep -o '"serverId": *"[^"]*"' "$home/.config/OpenBot/openbot-team-server-v2.json" 2>/dev/null |
+  echo "hosts=$(grep -o '"serverId": *"[^"]*"' "$home/.config/KiyaCodBots/openbot-team-server-v2.json" 2>/dev/null |
     sed 's/.*"\\([^"]*\\)"$/\\1/' | paste -sd, -)"
 fi`;
 
@@ -1188,7 +1188,7 @@ class Pool {
 
   async #runService(row: WorkRow, state: "stopped" | "running") {
     const machine = await this.#machine(row.operator_host);
-    logger.info(`${state === "stopped" ? "Stop" : "Start"} OpenBot on ${machine.host} (server ${row.server_id}).`);
+    logger.info(`${state === "stopped" ? "Stop" : "Start"} KiyaCodBots on ${machine.host} (server ${row.server_id}).`);
     if (!this.#apply) return;
     this.#remote(
       machine,
@@ -1375,7 +1375,9 @@ exit "$started"`,
     const stored = this.#moveArchive(server);
     let archive: UploadedArchive | null = stored;
     if (stored && this.#ranSince(machine, stored.createdAt)) {
-      logger.warn(`OpenBot ran on ${machine.host} after the archive of server ${row.server_id}. Make a new archive.`);
+      logger.warn(
+        `KiyaCodBots ran on ${machine.host} after the archive of server ${row.server_id}. Make a new archive.`,
+      );
       await this.#deleteStoredArchive({
         object_key: stored.objectKey,
         version_id: stored.versionId,
@@ -1456,13 +1458,13 @@ exit "$started"`,
       this.#undoMove(machine, host, server, failedBefore ? null : row.move_requested_at, true);
     } catch (undoError) {
       restarted = false;
-      logger.error(`OpenBot did not start again on ${machine.host} after the failed move.`, toLogValue(undoError));
+      logger.error(`KiyaCodBots did not start again on ${machine.host} after the failed move.`, toLogValue(undoError));
     }
     await this.#alert(
       [
         `⚠️ **Move failed** · ${row.plan} server · ${row.email === null ? "unknown account" : alertCode(row.email)}`,
         row.server_id.slice(0, 8),
-        restarted ? `${machine.host} runs it again` : `OpenBot did not start again on ${machine.host}`,
+        restarted ? `${machine.host} runs it again` : `KiyaCodBots did not start again on ${machine.host}`,
         row.move_requested_at !== null && !failedBefore
           ? "the next moves or sync tries one more time"
           : "examine it by hand",
@@ -1573,7 +1575,7 @@ loginctl disable-linger user 2>/dev/null || true
 systemctl stop "user@$(id -u user).service" 2>/dev/null || true`,
         );
       } catch (stopError) {
-        logger.error(`OpenBot did not stop on ${target.host}. Stop it by hand.`, toLogValue(stopError));
+        logger.error(`KiyaCodBots did not stop on ${target.host}. Stop it by hand.`, toLogValue(stopError));
       }
       await this.#failMove(row, machine, host, server, failedBefore, [
         `${target.host} has a copy of the server · run prepare --reinstall for it`,
@@ -1605,11 +1607,11 @@ loginctl disable-linger user 2>/dev/null || true`,
         );
       } catch (error) {
         disabled = false;
-        logger.error(`OpenBot was not disabled on ${machine.host}. Disable it by hand.`, toLogValue(error));
+        logger.error(`KiyaCodBots was not disabled on ${machine.host}. Disable it by hand.`, toLogValue(error));
       }
       logger.warn(
         `Server ${row.server_id} runs on ${target.host}, but its move is not complete: ${problems.join("; ")}. ` +
-          `${machine.host} keeps the old copy with OpenBot, cron, atd and the systemd user units disabled. Examine both, then run prepare --reinstall for ${machine.host}.`,
+          `${machine.host} keeps the old copy with KiyaCodBots, cron, atd and the systemd user units disabled. Examine both, then run prepare --reinstall for ${machine.host}.`,
       );
       await this.#alert(
         [
@@ -1617,8 +1619,8 @@ loginctl disable-linger user 2>/dev/null || true`,
           `${row.server_id.slice(0, 8)} on ${target.host}`,
           ...problems,
           disabled
-            ? `${machine.host} keeps the old copy with OpenBot, cron, atd and the systemd user units disabled`
-            : `${machine.host} keeps the old copy · OpenBot was not disabled there`,
+            ? `${machine.host} keeps the old copy with KiyaCodBots, cron, atd and the systemd user units disabled`
+            : `${machine.host} keeps the old copy · KiyaCodBots was not disabled there`,
           offline,
         ].join(" · "),
       );
@@ -1652,7 +1654,7 @@ loginctl disable-linger user 2>/dev/null || true`,
     const eraseKeys = await this.#eraseKeys(machine);
     const source = this.#machineState(machine);
     if (source?.user !== "user" || !source.data || !VERSION_PATTERN.test(source.version)) {
-      throw new Error(`${machine.host} did not give the OpenBot version and the user of server ${row.server_id}.`);
+      throw new Error(`${machine.host} did not give the KiyaCodBots version and the user of server ${row.server_id}.`);
     }
     const serverBytes = Number(this.#remote(machine, SERVER_BYTES, { capture: true }).trim());
     if (!Number.isSafeInteger(serverBytes) || serverBytes <= 0) throw new Error(`${machine.host} has no server data.`);
@@ -1689,11 +1691,11 @@ loginctl disable-linger user 2>/dev/null || true`,
           state = this.#machineState(target);
         }
         if (state?.user !== "user" || state.data || state.enabled === "enabled") {
-          throw new Error(`${id} is not a prepared machine with no data and with OpenBot disabled.`);
+          throw new Error(`${id} is not a prepared machine with no data and with KiyaCodBots disabled.`);
         }
         if (state.ids !== source.ids) throw new Error(`${id} has the user IDs ${state.ids}, not ${source.ids}.`);
         if (isOlder(state.version, source.version)) {
-          throw new Error(`${id} has OpenBot ${state.version}, older than ${source.version} of the server.`);
+          throw new Error(`${id} has KiyaCodBots ${state.version}, older than ${source.version} of the server.`);
         }
         if (!/^ssh-ed25519 [A-Za-z0-9+/]+=*$/u.test(state.hostKey)) throw new Error(`${id} has no ed25519 host key.`);
         const free = Number(
@@ -1775,7 +1777,7 @@ at=$(systemctl show openbot.service -p ActiveEnterTimestamp --value)
 if [ -n "$at" ]; then date -d "$at" +%s; else echo 0; fi`,
       { capture: true },
     ).trim();
-    if (!/^\d+$/u.test(started)) throw new Error(`${machine.host} did not give the last start of OpenBot.`);
+    if (!/^\d+$/u.test(started)) throw new Error(`${machine.host} did not give the last start of KiyaCodBots.`);
     return Number(started) * 1000 >= since;
   }
 
@@ -2241,7 +2243,7 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
     }
     const release = releaseSchema.parse(body);
     const version = release.tag_name.replace(/^v/u, "");
-    const asset = release.assets.find((item) => item.name === `OpenBot-${version}-x86_64.AppImage`);
+    const asset = release.assets.find((item) => item.name === `KiyaCodBots-${version}-x86_64.AppImage`);
     const sha256 = asset?.digest?.replace(/^sha256:/u, "") ?? "";
     if (!VERSION_PATTERN.test(version) || !asset || !/^[0-9a-f]{64}$/u.test(sha256)) {
       throw new Error(`Release ${release.tag_name} has no x86_64 AppImage with a SHA-256.`);
@@ -2433,19 +2435,21 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
         continue;
       }
       if (unknown)
-        logger.info(`${id}: its state is not known; erase the disk, install OpenBot ${release.version}, and restart.`);
-      else if (erase) logger.info(`${id}: erase the disk, install OpenBot ${release.version}, and restart.`);
+        logger.info(
+          `${id}: its state is not known; erase the disk, install KiyaCodBots ${release.version}, and restart.`,
+        );
+      else if (erase) logger.info(`${id}: erase the disk, install KiyaCodBots ${release.version}, and restart.`);
       else if (upgrade)
-        logger.info(`${id}: install OpenBot ${release.version} over ${state?.version}${bootstrapAgain}.`);
+        logger.info(`${id}: install KiyaCodBots ${release.version} over ${state?.version}${bootstrapAgain}.`);
       else if (state?.user) {
         if (this.#isReady(id)) {
-          logger.info(`${id} has OpenBot ${state.version || "of no known version"} and is ready for a new server.`);
+          logger.info(`${id} has KiyaCodBots ${state.version || "of no known version"} and is ready for a new server.`);
           continue;
         }
         logger.info(
-          `${id} has OpenBot ${state.version || "of no known version"}${bootstrapAgain}. Offer it for a new server.`,
+          `${id} has KiyaCodBots ${state.version || "of no known version"}${bootstrapAgain}. Offer it for a new server.`,
         );
-      } else logger.info(`${id}: install OpenBot ${release.version}, run the bootstrap, and restart.`);
+      } else logger.info(`${id}: install KiyaCodBots ${release.version}, run the bootstrap, and restart.`);
       if (!this.#apply) continue;
       const started = Date.now();
       const eraseKeys = erase ? await this.#eraseKeys(machine) : [];
@@ -2671,7 +2675,7 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
       );
       if (membership?.role === "owner" && membership.status === "active" && membership.removed_at === null) return host;
     }
-    throw new Error("D1 shows no OpenBot server of this machine that the owner owns.");
+    throw new Error("D1 shows no KiyaCodBots server of this machine that the owner owns.");
   }
 
   async #waitOnline(machine: Vps) {
@@ -2679,7 +2683,7 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
     for (;;) {
       const state = this.#customState(machine);
       if (state?.online) return state;
-      if (Date.now() > deadline) throw new Error(`OpenBot on ${machine.host} is not online after 5 minutes.`);
+      if (Date.now() > deadline) throw new Error(`KiyaCodBots on ${machine.host} is not online after 5 minutes.`);
       await delay(10_000);
     }
   }
@@ -2712,7 +2716,7 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
       logger.info(
         resumed
           ? `VPS ${id} is ${label} already. --apply continues its setup.`
-          : `VPS ${id} would get the reference ${label} <owner>, the hostname lsw-${id}, OpenBot with a claim for the owner, the bootstrap, and a restart.`,
+          : `VPS ${id} would get the reference ${label} <owner>, the hostname lsw-${id}, KiyaCodBots with a claim for the owner, the bootstrap, and a restart.`,
       );
       if (resumed) this.#showCustomState(machine, owner);
       if (options.plan) {
@@ -2757,7 +2761,7 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
       logger.info(`VPS ${id} has no key of this computer. Sign in one time with the root password.`);
     }
     if (before.account !== "" && before.account !== owner) {
-      throw new Error(`OpenBot on VPS ${id} is signed in to another account. Stop and check the server by hand.`);
+      throw new Error(`KiyaCodBots on VPS ${id} is signed in to another account. Stop and check the server by hand.`);
     }
 
     const install = before.account === "";
@@ -2777,8 +2781,8 @@ bash ${MACHINE_HOSTING}/leaseweb-bootstrap.sh '${keys}'
 `;
     logger.info(
       install
-        ? `VPS ${id}: install OpenBot with a claim for the owner, then run the bootstrap.`
-        : `VPS ${id}: OpenBot is signed in to the owner. Run the bootstrap again.`,
+        ? `VPS ${id}: install KiyaCodBots with a claim for the owner, then run the bootstrap.`
+        : `VPS ${id}: KiyaCodBots is signed in to the owner. Run the bootstrap again.`,
     );
     this.#remote(machine, "bash -s", { input: script, password });
 
@@ -2795,11 +2799,11 @@ bash ${MACHINE_HOSTING}/leaseweb-bootstrap.sh '${keys}'
     );
 
     const after = await this.#waitOnline(machine);
-    if (after.account !== owner) throw new Error(`OpenBot on VPS ${id} is not signed in to the owner.`);
+    if (after.account !== owner) throw new Error(`KiyaCodBots on VPS ${id} is not signed in to the owner.`);
     const remoteHost = this.#checkOwner(owner, after.hosts);
     if (options.plan) this.#setCustomOffer(remoteHost, options.plan);
     logger.info(
-      `VPS ${id} is ${label}: OpenBot ${after.version}, online, server ${remoteHost} of the owner. Address ${machine.address}.`,
+      `VPS ${id} is ${label}: KiyaCodBots ${after.version}, online, server ${remoteHost} of the owner. Address ${machine.address}.`,
     );
   }
 
@@ -2813,7 +2817,7 @@ bash ${MACHINE_HOSTING}/leaseweb-bootstrap.sh '${keys}'
         WHERE h.host_id = ${hostId}`,
       customPlanRowSchema,
     );
-    if (!row) throw new Error(`D1 has no OpenBot server ${host}.`);
+    if (!row) throw new Error(`D1 has no KiyaCodBots server ${host}.`);
     if (row.hosted === 1)
       throw new Error(`Server ${host} is a hosted server. Its plan is a hosted plan, not a custom plan.`);
     const current = customPlanOfRow(row);
@@ -2914,7 +2918,7 @@ bash ${MACHINE_HOSTING}/leaseweb-bootstrap.sh '${keys}'
     }
     logger.info(
       `${machine.host}: hostname ${state.hostname}, bootstrap ${state.bootstrapped ? "done" : "not done"}, ` +
-        `OpenBot ${state.version || "not running"}, ${signedIn(state, owner)}, ` +
+        `KiyaCodBots ${state.version || "not running"}, ${signedIn(state, owner)}, ` +
         `${state.online ? "online" : "not online"}.`,
     );
   }
@@ -3056,7 +3060,7 @@ exit "$status"`;
     }
     logger.info(
       `Move server ${serverId} (${row.plan}, ${row.desired_state}, sandbox ${before.state}) to ${vpsId} ` +
-        `(${machine.location} ${machine.product}, ${state?.user ? `OpenBot ${state.version}` : "not prepared"}).`,
+        `(${machine.location} ${machine.product}, ${state?.user ? `KiyaCodBots ${state.version}` : "not prepared"}).`,
     );
     if (!this.#apply) {
       logger.info("Nothing changed. Run again with --apply.");
@@ -3081,7 +3085,7 @@ exit "$status"`;
       await this.#prepareMachine(machine, release);
       state = this.#machineState(machine);
     } else if (!state.data && isOlder(state.version, release.version)) {
-      logger.info(`Install OpenBot ${release.version} over ${state.version}.`);
+      logger.info(`Install KiyaCodBots ${release.version} over ${state.version}.`);
       this.#upgradeMachine(machine, release);
       state = this.#machineState(machine);
     } else {
@@ -3090,7 +3094,7 @@ exit "$status"`;
       });
     }
     if (state?.user !== "user" || state.data || state.enabled === "enabled") {
-      throw new Error(`${vpsId} is not a prepared machine with no data and with OpenBot disabled.`);
+      throw new Error(`${vpsId} is not a prepared machine with no data and with KiyaCodBots disabled.`);
     }
     if (!/^ssh-ed25519 [A-Za-z0-9+/]+=*$/u.test(state.hostKey)) throw new Error(`${vpsId} has no ed25519 host key.`);
     const machineState = state;
@@ -3151,7 +3155,7 @@ ${writeFileCommand(`${SANDBOX_MOVE}/known-hosts`, `${machine.address} ${machineS
 ssh-keygen -q -t ed25519 -N '' -C openbot-move -f "$d/key" </dev/null
 echo "key=$(cat "$d/key.pub")"
 echo "ids=$(id -u user):$(id -g user)"
-echo "version=$(sed -n 's/^X-AppImage-Version=//p' /opt/OpenBot/app/*.desktop | head -n 1)"
+echo "version=$(sed -n 's/^X-AppImage-Version=//p' /opt/KiyaCodBots/app/*.desktop | head -n 1)"
 echo "containers=$(find /var/lib/docker/containers -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)"
 if ids=$(docker ps -aq 2>/dev/null); then
   echo "docker_running=$(docker ps -q | wc -l)"
@@ -3221,12 +3225,12 @@ bash "$d/move-from-boat.sh" packages`,
         );
       }
       if (!VERSION_PATTERN.test(sandboxVersion) || isOlder(machineState.version, sandboxVersion)) {
-        throw new Error(`The machine has OpenBot ${machineState.version}, and the sandbox has ${sandboxVersion}.`);
+        throw new Error(`The machine has KiyaCodBots ${machineState.version}, and the sandbox has ${sandboxVersion}.`);
       }
       const key = values.get("key") ?? "";
       if (!/^ssh-ed25519 [A-Za-z0-9+/]+=* openbot-move$/u.test(key))
         throw new Error("The sandbox made no key for the move.");
-      lap(`Sandbox ready (OpenBot ${sandboxVersion}, ${packages.length} apt packages)`);
+      lap(`Sandbox ready (KiyaCodBots ${sandboxVersion}, ${packages.length} apt packages)`);
       if (packages.length > 0) {
         this.#remote(machine, `bash ${MACHINE_HOSTING}/move-from-boat.sh install-packages`, {
           input: `${packages.join("\n")}\n`,
@@ -3313,7 +3317,7 @@ systemd-run --quiet --collect --unit=openbot-move-export bash ${SANDBOX_MOVE}/ru
         active = this.#remote(machine, "systemctl is-active openbot.service || true", { capture: true }).trim();
       }
       if (active !== "active") throw new Error(`openbot.service is ${active} on ${vpsId} after 60 s.`);
-      lap("OpenBot started");
+      lap("KiyaCodBots started");
     } catch (error) {
       try {
         this.#remote(machine, "sed -i '/ openbot-move$/d' /root/.ssh/authorized_keys 2>/dev/null || true", {
@@ -3323,7 +3327,7 @@ systemd-run --quiet --collect --unit=openbot-move-export bash ${SANDBOX_MOVE}/ru
         logger.warn(`Remove the openbot-move line of /root/.ssh/authorized_keys on ${vpsId} by hand.`);
       }
       logger.error(
-        `The move of server ${serverId} stopped after the export started. OpenBot is stopped in sandbox ${sandbox}, and the row names ${vpsId}. ` +
+        `The move of server ${serverId} stopped after the export started. KiyaCodBots is stopped in sandbox ${sandbox}, and the row names ${vpsId}. ` +
           `Read the error, then finish the move by hand or roll it back (docs/hosted-servers.md#move-a-server-from-boat). ` +
           `Delete ${MACHINE_ARCHIVE} on the machine and ${SANDBOX_MOVE} in the sandbox.`,
       );

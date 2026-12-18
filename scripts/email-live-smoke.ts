@@ -140,7 +140,7 @@ async function main(): Promise<void> {
     });
   let service = makeService();
   const steps: Step[] = [];
-  const marker = `OpenBot smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `KiyaCodBots smoke ${randomBytes(4).toString("hex")}`;
   const state: {
     account: EmailAccount | null;
     folders: EmailFolder[];
@@ -216,7 +216,7 @@ async function main(): Promise<void> {
       smtp &&
       (await step("add-account", async () => {
         const result = await Effect.runPromise(
-          service.addAccount({ address, name: "OpenBot Smoke", username, password, imap, smtp }),
+          service.addAccount({ address, name: "KiyaCodBots Smoke", username, password, imap, smtp }),
         );
         if (!result.ok) throw new Error(`add failed: ${result.error}`);
         state.account = result.account;
@@ -258,7 +258,7 @@ async function main(): Promise<void> {
         const second = await Effect.runPromise(
           service.addAccount({
             address: `second-${marker}@example.invalid`,
-            name: "OpenBot Smoke",
+            name: "KiyaCodBots Smoke",
             username: `second-${marker}@example.invalid`,
             password: marker,
             imap,
@@ -308,7 +308,7 @@ async function main(): Promise<void> {
             to: [address],
             cc: [address],
             subject: marker,
-            text: `${marker}\n\nThis message tests the OpenBot email client.`,
+            text: `${marker}\n\nThis message tests the KiyaCodBots email client.`,
             replyTo: null,
             attachments: [draftId],
           }),
@@ -384,7 +384,7 @@ async function main(): Promise<void> {
             to: [address],
             cc: [],
             subject: `Re: ${marker}`,
-            text: "Reply from the OpenBot email smoke.",
+            text: "Reply from the KiyaCodBots email smoke.",
             replyTo: first,
             attachments: [],
           }),

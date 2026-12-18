@@ -58,7 +58,7 @@ async function until<A>(check: () => Promise<A | null | false>): Promise<A> {
 
 function rawMessage(address: string, marker: string): string {
   return [
-    `From: OpenBot Smoke <${address}>`,
+    `From: KiyaCodBots Smoke <${address}>`,
     `To: <${address}>`,
     `Subject: ${marker}`,
     `Date: ${new Date().toUTCString()}`,
@@ -80,7 +80,7 @@ async function main(): Promise<void> {
   const inbox = start.folders.find((folder) => folder.accountId === account.id && folder.role === "inbox");
   if (!inbox) throw new Error("the account has no inbox");
   const inboxPath = inbox.path;
-  const marker = `OpenBot sync smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `KiyaCodBots sync smoke ${randomBytes(4).toString("hex")}`;
   const smokeFolder = marker;
   const client = new ImapFlow({
     host: account.imap.host,

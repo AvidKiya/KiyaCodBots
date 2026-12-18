@@ -27,11 +27,11 @@ import {
   FileImage,
   FileText,
   Info,
+  type KiyaCodBotsIcon,
   Languages,
   LifeBuoy,
   MessagesSquare,
   MonitorSmartphone,
-  type OpenBotIcon,
   Palette,
   Radio,
   Server,
@@ -110,7 +110,7 @@ function SearchRow({
   );
 }
 
-function RowIcon({ icon: Icon }: { icon: OpenBotIcon }) {
+function RowIcon({ icon: Icon }: { icon: KiyaCodBotsIcon }) {
   const muted = useThemeColor("muted");
   return (
     <View className="size-11 items-center justify-center">
@@ -152,7 +152,7 @@ const SETTING_ICON = {
   serverMembers: UsersRound,
   serverRoutines: CalendarClock,
   serverUsage: ChartArea,
-} as const satisfies Record<MobileSearchSettingId, OpenBotIcon>;
+} as const satisfies Record<MobileSearchSettingId, KiyaCodBotsIcon>;
 
 function openSetting(id: MobileSearchSettingId, serverId: string) {
   switch (id) {
@@ -194,7 +194,7 @@ function openSetting(id: MobileSearchSettingId, serverId: string) {
   }
 }
 
-function fileIcon(file: Extract<MobileSearchResult, { kind: "file" }>["file"]): OpenBotIcon {
+function fileIcon(file: Extract<MobileSearchResult, { kind: "file" }>["file"]): KiyaCodBotsIcon {
   if (showsAsImage(file.attachment)) return FileImage;
   return file.attachment.previewKind === "pdf" || file.attachment.previewKind === "text" ? FileText : FileIcon;
 }

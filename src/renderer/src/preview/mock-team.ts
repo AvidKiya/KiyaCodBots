@@ -11,7 +11,7 @@ import type {
   HostStatus,
   InviteSummary,
   JoinServerInput,
-  OpenBotDesktopApi,
+  KiyaCodBotsDesktopApi,
   RemoteControlPolicy,
   RemoteDesktopSession,
   SendDirectMessageInput,
@@ -145,7 +145,7 @@ export function createMockTeam(
     emit(serverListeners, servers);
   }
 
-  const serversApi: OpenBotDesktopApi["servers"] = {
+  const serversApi: KiyaCodBotsDesktopApi["servers"] = {
     setMuted: async ({ serverId, muted, durationMs }) => {
       if (!servers.some((server) => server.id === serverId)) throw new Error("Remote server not found.");
       const notificationsMutedUntil = muted && durationMs !== undefined ? Date.now() + durationMs : null;
@@ -386,7 +386,7 @@ export function createMockTeam(
     },
   };
 
-  const host: OpenBotDesktopApi["host"] = {
+  const host: KiyaCodBotsDesktopApi["host"] = {
     getStatus: async () => clone(hostStatus),
     configure: async (input: ConfigureHostInput) => {
       hostStatus = {
@@ -477,7 +477,7 @@ export function createMockTeam(
     },
   };
 
-  const remoteDesktop: OpenBotDesktopApi["remoteDesktop"] = {
+  const remoteDesktop: KiyaCodBotsDesktopApi["remoteDesktop"] = {
     checkSetup: async () => ({
       platform: "darwin",
       hostName: "Mac mini",
@@ -523,7 +523,7 @@ export function createMockTeam(
   };
 
   let deletedDefault: ServerSummary | undefined;
-  const localServersApi: OpenBotDesktopApi["localServers"] = {
+  const localServersApi: KiyaCodBotsDesktopApi["localServers"] = {
     recoveryAvailable: async () => !!deletedDefault,
     restoreDefault: async () => {
       if (!deletedDefault) throw new Error("Server not found");

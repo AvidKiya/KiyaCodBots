@@ -4,13 +4,13 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@openbot/contracts/ipc";
 import { mcpAccountFragment, withOwnMcpAccount } from "@openbot/contracts/mcp-accounts";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-own-sign-in-e2e");
@@ -40,7 +40,7 @@ function httpRow(name: string, url: string, id = ""): McpServerConfig {
 }
 
 const folder = await mkdtemp(join(tmpdir(), "openbot-mcp-own-sign-in-"));
-const database = new OpenBotDatabase(folder);
+const database = new KiyaCodBotsDatabase(folder);
 const checks: Check[] = [];
 const failures: string[] = [];
 let gateway: McpGateway | undefined;
@@ -49,13 +49,13 @@ try {
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(
     database,
-    createOpenBotLogger("mcp-server-store", () => undefined),
+    createKiyaCodBotsLogger("mcp-server-store", () => undefined),
   );
   const opened = new McpGateway({
     servers: store,
     credentials: NO_PROVIDER_CREDENTIALS,
     computerUseMcpServer: () => null,
-    logger: createOpenBotLogger("mcp-gateway", () => undefined),
+    logger: createKiyaCodBotsLogger("mcp-gateway", () => undefined),
     hooks: { emitError: () => undefined, refreshAllAgentRuntimes: () => Effect.void },
   });
   gateway = opened;

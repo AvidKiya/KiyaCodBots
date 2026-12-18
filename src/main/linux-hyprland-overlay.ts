@@ -1,11 +1,11 @@
 import { createConnection, type Socket } from "node:net";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import { Effect, Option, Schema, Semaphore } from "effect";
 import type { BrowserWindow, Display, Rectangle, Screen } from "electron";
 
-const logger = createOpenBotLogger("linux-hyprland-overlay");
+const logger = createKiyaCodBotsLogger("linux-hyprland-overlay");
 
 const REQUEST_TIMEOUT = "2 seconds";
 const SIZE_TOLERANCE = 2;

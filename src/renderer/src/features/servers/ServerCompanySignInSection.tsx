@@ -1,4 +1,4 @@
-import type { CompanySignInSettings, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { CompanySignInSettings, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import {
   Badge,
   Button,
@@ -28,7 +28,7 @@ import { createEffect, createStore, Show } from "solid-js";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type CompanySignInCalls = Pick<
-  OpenBotDesktopApi["auth"],
+  KiyaCodBotsDesktopApi["auth"],
   | "getCompanySignIn"
   | "testCompanySignIn"
   | "cancelCompanySignInTest"

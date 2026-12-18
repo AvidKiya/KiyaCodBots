@@ -27,7 +27,7 @@ import {
 import { redactText } from "@openbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -126,7 +126,7 @@ const withNode = (file: WorkflowFile, id: string, fields: WorkflowNode["fields"]
 const fieldsOf = (graph: WorkflowGraph, id: string) => graph.nodes.find((candidate) => candidate.id === id)?.fields;
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-file-codec-"));
-const database = new OpenBotDatabase(directory);
+const database = new KiyaCodBotsDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 try {

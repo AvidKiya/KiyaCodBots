@@ -192,7 +192,7 @@ try {
   });
   clients.push(client);
   client.on("diagnostic", (line: string) => {
-    if (/OpenBot's tools/.test(line)) report.diagnostics.push(line);
+    if (/KiyaCodBots's tools/.test(line)) report.diagnostics.push(line);
   });
   client.on("request", (request) => {
     if (request.method !== "item/tool/call") return;
@@ -215,7 +215,11 @@ try {
   }
 
   report.toolCacheRows = countToolCacheRows(await findDatabase(join(root, "data")));
-  assert.deepEqual(report.diagnostics, [], "OpenCode must load OpenBot's tools in each chat without a new session.");
+  assert.deepEqual(
+    report.diagnostics,
+    [],
+    "OpenCode must load KiyaCodBots's tools in each chat without a new session.",
+  );
   assert.equal(report.toolCacheRows, 1, "Chats of one agent folder must share one OpenCode tool cache row.");
   report.passed = true;
 } catch (error) {

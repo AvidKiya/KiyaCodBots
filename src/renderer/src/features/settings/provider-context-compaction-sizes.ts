@@ -4,14 +4,14 @@ import {
   type ContextCompactionSizeUpdate,
   contextCompactionSizeOf,
   isContextCompactionSizeProvider,
-  type OpenBotDesktopApi,
+  type KiyaCodBotsDesktopApi,
 } from "@openbot/contracts/ipc";
 import type { ProviderCompactionSize } from "@openbot/ui/features/settings/ProviderSettingsPage";
 import { useText } from "@openbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostContextCompactionSizesCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  KiyaCodBotsDesktopApi["hostAdmin"],
   "getContextCompactionSizes" | "setContextCompactionSize"
 >;
 

@@ -148,7 +148,7 @@ export const messages = {
   "sidebar.delete.pending": "در حال حذف…",
   "sidebar.delete.title": "{name} حذف شود؟",
   "sidebar.delete.agentDescription":
-    "این کار عامل و گفتگوی آن را از OpenBot حذف می‌کند. صف، حافظه‌ها، روتین‌ها و فضای کاری آن پاک می‌شوند.",
+    "این کار عامل و گفتگوی آن را از KiyaCodBots حذف می‌کند. صف، حافظه‌ها، روتین‌ها و فضای کاری آن پاک می‌شوند.",
   "sidebar.delete.channelDescription":
     "این کار کانال را متوقف می‌کند. تاریخچه آن برای پیش‌نمایش در کانال‌های حذف‌شده باقی می‌ماند و می‌توانید بازیابی کنید.",
   "sidebar.delete.sectionDescription":
@@ -190,8 +190,8 @@ export const messages = {
   "sidebar.machine.details": "مشاهده جزئیات",
   "sidebar.machine.dismiss": "پنهان کردن تا هشدار بعدی",
   "sidebar.community.title": "همراه ما شوید.",
-  "sidebar.community.body": "به جامعه OpenBot در Discord و X بپیوندید.",
+  "sidebar.community.body": "به جامعه KiyaCodBots در Discord و X بپیوندید.",
   "sidebar.community.joinDiscord": "پیوستن به Discord",
-  "sidebar.community.followX": "دنبال کردن OpenBot در X",
+  "sidebar.community.followX": "دنبال کردن KiyaCodBots در X",
   "sidebar.community.dismiss": "بستن دعوت جامعه",
 } as const satisfies PartialTranslation<typeof source>;

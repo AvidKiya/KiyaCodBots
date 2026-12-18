@@ -9,7 +9,7 @@ export const messages = {
   "routine.kind.monthly": "Monatlich",
   "routine.kind.yearly": "Jährlich",
   "routine.kind.custom": "Benutzerdefiniert",
-  "routine.feed.calendarName": "OpenBot-Routinen",
+  "routine.feed.calendarName": "KiyaCodBots-Routinen",
   "routine.feed.eventAgent": "Agent: {name}",
   "routine.feed.eventChannel": "Kanal: {name}",
   "routine.feed.eventTimezone": "Zeitzone: {timezone}",
@@ -148,7 +148,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "die Verbindung ist aus oder entfernt",
   "routine.delivery.reason.refused": "kann an diesem Ort nicht posten",
   "routine.delivery.reason.sendFailed": "die Plattform hat es nicht angenommen",
-  "routine.delivery.reason.restart": "OpenBot wurde während des Sendens beendet",
+  "routine.delivery.reason.restart": "KiyaCodBots wurde während des Sendens beendet",
   "routine.delivery.reason.stopped": "das Senden an diesen Ort wurde ausgeschaltet",
   "routine.delivery.resend": "Erneut senden",
   "routine.delivery.resending": "Wird gesendet…",
@@ -300,9 +300,9 @@ export const messages = {
   "routine.webhook.relayOffline":
     "Der Host ist offline. Anfragen an diesen Endpunkt schlagen fehl, bis er sich verbindet.",
   "routine.webhook.hostRemoved":
-    "Dieser OpenBot wurde aus deinem Konto entfernt, daher funktioniert dieser Endpunkt nicht mehr. Verbinde ihn erneut, um einen neuen Endpunkt zu erhalten, und gib ihn dem Absender.",
+    "Dieser KiyaCodBots wurde aus deinem Konto entfernt, daher funktioniert dieser Endpunkt nicht mehr. Verbinde ihn erneut, um einen neuen Endpunkt zu erhalten, und gib ihn dem Absender.",
   "routine.webhook.connectAgain": "Neu verbinden",
-  "routine.webhook.connectAgainFailed": "Dieser OpenBot konnte nicht neu verbunden werden. Versuche es erneut.",
+  "routine.webhook.connectAgainFailed": "Dieser KiyaCodBots konnte nicht neu verbunden werden. Versuche es erneut.",
   "routine.webhook.events": "Ereignisse",
   "routine.webhook.filterEvents": "Ereignisse filtern",
   "routine.webhook.eventsAll": "Alle Ereignisse",
@@ -328,7 +328,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL mit Geheimnis",
   "routine.webhook.copySecretUrl": "URL mit Geheimnis kopieren",
   "routine.webhook.secretUrlHint":
-    "Gib diese URL einem Absender, der die OpenBot-Signatur nicht erstellen kann, z. B. Tally oder Gumroad. Sie akzeptiert jeden JSON-Body oder einen Formular-Body.",
+    "Gib diese URL einem Absender, der die KiyaCodBots-Signatur nicht erstellen kann, z. B. Tally oder Gumroad. Sie akzeptiert jeden JSON-Body oder einen Formular-Body.",
   "routine.webhook.regenerateSecret": "Signaturgeheimnis neu erstellen",
   "routine.webhook.regenerateTitle": "Signaturgeheimnis neu erstellen?",
   "routine.webhook.regenerateDescription":
@@ -357,16 +357,16 @@ export const messages = {
   "routine.settings.limitPolicy": "Wenn die Kontogrenze erreicht ist",
   "routine.settings.limitPolicy.wait": "Warten und nach dem Zurücksetzen ausführen",
   "routine.settings.limitPolicy.skip": "Diese Ausführung überspringen",
-  "routine.settings.missedPolicy": "Wenn OpenBot zur geplanten Zeit geschlossen war",
+  "routine.settings.missedPolicy": "Wenn KiyaCodBots zur geplanten Zeit geschlossen war",
   "routine.settings.missedPolicy.skip": "Diese Ausführung überspringen",
-  "routine.settings.missedPolicy.runOnce": "Einmal ausführen, wenn OpenBot öffnet",
+  "routine.settings.missedPolicy.runOnce": "Einmal ausführen, wenn KiyaCodBots öffnet",
   "routine.settings.runInThread": "In einem eigenen Thread ausführen",
   "routine.settings.keepReportsInThread": "Berichte im Thread der Routine behalten",
   "routine.settings.runInSaveFailed":
     "Die Routine ist gespeichert, die Einstellung für den eigenen Thread aber nicht. Versuche es erneut.",
   "routine.settings.checkScript.label": "Prüfskript",
   "routine.settings.checkScript.help":
-    "Vor jedem geplanten Lauf führt OpenBot dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
+    "Vor jedem geplanten Lauf führt KiyaCodBots dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
   "routine.settings.checkScript.remove": "Skript entfernen",
   "routine.settings.checkScript.removeFailed": "Das Prüfskript wurde nicht entfernt. Versuche es erneut.",
   "routine.settings.resultDestination": "Antworten senden an",

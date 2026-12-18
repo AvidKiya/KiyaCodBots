@@ -32,7 +32,7 @@ const report = {
   localVoiceStarted: native ? false : null,
   stoppedByShortcut: native ? false : null,
   completedAfterSourceClosed: native ? false : null,
-  stoppedLongPassageFromOpenBot: native ? false : null,
+  stoppedLongPassageFromKiyaCodBots: native ? false : null,
   longestSelection: 0,
   overLimitRejected: native ? false : null,
   stoppedBeforePlayback: native ? false : null,
@@ -366,7 +366,7 @@ async function testMacSelection() {
     await page.waitForFunction((state) => state.cancelled === 2, events);
     await stop.waitFor({ state: "hidden" });
     await checkStopped();
-    report.stoppedLongPassageFromOpenBot = true;
+    report.stoppedLongPassageFromKiyaCodBots = true;
     await withMacSelection(text, async (send, waitForPopup) => {
       await waitForPopup(true);
       const popup = popupPage();

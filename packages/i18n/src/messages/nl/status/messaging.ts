@@ -7,11 +7,11 @@ export const messages = {
   "status.messaging.busy": "Er wachten te veel verzoeken. Probeer het later opnieuw.",
   "status.messaging.requestRefused":
     "Een bericht van {name} heeft de agent niet bereikt, omdat er te veel verzoeken wachtten. Stuur het opnieuw als de agent vrij is.",
-  "status.messaging.failed": "OpenBot kon dit verzoek niet afronden. De OpenBot-host heeft de details.",
+  "status.messaging.failed": "KiyaCodBots kon dit verzoek niet afronden. De KiyaCodBots-host heeft de details.",
   "status.messaging.stalled":
-    "De agent liet lange tijd geen voortgang zien, dus OpenBot heeft dit verzoek beëindigd. Stuur het bericht opnieuw.",
-  "status.messaging.noAnswer": "OpenBot is klaar zonder geschreven antwoord.",
-  "status.messaging.noAgent": "Er kan hier nog geen agent antwoorden. Voeg de Slack-orchestrator toe in OpenBot.",
+    "De agent liet lange tijd geen voortgang zien, dus KiyaCodBots heeft dit verzoek beëindigd. Stuur het bericht opnieuw.",
+  "status.messaging.noAnswer": "KiyaCodBots is klaar zonder geschreven antwoord.",
+  "status.messaging.noAgent": "Er kan hier nog geen agent antwoorden. Voeg de Slack-orchestrator toe in KiyaCodBots.",
   "status.messaging.delegated": "Een teamgenoot is ermee bezig. Het antwoord komt hier.",
   "status.messaging.delegatedBehindOtherWork":
     "Een teamgenoot begint eraan zodra het huidige werk klaar is. Het antwoord komt hier.",
@@ -20,7 +20,7 @@ export const messages = {
     "Teamgenoot {agent} begint eraan zodra het huidige werk klaar is. Het antwoord komt hier.",
   "status.messaging.stopped": "Gestopt.",
   "status.messaging.stop": "Stop",
-  "status.messaging.approvalTitle": "OpenBot vraagt om goedkeuring om door te gaan.",
+  "status.messaging.approvalTitle": "KiyaCodBots vraagt om goedkeuring om door te gaan.",
   "status.messaging.approvalTitleTeammate": "Teamgenoot {agent} vraagt om goedkeuring om door te gaan.",
   "status.messaging.approvalCommand": "Een opdracht uitvoeren",
   "status.messaging.approvalFileChange": "Bestanden wijzigen",
@@ -29,40 +29,41 @@ export const messages = {
   "status.messaging.deny": "Weigeren",
   "status.messaging.approvedBy": "Goedgekeurd door {user}.",
   "status.messaging.deniedBy": "Geweigerd door {user}.",
-  "status.messaging.answeredOnHost": "Beantwoord op de OpenBot-host.",
+  "status.messaging.answeredOnHost": "Beantwoord op de KiyaCodBots-host.",
   "status.messaging.requestInactive": "Dit verzoek is niet meer actief.",
-  "status.messaging.onlyRequester": "Alleen {user} kan dit doen. De OpenBot-host kan ook antwoorden.",
-  "status.messaging.hostOnly": "Alleen de OpenBot-host kan dit verzoek beantwoorden.",
+  "status.messaging.onlyRequester": "Alleen {user} kan dit doen. De KiyaCodBots-host kan ook antwoorden.",
+  "status.messaging.hostOnly": "Alleen de KiyaCodBots-host kan dit verzoek beantwoorden.",
   "status.messaging.filesSkipped": "Sommige bestanden zijn niet verstuurd: {names}.",
   "status.messaging.orchestratorName": "Slack-orchestrator",
   "status.messaging.orchestratorTitle": "Antwoordt in Slack en vraagt het team",
   "status.messaging.discordNoAgent":
-    "Er kan hier nog geen agent antwoorden. Voeg de Discord-orchestrator toe in OpenBot.",
+    "Er kan hier nog geen agent antwoorden. Voeg de Discord-orchestrator toe in KiyaCodBots.",
   "status.messaging.discordOrchestratorName": "Discord-orchestrator",
   "status.messaging.discordOrchestratorTitle": "Antwoordt in Discord en vraagt het team",
   "status.messaging.integrationsSection": "Integraties",
-  "status.messaging.signInReceived": "OpenBot heeft de Slack-installatie ontvangen. Je kunt dit tabblad sluiten.",
-  "status.messaging.signInUnknown": "OpenBot heeft deze Slack-installatie niet gestart. Start hem opnieuw in OpenBot.",
+  "status.messaging.signInReceived": "KiyaCodBots heeft de Slack-installatie ontvangen. Je kunt dit tabblad sluiten.",
+  "status.messaging.signInUnknown":
+    "KiyaCodBots heeft deze Slack-installatie niet gestart. Start hem opnieuw in KiyaCodBots.",
   "status.messaging.telegramNoAgent":
-    "Er kan hier nog geen agent antwoorden. Open in OpenBot Marktplaats > Apps > Telegram en klik op Agent toevoegen.",
+    "Er kan hier nog geen agent antwoorden. Open in KiyaCodBots Marktplaats > Apps > Telegram en klik op Agent toevoegen.",
   "status.messaging.telegramLinked":
-    "OpenBot is verbonden met deze chat. Noem {bot} of reageer op een bericht van OpenBot om de agents iets te vragen.",
+    "KiyaCodBots is verbonden met deze chat. Noem {bot} of reageer op een bericht van KiyaCodBots om de agents iets te vragen.",
   "status.messaging.telegramNotLinked":
-    "OpenBot is niet verbonden met deze chat. Open de OpenBot-app, ga naar Marktplaats → Apps → Telegram en kies 'Toevoegen aan een groep' of 'Open een directe chat' om te verbinden.",
+    "KiyaCodBots is niet verbonden met deze chat. Open de KiyaCodBots-app, ga naar Marktplaats → Apps → Telegram en kies 'Toevoegen aan een groep' of 'Open een directe chat' om te verbinden.",
   "status.messaging.telegramLinkTaken":
-    "Een ander OpenBot-account is verbonden met deze chat. Om hem met jouw OpenBot te verbinden, verbreek je eerst de verbinding in het andere account: Marktplaats → Apps → Telegram → 'Verbreken'.",
+    "Een ander KiyaCodBots-account is verbonden met deze chat. Om hem met jouw KiyaCodBots te verbinden, verbreek je eerst de verbinding in het andere account: Marktplaats → Apps → Telegram → 'Verbreken'.",
   "status.messaging.telegramLinkLimit":
-    "Deze OpenBot-server heeft het maximale aantal Telegram-chats. Om deze chat te verbinden, verbreek je in OpenBot de verbinding met een andere chat: Marktplaats → Apps → Telegram.",
+    "Deze KiyaCodBots-server heeft het maximale aantal Telegram-chats. Om deze chat te verbinden, verbreek je in KiyaCodBots de verbinding met een andere chat: Marktplaats → Apps → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Deze link is verlopen of al gebruikt. Ga in OpenBot naar Marktplaats → Apps → Telegram en kies opnieuw 'Open een directe chat' of 'Toevoegen aan een groep'.",
+    "Deze link is verlopen of al gebruikt. Ga in KiyaCodBots naar Marktplaats → Apps → Telegram en kies opnieuw 'Open een directe chat' of 'Toevoegen aan een groep'.",
   "status.messaging.telegramLinkFailed":
-    "OpenBot kon deze chat niet verbinden. Wacht een paar minuten. Ga dan in OpenBot naar Marktplaats → Apps → Telegram en kies opnieuw 'Toevoegen aan een groep' of 'Open een directe chat'.",
+    "KiyaCodBots kon deze chat niet verbinden. Wacht een paar minuten. Ga dan in KiyaCodBots naar Marktplaats → Apps → Telegram en kies opnieuw 'Toevoegen aan een groep' of 'Open een directe chat'.",
   "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot kon deze groep niet verbinden. Mogelijke oorzaken: de link is verlopen, de OpenBot-server heeft het maximale aantal chats, of een ander OpenBot-account is verbonden met deze groep. Ga in OpenBot naar Marktplaats → Apps → Telegram en kies opnieuw 'Toevoegen aan een groep'.",
+    "KiyaCodBots kon deze groep niet verbinden. Mogelijke oorzaken: de link is verlopen, de KiyaCodBots-server heeft het maximale aantal chats, of een ander KiyaCodBots-account is verbonden met deze groep. Ga in KiyaCodBots naar Marktplaats → Apps → Telegram en kies opnieuw 'Toevoegen aan een groep'.",
   "status.messaging.telegramOrchestratorName": "Telegram-orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Antwoordt in Telegram en vraagt het team",
   "status.messaging.whatsappNoAgent":
-    "Er kan hier nog geen agent antwoorden. Voeg de WhatsApp-orchestrator toe in OpenBot.",
+    "Er kan hier nog geen agent antwoorden. Voeg de WhatsApp-orchestrator toe in KiyaCodBots.",
   "status.messaging.whatsappApprovalMenu": "Antwoord 1 om goed te keuren of 2 om te weigeren.",
   "status.messaging.whatsappStopMenu": "Antwoord “stop” om te stoppen.",
   "status.messaging.whatsappPairingCode":
@@ -70,13 +71,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Je kunt nu verzoeken naar dit nummer sturen.",
   "status.messaging.whatsappOwnChat": "Bericht aan jezelf",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *OpenBot is verbonden*\n\nSchrijf hier om je agents iets te vragen. De WhatsApp Orchestrator antwoordt, of geeft het werk aan de juiste agent.\n\nStuur *stop* om een verzoek te stoppen.",
+    "👋 *KiyaCodBots is verbonden*\n\nSchrijf hier om je agents iets te vragen. De WhatsApp Orchestrator antwoordt, of geeft het werk aan de juiste agent.\n\nStuur *stop* om een verzoek te stoppen.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *OpenBot is verbonden*\n\nDe mensen die je in OpenBot toestaat, kunnen nu naar dit nummer schrijven. Een nieuw persoon krijgt een code: keur die goed in OpenBot onder Verzoeken.\n\nStuur *stop* om een verzoek te stoppen.",
-  "status.messaging.whatsappOtherOpenBot":
-    "Er is nog een OpenBot aan dit WhatsApp-nummer gekoppeld, dus je kunt twee antwoorden krijgen. Open om dit op te lossen Gekoppelde apparaten in WhatsApp op je telefoon en log uit bij de OpenBot die je niet gebruikt.",
+    "👋 *KiyaCodBots is verbonden*\n\nDe mensen die je in KiyaCodBots toestaat, kunnen nu naar dit nummer schrijven. Een nieuw persoon krijgt een code: keur die goed in KiyaCodBots onder Verzoeken.\n\nStuur *stop* om een verzoek te stoppen.",
+  "status.messaging.whatsappOtherKiyaCodBots":
+    "Er is nog een KiyaCodBots aan dit WhatsApp-nummer gekoppeld, dus je kunt twee antwoorden krijgen. Open om dit op te lossen Gekoppelde apparaten in WhatsApp op je telefoon en log uit bij de KiyaCodBots die je niet gebruikt.",
   "status.messaging.whatsappPaused":
-    "OpenBot antwoordt hier 10 minuten niet: er kwamen te veel berichten in korte tijd. Als er nog een OpenBot aan dit nummer is gekoppeld, open dan Gekoppelde apparaten in WhatsApp op je telefoon en log uit bij de OpenBot die je niet gebruikt.",
+    "KiyaCodBots antwoordt hier 10 minuten niet: er kwamen te veel berichten in korte tijd. Als er nog een KiyaCodBots aan dit nummer is gekoppeld, open dan Gekoppelde apparaten in WhatsApp op je telefoon en log uit bij de KiyaCodBots die je niet gebruikt.",
   "status.messaging.whatsappNotDelivered":
     "WhatsApp heeft dit antwoord niet geaccepteerd, dus de persoon heeft het niet ontvangen.",
   "status.messaging.whatsappPartlyDelivered":

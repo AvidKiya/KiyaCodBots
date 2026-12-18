@@ -1,7 +1,7 @@
 import { win32 } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createKiyaCodBotsLogger("provider-runtime");
 
 let reported = false;
 

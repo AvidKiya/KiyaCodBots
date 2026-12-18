@@ -720,7 +720,7 @@ await mkdir(OUT, { recursive: true });
 let failure: unknown = null;
 let orderId = "";
 try {
-  await step("the eight email tools are in the OpenBot tool catalog", () => {
+  await step("the eight email tools are in the KiyaCodBots tool catalog", () => {
     const names = OPENBOT_TOOL_DEFINITIONS.map((tool) => tool.name).filter((name) => EMAIL_TOOL_NAMES.has(name));
     assert.deepEqual(names, [
       "email_mailboxes",
@@ -888,7 +888,7 @@ try {
 
   await step("a reply to a contact form email goes to its Reply-To address, not to the form sender", async () => {
     const form = addMessage(SUPPORT.id, "t-contact-form", {
-      from: person("OpenBot", "noreply@openbot.test"),
+      from: person("KiyaCodBots", "noreply@openbot.test"),
       replyTo: [person("", "visitor@visitor.test")],
       subject: "Contact form message",
       text: "Please call me back.",

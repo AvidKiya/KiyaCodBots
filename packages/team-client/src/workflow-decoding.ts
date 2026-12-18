@@ -1,6 +1,6 @@
 import {
   decodeWorkflowSummary,
-  isOpenBotCreditBalance,
+  isKiyaCodBotsCreditBalance,
   isWorkflowBuilderSession,
   isWorkflowDetail,
   isWorkflowFields,
@@ -218,7 +218,7 @@ export function decodeRemoteHiggsfieldCredits(value: unknown): { higgsfield: Wor
 
 export function decodeRemoteCreditMediaCredits(value: unknown): { openbot: WorkflowMediaCreditBalance | null } {
   if (!isDynamicRecord(value)) throw new Error("Invalid remote workflow credits.");
-  return { openbot: remoteCreditBalance(value.openbot, isOpenBotCreditBalance) };
+  return { openbot: remoteCreditBalance(value.openbot, isKiyaCodBotsCreditBalance) };
 }
 
 function remoteAccountList<T>(value: unknown, item: (entry: unknown) => entry is T): T[] {

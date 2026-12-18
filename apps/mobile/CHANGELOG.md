@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the OpenBot iPhone app will be documented here. The project follows
+All notable changes to the KiyaCodBots iPhone app will be documented here. The project follows
 [Semantic Versioning](https://semver.org/). Notes for the next release are in
 [`changelog.d/`](changelog.d/README.md). The changes of the desktop app and the web client are in
 the [root changelog](../../CHANGELOG.md).
@@ -18,7 +18,7 @@ the [root changelog](../../CHANGELOG.md).
 - Kiro CLI is in the "Start from" list when you add a custom agent to a server.
 - The Dashboard shows a number with its change, a trend line, a progress bar or ring, or a row of 2
   to 4 numbers. The server must also be on the new version.
-- You can see a question from the OpenBot team in the chat where you sent a bug report.
+- You can see a question from the KiyaCodBots team in the chat where you sent a bug report.
   You approve the reply before it goes to GitHub. **Update the server too.**
 - After an agent replies, the empty message field can show a suggested next message in gray. Type a
   space to put it in the field, then edit or send it. Type any other character to ignore it. The
@@ -38,10 +38,10 @@ the [root changelog](../../CHANGELOG.md).
 - The agent settings have a "Send email without asking" switch under Advanced › Behavior. It shows whether an agent sends email without asking, and you can turn it off there. The server must be on the new version.
 - Server owners and admins can see connected MCP clients, check their permissions and revoke access in Server Settings. API keys stay valid until you revoke them. Update the server to use this feature.
 - A webhook routine or a workflow webhook trigger shows a **URL with secret** when you make it or
-  make a new secret. Give this URL to a sender that cannot make the OpenBot signature, such as Tally
+  make a new secret. Give this URL to a sender that cannot make the KiyaCodBots signature, such as Tally
   or Gumroad. The server must also be on the new version.
 - An approval card for an app tool, such as moving an email to the trash, has "Allow for this request". The agent then uses that tool without asking again until its reply ends. The server must also be on the new version.
-- An OpenBot email link on the phone shows that the email opens on a computer, with a button that
+- An KiyaCodBots email link on the phone shows that the email opens on a computer, with a button that
   opens it in the browser.
 - Server Settings → MCP access can link your servers. Choose a server, read what the link allows, and
   watch both servers confirm. Tap a linked server to unlink it. Both servers must have the new
@@ -86,12 +86,12 @@ the [root changelog](../../CHANGELOG.md).
 - In **Settings → Voice → Pause before sending**, you can now set the pause from 0.1 to
   10 seconds in steps of 0.1 seconds. The default stays at 1.5 seconds.
   This setting does not affect GPT live voice.
-- When you start a call with the phone voice, OpenBot can load an idle Codex chat while you
-  speak. **Update OpenBot on the server to use this change.**
+- When you start a call with the phone voice, KiyaCodBots can load an idle Codex chat while you
+  speak. **Update KiyaCodBots on the server to use this change.**
 - GPT live voice can answer simple questions directly. These exchanges stay out of your chat.
   Your agent handles requests about your chats, files and tasks. The voice can also summarize
   longer replies without a second model call.
-  **Update OpenBot on the server to use this change.**
+  **Update KiyaCodBots on the server to use this change.**
 - The Schedule screen of a server loads much faster, also on a slow connection. On a server with 157
   routines it showed the routines after 12 to 15 seconds on a slow network, and now after less than
   1 second. The week on the screen loads first, and the app does not stop while it loads. When you open
@@ -101,7 +101,7 @@ the [root changelog](../../CHANGELOG.md).
   the server. The saved copy of a server is now ready before the agent list opens.
 - The app saves a changed chat to the phone's encrypted copy much faster when it goes to the
   background. It writes only the chats that changed, not the full copy.
-- On Android, the switches in settings, routines and skills now have the OpenBot design, as the
+- On Android, the switches in settings, routines and skills now have the KiyaCodBots design, as the
   other controls of the app.
 - The Threads screen groups the threads by agent. Each agent shows its picture and name once, with
   its 3 most important threads below it, and "more" opens all of them.
@@ -119,7 +119,7 @@ the [root changelog](../../CHANGELOG.md).
 - Server Settings > Agents is now a short list. Each setting shows its value and opens its own page.
 - The credit limits in Server Settings > Agents > Credits and in Google apps now open their own page,
   where you type the amount and tap Save.
-- OpenBot makes fewer copies of attachment data when you send files.
+- KiyaCodBots makes fewer copies of attachment data when you send files.
 - Chats prepare nearby messages while the phone is idle. Long lists and charts take less work to
   display as you scroll, including when other agents and threads send replies.
 - Server settings no longer show the "Your role" and "Transfer ownership" rows. The owner now
@@ -128,13 +128,13 @@ the [root changelog](../../CHANGELOG.md).
   lines between groups and text that is not bold, as on iPhone.
 - On Android and in the iPad split view, the chat list menu shows an icon for each item, as the
   iPhone menu does. On Android, the file, picture and workflow menus show their missing icons too.
-- The app now uses the same OpenBot icons as the desktop and web apps. Navigation controls keep their system icons.
+- The app now uses the same KiyaCodBots icons as the desktop and web apps. Navigation controls keep their system icons.
 - When an agent is in a folder, Pin in its menu opens a submenu with "Pin to top" and "Pin in folder".
 - More in the agent menu has "Publish", which opens the page to publish the agent.
 - The Marketplace, Workflows, Routines, Dashboard, Library and Usage screens no longer show the server name below the title.
 - When you must wait more than 1 hour for a new sign-in code, the sign-in screen shows the wait in
   hours or days, not in minutes and seconds. It also tells you when an address gets fewer codes
-  because it has no OpenBot account yet.
+  because it has no KiyaCodBots account yet.
 - When an address is at its code limit, the sign-in screen tells you to look in your spam folder
   and shows a "Confirm that you are a person" action. After a short check in the browser, you can
   ask for one more code (at most 3 times a day). The code screen also reminds you to look in your
@@ -228,7 +228,7 @@ the [root changelog](../../CHANGELOG.md).
   its heading. Before, they showed a line of HTML code or style text. The server must be on the new
   version; the phone app does not need an update.
 - A chat picture or video download that stops after it starts no longer stays at 0% for about 10 minutes. After 1 minute with no data, the phone stops the download, shows "The attachment download timed out. Try again." with Retry, and starts the next file.
-- OpenBot could tell you to buy more OpenRouter credit when your API key reached its spending limit. It now tells you which limit to check when OpenRouter gives the reason.
+- KiyaCodBots could tell you to buy more OpenRouter credit when your API key reached its spending limit. It now tells you which limit to check when OpenRouter gives the reason.
 - A link that contains a hidden value ("•••" or "[redacted]") shows as plain text. Before, the chat
   opened it as a missing file or opened a wrong web address.
 - When a server offers only private network addresses (Tailscale or the same Wi-Fi), and the phone
@@ -342,7 +342,7 @@ the [root changelog](../../CHANGELOG.md).
   form comes. It shows "Answer form", so you can answer each open form and the agent can continue.
   The newest form opens first. The choices that you made in a form stay when you go to another form
   and come back.
-- Send waits for the microphone to start. If you go back while OpenBot finishes a dictated
+- Send waits for the microphone to start. If you go back while KiyaCodBots finishes a dictated
   message, the chat stays open until it accepts the message. Before, going back could cancel the send.
 - Long thinking steps with many tags open faster. The phone shows up to 8,192 characters for
   each step. The full message stays in the chat history.
@@ -420,21 +420,21 @@ the [root changelog](../../CHANGELOG.md).
 - Lock Screen widgets on iPhone for "Needs you", "Agents" and the next routine.
 - On iPhone, you can choose the agent of the small "Agents" widget: touch and hold the widget, then
   tap Edit Widget.
-- When the app lock is on, the widgets show that OpenBot is locked and no agent data. A locked
+- When the app lock is on, the widgets show that KiyaCodBots is locked and no agent data. A locked
   iPhone hides the reply and request text in the widgets.
 - On Android, the widgets update when a reply or an agent change arrives while the app is in the
   background.
 - Connect BulkPublish from the Apps marketplace with browser sign-in, so agents can list your social
   media channels, draft, schedule and publish posts, read analytics, and answer comments and
   messages.
-- OpenBot shows on the CarPlay screen, for the server that you selected. You can change the server
+- KiyaCodBots shows on the CarPlay screen, for the server that you selected. You can change the server
   from the Agents tab. The Agents tab puts the requests that wait for you first, then your pinned
   and recent agents. Tap an agent to talk to it by voice, with Mute, Stop and End on the
   car screen. A request is read aloud in full before you can allow it, and a question gives its
   answers as buttons. The Channels tab reads the new messages of a channel aloud and lets you reply
   by voice, and the Workflows tab starts a workflow and tells you when it is done. CarPlay needs
   iOS 26.4 or later.
-- OpenBot shows in Android Auto with the same tabs: Agents, Channels and Workflows of the selected
+- KiyaCodBots shows in Android Auto with the same tabs: Agents, Channels and Workflows of the selected
   server, voice conversations with Mute and End, requests that wait for you, channels read aloud and
   workflows. Voice conversations in the car need "Only my voice in the car" in Settings > Voice >
   Android Auto.
@@ -443,7 +443,7 @@ the [root changelog](../../CHANGELOG.md).
   the copy actions of a table. The desktop and the web client draw the chart.
 - The chat now shows when an agent creates, revises or installs a skill. Tap the line to open the agent's skills.
 - The chat now shows when an agent publishes, updates or deletes a site, with its status. Tap a published site to open it.
-- The chat now shows the notes that the desktop app shows: a switch to another model, a channel or vault change, a plan that continues, a failed sign-in, a change to the instructions file, and feedback sent to the OpenBot team. Tap an instructions change to open the instructions, or a feedback note to open its GitHub issue.
+- The chat now shows the notes that the desktop app shows: a switch to another model, a channel or vault change, a plan that continues, a failed sign-in, a change to the instructions file, and feedback sent to the KiyaCodBots team. Tap an instructions change to open the instructions, or a feedback note to open its GitHub issue.
 - Pinch a video in a chat to zoom in or out, and drag to move a zoomed video. Double-tap to zoom in at that point or to zoom out again.
 - The video player has buttons that go back or forward 5 seconds, a playback speed button, and a volume slider.
 - Settings > Credits shows the "Agents can use credits" and "Ask when credits are needed" switches for
@@ -457,9 +457,9 @@ the [root changelog](../../CHANGELOG.md).
   starts the same turn again, so you do not type the message again. A server owner or admin can also
   choose "Retry on…" another model of the agent. The server must also be on the new version.
 - Add a Codex account with an OpenAI API key from the server provider settings. Each key is a
-  separate account in the list. OpenBot does not add a key that OpenAI refuses. The server must also be on the new version.
+  separate account in the list. KiyaCodBots does not add a key that OpenAI refuses. The server must also be on the new version.
 - Add a Claude account with an Anthropic API key, or a Gemini account with a Gemini API key, from
-  the server provider settings. Each key is a separate account in the list. OpenBot does not add a
+  the server provider settings. Each key is a separate account in the list. KiyaCodBots does not add a
   key that the provider refuses. The server must also be on the new version.
 - When a provider has more than one API key account, the account names are numbered: "API key 1",
   "API key 2".
@@ -498,7 +498,7 @@ the [root changelog](../../CHANGELOG.md).
   workout or a night of sleep. The agent asks with a card in the chat that shows what it wants. Tap
   **Share once** or **Save once**, **Always allow** to let that agent do it without asking while you
   use the app and the request is yours, or **Don't share**. You choose the data types in the Apple
-  Health permission sheet. The server must also be on the latest OpenBot version.
+  Health permission sheet. The server must also be on the latest KiyaCodBots version.
 - The Dashboard is in the phone app. Open it from the drawer or from search to see the charts, numbers and notes that your agents keep there, with the same charts as on the computer. Tap a chart to see the values of that point. Touch and hold a card, then drag it to change the order. From the menu of a card, ask its agent to update it or remove the card.
 - The chat shows when an agent compacts its context, as on the desktop: "Compacting context" while
   it runs, then "Context compacted" with the tokens before and after, or "Could not compact context".
@@ -516,7 +516,7 @@ the [root changelog](../../CHANGELOG.md).
 - When you open the app, it connects to your servers faster. It starts the connection to the signalling
   service of each server while it gets its connection ticket, as it already did when you come back to the
   app.
-- When you tap Sign in on an MCP server whose sign-in server does not accept OpenBot, the phone now tells you that a server with a key in its address or headers does not need a sign-in, and that Test connection shows if it finds the tools.
+- When you tap Sign in on an MCP server whose sign-in server does not accept KiyaCodBots, the phone now tells you that a server with a key in its address or headers does not need a sign-in, and that Test connection shows if it finds the tools.
 - In an agent's chat, "New thread", "All threads" and "Agent info" are now at the top of the thread
   menu. Before, they were below all the threads, and you had to scroll to the bottom of a long list
   to use them.
@@ -526,7 +526,7 @@ the [root changelog](../../CHANGELOG.md).
   agent, a server or a channel can have its own kinds, its own devices (computer, phone)
   and a mute for a time. Mute does not stop questions and approvals. "Between devices" sends
   notifications to your phone only while you are away from your computer. A server must also be on
-  the new version of OpenBot to show the new settings. A server with an older version keeps the
+  the new version of KiyaCodBots to show the new settings. A server with an older version keeps the
   settings that it had before.
 - Agent info > Notifications opens the exception of that agent when its server is on the new
   version.
@@ -537,7 +537,7 @@ the [root changelog](../../CHANGELOG.md).
 - The "Thread replies" switch under "This phone" shows only while one of your servers has an older
   version, or has no saved notification settings yet. After you change a setting under "What you
   hear about", the "Thread replies" switch there sets it.
-- A video in a chat now opens in a new OpenBot player. It grows from the video in the chat and goes back to it when you close it, as a picture does. Its seek bar shows the frame while you drag it, and its controls hide while the video plays. Tap the video to show or hide them, and swipe down to close it.
+- A video in a chat now opens in a new KiyaCodBots player. It grows from the video in the chat and goes back to it when you close it, as a picture does. Its seek bar shows the frame while you drag it, and its controls hide while the video plays. Tap the video to show or hide them, and swipe down to close it.
 - "Needs you" on Home now shows each agent once, with each thing that needs you under it: questions, approvals, browser steps, and threads that failed. Each item shows a short summary, the pictures that the agent made, and the time. Tap an item to open its thread. To clear a failed thread without opening it, touch and hold it and tap Mark as read or Archive (tap Undo to restore it). An agent in "Needs you" is not shown again in your agent list. The server must also be on the new version; with an older server, Home shows the agents that wait for you, as before.
 - An agent with new replies in a thread now goes to Unread, and Mark all read also marks these replies read. Under the agent, each new thread reply shows its title, the start of the reply and its pictures. Its badge shows the number of new replies in its chat and threads together; before, it showed a dot with no number. A pinned agent shows only this number on its picture.
 - When you read a thread on your computer, it is read on your phone too, and the other way around. The server must also be on the new version.
@@ -550,7 +550,7 @@ the [root changelog](../../CHANGELOG.md).
 - When you touch a picture in a chat, the app starts to download the full picture before the viewer
   opens.
 - While a picture downloads, the chat shows a blurred preview of it. The computer or server must also
-  be on the newest OpenBot version.
+  be on the newest KiyaCodBots version.
 - The app opens faster: the first screen no longer waits behind other saved settings, and the error texts of only your language load.
 - Typing in a chat is smoother: the chat screen no longer draws again for each letter.
 - A streamed reply shows a few words at a time in place of one word at a time, so the chat does less work while it plays. Reply haptics come once for each step.
@@ -568,7 +568,7 @@ the [root changelog](../../CHANGELOG.md).
 - The app gets your server list on the account connection that it keeps open, so it sends fewer
   requests to the account service.
 - When your own desktop server does not connect and the phone has no agents from it yet, the agent
-  list now tells you to check that the computer is on, that OpenBot is open, and that Publish this
+  list now tells you to check that the computer is on, that KiyaCodBots is open, and that Publish this
   server is on in Server settings → Members.
 - When the connection service reports that your server is offline, the connection status now says "Server unreachable" instead of only "Reconnecting". Above the message box, it also tells you to check that the server is on and connected. The app continues to try again by itself.
 - The backup model settings of an agent now say that the agent also switches at a spending limit.
@@ -605,7 +605,7 @@ the [root changelog](../../CHANGELOG.md).
   Hungarian, so a voice conversation in Portuguese sounded like two different voices. A short
   sentence with no word that only Portuguese uses is now read in the language of the conversation.
 - The GitHub repository list of a server shows the error when the app cannot read it. Before, it
-  could say that the OpenBot GitHub App was not installed on a repository.
+  could say that the KiyaCodBots GitHub App was not installed on a repository.
 - When ChatGPT stops an answer before it is complete, the agent continues the answer one time by itself. When it stops again, a failed thread now says that the agent stopped before it finished its answer and that you can send the message again, not the provider text "Incomplete response returned". The server must also be on the new version for the automatic continuation.
 - In an agent's chat, an owner or admin of the server can tap a "Created routine" or "Updated
   routine" line to open the settings of that routine. For a webhook routine, you can make its signing
@@ -625,13 +625,13 @@ the [root changelog](../../CHANGELOG.md).
 - On Android, Read aloud and spoken replies no longer stop for a moment between the parts of a
   reply. The next part now plays directly after the part before it, as on iPhone.
 - A picture that you tap in a chat with many pictures now opens much faster on mobile data. The chat and the row of small pictures in the viewer now load small copies, and only the picture on the screen loads at full size. Before, the phone loaded each picture at full size, which on mobile data could take minutes. The server must be on version 0.74.0 or later.
-- On a server that runs OpenBot 0.78, 0.79 or 0.80, agent pages run at once again, and pictures, site icons and diagrams load with no click. Before, the app showed each page without scripts, so tabs and buttons on the page did nothing until you tapped "Run page".
+- On a server that runs KiyaCodBots 0.78, 0.79 or 0.80, agent pages run at once again, and pictures, site icons and diagrams load with no click. Before, the app showed each page without scripts, so tabs and buttons on the page did nothing until you tapped "Run page".
 - The step menu of a workflow no longer shows Run step for an approval step, because an approval step
   cannot run alone.
 - When GPT live voice cannot start and the server does not send a reason, the phone no longer tells
-  you to update Codex and sign in with ChatGPT. It now says to ask the server owner to update OpenBot
+  you to update Codex and sign in with ChatGPT. It now says to ask the server owner to update KiyaCodBots
   when the server runs an older version, or to turn off live voice in Settings to talk by voice. A
-  server on OpenBot 0.78.0 or later shows the real reason.
+  server on KiyaCodBots 0.78.0 or later shows the real reason.
 - A Claude agent's reply no longer shows two times in the chat when the agent writes the same reply again after a check in its Claude Code setup. The reply shows once, with its files.
 - A question that takes more than one answer now shows check boxes and a "Done" button in a group
   chat and in a task thread. Before, the first option that you tapped sent only that option. The
@@ -658,12 +658,12 @@ the [root changelog](../../CHANGELOG.md).
 - A chart block with a chart type as its fence name, such as ```` ```gauge ````, now shows as a table.
 - A chart block with no header line no longer loses its first row.
 - The phone no longer shows "reconnecting" again and again after an unexpected error on the computer
-  that runs your agents, for example when its disk is full. Before, OpenBot on the computer stopped
+  that runs your agents, for example when its disk is full. Before, KiyaCodBots on the computer stopped
   behind an error box until somebody clicked OK there. It now continues to work, and the phone stays
-  connected. The computer must be on the new OpenBot version.
+  connected. The computer must be on the new KiyaCodBots version.
 - The "Tap to see all" label on a cut visual card is easy to see in dark mode. Before, it had
   almost the same color as a dark card, and the text of the card showed through it.
-- After a server got an older copy of its folder layout, for example when you moved OpenBot to another computer, the phone kept an old layout: folders showed "No chats in this folder" and folder changes did not show. The phone now shows the folders of the server when it connects.
+- After a server got an older copy of its folder layout, for example when you moved KiyaCodBots to another computer, the phone kept an old layout: folders showed "No chats in this folder" and folder changes did not show. The phone now shows the folders of the server when it connects.
 - On Android, you can now zoom a PDF that you open from a chat. Spread two fingers to make small
   text or a QR code larger, then drag to move around the page. Pinch to make it smaller again.
   Before, the PDF always stayed at the width of the screen.
@@ -678,11 +678,11 @@ the [root changelog](../../CHANGELOG.md).
   now shows the character, or a blank space for `&nbsp;`. Code in a reply stays as the agent wrote it.
 - When GPT live voice cannot start because ChatGPT is not ready on the server, the phone now shows
   the reason, for example "ChatGPT CLI is not ready or signed in.", and not a general server error.
-  The server must also be on the new OpenBot version.
+  The server must also be on the new KiyaCodBots version.
 - An agent's chat no longer stays on "Thinking…" with your messages waiting in the queue after the
   disk of the computer or server was full when a turn ended. When the disk has free space again,
   send a new message: the stuck turn ends as interrupted, and your queued messages start. Before, the
-  messages waited until OpenBot restarted. The computer or server must also be on the new OpenBot
+  messages waited until KiyaCodBots restarted. The computer or server must also be on the new KiyaCodBots
   version.
 - In a chat form, a long question no longer goes under its answer picker. The picker now shows
   below the question, aligned with it, and the picked answer shows on up to 3 lines.
@@ -761,15 +761,15 @@ the [root changelog](../../CHANGELOG.md).
 - When you ask an agent where to choose the voice that reads replies, it now gives the path in the
   phone app: Settings > Voice > Reply voice. Before, it gave the computer path, which does not
   exist on the phone. The computer or server that runs the agent must also have the new version.
-- A file that you share to OpenBot from another app attaches to the chat again. Before, the app
+- A file that you share to KiyaCodBots from another app attaches to the chat again. Before, the app
   showed "The attachment is unavailable" for each shared file.
 - On an Android phone that has no speech recognition service, the microphone button now shows in
   the chat. Tap it to choose a speech model that runs on the phone, such as Parakeet v3. Before, the
   button was not there and nothing told you why.
-- The app can connect again to a server that shows online, when the OpenBot connection service of
+- The app can connect again to a server that shows online, when the KiyaCodBots connection service of
   that server stops accepting new connections. The server now moves to another connection service
-  in about 3 minutes. Before, the app showed "This device cannot reach the OpenBot connection
-  service" until you restarted OpenBot on the server. The server must also be on the new version.
+  in about 3 minutes. Before, the app showed "This device cannot reach the KiyaCodBots connection
+  service" until you restarted KiyaCodBots on the server. The server must also be on the new version.
 - In the server Routines schedule, a paused routine now shows once on each day, as on the desktop.
   Before, a paused routine that repeats often added each planned run to the day, so a day could show
   thousands of runs. Past runs of a paused routine show as before.
@@ -783,7 +783,7 @@ the [root changelog](../../CHANGELOG.md).
   still showed as working while the app was open or had just closed.
 - An agent chat that you open while the phone connects again no longer keeps its unread count.
   Before, the phone did not save "read" when the connection was not ready, and the badge came back.
-- On iPhone, music and other audio from another app no longer stop when you open OpenBot.
+- On iPhone, music and other audio from another app no longer stop when you open KiyaCodBots.
 - With more than one server, the Apple Watch and Wear OS apps now show agents of each server. The
   watch shows at most 40 agents and now divides these places between the servers. Before, the
   first server could take all the places, and the watch showed only the newest agents of the other
@@ -791,16 +791,16 @@ the [root changelog](../../CHANGELOG.md).
 - On some Android phones, a voice conversation no longer stays on the loading animation when the
   phone speech service does not answer. After at most a few seconds, the microphone opens, or the
   app tells you that dictation stopped.
-- A routine that was due while your server or computer restarted to install an OpenBot update now runs when it starts again. Before, the routine showed as skipped with "OpenBot does not know why." The server or computer must also be on the new OpenBot version.
+- A routine that was due while your server or computer restarted to install an KiyaCodBots update now runs when it starts again. Before, the routine showed as skipped with "KiyaCodBots does not know why." The server or computer must also be on the new KiyaCodBots version.
 - A provider that is turned off on the server now shows "Off" in Server settings > Providers. Before, the
-  phone showed "Connect" for it, and the sign-in always failed with "is off in OpenBot". The phone now
+  phone showed "Connect" for it, and the sign-in always failed with "is off in KiyaCodBots". The phone now
   has a "Use" switch for the provider, so you can turn it on and then connect it from the phone. The
-  switch needs OpenBot 0.67.0 or later on the server.
+  switch needs KiyaCodBots 0.67.0 or later on the server.
 - A large attachment download no longer stays on "Downloading…" or fails with "Attachments must be 10 MB or smaller. Download fewer files at once." after the app went to the background during an earlier download of the same file. The server must also be on the new version.
 - When an agent asks you to sign in to an MCP server, for example in a scheduled routine run, the
   phone now gets a notification, also with "Only when it needs me". Before, the sign-in card showed
   only in the chat. A tap on the notification opens the chat with the sign-in card. The server must
-  also be on the new OpenBot version. The app does not need an update.
+  also be on the new KiyaCodBots version. The app does not need an update.
 - Show one reply when OpenCode tries a model step again after the connection breaks. Before, the
   chat showed the text of each failed attempt too, so the same reply showed two or more times with
   small changes in the words. Now the note "The model stopped before it finished. OpenCode tried
@@ -809,7 +809,7 @@ the [root changelog](../../CHANGELOG.md).
 - On Android, dictation with a speech model on the phone (such as Parakeet or Qwen3-ASR) no longer
   loses the start of a long message when you tap Stop soon after your last sentence. The message
   now has all the text that you said.
-- In the tinted Home Screen appearance on iPhone, the eyes of the OpenBot app icon are white,
+- In the tinted Home Screen appearance on iPhone, the eyes of the KiyaCodBots app icon are white,
   also for the other icon colors.
 - In a group chat, you can tap the line of an agent that thinks, or the steps line of its turn, to
   see its thinking steps, as in the agent's own chat. With "Show agent thinking" on, an agent's
@@ -836,7 +836,7 @@ the [root changelog](../../CHANGELOG.md).
   again for the same session, and the error could come back for minutes.
 - In a Codex live voice call, the agent gets the words that you said. Before, the voice sometimes
   sent its own setup text ("# AGENTS.md instructions" and environment details) to the agent instead
-  of your request. The computer or server that runs OpenBot must also be on the new version.
+  of your request. The computer or server that runs KiyaCodBots must also be on the new version.
 - On Android, text is no longer cut off at the bottom of each line when the app runs on an external
   monitor, for example in Samsung DeX or in a desktop window. Before, almost all text was faint and
   could not be read there.
@@ -866,7 +866,7 @@ the [root changelog](../../CHANGELOG.md).
   must be on the new version.
 - After you send a message in a channel, the agent that takes it now shows as working while its
   turn gets ready. Before, the channel could show no agent for several minutes. When the agent must
-  first end other work, the channel now says so. The server must be on the new OpenBot version.
+  first end other work, the channel now says so. The server must be on the new KiyaCodBots version.
 - Copying agents to another server now has an "Include workspace files" switch. Turn it off to copy
   the agents without the files they made and without the Shared folder, for example when the copy is
   too large.
@@ -877,13 +877,13 @@ the [root changelog](../../CHANGELOG.md).
   file. A share that the app did not read yet still opens.
 - The Plan limits sheet shows the OpenCode Go limits when the computer signed in to OpenCode with
   an OpenCode account in the browser. Before, the OpenCode card was missing. The computer that runs
-  the agents must also be on the new OpenBot version.
+  the agents must also be on the new KiyaCodBots version.
 - On Android, HTML pages that use browser storage now show in the file preview. Before, the
   preview stayed empty.
 - When an HTML page stops in the file preview, the app tries again. If it stops again within one
   minute, the preview tells you that it cannot show the page and gives a Share button to open it in
   another app.
-- On Apple Watch, the OpenBot app stays open in the background. Before, watchOS could close it when
+- On Apple Watch, the KiyaCodBots app stays open in the background. Before, watchOS could close it when
   a background update or a message from the iPhone took too long.
 - On iPad, Share opens next to the screen. Before, the app could close when you shared a file, a
   picture or a video.
@@ -900,7 +900,7 @@ the [root changelog](../../CHANGELOG.md).
 - On iPhone, the app stays open when the text of a field in a sheet changes. Before, the app could
   close.
 - On Android, the background refresh ends in a few seconds when the app is closed. Before, each run
-  waited until Android stopped it after about 10 minutes, and the app could show "OpenBot isn't
+  waited until Android stopped it after about 10 minutes, and the app could show "KiyaCodBots isn't
   responding".
 - On Android, the app no longer stops responding when you touch or scroll a chat while an agent
   shows a long thought, or when a long reply, a long table or the support log is on the screen.
@@ -938,7 +938,7 @@ the [root changelog](../../CHANGELOG.md).
   needs you, with the same design as the Apple Watch widgets. On the Tile, you can allow or deny a
   short request. Each complication can show one server. The server must also be on the new version
   for fresh Tiles and complications.
-- Use OpenBot in Thai.
+- Use KiyaCodBots in Thai.
 - The Android app shows agent work, messages, questions, approvals, browser steps and failed tasks
   as a Live Update in the status bar and on the lock screen, as the iPhone app does with a Live
   Activity. The buttons answer approvals and questions and open the chats. While the app is closed,
@@ -950,7 +950,7 @@ the [root changelog](../../CHANGELOG.md).
   phone set to Taiwan, Hong Kong or Macau Chinese now shows Traditional Chinese. Before, it showed
   Simplified Chinese. If you chose 简体中文 in Settings → Language, the app keeps it; choose
   繁體中文 there to change. Notifications use the new language when the server is on the new
-  OpenBot version.
+  KiyaCodBots version.
 - Plan limits show the Gemini 5-hour and weekly room again when the server is on the new version.
 - Cache sealed reply push notifications in the iOS Notification Service Extension and show the
   reply preview immediately when opening the chat before the server connection finishes (requires a
@@ -959,7 +959,7 @@ the [root changelog](../../CHANGELOG.md).
 - On iPhone, the new Talk to Agent shortcut starts a voice conversation with the agent that you
   chose in Settings > Shortcuts. You can put it on the Action Button. The app does not open: the
   Dynamic Island and the Lock Screen show the conversation. It uses your chosen speech recognition
-  and reply voice. When you have not chosen an agent yet, it opens OpenBot on Settings > Shortcuts.
+  and reply voice. When you have not chosen an agent yet, it opens KiyaCodBots on Settings > Shortcuts.
   This needs iOS 26 and the new app version from the App Store.
 - The List Agents shortcut has a waveform button next to each agent. It starts a voice
   conversation with that agent in the same way.
@@ -986,9 +986,9 @@ the [root changelog](../../CHANGELOG.md).
 ### Changed
 
 - The app shows credit packs and cloud server plans in all countries, but you can't buy them in the app. The app has no buy buttons. A plan that is sold out shows "Sold out".
-- Settings › Billing shows your cloud server plan as a card with its price, status, server and renewal date, and a link to all cloud server plans. You change or cancel a plan in OpenBot on your computer.
+- Settings › Billing shows your cloud server plan as a card with its price, status, server and renewal date, and a link to all cloud server plans. You change or cancel a plan in KiyaCodBots on your computer.
 - Settings › Credits shows your balance and three rows: See credit packs, Move credits and Credits history. When you have more than one server, Move credits first asks for the server.
-- The Cloud server sheet has a new look. Your servers show their state with a colored dot, and the sheet tells you to use OpenBot on your computer to get a cloud server or change a plan.
+- The Cloud server sheet has a new look. Your servers show their state with a colored dot, and the sheet tells you to use KiyaCodBots on your computer to get a cloud server or change a plan.
 - On an iPad or a tablet, Schedule, Threads, Workflows, Marketplace, Usage, Library and Control
   computer now open with a fade beside the chat list, and the list shrinks to the avatar rail. The
   list opens again when you go back to a chat.
@@ -1011,18 +1011,18 @@ the [root changelog](../../CHANGELOG.md).
   with search and a filter (all models, on the phone, cloud). Each model shows a short description,
   a grade for each of your languages, its speed and its size. You can download, stop, use and
   remove models there. Set your languages in the new Preferred languages setting: the models that
-  know them well show first, as suggested. The grades are OpenBot's estimates.
+  know them well show first, as suggested. The grades are KiyaCodBots's estimates.
 - The API keys of ElevenLabs and Groq and the voice server are set up from the model page: tap a
   cloud model and then Set up. Settings > Voice no longer shows them.
 - Settings > Shortcuts shows the agent of the shortcuts at the top. Tap its picture to change the
-  agent on a page with search. The page also lists the shortcuts of OpenBot and where you can use
+  agent on a page with search. The page also lists the shortcuts of KiyaCodBots and where you can use
   them: the Action Button, Siri and the Shortcuts app.
 
 ### Fixed
 
 - Remote desktop no longer stays blocked with "The host already has four active sessions." after the
   app closed during a session. The computer now ends a session 1 minute after its viewer leaves, and
-  Retry then works. The computer or server must be on the new OpenBot version.
+  Retry then works. The computer or server must be on the new KiyaCodBots version.
 - On Android, the fade at the top of a chat or a page no longer stops before the right edge after
   the chat list beside it changes width.
 - On an Android foldable, a chat now keeps the message at the top of the screen in its place, or
@@ -1034,8 +1034,8 @@ the [root changelog](../../CHANGELOG.md).
 - On Android, dictation with a speech model on the phone, with ElevenLabs or with a voice server
   starts again. Before, the app showed "Dictation stopped" with the code "errno/ERR_UNEXPECTED" and
   the microphone did not open.
-- A notification that the phone cannot open now says "You have a new notification. Open OpenBot to
-  see it." in the language of the app. Before, it showed only "OpenBot" with no text, for example
+- A notification that the phone cannot open now says "You have a new notification. Open KiyaCodBots to
+  see it." in the language of the app. Before, it showed only "KiyaCodBots" with no text, for example
   after the phone restarted and before its first unlock. On iPhone these notifications now show as
   one group, and on Android a new one replaces the last one, so they do not fill the list.
 - A quick sign-out and sign-in no longer makes some servers send notifications that the phone cannot
@@ -1066,7 +1066,7 @@ the [root changelog](../../CHANGELOG.md).
   working agent, for example "Step 2 of 4", while one agent works on a plan with 2 or more steps.
   The computer or server must also be on the new version.
 - Owners and admins can set how many agents a server can have, 1 to 500, in the server settings. The
-  server must also be on the new OpenBot version. Above 100 agents, older versions of the app cannot
+  server must also be on the new KiyaCodBots version. Above 100 agents, older versions of the app cannot
   connect to that server until they update.
 
 ### Changed
@@ -1103,15 +1103,15 @@ the [root changelog](../../CHANGELOG.md).
   server connection comes back, and then opens the share sheet. Before, the download stopped when
   the app went to the background, and the app showed "The app is in the background.". When you tap
   several files, their share sheets open one after the other.
-- When OpenBot cannot finish entering a saved password or code, the browser card now says that the
+- When KiyaCodBots cannot finish entering a saved password or code, the browser card now says that the
   fields can be empty again, and that you must type all values again, complete any check on the
   page, and sign in. Before, it said only to enter what is missing.
 - In Marketplace, a custom MCP server that is turned off now shows as installed and stays in the "Installed" filter. Before, it was missing there until you turned it on.
-- When a site refuses a sign-in from a server, the sign-in card and the browser menu no longer show **I'm done**. Before, **I'm done** closed the card and sent no sign-in, so the agent asked again. The card still tells you to sign in from the OpenBot desktop app on your computer, and it closes by itself when you sign in there.
+- When a site refuses a sign-in from a server, the sign-in card and the browser menu no longer show **I'm done**. Before, **I'm done** closed the card and sent no sign-in, so the agent asked again. The card still tells you to sign in from the KiyaCodBots desktop app on your computer, and it closes by itself when you sign in there.
 - Show the models of all pooled accounts in the agent model list, for example the Claude models of
   pooled Gemini accounts. Before, the list showed only the models of the agent's current account. The
   server must also be on the new version.
-- "Where is the QR code?" on the sign-in screen also says that a person who uses OpenBot in a
+- "Where is the QR code?" on the sign-in screen also says that a person who uses KiyaCodBots in a
   browser or on a server taps Continue with email. Before, the help gave only the steps of the
   desktop app, and the browser has no QR code.
 - A GPT live voice call now shows **Thinking** while the agent works on a spoken request. Before,
@@ -1120,7 +1120,7 @@ the [root changelog](../../CHANGELOG.md).
 - When the first Claude account of a server has no Claude login and uses the saved Anthropic API
   key, the app now shows it as "API key". Before, it showed as "Account 1". The server must also
   run the new version.
-- After the server restarts or updates, you can compact the context of an existing chat again. Before, the context item in the chat menu was gone until the agent finished a new reply. Now it shows "Context size not known yet" until the next reply, and you can compact the context. The server must be on the new OpenBot version for this change.
+- After the server restarts or updates, you can compact the context of an existing chat again. Before, the context item in the chat menu was gone until the agent finished a new reply. Now it shows "Context size not known yet" until the next reply, and you can compact the context. The server must be on the new KiyaCodBots version for this change.
 - After you move your Live Activity to a different server, the app now tries again to stop the
   updates from the old server until that server confirms it. Before, when the first try failed, both
   servers could send updates, and the Live Activity could update two times as often.
@@ -1142,12 +1142,12 @@ the [root changelog](../../CHANGELOG.md).
   than one question, the watch asks each question in turn and shows all answers before it sends them.
   A private answer stays on iPhone; the watch shows the question.
 - Listen to an agent's last reply on the watch, and stop a working agent.
-- OpenBot complications on the watch face. They show the OpenBot eyes: the eyes open wide when an agent waits for you, and look to the side while agents work. The circular complication shows the number of agents that wait, or in blue the number of chats with unread messages. The corner label is short: the number that waits, the number of unread chats, "Working" or "All clear". Tap the circular or the corner complication to open the first agent that waits. The complications also update when the watch app is closed.
-- An OpenBot card in the Apple Watch Smart Stack. It shows one agent: the agent that waits for you, else the newest agent with unread messages, else the agent with the newest update. The card keeps that agent until another agent has an update. The card has the color and the picture of the agent, its state and its current line. An orange "+N" shows how many other agents wait for you, and a blue "+N" how many other chats have unread messages. A tap opens the agent. The card moves up in the Smart Stack when an agent waits.
-- The OpenBot card and complications show only the server that you chose in the watch app. With more than one server, you can add an OpenBot card or complication for each server: choose "OpenBot · <server>" when you add it. "OpenBot" alone follows the server that you chose in the watch app. The card shows the server name after the state. When a new message arrives, the iPhone sends it to the watch at once, so the card and the complications change soon.
+- KiyaCodBots complications on the watch face. They show the KiyaCodBots eyes: the eyes open wide when an agent waits for you, and look to the side while agents work. The circular complication shows the number of agents that wait, or in blue the number of chats with unread messages. The corner label is short: the number that waits, the number of unread chats, "Working" or "All clear". Tap the circular or the corner complication to open the first agent that waits. The complications also update when the watch app is closed.
+- An KiyaCodBots card in the Apple Watch Smart Stack. It shows one agent: the agent that waits for you, else the newest agent with unread messages, else the agent with the newest update. The card keeps that agent until another agent has an update. The card has the color and the picture of the agent, its state and its current line. An orange "+N" shows how many other agents wait for you, and a blue "+N" how many other chats have unread messages. A tap opens the agent. The card moves up in the Smart Stack when an agent waits.
+- The KiyaCodBots card and complications show only the server that you chose in the watch app. With more than one server, you can add an KiyaCodBots card or complication for each server: choose "KiyaCodBots · <server>" when you add it. "KiyaCodBots" alone follows the server that you chose in the watch app. The card shows the server name after the state. When a new message arrives, the iPhone sends it to the watch at once, so the card and the complications change soon.
 - On watchOS 11 and later, double-tap to send a reviewed message.
 - When the wrist is down, the watch hides the request, question and reply text.
-- The watch connects to your servers directly, so it works when OpenBot on iPhone is in the background
+- The watch connects to your servers directly, so it works when KiyaCodBots on iPhone is in the background
   or closed, and when the iPhone is not near. The iPhone pairs the watch one time. Your server must be
   on the new version; for an older server the watch uses the iPhone. The watch also works with the app
   lock on, and a sign-out on the iPhone deletes the agents and keys from the watch.
@@ -1157,15 +1157,15 @@ the [root changelog](../../CHANGELOG.md).
   marks it as read.
 - Opening an agent on the watch marks its chat as read. Agents with unread messages show a count and
   stay near the top of the list.
-- A new privacy setting, "Load remote content in chats", in Server Settings > Agents. It is off by default. While it is off, chats do not load pictures or site icons from other websites: links show with a plain link icon, a diagram that uses a picture from another website shows a "Load diagram" button, and pages from agents show without scripts until you tap "Run page". Agent backdrop pages show without scripts. Owners and admins change the setting, and it applies to everyone on the server. With an older server, the app also does not load this content, and the setting shows only when the server is on the new OpenBot version.
-- On watchOS 26 and later, the OpenBot card and complications update soon after your agents change, also when the watch app is closed. Your server tells the watch, and the widget gets the new state itself. The server must also be on this version.
-- The Apple Watch app shows the logo and the color of each server: the same plush or uploaded logo as on the iPhone. The home screen has a background in the main color of the logo, with a large server logo that continues on the agent list page, and the server name, the counts, their dots and the unread badges show in tones of that color. Each row in Servers has the logo and the color of its server. When the watch gets data directly from a server, the server must also be on the newest OpenBot version to send its color. To turn the server colors off, swipe right from the home screen to the Settings page. The Servers list keeps its logos and colors.
+- A new privacy setting, "Load remote content in chats", in Server Settings > Agents. It is off by default. While it is off, chats do not load pictures or site icons from other websites: links show with a plain link icon, a diagram that uses a picture from another website shows a "Load diagram" button, and pages from agents show without scripts until you tap "Run page". Agent backdrop pages show without scripts. Owners and admins change the setting, and it applies to everyone on the server. With an older server, the app also does not load this content, and the setting shows only when the server is on the new KiyaCodBots version.
+- On watchOS 26 and later, the KiyaCodBots card and complications update soon after your agents change, also when the watch app is closed. Your server tells the watch, and the widget gets the new state itself. The server must also be on this version.
+- The Apple Watch app shows the logo and the color of each server: the same plush or uploaded logo as on the iPhone. The home screen has a background in the main color of the logo, with a large server logo that continues on the agent list page, and the server name, the counts, their dots and the unread badges show in tones of that color. Each row in Servers has the logo and the color of its server. When the watch gets data directly from a server, the server must also be on the newest KiyaCodBots version to send its color. To turn the server colors off, swipe right from the home screen to the Settings page. The Servers list keeps its logos and colors.
 - On the Apple Watch, "Working" on an agent or channel page and the working icon on a pinned agent show in the color of that agent or channel. The Server colors switch does not change them.
 
 ### Changed
 
 - Links in chats no longer show the icon of their website until an owner or admin turns on "Load remote content in chats".
-- The Apps tab of the Marketplace now loads the app list from openbot.run. A new app shows in the iPhone app without an app update. A new app that runs a local command shows only when the server is also on the new OpenBot version.
+- The Apps tab of the Marketplace now loads the app list from openbot.run. A new app shows in the iPhone app without an app update. A new app that runs a local command shows only when the server is also on the new KiyaCodBots version.
 - Muting or unmuting an agent, a channel task command, and cancelling, steering or moving a queued message now
   show at once. Before, each one waited for the server. If the server refuses the change, the old
   value comes back.
@@ -1187,7 +1187,7 @@ the [root changelog](../../CHANGELOG.md).
 ### Fixed
 
 - A workflow asset step that has a video or audio file shows the file name. Before, the step said that the file was no longer on the server. When you choose a picture for that step, it becomes a picture step again.
-- A reply in a thread, such as the own chat of a routine, that comes while the app is open now sends a notification when you leave the app, if you did not open that thread. Before, the reply showed only in that thread, and no notification came. The computer or server that runs your agents must be on the new OpenBot version.
+- A reply in a thread, such as the own chat of a routine, that comes while the app is open now sends a notification when you leave the app, if you did not open that thread. Before, the reply showed only in that thread, and no notification came. The computer or server that runs your agents must be on the new KiyaCodBots version.
 - After you update the app from the App Store or Google Play, dictation with the phone recognizer listens in the
   language of the keyboard you type with when Dictation language is Automatic. Before, it used the
   first language in your phone settings, so on a phone set to English, speech in Portuguese came out
@@ -1196,10 +1196,10 @@ the [root changelog](../../CHANGELOG.md).
   and the thread line in full, and the "..." button stays on the screen. Before, the name and the
   thread line moved inside the name pill and were cut off, and a ring around the "..." button went
   past the screen edge.
-- When Devin says that your daily or weekly usage quota has been exhausted, an agent with automatic backup models now moves to its next backup model. Before, each message from the phone failed with the Devin quota error until you changed the main model by hand. The server must also be on the new OpenBot version.
+- When Devin says that your daily or weekly usage quota has been exhausted, an agent with automatic backup models now moves to its next backup model. Before, each message from the phone failed with the Devin quota error until you changed the main model by hand. The server must also be on the new KiyaCodBots version.
 - A picture in a chat now has its correct size before it downloads. Before, the picture frame had a
   fixed shape first and then changed its height after the picture loaded, and the chat moved. The
-  computer or server must also be on the newest OpenBot version.
+  computer or server must also be on the newest KiyaCodBots version.
 - The Signal server row in Server Settings now shows at once with its last latency. Before, the row was sometimes missing and came after a few seconds, when the server answered.
 - When you send a message to an agent, your message now shows first and the "Thinking" row comes
   after it. Before, the "Thinking" row could show first in the place of your message and then
@@ -1220,7 +1220,7 @@ the [root changelog](../../CHANGELOG.md).
 - A reply that you watch no longer shows all its text at once when the chat reconnects. When you go back to the app or to the chat, the reply continues from where it was.
 - When you change the provider, model or reasoning of an agent while it works, the app now saves the change, and the agent uses it from its next turn, as on the desktop app. The agent settings show the new choice at once. Before, the app said "Wait for the active turn and queue to finish before changing provider." and kept the settings open.
 - On an iPad in windowed mode, the button that opens the server list is now clear of the window controls in the top-left corner, so you can tap it again. Before, the window controls covered it when the chat list showed beside the chat.
-- The iPhone gets notifications for agent replies again when its Live Activity has ended or Live Activities are off, after you open the OpenBot app once. Before, the computer kept sending the replies to the old Live Activity for up to 8 hours, so nothing showed and no sound played until OpenBot restarted on the computer. The computer or server that runs the agents must also be on the new OpenBot version; the iPhone app does not need an update.
+- The iPhone gets notifications for agent replies again when its Live Activity has ended or Live Activities are off, after you open the KiyaCodBots app once. Before, the computer kept sending the replies to the old Live Activity for up to 8 hours, so nothing showed and no sound played until KiyaCodBots restarted on the computer. The computer or server that runs the agents must also be on the new KiyaCodBots version; the iPhone app does not need an update.
 - The connection status no longer shows a retry time that does not move while the app tries to reconnect. Before, it showed for example `Reconnecting · 1/5 · 0:03` for the whole attempt. Now it shows only the attempt number, and the countdown starts when the app waits for the next try.
 - On iPhone, when iOS cannot load a photo that you pick for a chat, the app now tells you to open
   the photo in the Photos app until it shows fully and to try again. Before, the app still showed a
@@ -1246,7 +1246,7 @@ the [root changelog](../../CHANGELOG.md).
 
 ### Added
 
-- Server Settings > Providers has a new choice for pooled accounts, **Spread**. With Spread, the server puts agents on the accounts with the most usage left, so all accounts get used. **Fill first** stays the default. The server must be on the new OpenBot version for this choice.
+- Server Settings > Providers has a new choice for pooled accounts, **Spread**. With Spread, the server puts agents on the accounts with the most usage left, so all accounts get used. **Fill first** stays the default. The server must be on the new KiyaCodBots version for this choice.
 
 ### Changed
 
@@ -1260,7 +1260,7 @@ the [root changelog](../../CHANGELOG.md).
 - Keep the connection when a VPN or Tailscale turns on or off. The app checks the connection and
   looks for a new path, and it loads the workspace again only when the old path stopped. Before,
   each change made a new connection and loaded the whole workspace again.
-- Move a connection that goes through the OpenBot relay to a direct path when one becomes
+- Move a connection that goes through the KiyaCodBots relay to a direct path when one becomes
   available, for example on the same Wi-Fi or through Tailscale. This makes replies arrive sooner.
 
 ### Fixed
@@ -1270,9 +1270,9 @@ the [root changelog](../../CHANGELOG.md).
 - A chat in the "Unread" or "Needs you" group now offers only the pinned area as a drop target. Before, a drop in the group did nothing, and a move into a folder did not show until you read the chat.
 - While the server is offline, a dragged chat now offers only the pinned area. When a folder change fails because the server is offline, the alert now says "Connect to this server to change its folders." Before, it said "This host does not support folder changes."
 - When an agent ends a routine run with "nothing to report" but still writes a message, such as a reminder, you can now read that message on the phone. Tap the routine row in the chat to open it, as on the desktop. Before, the phone showed only "Completed routine", so a reminder that the agent ended quietly by mistake was lost.
-- When a Telegram chat could not link from the phone, the phone always said to check the internet connection, VPN, proxy or firewall of the computer, also when the OpenBot service refused the connection or security software on the computer blocked it. The phone now shows the reason that the computer found. The computer or server must also be on the newest OpenBot version.
+- When a Telegram chat could not link from the phone, the phone always said to check the internet connection, VPN, proxy or firewall of the computer, also when the KiyaCodBots service refused the connection or security software on the computer blocked it. The phone now shows the reason that the computer found. The computer or server must also be on the newest KiyaCodBots version.
 - When an agent waits for you in a group chat, a tap on the agent under "Needs you" now opens that group chat at the question. Before, it opened the agent's own chat, which does not show the question.
-- When the phone cannot reach the OpenBot connection service, for example because of the mobile network or a VPN, the reconnect message now says so and asks you to check the internet connection and the VPN. Before, it said "The desktop did not connect.", also when the computer was online.
+- When the phone cannot reach the KiyaCodBots connection service, for example because of the mobile network or a VPN, the reconnect message now says so and asks you to check the internet connection and the VPN. Before, it said "The desktop did not connect.", also when the computer was online.
 - When the connection to the server stops for a short time, a workflow approval, retry or stop that you tap now waits up to 15 seconds for the connection and is then sent. Before, it failed at once with "The selected server is offline.", and the approval stayed pending. While the server is offline, these buttons are now disabled.
 - A message that shows "Not confirmed" now tells you to touch and hold it, so you can edit it or cancel it. Before, the text did not say how to continue, and the later messages of that chat waited for it with no clear way to release them.
 - Tap Sign in on the sign-in card of an MCP server in a chat, and the sign-in page now opens at once. Before, the app opened the server settings, and the Sign in button was at the bottom, below the visible part of the screen. The sign-in steps now show at the top of that page.
@@ -1294,7 +1294,7 @@ the [root changelog](../../CHANGELOG.md).
 - A channel with new messages now shows the number of unread messages on its picture, as an agent does, in place of a dot.
 - When an over-the-air update is ready, Home shows a smaller banner, "Quick update ready", with the
   changes in the update, the app version and the update ID. "Show all" shows the full list, which
-  scrolls when it is long. Restart installs the update. Before, the banner showed only "A new OpenBot
+  scrolls when it is long. Restart installs the update. Before, the banner showed only "A new KiyaCodBots
   is ready" and no changes.
 
 ### Fixed
@@ -1302,11 +1302,11 @@ the [root changelog](../../CHANGELOG.md).
 - An agent with backup models set to "Automatic" now moves to its next backup model when Google
   says that the account has no valid license for a Gemini model, before the agent starts work.
   Before, the chat showed "Gemini stopped because of an error", and each new message failed on the
-  same model. The server must be on the new OpenBot version.
-- A message to an OpenCode agent no longer fails with "OpenCode does not offer … now" right after OpenCode starts on the server, when the model is still available. The fix is on the server: the server must be on the OpenBot version with this fix.
-- When a Devin or custom ACP agent on a server cannot open a saved chat because its own session file is damaged, the server now starts a new session for the agent and gives it the chat history. Before, every message that you sent to that agent from the phone failed with "Internal error". The server must be on the new OpenBot version for this fix.
+  same model. The server must be on the new KiyaCodBots version.
+- A message to an OpenCode agent no longer fails with "OpenCode does not offer … now" right after OpenCode starts on the server, when the model is still available. The fix is on the server: the server must be on the KiyaCodBots version with this fix.
+- When a Devin or custom ACP agent on a server cannot open a saved chat because its own session file is damaged, the server now starts a new session for the agent and gives it the chat history. Before, every message that you sent to that agent from the phone failed with "Internal error". The server must be on the new KiyaCodBots version for this fix.
 - When you ask an agent on the phone about parallel threads, it now tells you where the thread limits are: Parallel threads in the agent's settings > Advanced > Behavior, and Parallel threads per agent and Threads at the same time in Server settings > Agents. Before, the agent found no setting and explained chat threads. The server must also be on the new version.
-- When you reply to an agent message that has only files, such as a video and its cover, the agent now gets the names of those files and knows which one you mean. Before, the agent got an empty quote and often picked the wrong file. The computer or server that runs the agent must be on the new OpenBot version.
+- When you reply to an agent message that has only files, such as a video and its cover, the agent now gets the names of those files and knows which one you mean. Before, the agent got an empty quote and often picked the wrong file. The computer or server that runs the agent must be on the new KiyaCodBots version.
 - When a message in a chat is not sent, the later messages of that chat show "Waits for the message
   that was not sent". Before, they showed only "Waiting to send", and it was not clear why they did
   not go to the agent. Touch and hold the message that was not sent to try again or remove it.
@@ -1314,7 +1314,7 @@ the [root changelog](../../CHANGELOG.md).
   own line, as on the desktop. Before, a tall formula, for example a fraction, covered the text lines
   above and below it.
 - When a usage limit holds an agent, the queued message in the chat now shows "Usage limit reached" and the reset time. Before, the message stayed queued with no reason.
-- After OpenBot on the computer found a damaged sidebar layout file and made a new one, the phone kept showing the old sections and ignored new section changes. The phone now shows the new sections at once. The computer or server must also be on the newest OpenBot version.
+- After KiyaCodBots on the computer found a damaged sidebar layout file and made a new one, the phone kept showing the old sections and ignored new section changes. The phone now shows the new sections at once. The computer or server must also be on the newest KiyaCodBots version.
 - When you open the app, a server reconnects at once. Before, a server could show as offline for up to 30 seconds after you opened the app, because it kept the long retry wait of tries that it made in the background.
 - A confirmation card with a draft preview now has a **Copy** button under the preview. It copies
   the full draft, inline code included. Before, when you selected and copied the preview text on an
@@ -1326,7 +1326,7 @@ the [root changelog](../../CHANGELOG.md).
 - A confirm card from an agent shows a list of more than 5 options, such as stations or times, as one
   menu that you open to pick a value. Before, the card showed one button for each option, so you had
   to look through many buttons. A list of 5 options or fewer still shows as buttons.
-- When you were signed in and opened an OpenBot link (an invitation, a plugin link or a pairing QR code), the app could open its main screens a second time. Then the phone kept two connections to each server, and they closed each other, so the app showed "Reconnecting" again and again until you closed it. The app now goes back to the screens that are already open.
+- When you were signed in and opened an KiyaCodBots link (an invitation, a plugin link or a pairing QR code), the app could open its main screens a second time. Then the phone kept two connections to each server, and they closed each other, so the app showed "Reconnecting" again and again until you closed it. The app now goes back to the screens that are already open.
 - When you tap Sign in on an MCP server card in a chat, the MCP server page now shows the Sign in action. Before, the page acted as if you had changed the server, so it hid Sign in, showed Save, and asked you to discard changes when you went back.
 
 ## [1.4.14] - 2026-11-26
@@ -1345,7 +1345,7 @@ the [root changelog](../../CHANGELOG.md).
   the chat opens the system camera, with zoom and all lenses, instead of the small camera in the chat.
 - The small camera in the chat shows a tip one time. It tells you about the full-screen camera, and
   one tap turns it on.
-- Owners and admins can turn "Agents can use credits" on or off in Server Settings > Agents. While it is off, the agents of the server cannot spend OpenBot credits. **The server must also be on the new version to show the switch.**
+- Owners and admins can turn "Agents can use credits" on or off in Server Settings > Agents. While it is off, the agents of the server cannot spend KiyaCodBots credits. **The server must also be on the new version to show the switch.**
 - Owners and admins can turn "Ask when credits are needed" on or off in Server Settings > Agents. While it is on, an agent that needs credits waits and asks in the chat; Allow continues when the balance is enough, and Decline skips the step. **The server must also be on the new version to show the switch.**
 - When a page in an agent's browser asks for your location, the app now asks you with Block, Allow always and Allow, on the browser screen and in the agent's chat. Allow sends the location of your phone to that tab only. Allow always gives it to that site in all tabs of the same agent until the server restarts. The server must be on the latest desktop version.
 
@@ -1372,11 +1372,11 @@ the [root changelog](../../CHANGELOG.md).
   its microphone, as a phone call does. Before, the reply and your music moved to the phone speaker
   when live voice started.
 - A file that you tap in the Library or in a chat now opens quickly. Before, it waited until all pictures on the screen were downloaded.
-- The Claude plan limits on the Usage screen no longer disappear for some minutes and then come back. The computer or server that the phone connects to must be on the new OpenBot version.
+- The Claude plan limits on the Usage screen no longer disappear for some minutes and then come back. The computer or server that the phone connects to must be on the new KiyaCodBots version.
 - An agent that you create on the phone with "Server default" no longer starts on a model that you
   hid in model visibility. It starts on a visible model, if the server is on the new version.
 - In GPT live voice, your message in the chat now shows what you just said. Before, it could show your
-  previous sentence. The computer or server that runs the agent must also be on the new OpenBot version.
+  previous sentence. The computer or server that runs the agent must also be on the new KiyaCodBots version.
 - With VoiceOver or TalkBack on, the Home and Chat screens can be used again. The hidden "Close server drawer" button no longer covers the screen while the server list is closed.
 - When you open a thread from a notification, or go back to the app, the thread now shows the replies that came while the app was in the background.
 - When the connection to a server stops sending data, for example after a change from Wi-Fi to mobile data, the app now connects again by itself. Before, the server stayed online, but chats did not load and replies did not come.
@@ -1388,14 +1388,14 @@ the [root changelog](../../CHANGELOG.md).
 - On iPhone, Save to Files for a chat file now opens the share sheet, where you tap Save to Files or Save Video. Before, after the app went to the background, each save could fail with "File picking is already in progress" until you closed the app.
 - You can now save an ElevenLabs key on a free plan when your ElevenLabs account has Voice Library voices. When you set up the key, the app selects the built-in voice Alice, as the desktop app does. When you replace a key, the app keeps the voice that you chose. You can choose a different voice at any time.
 - When live voice cannot start on the server, or stops with a reason, an alert now shows the full message, not only "Request failed.". It tells you to update Codex and sign in with ChatGPT on that computer. A server on the new version also gives the reason. The voice bar keeps a short status.
-- The steps to connect your computer now name the buttons that OpenBot on the computer shows: Add phone, then
+- The steps to connect your computer now name the buttons that KiyaCodBots on the computer shows: Add phone, then
   Yes, sign in. Before, they named a Generate QR code button that no longer exists. When your account has no
   servers, the phone now tells you to turn on Publish this server on your computer.
 - A page from an agent that is too tall for its card in the chat now shows "Tap to see all" at the bottom
   of the card. Before, the card cut the page and did not show that there was more.
 - Long channels with many agents no longer stutter and use less data. Before, each update of a
   channel sent all its earlier tasks to the phone again. The server must also be on the new version.
-- Changing only the model of an agent now saves when another provider lists a model with the same name. Before, the app showed "Request failed" and did not save the model. The server must also be on the new OpenBot version.
+- Changing only the model of an agent now saves when another provider lists a model with the same name. Before, the app showed "Request failed" and did not save the model. The server must also be on the new KiyaCodBots version.
 - In your own message, a pair of `*` that touches a letter or a number now shows as you typed it, as
   in the chat list. For example, `100*200*300mm` no longer shows as `100200300mm` with italic text.
   `*text*` with spaces around it is still italic, and agent replies do not change.
@@ -1420,12 +1420,12 @@ the [root changelog](../../CHANGELOG.md).
 - A question card that asks you to fill in a field now shows the question of the agent above the field. Before, the card showed only the field name, such as "Website", so you could not tell what to type.
 - A large photo or file on a very slow connection no longer stops after one minute while it still uploads. Before, a file of more than 4 MB stopped when the connection sent less than about 50 KB each second, and the message showed "Not sent". Now the upload continues while data moves, and it stops only when no data moves for one minute.
 - A personal WhatsApp number no longer shows "This message was deleted" in a contact's chat or in a
-  group when the agent does not answer there. OpenBot no longer posts the "Working on it…" or waiting
+  group when the agent does not answer there. KiyaCodBots no longer posts the "Working on it…" or waiting
   message in those chats, and the description of the "“Working on it…” message" switch now says so.
   The server must also be on the new version.
 - Show the app connect card in your chat when an agent asks a teammate to connect an app. Before, the
   card went to the teammate's chat, and the agent said that the card was in your chat. The server
-  must be on the new OpenBot version.
+  must be on the new KiyaCodBots version.
 - On Home with a backdrop, the ring around the badge of a pinned agent or channel shows the backdrop.
   Before, it was a solid dark circle.
 - On Android, the Sort menu of the chat list shows all its orders again: "Manual", "Recent activity" and the two unread orders. Before, it showed only "Manual".
@@ -1439,7 +1439,7 @@ the [root changelog](../../CHANGELOG.md).
 - A message to a Hermes agent no longer fails at random with "Internal error: revision_conflict". The message now starts by itself a short time later, so you do not have to send it again. The server must be on the new version.
 - A chat video now starts to download sooner. When a waiting download of a picture or a video is no longer in a chat that you see, for example after you leave the chat or scroll far away from it, the app skips that download.
 - While a chat video waits to download, its card shows a spinner. Before, it showed a Play button that did nothing.
-- When the model service of an OpenCode agent fails in a way that OpenCode does not know, the chat now says that the model provider failed and tells you to try again later or choose another model. Before, the chat showed only the provider's technical error text. The server must also be on the new OpenBot version.
+- When the model service of an OpenCode agent fails in a way that OpenCode does not know, the chat now says that the model provider failed and tells you to try again later or choose another model. Before, the chat showed only the provider's technical error text. The server must also be on the new KiyaCodBots version.
 - Show workflow notifications on the phone. A "Notification" output and a step that waits for
   approval now send a notification, and a tap opens that workflow. Before, no
   notification came. The server must also be on the new version.
@@ -1477,13 +1477,13 @@ the [root changelog](../../CHANGELOG.md).
 - The queue of an agent now shows a routine run by its routine name. Before, it showed the full routine instructions, and for a webhook run also the raw event data.
 - An answered, cancelled or waiting confirm card in the chat now uses the full card width. Long field values no longer wrap one word on each line or go over the next message.
 - A failed task card that you swipe away on the iPhone Lock Screen no longer comes back. Before, the app showed the same failure again when it opened. Now the swiped failure stays hidden, also after the app restarts, and the phone marks it as seen on the computer, so the computer's Dynamic Island and other phones stop showing it too. A new failure shows a new card.
-- The Send Message shortcut and the Action button now send the message while OpenBot is open. Before,
+- The Send Message shortcut and the Action button now send the message while KiyaCodBots is open. Before,
   the app showed "Reconnecting" and the message did not go. This fix needs the new app version from the
   App Store.
 - Refresh connection in Server Settings now starts a new connection at once when the server is not
   connected. Before, it waited for the current try to end, and sometimes only a force-quit of the app
   connected it again.
-- A Pi agent that uses a ChatGPT sign-in model now continues when its chat becomes too long for the model. The server starts a new Pi session with the chat history and sends the message again. Before, the agent stopped responding. The server must be on the new OpenBot version.
+- A Pi agent that uses a ChatGPT sign-in model now continues when its chat becomes too long for the model. The server starts a new Pi session with the chat history and sends the message again. Before, the agent stopped responding. The server must be on the new KiyaCodBots version.
 - When you open a chat from a notification after the app was in the background, the chat now shows "Checking for new messages" while the app connects to the server again and gets the newest messages. Before, the chat showed the older messages with no sign that the reply was still on its way.
 - When the reply voice cannot read the language of a reply, for example Chinese with Supertonic 3, the
   message now tells you to choose another reply voice. Read aloud also shows a Voice settings button
@@ -1534,10 +1534,10 @@ the [root changelog](../../CHANGELOG.md).
 
 - The list of hosted servers shows "Restoring data" while a renewed server gets its data back from
   its archive, and shows until which date the data of a server with an ended plan is kept.
-- Give a server to another OpenBot account from Server settings › People › Transfer ownership. The
+- Give a server to another KiyaCodBots account from Server settings › People › Transfer ownership. The
   new owner gets an email and a message in the app, and accepts or declines it. The previous owner
   loses access; agents, routines and data stay on the server. Only a server that you run yourself
-  can change its owner, not a server that OpenBot hosts.
+  can change its owner, not a server that KiyaCodBots hosts.
 - Settings > Account > Invite friends shows your invite link as a ticket. Tear the stub along the
   line to send the link, or copy it with the button at the top. A friend who joins with it gets
   10% off their plan, and you get 10% of each of their payments as credit.
@@ -1554,7 +1554,7 @@ the [root changelog](../../CHANGELOG.md).
 - Choose the ChatGPT account that GPT live voice uses. In Settings → Voice → GPT live voice, a
   server with more than one Codex account shows an account choice. The server must be on the new
   version.
-- Agent settings › Advanced has an "OpenBot memory" switch for owners and admins. Turn it off to let
+- Agent settings › Advanced has an "KiyaCodBots memory" switch for owners and admins. Turn it off to let
   an agent use only a memory app, such as Mem0. Saved memories stay. The server must be on the new
   version.
 - An owner or an admin can add up to 8 folders to a channel. All agents in the channel can then change files and run commands in these folders. The server must also be on the new version.
@@ -1567,20 +1567,20 @@ the [root changelog](../../CHANGELOG.md).
   of videos that have no captions. The server must be on the new version.
 - You can pause and resume a workflow. Open the workflow, open its menu and select Pause or Resume. The
   workflow list shows "Paused" for a paused workflow. The server must be on the new version of
-  OpenBot.
+  KiyaCodBots.
 - When an agent needs to know where you are, such as for "restaurants near me", it asks with a card in
   the chat. Tap **Share once** to send this phone's current location one time, **Always allow** to
   let that agent get it without asking while you use the app and the request is yours, or **Don't share**. The app reads the
-  location only while you use it. The server must also be on the latest OpenBot version.
+  location only while you use it. The server must also be on the latest KiyaCodBots version.
 - Server settings shows the Signal server row to each member, with the latency of the Signal server
   that the server uses, in green, yellow or red. An owner or an admin opens the row to choose a Signal
   server; the list shows the colored latency of each one, and "Automatic" keeps the nearest one. The
   server must also be on the new version.
-- Settings > Credits shows your OpenBot credits, the credits of your servers, and the recent credit activity. You add credits in OpenBot on your computer.
+- Settings > Credits shows your KiyaCodBots credits, the credits of your servers, and the recent credit activity. You add credits in KiyaCodBots on your computer.
 - In the workflow editor, you can add Image, Video and Asset nodes and change them on the phone. An Asset node uses a picture from the server library or a photo that you upload. For a model that uses credits, the Image and Video nodes show the price per run, and they tell you when you do not have enough credits. The workflow page shows the price as a badge on each node, and the total price per run under the workflow name.
 - You can connect Gemini on a joined server from your phone. The server shows a Google link; open it, then paste the code or the address of the page where you land. The server must have the new version.
 - You can make an allowed WhatsApp contact or group read only in Marketplace › Apps › WhatsApp: tap the
-  chat, then **Make read only**. OpenBot saves its messages for your agents and never writes in it.
+  chat, then **Make read only**. KiyaCodBots saves its messages for your agents and never writes in it.
   The server must also be on the new version.
 
 ### Changed
@@ -1601,7 +1601,7 @@ the [root changelog](../../CHANGELOG.md).
   applies to Pi agents. The other choice is now called "Provider default". The server must be on the
   new version.
 - The "Add a node" sheet of the workflow editor shows the nodes in the groups Inputs, Steps and Flow, as on the computer.
-- A workflow Image or Video step whose OpenBot credits model is not available now shows the name of
+- A workflow Image or Video step whose KiyaCodBots credits model is not available now shows the name of
   that model with "not available". The server must also be on the new version.
 - The server drawer shows your credits above your name. A bar shows your credits and the credits of the open server. Tap it to see all your credits, the credits of each server and the credit activity.
 - The server drawer has aligned edges: the server list and your name line up with the tools, and the buttons line up with the tool values.
@@ -1641,7 +1641,7 @@ the [root changelog](../../CHANGELOG.md).
   Model page showed only "No models match your search".
 - Usage now shows the provider that you selected, for example DeepSeek or ChatGPT, and not the program that runs it, for example Pi CLI. A model that has no price shows "No cost estimate" and not "Unavailable".
 - You can sign in to Devin on a server from its Providers page. Before, the page had no sign-in for
-  Devin. The server must run Linux and be on the new OpenBot version.
+  Devin. The server must run Linux and be on the new KiyaCodBots version.
 - Messages from the channel Coordinator now show in your interface language, in the chat and the
   channel list. Before, they always showed in English.
 - You can now answer a question card that stays open after the agent ends its turn. Before, the app showed "Couldn't send your answers" each time you sent the answer.
@@ -1649,7 +1649,7 @@ the [root changelog](../../CHANGELOG.md).
 - Choose more than one answer when an agent asks a question that takes more than one, then tap
   Done. Before, the first tap sent only that one answer.
 - A chat file from 10 MB to 100 MB, such as an Android app (APK) or a long video, now opens, plays, saves and shares on Android phones. Before, the app could show "errno/ERR_UNEXPECTED" and the file did not open. The app now saves the file on the phone part by part while it downloads, so it uses much less memory.
-- When a site refuses a sign-in from a server, the sign-in card no longer shows **Open**. Before, **Open** showed the server's page, and a site such as Instagram showed only a blank white page there. The card still tells you to sign in from the OpenBot desktop app on your computer.
+- When a site refuses a sign-in from a server, the sign-in card no longer shows **Open**. Before, **Open** showed the server's page, and a site such as Instagram showed only a blank white page there. The card still tells you to sign in from the KiyaCodBots desktop app on your computer.
 - A large attachment on a slow connection no longer stops at the same point with "The attachment upload timed out." Before, a file of about 14 MB on an upload of less than about 2 Mbit/s stopped after one minute, and each retry stopped again. Now the upload continues while the server reports that it receives the file, and it stops only when the server reports no progress for one minute.
 - On Android, a file that the app could not read was sent to the agent as a 14-byte "File not found" file, with no error. The app now shows "The attachment is unavailable. Try again." and does not send the file.
 - A custom provider now accepts a model ID that has `@` or other punctuation, such as the
@@ -1661,7 +1661,7 @@ the [root changelog](../../CHANGELOG.md).
 - An OpenCode agent that cannot take a message into its running turn no longer shows Steer. Before, each steer failed and the message waited in the queue.
 - In a channel, the "new messages" line no longer moves up by one message when an agent shows you a setting. The phone does not show setting cards, so it does not count them as new messages.
 - When **Personal number** is off for a WhatsApp number, the WhatsApp screen now says that your
-  “Message yourself” chat still reaches OpenBot. Before, it said that only the people you allow can
+  “Message yourself” chat still reaches KiyaCodBots. Before, it said that only the people you allow can
   write.
 - Datadog accounts on the EU site can now connect from Marketplace with the new Datadog EU app.
   Before, the Datadog app connected only to the US1 site.
@@ -1718,8 +1718,8 @@ the [root changelog](../../CHANGELOG.md).
 - The iPhone app has a new Open Agent shortcut. It opens the chat of the agent that you chose in
   Settings > Shortcuts. You can put it on the Home Screen or on the Action button. It needs iOS 26
   or later.
-- When OpenBot on a server cannot start, the app now shows why, with the version of the server.
-  Before, the app could not connect and did not show a reason. This needs a server with the OpenBot
+- When KiyaCodBots on a server cannot start, the app now shows why, with the version of the server.
+  Before, the app could not connect and did not show a reason. This needs a server with the KiyaCodBots
   release that adds this.
 - An agent can now get the signing secret of its webhook routine, so you do not have to copy it.
   In the routine of an agent, tap the agent button next to the signing secret. The agent gets a new
@@ -1736,8 +1736,8 @@ the [root changelog](../../CHANGELOG.md).
 
 - The description of the WhatsApp "“Working on it…” message" switch now says that the switch also
   turns off the waiting message.
-- When your app is older than the oldest version that OpenBot supports, it shows **Update required**
-  with a link to the App Store or Google Play. OpenBot supports at least the app versions of the last
+- When your app is older than the oldest version that KiyaCodBots supports, it shows **Update required**
+  with a link to the App Store or Google Play. KiyaCodBots supports at least the app versions of the last
   2 months. An app that is offline or cannot reach the account service is never blocked.
 - While agents write, the app reads the unread counts from the server at most once a second. Before,
   each streamed piece of text started a new read, and a server with many agents used much CPU on it.
@@ -1783,11 +1783,11 @@ the [root changelog](../../CHANGELOG.md).
 
 ### Fixed
 
-- The app connects again to a server on OpenBot v0.34.1 or older. Before, the first request sent too
+- The app connects again to a server on KiyaCodBots v0.34.1 or older. Before, the first request sent too
   many feature names for these servers: a server on v0.20 to v0.34.1 refused each request over a
   direct connection, and an older server ignored the features that the app asked for.
 - The app compares the protocols of a server with the protocols that it speaks. A server that stops
-  support for old protocols stays available. A server that is too old now tells you to update OpenBot
+  support for old protocols stays available. A server that is too old now tells you to update KiyaCodBots
   on the server, not the app.
 - The server schedule now shows one-time routines, as the desktop app and the web client do.
 - The back button of a chat, a channel or a thread closes it again. Before, sometimes it did nothing
@@ -1859,7 +1859,7 @@ the [root changelog](../../CHANGELOG.md).
 - Over-the-air updates use less memory while they download.
 - Typing in a thread with many messages is smoother. Before, each key drew the whole message list
   again, and the chat above the composer could stop for a moment on Android.
-- Tell the user to turn off Lockdown Mode for OpenBot when the phone cannot connect to a server
+- Tell the user to turn off Lockdown Mode for KiyaCodBots when the phone cannot connect to a server
   because of it. Before, the app showed only a technical error and tried again with no result.
 - When a provider on your server waits to update or restart until its running tasks end, the message queue of each agent on that provider now says so. Before, the queued messages waited with no reason. The server must have the desktop version with this fix.
 - With solid message bubbles, question, approval, vault request and app suggestion cards are now
@@ -1918,11 +1918,11 @@ the [root changelog](../../CHANGELOG.md).
   when it is full. You can turn this off in Settings > Conversations.
 - In Server settings > Vault, choose the agents that can use each login, card, contact and API key,
   as on the desktop. The Vault list shows the agents of an item that is not for all agents. The
-  server must be on OpenBot 0.70.0 or later.
+  server must be on KiyaCodBots 0.70.0 or later.
 - A queued message to an agent that cannot steer its running turn now shows **Send now**, as on
   desktop. Send now moves the message to the start of the queue and stops the agent, so the agent
   reads the message next.
-- Send a bug report about the phone app with the data that the OpenBot team needs. When an agent offers such a report, the card shows what the phone adds: the app version, your system and device, your kind of network with the name of the VPN or mesh network that is on (such as Tailscale), and the last warnings, errors and connection events of the support log. The log lines have no server ID, network address, host name of your server or record ID: the app masks them, and it leaves out console lines. Before, the report had only the data of the computer or server. The server must run the newest OpenBot version.
+- Send a bug report about the phone app with the data that the KiyaCodBots team needs. When an agent offers such a report, the card shows what the phone adds: the app version, your system and device, your kind of network with the name of the VPN or mesh network that is on (such as Tailscale), and the last warnings, errors and connection events of the support log. The log lines have no server ID, network address, host name of your server or record ID: the app masks them, and it leaves out console lines. Before, the report had only the data of the computer or server. The server must run the newest KiyaCodBots version.
 - Sort the chat list by "Recent activity": each folder shows its most recent chat first. Pins and
   "Needs you" stay on top, and your manual order does not change. Choose it in "Sort chats".
 - An owner or admin can set the environment variables of Claude, ChatGPT (Codex) and Gemini in Server
@@ -1945,7 +1945,7 @@ the [root changelog](../../CHANGELOG.md).
   it when you can manage the agent.
 - Start a new conversation in a channel, compact the channel context, and delete the channel history
   in the channel settings, as on the desktop. Only owners and admins can delete the history. The
-  server must run an OpenBot version that has these actions on the desktop.
+  server must run an KiyaCodBots version that has these actions on the desktop.
 - Swipe left on a message to move the chat and show the time of each message, as in Messages on
   iPhone. The times hide when you let go.
 - Turn off the swipe that opens threads or the browser in an agent's chat, in Settings >
@@ -1972,13 +1972,13 @@ the [root changelog](../../CHANGELOG.md).
 - Run a queued message in a new thread, as on desktop: tap the branch button on the queued message
   bar, or choose "Run in new thread" in the message options. The message leaves the queue, starts
   in a new thread beside the chat, and the thread opens.
-- After you use OpenBot on several days, home asks once for a rating. The lilac header reacts to
-  each star. For any rating, you can rate OpenBot on the App Store or Google Play, or open X with a
+- After you use KiyaCodBots on several days, home asks once for a rating. The lilac header reacts to
+  each star. For any rating, you can rate KiyaCodBots on the App Store or Google Play, or open X with a
   post to the maker that you can edit. "Not now" asks again after 60 days, and an answer ends the
   asks.
 - Choose the actions of the app icon menu in Settings > App icon menu. By default the menu shows your
   latest chat, Schedule, Search and "Wait, don't delete me!", which opens Support. You can also add
-  Share OpenBot and your second latest chat.
+  Share KiyaCodBots and your second latest chat.
 
 ### Changed
 
@@ -2002,7 +2002,7 @@ the [root changelog](../../CHANGELOG.md).
   shine.
 - On Android, the settings button at the bottom of the sidebar has the same round fill as the "+"
   button at the top.
-- The support log now also has the screens that you open (by name only), each step of the notification setup, the notification, microphone and camera permissions, the free storage range and low memory warnings. This helps the OpenBot team find the cause of a problem such as missing notifications.
+- The support log now also has the screens that you open (by name only), each step of the notification setup, the notification, microphone and camera permissions, the free storage range and low memory warnings. This helps the KiyaCodBots team find the cause of a problem such as missing notifications.
 - "Report a problem on GitHub" in Settings > Support opens the form for the phone app with your app version and device filled in.
 - You can now attach files of up to 100 MB in a chat, as on desktop. Before, the phone refused files
   larger than 10 MB. A file larger than 10 MB goes to the server in parts, so it does not fill the
@@ -2021,8 +2021,8 @@ the [root changelog](../../CHANGELOG.md).
   do. Before, iPhone switches were green, and some Android switches (agent skills, a routine's
   "Enabled" and "All day") used the Material default colors.
 - When you link a WhatsApp number to a server, the two number choices now say what other people get.
-  On "My personal number", people you did not allow get no reply. On "A number only for OpenBot",
-  OpenBot replies from the number to each unknown person with a code. The "Personal number" switch
+  On "My personal number", people you did not allow get no reply. On "A number only for KiyaCodBots",
+  KiyaCodBots replies from the number to each unknown person with a code. The "Personal number" switch
   says the same.
 - A server with no logo shows a felt plush squircle in its own colour instead of its initials, as on
   the desktop app.
@@ -2052,7 +2052,7 @@ the [root changelog](../../CHANGELOG.md).
 ### Removed
 
 - Remove MongoDB Atlas from the Marketplace. MongoDB lets only the AI clients that it registered
-  sign in, and OpenBot is not one of them. Before, the MongoDB sign-in page said "This
+  sign in, and KiyaCodBots is not one of them. Before, the MongoDB sign-in page said "This
   Authorization request is invalid", and the app never connected.
 
 ### Fixed
@@ -2061,7 +2061,7 @@ the [root changelog](../../CHANGELOG.md).
   worked in another channel, or when the channel already ran 2 tasks. Now the channel says which
   channel the agent works in, or that the agent starts when a running task ends. The server must be
   on the new desktop version.
-- Show why a Discord server needs attention when it moved to another OpenBot server. The page now
+- Show why a Discord server needs attention when it moved to another KiyaCodBots server. The page now
   tells you to tap Reconnect to link it again. The server must be on the new desktop version.
 - A WhatsApp number whose saved keys the server cannot read now shows Link again in place of
   Reconnect, which did nothing. The server must be on the new desktop version for Disconnect to
@@ -2073,13 +2073,13 @@ the [root changelog](../../CHANGELOG.md).
   occurred when the teammate finished after many new messages in the chat.
 - A new HTML file that you attach, or a file that a message names, opens as a page in the file
   preview. Before, the preview showed only the HTML source.
-- When OpenBot does not fill a saved login, the password or code card now says why, for example
+- When KiyaCodBots does not fill a saved login, the password or code card now says why, for example
   because the agent ran a script on the page or chose the wrong field. The server must also be on the
   new version.
 - Connect HighLevel from the Apps marketplace with a Private Integration token and the location ID of your sub-account. Before, the browser sign-in always stopped on a HighLevel page with an "Invalid scope(s)" error, and the connection was not made.
 - You can now connect Mistral on a server from the phone. Before, the Mistral provider had no Connect
   button. Now Connect gives you a Mistral page to open, and the server connects when you finish
-  there. The server must also run the new OpenBot version.
+  there. The server must also run the new KiyaCodBots version.
 - When a queued thread waits for a short time with no known reason, it no longer says "Waiting for a
   free thread". Before, it showed the thread limit also when none of the agent's threads ran.
 - Dictation with the phone's speech recognition puts the text in the chat box once. Before, on an
@@ -2089,20 +2089,20 @@ the [root changelog](../../CHANGELOG.md).
   app stop responding. Above about 300 colored parts, Android shows the code in one color.
 - On Android, the rail of the chat list, the server Library and the day strip of a routine no longer
   close the app when a row comes back into view.
-- Connect Tessie from the Apps marketplace with an access token from Tessie's Developer Settings, and Omnisend with an Omnisend API key. Before, the browser sign-in of both apps always failed, because these services do not accept OpenBot for it.
+- Connect Tessie from the Apps marketplace with an access token from Tessie's Developer Settings, and Omnisend with an Omnisend API key. Before, the browser sign-in of both apps always failed, because these services do not accept KiyaCodBots for it.
 - The app no longer closes at launch on early iOS 27 beta versions.
 - Agent info > Advanced no longer says that a custom agent cannot steer when the agent reports
   that it can steer. The server must have the latest version.
 - When the agent receives a queued message while you edit it, closing the edit screen now puts the
   text that you typed in the message box. Before, that text was lost.
 - When a site such as X refuses a sign-in from the server, the browser card now says to sign in
-  from the OpenBot desktop app on your computer. Before, it asked you to finish the step in the
+  from the KiyaCodBots desktop app on your computer. Before, it asked you to finish the step in the
   browser, and I'm done left the server browser signed out.
 - Show the plan storage of a hosted server in the disk ring of the Usage screen. Before, the ring
   showed the whole disk of the server machine, which is much larger than the plan.
 - The Model page of a Workspace only agent now tells you when the chosen provider does not work with
   Workspace only on the server. Before, you learned this only from an error when you saved. The
-  server must also be on the newest OpenBot version.
+  server must also be on the newest KiyaCodBots version.
 - Steer is off for a queued message while the agent runs a routine. The message waits for the next
   turn. Before, Steer showed the error "A routine is running now".
 - A task list that stopped now loses its "Stopped" title when the agent continues the work in a later
@@ -2111,7 +2111,7 @@ the [root changelog](../../CHANGELOG.md).
   chat showed "1024 × 1024" and a square frame. The server must be on the new version.
 - In the Marketplace, Apple apps now shows "Mac only" and cannot be added when the server is not a
   Mac. Before, it showed "No sign-in" and could be added, but it did not work there. The server must
-  also be on the newest OpenBot version.
+  also be on the newest KiyaCodBots version.
 - After the Send Message shortcut or the share sheet sends a message, the agent's reply arrives
   as a notification again. Before, the reply showed only when you opened the app.
 - WhatsApp, Telegram, Slack and Discord show **Paused**, not **Connected**, when all their numbers,
@@ -2129,8 +2129,8 @@ the [root changelog](../../CHANGELOG.md).
 - With the Natural response style, a chat no longer shows a filler progress note, such as one "x"
   before each step of a routine run, or a note that repeats an earlier note of the same turn. The
   note stays in the turn's steps.
-- When OpenBot could not enter a password or code from the secure card, the browser card now says
-  that OpenBot could not finish and that you must enter what is missing on the page.
+- When KiyaCodBots could not enter a password or code from the secure card, the browser card now says
+  that KiyaCodBots could not finish and that you must enter what is missing on the page.
 - In the step list of a workflow, a long step text was cut off at the edge of the screen. It now shows
   on up to four lines.
 - A GitHub trigger with more than one repository showed only the first one. When you chose a
@@ -2158,7 +2158,7 @@ the [root changelog](../../CHANGELOG.md).
 - Connect Honcho or Hindsight from the Apps marketplace with browser sign-in or an API key, so agents can save and recall long-term memory that other AI tools you connect can share.
 - Choose when Claude compacts the chats of a server's agents. On the Claude page of a server's
   Providers, set "Compact chats at" to a size from 100K to 1M tokens, or keep "Claude Code default".
-  The server must also be on the new version of OpenBot.
+  The server must also be on the new version of KiyaCodBots.
 - The Apps marketplace has 207 new apps, for example monday.com, Miro, Dropbox, Zapier, Datadog,
   Intercom, Granola and Webflow. Connect each one with browser sign-in to your own account. Some apps,
   such as Exa, DeepWiki and CoinGecko, need no account.
@@ -2166,14 +2166,14 @@ the [root changelog](../../CHANGELOG.md).
   **Unmute** gives it the notification level of the server again. The mute applies to you only, on
   each of your devices.
 - You can turn off the “Working on it…” message of a WhatsApp number in Marketplace › Apps ›
-  WhatsApp. OpenBot then posts only the answer. The server must also be on the new version.
+  WhatsApp. KiyaCodBots then posts only the answer. The server must also be on the new version.
 - On a server with more than one account for a provider, you can turn on **Pool accounts** on the
   provider page. Agents then use one account until it nears a usage limit, then the account whose
   limit resets first. **In use** shows the account that agents use now. On an account page, **Leave
   out of pool** and **Put back in pool** remove the account from the pool or add it again. The server
-  must also be on the new OpenBot version.
+  must also be on the new KiyaCodBots version.
 - Disconnect a server's first Gemini account in the server's provider settings. The server must be on
-  the new OpenBot version.
+  the new KiyaCodBots version.
 - When an agent suggests an app, such as Canva or GitHub, the chat shows a card for it. Tap Connect to connect the app, or Skip to fold the card. The card says when only the server owner or an admin can connect the app.
 - Server settings has an Agent personality page, as on desktop. An owner or admin can set the response style of the server's agents to Natural or Classic.
 - On a server with the Natural style, the short updates that an agent writes while it works show as their own messages in agent chats, threads and channels.
@@ -2184,46 +2184,46 @@ the [root changelog](../../CHANGELOG.md).
   and audio up to 100 MB download when the chat shows them. It is off, so large files use mobile
   data only when you tap them.
 - The chat shows a video that an agent makes. The video shows in its frame while the agent makes it,
-  and then plays in the chat player. The server must also be on the new OpenBot version; with an
+  and then plays in the chat player. The server must also be on the new KiyaCodBots version; with an
   older server, the video shows as a file.
 - An owner or admin can choose who gets each MCP server on the page of that server: the agents that get it, and the access (No access, Can use or Can manage) of Everyone and of each role. The server must also be on the new version.
 - Copy an image from a chat: the image viewer has a Copy button next to Share and Save.
 - Touch and hold a message with files to copy, share or save them. Copy puts an image on the clipboard as a picture and a text file as text. Save puts an image in Photos and another file in a folder that you pick in Files. A message with more than one file opens a menu that names each file, with Share all, Save all to Files and Save images to Photos.
 - You can pin and unpin messages in an agent's chat and in its threads. Touch and hold a message and tap Pin.
-- Pinned messages opens a sheet with the pins of all chats of the agent, with the chat of each pin and who pinned it. Tap a pin to go to its message, or swipe left to unpin it. The server must also be on the OpenBot version that adds pinned messages on desktop.
-- Server settings has a new Agents page, under Timezone. It has Personality, Memories per agent, and the new Memory review, Skill learning and Learn from my browsing settings, as on the desktop. Owners and admins see the new settings when the server runs an OpenBot version that has them.
+- Pinned messages opens a sheet with the pins of all chats of the agent, with the chat of each pin and who pinned it. Tap a pin to go to its message, or swipe left to unpin it. The server must also be on the KiyaCodBots version that adds pinned messages on desktop.
+- Server settings has a new Agents page, under Timezone. It has Personality, Memories per agent, and the new Memory review, Skill learning and Learn from my browsing settings, as on the desktop. Owners and admins see the new settings when the server runs an KiyaCodBots version that has them.
 - The Everyone page and the page of a role have "Set all", which gives one level to all agents.
 - Chats with unread replies now show first in the chat list, as on the desktop. Choose "Sort chats" in the menu at the top right: "Unread in a group" (the default) puts them in an "Unread" group under "Needs you", "Unread first in folders" puts them first in each folder, and "Manual" keeps your saved order. Each phone keeps its own choice.
 - Restart a server that you host yourself from the phone: as an owner or admin, open Server settings and
-  select Restart. Before, only an OpenBot-hosted server had this row. The server must also be on the new
-  version of OpenBot.
+  select Restart. Before, only an KiyaCodBots-hosted server had this row. The server must also be on the new
+  version of KiyaCodBots.
 - You can change the app icon in Settings › Appearance › App icon. Swipe through the logo colors of
   the desktop app and tap Use this icon. On Android, the icon changes when you leave the app.
 - Settings has a Billing page that shows the plan, the billing period, the next renewal or end date and the price of each cloud server. It shows only where cloud servers are available in the app.
-- Set up two-step codes for the Vault logins of a server from the mobile app. Scan the QR code of the site with the camera, choose a screenshot of it, or paste the setup key, then check the first code on the site before you save. The Vault list shows the live code of each login with a key; tap it to copy the code. The server must be on OpenBot 0.66.0 or later.
-- Settings has an Agents page for an owner or admin of a server, as the Agents tab of the desktop Settings. It shows the defaults for local scripts, new chats, the plan card and steering, which agents have each one on, and the OpenBot co-author line of git commits. You can change a default, the plan start time and the local script limit, and set each agent to follow the default or to its own value. The page also lists the background processes that agents left running on the server, such as dev servers, and you can stop one. The server must also be on the new version.
+- Set up two-step codes for the Vault logins of a server from the mobile app. Scan the QR code of the site with the camera, choose a screenshot of it, or paste the setup key, then check the first code on the site before you save. The Vault list shows the live code of each login with a key; tap it to copy the code. The server must be on KiyaCodBots 0.66.0 or later.
+- Settings has an Agents page for an owner or admin of a server, as the Agents tab of the desktop Settings. It shows the defaults for local scripts, new chats, the plan card and steering, which agents have each one on, and the KiyaCodBots co-author line of git commits. You can change a default, the plan start time and the local script limit, and set each agent to follow the default or to its own value. The page also lists the background processes that agents left running on the server, such as dev servers, and you can stop one. The server must also be on the new version.
 - An owner or admin can now edit a custom provider of a server in Server Settings > Providers: its
   name, base URL, models, API key and headers. Agents on a kept model stay on it. Leave the API key
-  or the value of a saved header empty to keep the saved value. The server must also be on OpenBot
+  or the value of a saved header empty to keep the saved value. The server must also be on KiyaCodBots
   0.66.0 or later; on an older server, you can still only remove the provider and add it again.
-- Agent info > Model has a Speed choice in place of the Fast mode switch: Standard, Fast and, for a model that has it, Ultrafast. Claude agents can now use fast mode too: the app asks you to confirm the higher price first. Ultrafast and Claude fast mode need a server on the next OpenBot release; an older server keeps Standard and Fast.
+- Agent info > Model has a Speed choice in place of the Fast mode switch: Standard, Fast and, for a model that has it, Ultrafast. Claude agents can now use fast mode too: the app asks you to confirm the higher price first. Ultrafast and Claude fast mode need a server on the next KiyaCodBots release; an older server keeps Standard and Fast.
 - Connect Sunra from the Apps marketplace with browser sign-in, so agents can make images, videos,
   audio and 3D models with your Sunra credits.
 - Connect TryPost from the Apps marketplace with browser sign-in, so agents can list your social media
   channels, draft, schedule, queue and publish posts, and read analytics.
 - Server settings › Transfer has "Copy to another server" in the mobile app. Choose the server to copy to, select the agents, and copy them in one step, with no file to save and open. The agents keep their workspace files, and their channels and the Shared folder are copied too. API keys, sign-ins, connectors, and chat history are not copied. It shows when you are an owner or admin of two or more online servers. A server does not need a new version.
-- The Library has folders. The folder button at the bottom of the screen shows where you are. Tap it to choose all files, an agent, a folder, or the files of deleted agents. Make, rename and delete folders, and move a file into a folder from its menu. A change on the desktop app, on another phone or by an agent shows at once. The server must run an OpenBot version with Library folders; live changes need this version on the server.
+- The Library has folders. The folder button at the bottom of the screen shows where you are. Tap it to choose all files, an agent, a folder, or the files of deleted agents. Make, rename and delete folders, and move a file into a folder from its menu. A change on the desktop app, on another phone or by an agent shows at once. The server must run an KiyaCodBots version with Library folders; live changes need this version on the server.
 - Settings > Haptics has a Reply haptics switch. Turn it off to stop the taps while an agent's reply appears, and keep the other haptics.
 - On an iPad or a phone with a hardware keyboard, Return sends the message. Shift+Return adds a new
   line. The screen keyboard does not change: its Return key still adds a new line.
-- Read and allow long approvals on the phone. The app loads the full request from the server, and a bug report or an idea for the OpenBot team shows its full text in a box that scrolls. Before, the phone showed only the start and offered only Deny. The server must run the newest OpenBot version.
-- OpenBot has two shortcuts in the iPhone Shortcuts app, for iOS 26 and later: List Agents and Send
+- Read and allow long approvals on the phone. The app loads the full request from the server, and a bug report or an idea for the KiyaCodBots team shows its full text in a box that scrolls. Before, the phone showed only the start and offered only Deny. The server must run the newest KiyaCodBots version.
+- KiyaCodBots has two shortcuts in the iPhone Shortcuts app, for iOS 26 and later: List Agents and Send
   Message. You can also run them from the Action button, Siri or an automation.
   - List Agents shows your agents. A tap on an agent opens its chat.
   - Send Message asks for the text and sends it to your agent. The app does not open, and it does
     not need to be in the background. A card shows the result, and the reply comes as a notification.
   - **Choose the agent for Send Message in Settings > Shortcuts.**
-  - With the app lock on, a shortcut opens OpenBot and asks for the lock.
+  - With the app lock on, a shortcut opens KiyaCodBots and asks for the lock.
 - An owner or admin can add more than one Cursor account to a server in Server settings › Providers ›
   Cursor. Each account after the first uses a Cursor API key. The server must also be on the new version.
 - Connect Adobe Analytics from the Apps marketplace with browser sign-in, so agents can find report
@@ -2236,26 +2236,26 @@ the [root changelog](../../CHANGELOG.md).
 ### Changed
 
 - The marketplace shows Productivity, Documents and Design first, and Coding near the end.
-- Hidden chats of a server on the new OpenBot version keep working. The Hidden chats screen says so;
+- Hidden chats of a server on the new KiyaCodBots version keep working. The Hidden chats screen says so;
   for an older server it says, as before, that a hidden chat does not run.
 - Main buttons are now white in dark mode and black in light mode, as on desktop. They no longer flash blue when you tap them.
 - Settings › Profile on the mobile app keeps its layout while your activity loads. The values and the
   year of days then animate into place.
 - While a server is not connected, the drawer and Server Settings keep the rows of its last connection, such as Control computer, Library and Providers, and show them disabled. The rows no longer go away and come back.
 - The top right button of a chat is now a More menu with the browser, the actions that a channel needs, and the pinned messages. The button has an orange dot when a channel needs your action.
-- On Android, some launchers remove the OpenBot icon from the home screen once after this update.
+- On Android, some launchers remove the KiyaCodBots icon from the home screen once after this update.
   Add it again from the app list.
 - If you have a cloud server, the plus button in the server list opens your cloud servers, also where the app does not show plans.
 - A Vault login shows the user name and the password in one card.
 - An agent's question now shows as a message, with its answers as buttons under it, as in the approval cards. "Reply in the chat" and "Skip" are buttons there too.
-- When an Android phone cannot open a store for the update, Update opens the OpenBot download page.
+- When an Android phone cannot open a store for the update, Update opens the KiyaCodBots download page.
   Before, it opened the Google Play website.
 - The app reads its feature settings from the account service at most each 10 minutes, not each minute.
 - The app now sends a smaller copy of each photo, up to 2048 pixels on the long side. A photo
   arrives faster, also on a slow connection. To send the original photo, turn on "Send photos at
   full quality" in Settings → Conversations.
 - An agent chat or a channel with unread messages now opens at the top of the NEW section, as on desktop. Channels now also show the NEW line.
-- When a server cannot send the full request, the card names the server and tells you to update it or open the chat in the OpenBot desktop app.
+- When a server cannot send the full request, the card names the server and tells you to update it or open the chat in the KiyaCodBots desktop app.
 - The button that goes to the latest message now keeps the chat at the end while a reply arrives.
   Before, the button came back after each new line of the reply. A drag, or a message that you send,
   stops this.
@@ -2264,13 +2264,13 @@ the [root changelog](../../CHANGELOG.md).
 
 - The model picker of a second Gemini (or other provider) account now shows the models of that
   account's plan, such as Gemini 4 Argon on an Ultra plan. Before, it showed only the models of the
-  first account. The server must also be on the new version of OpenBot.
+  first account. The server must also be on the new version of KiyaCodBots.
 - Restart server no longer shows for a hosted server that the app cannot restart. Before, the action
   showed and then failed.
 - Replies in Italian are read aloud with the Italian voice. Before, a reply with "è", "più" or
   "città" was read with the French voice.
 - Settings rows show their full value again, such as the update status, the timezone and the member count, and the chevron is at the end of the row.
-- On Android, sharing to OpenBot from another app opens a sheet again. In it you choose the server and the agent, add an optional message, and send the shared text, links, images or files from the sheet. The chat then opens. Files that the server does not take, or that are too large, show an error before anything is sent.
+- On Android, sharing to KiyaCodBots from another app opens a sheet again. In it you choose the server and the agent, add an optional message, and send the shared text, links, images or files from the sheet. The chat then opens. Files that the server does not take, or that are too large, show an error before anything is sent.
 - The page of a role in Server settings › Roles now shows the access that its members really get.
   Before, an agent showed "No access" even when Everyone gave all members "Can manage". When Everyone
   gives more, the agent shows that level with "· Everyone", and lower levels are off. "Change in
@@ -2311,8 +2311,8 @@ the [root changelog](../../CHANGELOG.md).
 - **Search models** in agent settings and in Create agent. The Model row now opens a list of the
   provider's models with a search bar. Type a name or a model id to find a model without a scroll
   through the full list, such as the OpenRouter list (#6503).
-- OpenBot can now get fixes between store versions. When a fix is ready, the home screen shows
-  **A new OpenBot is ready**. Tap **Update** and the app restarts with the fix, with no visit to the
+- KiyaCodBots can now get fixes between store versions. When a fix is ready, the home screen shows
+  **A new KiyaCodBots is ready**. Tap **Update** and the app restarts with the fix, with no visit to the
   App Store or Google Play. This works from this version on.
 - **Settings → About** shows a short update ID after the version when the app runs such a fix.
 - **API key for ChatGPT and Claude** in Server settings > Providers. When the server can read the
@@ -2324,18 +2324,18 @@ the [root changelog](../../CHANGELOG.md).
 - Give a channel its own picture in Channel info: upload a photo, or choose an icon and a color, as
   on the desktop. The channel list, the chat header and search show it in place of the member
   faces. A channel picture that you set on the desktop now shows on the phone too. The server must
-  run this OpenBot version.
+  run this KiyaCodBots version.
 - Connect Postiz from the Apps marketplace with browser sign-in or your Postiz API key, so agents can list your social media channels, and draft, schedule and publish posts.
 - Get a notification when an agent finishes or stops with an error in a thread. Settings >
   Notifications > Thread replies turns these notifications off on this phone. The server must run
-  the next OpenBot version.
+  the next KiyaCodBots version.
 
 ### Changed
 
-- **Open the export agent** in the Grok Bot import guide now opens the new Migrator by OpenBot page
+- **Open the export agent** in the Grok Bot import guide now opens the new Migrator by KiyaCodBots page
   in Grok Bot.
 - The app now also looks for a fix when you come back to it, not only when it starts. It asks
-  OpenBot's own update server, and it accepts only updates that OpenBot signed.
+  KiyaCodBots's own update server, and it accepts only updates that KiyaCodBots signed.
 - The provider page has a new layout: a header with the provider logo, its status and its agents,
   then the Sign-in, Use, API key and Runtime sections. Each action, such as Reconnect, Update and
   Disconnect, has an icon, as in Settings. The API key opens on its own page.
@@ -2343,7 +2343,7 @@ the [root changelog](../../CHANGELOG.md).
   on each action, such as Open sign-in page, Cancel, Add and Remove.
 - The Models page of a provider shows the selected models in their own section, above the other
   models. Select all, Deselect all and Reset to default are in the menu at the top right.
-- The provider page shows if the server runs the CLI that you installed or the one that OpenBot
+- The provider page shows if the server runs the CLI that you installed or the one that KiyaCodBots
   downloaded. The Disconnect question names the agents that stop until you sign in again.
 - Channel info is shorter. The Agents row opens a list of the server's agents with a search and a
   menu to select or deselect all. The Lead agent row has a menu to choose the lead.
@@ -2365,18 +2365,18 @@ the [root changelog](../../CHANGELOG.md).
   turn ended, and a chat whose newest messages were only that thinking showed no rows, also after
   Load older messages.
 - On Android, you can now share an audio file, a video, an email or a file of another type, such as
-  a Garmin `.fit` activity, from another app to an agent. Before, the OpenBot share target showed
+  a Garmin `.fit` activity, from another app to an agent. Before, the KiyaCodBots share target showed
   only for text, images and documents when you shared one file (#6583).
 - With large text, a settings row with a menu value, such as Reasoning on an agent's Model page, no longer flickers after you change its value.
 - You can now import a Grok Bot export of more than 100 MB into a server from your phone. The app
-  sends the export in parts. The server must be on the new OpenBot version.
+  sends the export in parts. The server must be on the new KiyaCodBots version.
 - Messages no longer move while you scroll up through older messages of the same day.
 - A tap on a notification of a thread opens that thread, and so does a tap on the Live Activity
   while it shows the work, a question or an approval of a thread. Before, both opened the main chat
   of the agent.
 - A tap on the expanded Live Activity in the Dynamic Island that shows one agent opens the chat of
   that agent. Before, the app opened on the screen that it had.
-- When OpenBot takes a fix back, the Android app now shows **A new OpenBot is ready**, as the iPhone
+- When KiyaCodBots takes a fix back, the Android app now shows **A new KiyaCodBots is ready**, as the iPhone
   app does. Before, it went back to the earlier version at its next start with no message.
 
 ## [1.4.8] - 2026-11-10
@@ -2386,7 +2386,7 @@ the [root changelog](../../CHANGELOG.md).
 - Type `@` in an agent's chat or side thread to tag one of the agent's browser tabs or side threads,
   as on the desktop. The agent gets the tab and can use it, and it can read the tagged thread. A tagged
   browser tab shows as a badge in the message. Tap it to open that tab. The host computer must have
-  OpenBot 0.62.0 or later.
+  KiyaCodBots 0.62.0 or later.
 - A tap on a file name in a chat message now opens the file from the agent's workspace or the shared
   folder. Text, Markdown, code, PDF and spreadsheet files open in the preview, and images open in a
   sheet. Other files open in the share sheet, where you can save them to Files or open them in
@@ -2408,8 +2408,8 @@ the [root changelog](../../CHANGELOG.md).
   ••• menu has Trackpad mode, Fit to screen, the computer's displays, the quality (Fast at 120 fps,
   Smooth at 60 fps or Data saver) and connection stats, and the help button shows each gesture.
   The phone asks for Face ID, Touch ID or the phone unlock first, and stops the stream when you
-  leave the app. The computer must run OpenBot with remote desktop set up.
-- On iPhone, the OpenBot share sheet has a message field. Type a message to send with the link,
+  leave the app. The computer must run KiyaCodBots with remote desktop set up.
+- On iPhone, the KiyaCodBots share sheet has a message field. Type a message to send with the link,
   text or file that you share. The message goes before the shared content. If the share sheet
   cannot send and you open the app, the message is in the chat's message field.
 - A server admin can select which models of a provider the model picker shows. Open **Server
@@ -2424,8 +2424,8 @@ the [root changelog](../../CHANGELOG.md).
 - Connect GitLab.com from the Apps marketplace with browser sign-in, so agents can work with projects, issues, merge requests, repositories and CI pipelines. For a self-hosted GitLab, add its MCP server address in the MCP servers settings.
 - Connect Omnisend from the Apps marketplace with browser sign-in, so agents can read campaign reports and work with contacts, segments, campaigns and automations. Select read-only access on the Omnisend consent screen when agents only need reports.
 - Connect ElevenLabs from the Apps marketplace with browser sign-in to turn text into speech, work with voices, and manage ElevenLabs voice agents. Each generation uses ElevenLabs credits.
-- Use OpenBot in Hebrew. The layout mirrors from right to left when Hebrew is the language.
-- A workflow output that posts into an OpenBot channel shows as "OpenBot channel". Choose the channel in OpenBot on the computer.
+- Use KiyaCodBots in Hebrew. The layout mirrors from right to left when Hebrew is the language.
+- A workflow output that posts into an KiyaCodBots channel shows as "KiyaCodBots channel". Choose the channel in KiyaCodBots on the computer.
 - **Settings > Profile** now shows your activity on your paired desktop, as the desktop Profile tab
   does: tokens, peak day, messages, streaks, a year of days, insights, your most active teammates
   and model usage.
@@ -2445,9 +2445,9 @@ the [root changelog](../../CHANGELOG.md).
   in Settings > Voice and choose its voice. A voice conversation in an agent chat then uses OpenAI's
   live voice with the Codex (ChatGPT) sign-in of the computer that runs the server. Your voice goes
   between the phone and OpenAI, and the chat shows your requests and the agent's answers as usual. The
-  computer that runs the server must have a version of OpenBot that supports GPT live voice; other
+  computer that runs the server must have a version of KiyaCodBots that supports GPT live voice; other
   servers keep the voice of the phone. Settings > Voice lists each server as ready, offline, in need
-  of a newer OpenBot, or in need of a Codex sign-in, and an owner or admin can open the server's Codex
+  of a newer KiyaCodBots, or in need of a Codex sign-in, and an owner or admin can open the server's Codex
   page from there. When a start fails, the call bar shows the reason that the server gives. It needs
   this new version of the app from the App Store or Google Play: an update over the air does not add
   it.
@@ -2493,7 +2493,7 @@ the [root changelog](../../CHANGELOG.md).
   bottom. General and Maintenance are not separate pages any more. A row that is not available for your role does not
   show.
 - The top of Server settings shows the server logo beside its name, with the connection status and
-  the OpenBot version under the name. Owners and admins tap the logo to change it, and tap the name
+  the KiyaCodBots version under the name. Owners and admins tap the logo to change it, and tap the name
   to edit it in place.
 - The rows of Server settings and Settings have icons. Where the desktop app has a tab for the same
   setting, the row uses its icon.
@@ -2507,7 +2507,7 @@ the [root changelog](../../CHANGELOG.md).
   in its list. The agent gets the file and reads it with its own tools.
 - A voice conversation reads the agent's progress updates aloud while it works, and then the answer.
 - A new agent now opens with its own short welcome, in your language, as a question with three first
-  tasks that you can choose or answer in your own words. The setup message that OpenBot sends to the agent no longer shows in the chat.
+  tasks that you can choose or answer in your own words. The setup message that KiyaCodBots sends to the agent no longer shows in the chat.
   The first task that you write during setup still goes to the agent after its welcome.
 - Connect Composio with a sign-in when your server can relay sign-ins. Otherwise, type only your
   Composio API key. You no longer type an MCP URL.
@@ -2588,7 +2588,7 @@ the [root changelog](../../CHANGELOG.md).
 - You can delete a message in a chat. Touch and hold the message, then select Delete. This works in
   agent chats, tasks and channels. The message goes from the chat for everyone. The agent can still
   remember it. You can delete your own messages. Admins, and members who can manage the agent, can
-  delete any message. The server must have the latest version of OpenBot.
+  delete any message. The server must have the latest version of KiyaCodBots.
 - You can send the text of a message in an agent chat to a channel. Touch and hold the message,
   select Send to channel, then select the channel. The channel opens with the text in its composer.
 - A task thread shows the name of each other member who wrote a message in it.
@@ -2600,7 +2600,7 @@ the [root changelog](../../CHANGELOG.md).
 - Add Download to the Hermes Agent page of a server. The server runs the official Hermes installer
   and shows its progress. Then Connect signs in with the Nous Portal code.
 - Connect TickTick from the Apps marketplace with browser sign-in to see and add tasks, organize lists and tags, and track habits and focus records.
-- **Settings → Support** has a link to open a ticket on the OpenBot Discord, the fastest way to get help.
+- **Settings → Support** has a link to open a ticket on the KiyaCodBots Discord, the fastest way to get help.
 - Add Mark unread to the actions of an agent's message. That message and the messages after it
   become unread, and the chat stays unread until you open it again. The server must have the
   latest version.
@@ -2608,11 +2608,11 @@ the [root changelog](../../CHANGELOG.md).
   With chat colors on, the line has the agent's color. The line grows in from the NEW label.
 - Owners and admins can add and change Telegram and Slack triggers and outputs in the workflow editor.
   Choose the chat, the Slack workspace and channel, the text filter, the action and the emoji, as on
-  the desktop. The server must run a new OpenBot version and have a linked Telegram chat or Slack
+  the desktop. The server must run a new KiyaCodBots version and have a linked Telegram chat or Slack
   workspace.
 - Owners and admins can link and manage the WhatsApp numbers of a server from the phone. Link a
   number with a pairing code, add the WhatsApp Orchestrator, choose the contacts and groups that can
-  write, and approve pairing requests. The server must run a new OpenBot version.
+  write, and approve pairing requests. The server must run a new KiyaCodBots version.
 - The Marketplace shows the connectors of the server under Apps, as on the desktop: Slack, Discord,
   Telegram, WhatsApp, GitHub, 1Password and Bitwarden, with the status of each. It also shows the MCP
   servers that you added. Owners and admins see them; a tap opens the settings of the connector or
@@ -2622,7 +2622,7 @@ the [root changelog](../../CHANGELOG.md).
   paste an access key. Agents on the server can then sign in to sites with the logins of one shared
   vault. The Proton Pass CLI needs a paid Proton plan.
 - Settings > Voice has a "Pause before sending" slider, from 1 to 10 seconds. A voice conversation sends your words when it recognizes no new words for this long. The default is 1.5 seconds. (#5006)
-- Settings > Voice > Speaking has a "Reply speed" choice for the replies that OpenBot reads aloud.
+- Settings > Voice > Speaking has a "Reply speed" choice for the replies that KiyaCodBots reads aloud.
 - Connect Higgsfield from the Apps marketplace with browser sign-in to generate images, videos and audio, and check credits and assets. Each generation uses Higgsfield credits.
 
 ### Changed
@@ -2673,8 +2673,8 @@ the [root changelog](../../CHANGELOG.md).
   frame rate. Before, it scrolled faster or slower when the frame rate changed.
 - With Reduce Motion on, the group of characters fades away when you continue from the welcome
   screen. Before, it flew off the screen.
-- The blinking OpenBot logo uses less battery: it draws no frames between blinks.
-- When another app, such as a keyboard or Safari, opens `openbot://` while OpenBot runs, the app
+- The blinking KiyaCodBots logo uses less battery: it draws no frames between blinks.
+- When another app, such as a keyboard or Safari, opens `openbot://` while KiyaCodBots runs, the app
   comes back on the same screen. Before, every server connected again and again until the
   connection service stopped the app for 60 seconds.
 - Each chat and channel keeps its unsent text. Go to another agent and come back, and the text you typed is still in the message box.
@@ -2754,12 +2754,12 @@ the [root changelog](../../CHANGELOG.md).
 - A step of a workflow can run from that step, or alone. The workflow page shows the newest result of each step that ran alone.
 - A step that runs has a Stop step button.
 - Version history: open a saved version of a workflow, read its steps and make it current.
-- A workflow with a Discord trigger or a Discord output shows its settings. Change them in OpenBot on the computer that runs it.
+- A workflow with a Discord trigger or a Discord output shows its settings. Change them in KiyaCodBots on the computer that runs it.
 - Turn on Fast mode for an agent whose model has a fast tier, such as GPT-6.1-Sol, in the agent's Model page.
 - Owners and admins can edit an agent's instructions file (`AGENTS.md`) on its server. When the agent changes the file during your edit, the app tells you, and a second Save replaces the agent's version.
 - Compact the context of an agent's chat from the agent's Advanced page. The messages stay.
-- Create a server on a computer that runs OpenBot: tap + in the server list, then "New local server on the computer". The server has its own agents, chats and files. The servers that OpenBot runs on that computer now show in the server list, with notifications.
-- Hold a server that runs on a computer beside its own server and choose Delete server. OpenBot on that computer moves the server's data to its Trash. The server of the desktop app itself no longer shows Remove server.
+- Create a server on a computer that runs KiyaCodBots: tap + in the server list, then "New local server on the computer". The server has its own agents, chats and files. The servers that KiyaCodBots runs on that computer now show in the server list, with notifications.
+- Hold a server that runs on a computer beside its own server and choose Delete server. KiyaCodBots on that computer moves the server's data to its Trash. The server of the desktop app itself no longer shows Remove server.
 - Dictate in a chat with the mic to the left of the main button. The words go into the message box
   while you speak, and you can edit them before you send. A wave shows your voice next to the time.
   Tap the mic again, now Stop, to keep the text. With an empty message box, the main button starts a
@@ -2773,16 +2773,16 @@ the [root changelog](../../CHANGELOG.md).
   "Mon, Nov 1 9:12 AM", as on desktop.
 - Branch from here: touch and hold the last agent answer of a finished turn, in an agent chat or a
   thread, and choose Branch from here. A new thread opens with a copy of the conversation through
-  that turn, as on desktop. The server must have OpenBot with thread branches. While a turn runs, no
+  that turn, as on desktop. The server must have KiyaCodBots with thread branches. While a turn runs, no
   message shows the action.
 - A branch thread shows "Branched from …" after the copied messages, also for a branch made on
   another device. A tap opens the source chat or thread at the message that the branch came from.
-- Workflows show their Telegram triggers and outputs. Change them in OpenBot on the computer that runs them.
+- Workflows show their Telegram triggers and outputs. Change them in KiyaCodBots on the computer that runs them.
 
 ### Changed
 
 - An agent notification on iPhone, Apple Watch and Android now shows the agent picture, its photo
-  or its bloub, in place of the OpenBot app icon. A notification whose picture is not ready yet
+  or its bloub, in place of the KiyaCodBots app icon. A notification whose picture is not ready yet
   looks as before.
 - On iPhone, you can swipe right anywhere in a chat, a task or a channel to go back, and the chat
   follows your finger. Before, the swipe started only at the left edge of the screen. A swipe to the
@@ -2874,7 +2874,7 @@ the [root changelog](../../CHANGELOG.md).
 
 - The server plans show how many hosted sites each plan has.
 - Owners and admins can set how many threads of an agent run at the same time in **Agent info → Advanced → Parallel threads**, as on desktop. **Default (2)** uses the host default. When the provider runs one turn at a time, the control shows 1, and the threads of the agent wait for each other.
-- Agent info › Advanced now has **Agent starts new chats**, as on desktop. When it is on, the agent starts a new chat when its chat gets long, and saves notes first. Only an owner or admin of the server sees it, and the server's computer must have the latest OpenBot version. A change on the phone shows at once on the computer, and a change on the computer shows at once on the phone.
+- Agent info › Advanced now has **Agent starts new chats**, as on desktop. When it is on, the agent starts a new chat when its chat gets long, and saves notes first. Only an owner or admin of the server sees it, and the server's computer must have the latest KiyaCodBots version. A change on the phone shows at once on the computer, and a change on the computer shows at once on the phone.
 - Manage the browser profiles of a server in Server settings > Browser profiles: add a profile with
   its name and color, rename it, change the color, choose its agents, clear the data and delete it.
 - Choose the browser profile of an agent in Agent info > Advanced > Browser profile, or add a new
@@ -2886,12 +2886,12 @@ the [root changelog](../../CHANGELOG.md).
 - **Agent settings → Folders** shows the folders that the agent can change besides its workspace.
   An owner or admin can add a folder of the host computer, remove it, exclude a folder in it, or
   include it again. The folder browser goes to the home folder or to a disk in one step, and the
-  page opens Permissions. Changes from the desktop show at once. The host needs the latest OpenBot.
+  page opens Permissions. Changes from the desktop show at once. The host needs the latest KiyaCodBots.
 - **Server settings → Server key** shows when the server last changed its key. The owner can change
   the key there, after the app lock when it is on. The server signs the change with the current key
   and the new key, and the app uses the new key only after it checks both signatures.
 - Server settings has an Import agents page. Any member can bring agents from a Grok Bot or Hermes Agent export: the page shows how to make the export, sends the .zip file from your phone to the server, and lists its agents and channels before anything changes.
-- Server settings has a Transfer page for an owner or admin. Export the server's agents and server settings to a transfer file and share it from your phone, or import a transfer file from another OpenBot server. A file from a phone must be under 100 MB.
+- Server settings has a Transfer page for an owner or admin. Export the server's agents and server settings to a transfer file and share it from your phone, or import a transfer file from another KiyaCodBots server. A file from a phone must be under 100 MB.
 - A speaker button under each agent message reads the message aloud with the reply voice from Settings > Voice. Tap it again to stop. When another message starts or a voice conversation opens, the reading stops.
 - Show provider plan limits on the server Usage screen: how much of each limit window is left, when
   it resets, and the provider's rings.
@@ -2899,7 +2899,7 @@ the [root changelog](../../CHANGELOG.md).
 - Add a custom provider to a server from the mobile app: Server settings > Providers > Add custom provider. Start from Ollama, LM Studio or any OpenAI-compatible endpoint, then give its address, an optional API key, its models and headers. You can also see and remove the custom providers of the server.
 - Install, update and remove agents from the ACP registry on a server from the mobile app: Server settings > Providers > ACP registry.
 - Manage the accounts of a provider that can hold more than one: add an account, sign it in again, rename it or remove it on the provider's page in Server settings > Providers.
-- Add, change and remove the custom ACP agents of a server: Server settings > Providers > Agents. Start from Goose, Qwen Code, GitHub Copilot or Oh My Pi, or give your own command, arguments and environment variables. The server must run the newest OpenBot.
+- Add, change and remove the custom ACP agents of a server: Server settings > Providers > Agents. Start from Goose, Qwen Code, GitHub Copilot or Oh My Pi, or give your own command, arguments and environment variables. The server must run the newest KiyaCodBots.
 
 ### Changed
 
@@ -2950,10 +2950,10 @@ the [root changelog](../../CHANGELOG.md).
 - On a wide screen, such as iPad, an open iPhone Duo or an open Android foldable, the chat list stays beside the open chat.
 - On a wide screen, you can drag the edge of the chat list to make it wider or narrower. Drag it to the left to show only avatars.
 - iPhone Duo support. When you open iPhone Duo, the chat list and the chat show on each side of the fold. When you fold it, the open chat stays open.
-- When a new version of the app is available, home shows a header with the OpenBot eyes. Tap Update to open the store page, or Later to hide it until the next version.
-- An update that does not need the store installs in the app: Update restarts OpenBot with the new version.
+- When a new version of the app is available, home shows a header with the KiyaCodBots eyes. Tap Update to open the store page, or Later to hide it until the next version.
+- An update that does not need the store installs in the app: Update restarts KiyaCodBots with the new version.
 - Tap What's new under the update buttons to read the release notes of each new version. The notes slide down from under the header, over the chat list.
-- Settings › Notifications is now the one place for notifications: choose a server, then All, Needs me, or Off for the whole server and for each of its agents. These choices apply on all your devices, and a change shows at once on the others; a mute applies to this phone only. The agent screen shows the level and opens Settings › Notifications; the server settings no longer have a Notifications row. The agent screen no longer has its own Notifications switch, and "Notify me about" opens the Notifications view inside the agent sheet. An agent that was switched off for everyone shows "Turn on". The server needs the latest OpenBot.
+- Settings › Notifications is now the one place for notifications: choose a server, then All, Needs me, or Off for the whole server and for each of its agents. These choices apply on all your devices, and a change shows at once on the others; a mute applies to this phone only. The agent screen shows the level and opens Settings › Notifications; the server settings no longer have a Notifications row. The agent screen no longer has its own Notifications switch, and "Notify me about" opens the Notifications view inside the agent sheet. An agent that was switched off for everyone shows "Turn on". The server needs the latest KiyaCodBots.
 
 ### Changed
 
@@ -2979,7 +2979,7 @@ the [root changelog](../../CHANGELOG.md).
 - A sign-in code request waits up to 35 seconds for the account server, as on desktop. Before, the app showed that the account service was not reachable after 10 seconds while the server still sent the code.
 - The Live Activity in the Apple Watch Smart Stack fits its card: the agent photo, the name, two lines of text and the unread count, with a margin at each edge. Before, the watch showed the Lock Screen layout made smaller, with the content at the edges and the unread count outside the card.
 - The Live Activity starts again when you open the app after iOS or the computer ended it. Before, it could stay frozen on the Lock Screen and in the Dynamic Island for hours. An activity that is almost 8 hours old also starts again, so iOS does not stop it while you are away.
-- Notifications show the agent name and the text also after the app starts without network. Before, they showed only "OpenBot", and a tap opened nothing.
+- Notifications show the agent name and the text also after the app starts without network. Before, they showed only "KiyaCodBots", and a tap opened nothing.
 - Notifications start to work when Apple or Google gave no push token at the first try. Before, the phone got no notifications until you opened the app again.
 - Notifications and Live Activity updates reach an iPhone app that is not from the App Store, such as a build that Xcode installs or an ad hoc build. Before, the app could name the wrong Apple push environment, and Apple refused every notification and update for it.
 - Show the full names in the chat + menu. Before, a long name, such as "Use skill or app" in Polish, was cut off.
@@ -2989,7 +2989,7 @@ the [root changelog](../../CHANGELOG.md).
 ### Added
 
 - The Marketplace now lists Neon, Prisma, Netlify, Railway, Atlassian (Jira and Confluence), Todoist and Hugging Face.
-- Attach MP4 videos in chat when the host runs a version of OpenBot that accepts them.
+- Attach MP4 videos in chat when the host runs a version of KiyaCodBots that accepts them.
 - The sidebar has Workflows. See the workflows of a server, the status of each last run, and the runs that wait for you.
 - Pin a workflow to the sidebar. A pinned workflow shows its last run, and its button runs it or opens the run that waits for you.
 - Open a run to see the status and output of each step. Approve or decline a step that waits, retry a step that failed, or stop the run.
@@ -3008,13 +3008,13 @@ the [root changelog](../../CHANGELOG.md).
 - Server settings > Providers shows the mark of each provider, and a Default provider choice for
   the new agents of the server. The choice needs an updated server.
 - An owner or admin can add, change and delete the API keys in a server's Vault from the iPhone app,
-  when the server has the OpenBot version that keeps API keys. The phone sends a new key once and
+  when the server has the KiyaCodBots version that keeps API keys. The phone sends a new key once and
   cannot show a saved key.
 - An agent's chat has threads, as on desktop. Tap the agent's name in the chat header to open the thread menu: switch to the main chat or to an open thread, start a new thread, see all threads, or open the agent's info. A dot in the agent's color on the name, and beside each thread in the menu, shows a thread with messages that you have not read, on the phone or on desktop.
 - Start a new thread from the thread menu, or with + on an agent's Threads page. Your first message starts it, and the main chat does not change. The + on the Threads page of the server asks which agent starts the thread.
-- Send files in a thread, as in the agent's chat: tap + in the thread composer. The server must have the newest version of OpenBot.
+- Send files in a thread, as in the agent's chat: tap + in the thread composer. The server must have the newest version of KiyaCodBots.
 - Rename, archive, restore or delete a thread from its ⋯ menu, or touch and hold a row on the Threads page. A thread that runs cannot be deleted until you stop it.
-- On iPhone, you can send a share to an agent without opening the app. Tap Share in another app, tap OpenBot, choose the agent and tap Send. The iOS share sheet also shows the agents that you send messages to, so you can tap one of them directly. When the share cannot be sent, such as with the app lock on, OpenBot opens with the share as before.
+- On iPhone, you can send a share to an agent without opening the app. Tap Share in another app, tap KiyaCodBots, choose the agent and tap Send. The iOS share sheet also shows the agents that you send messages to, so you can tap one of them directly. When the share cannot be sent, such as with the app lock on, KiyaCodBots opens with the share as before.
 - You can now talk with an agent by voice, as on the desktop. In an agent chat or a channel, tap the microphone in the message field. The message field turns into a call bar with the agent's glow, and the chat stays in view. The agent listens until you stop speaking, sends what you said, and reads its answer aloud while it writes it. Then it listens again. In a channel, the call bar shows the leader. When the leader gives the task to a member, the bar changes to that member, and it reads the first agent that answers. The call bar mutes the microphone, interrupts the answer, and ends the conversation.
 - A new Voice page in Settings, with a Listening tab and a Speaking tab. Choose the voice that reads replies: Supertonic 3, the same voice as on the desktop, which you download once and which runs on your phone, or ElevenLabs with your own API key. You can choose a voice, listen to a sample, and remove the model or the key.
 - Speech recognition in more languages, as on the desktop. In Settings > Voice, choose what recognizes your speech: the phone recognizer, which hears one language; Parakeet v3, which you download once (670 MB), runs on your phone and finds the language you speak in 25 European languages; or ElevenLabs Scribe with your own API key, which finds more than 90 languages. The choice applies to voice conversations and to dictation. Parakeet needs a phone with 6 GB of memory or more.
@@ -3110,7 +3110,7 @@ the [root changelog](../../CHANGELOG.md).
 - A Markdown file in a chat opens in a preview that shows the formatted text. The menu shows the source, copies it, or shares the file. Before, you could only download it.
 - Tap any image in a chat to open it, then swipe left or right to see all the other images of the loaded conversation, in chat order. The top bar shows the position, such as "3 of 8". ([#2426](https://github.com/nightly-labs/openbot/issues/2426))
 - When an agent sends two or more images in one reply, the chat shows them together in a compact grid, as on desktop. Before, each image took the full width of the chat.
-- Channels are back in the mobile app, on a computer whose OpenBot has channels again. A channel
+- Channels are back in the mobile app, on a computer whose KiyaCodBots has channels again. A channel
   shows in the home list beside your agents, and you can pin it, hide it, put it in a section, and
   search it. It opens in the same chat as an agent, with the author of each message, plan cards,
   questions, approvals and browser steps of its work. To make one, open the menu at the top of the
@@ -3173,18 +3173,18 @@ the [root changelog](../../CHANGELOG.md).
   how it ended. A finished task stays until you close it with its close button. Tap a task to open
   it. A task opens as a chat, with the agent's messages, voice input and a text composer. In a
   task, you can answer the agent's questions and see what it does now.
-- Attach ZIP archives in chat when the host runs a version of OpenBot that accepts them.
-- Server settings has a General section for owners and admins: Timezone sets the zone of new routines when the message does not give one, and Memories per agent sets how many memories each agent can keep. The server must have an OpenBot version that supports these settings.
-- Server settings has a Storage page, as on desktop. A ring chart shows how much space OpenBot uses on the server by type, with the size and share of each type. Tap a type to highlight it in the chart. The page also shows the agents and the largest chats, and the free disk space. Tap All files to open, share or delete a stored file. Owners and admins can clear cached server files and logs. The server must have an OpenBot version that supports storage.
-- Server settings has a Sites page, as on desktop. It shows the sites that agents on the server published to openbot.site, the number of sites and the limit of your plan, and when each site expires. Tap a site to open it. Owners and admins can also delete a site. The server must have an OpenBot version that supports sites.
-- Server settings has an Updates page, as on the desktop. It shows the OpenBot version of the server and the update status. You can check for updates and start an update. Owners and admins can also restart the server now, cancel a scheduled restart, and turn automatic downloads and automatic installs on or off. Members can start an update that waits until the agents are idle, when the server permits it.
-- Server settings has Providers for owners and admins, as in OpenBot on the computer. It shows each AI provider of the computer that runs the server and its status. Tap a provider to connect it, download it, check for updates and update it, or save its API key. The server must have an OpenBot version that supports provider management.
-- Server settings has Connectors for owners and admins, as on the desktop. Connect Slack, Discord, Telegram, GitHub and 1Password on the server, see the status of each connection, pause or resume it, reconnect or disconnect it, and add the orchestrator agent that answers. GitHub shows the repositories that agents can use. Bitwarden shows as a desktop-only connector. The server must have an OpenBot version that supports connectors.
-- Server settings has MCP servers for owners and admins. Add an MCP server that runs a command or connects to a URL, change it, turn it on or off for the agents, test the connection, sign out, or remove it. Each argument, environment variable and header has its own field, as on desktop. The server must have an OpenBot version that supports MCP servers. To sign in to an MCP server, use OpenBot on a computer.
-- App lock: in Settings > App lock, turn on a 4-digit PIN, Face ID, Touch ID or the phone's unlock, or a PIN and one of the others. OpenBot then locks when you leave it for the time that you choose, from immediately to 1 hour, when the phone locks, and each time the app starts. A notification or a link that you open while the app is locked opens after you unlock it.
-- While the app lock is on, the app switcher shows the OpenBot logo instead of your chats. On Android this needs Android 13 or later.
-- After 4 incorrect PINs, each new attempt waits longer. After 10 incorrect PINs, OpenBot signs you out on the phone. If you forget the PIN, sign out from the lock screen and scan a new code from OpenBot on your desktop.
-- Server settings has Roles, below Members. An owner or admin creates roles, sets the access of Everyone and of each role to each agent (no access, view, chat or manage), and gives roles to members on the member page. The members list shows the roles of each member. The server must run an OpenBot version with roles.
+- Attach ZIP archives in chat when the host runs a version of KiyaCodBots that accepts them.
+- Server settings has a General section for owners and admins: Timezone sets the zone of new routines when the message does not give one, and Memories per agent sets how many memories each agent can keep. The server must have an KiyaCodBots version that supports these settings.
+- Server settings has a Storage page, as on desktop. A ring chart shows how much space KiyaCodBots uses on the server by type, with the size and share of each type. Tap a type to highlight it in the chart. The page also shows the agents and the largest chats, and the free disk space. Tap All files to open, share or delete a stored file. Owners and admins can clear cached server files and logs. The server must have an KiyaCodBots version that supports storage.
+- Server settings has a Sites page, as on desktop. It shows the sites that agents on the server published to openbot.site, the number of sites and the limit of your plan, and when each site expires. Tap a site to open it. Owners and admins can also delete a site. The server must have an KiyaCodBots version that supports sites.
+- Server settings has an Updates page, as on the desktop. It shows the KiyaCodBots version of the server and the update status. You can check for updates and start an update. Owners and admins can also restart the server now, cancel a scheduled restart, and turn automatic downloads and automatic installs on or off. Members can start an update that waits until the agents are idle, when the server permits it.
+- Server settings has Providers for owners and admins, as in KiyaCodBots on the computer. It shows each AI provider of the computer that runs the server and its status. Tap a provider to connect it, download it, check for updates and update it, or save its API key. The server must have an KiyaCodBots version that supports provider management.
+- Server settings has Connectors for owners and admins, as on the desktop. Connect Slack, Discord, Telegram, GitHub and 1Password on the server, see the status of each connection, pause or resume it, reconnect or disconnect it, and add the orchestrator agent that answers. GitHub shows the repositories that agents can use. Bitwarden shows as a desktop-only connector. The server must have an KiyaCodBots version that supports connectors.
+- Server settings has MCP servers for owners and admins. Add an MCP server that runs a command or connects to a URL, change it, turn it on or off for the agents, test the connection, sign out, or remove it. Each argument, environment variable and header has its own field, as on desktop. The server must have an KiyaCodBots version that supports MCP servers. To sign in to an MCP server, use KiyaCodBots on a computer.
+- App lock: in Settings > App lock, turn on a 4-digit PIN, Face ID, Touch ID or the phone's unlock, or a PIN and one of the others. KiyaCodBots then locks when you leave it for the time that you choose, from immediately to 1 hour, when the phone locks, and each time the app starts. A notification or a link that you open while the app is locked opens after you unlock it.
+- While the app lock is on, the app switcher shows the KiyaCodBots logo instead of your chats. On Android this needs Android 13 or later.
+- After 4 incorrect PINs, each new attempt waits longer. After 10 incorrect PINs, KiyaCodBots signs you out on the phone. If you forget the PIN, sign out from the lock screen and scan a new code from KiyaCodBots on your desktop.
+- Server settings has Roles, below Members. An owner or admin creates roles, sets the access of Everyone and of each role to each agent (no access, view, chat or manage), and gives roles to members on the member page. The members list shows the roles of each member. The server must run an KiyaCodBots version with roles.
 
 ### Changed
 
@@ -3237,7 +3237,7 @@ the [root changelog](../../CHANGELOG.md).
 - The Live Activity now follows the notification choices of each server. Before, it showed the
   agents of a server that you muted or set to Nothing. Now it stops showing that server at once when
   you mute it or turn its notifications off, and it shows the server again when the mute ends.
-- The app can now read the queue of an agent with a long history. Before, after some weeks of use, the queue answer was too large for the connection, and the chat showed a "response too large" error. The server must also run the version of OpenBot with this fix (#2368).
+- The app can now read the queue of an agent with a long history. Before, after some weeks of use, the queue answer was too large for the connection, and the chat showed a "response too large" error. The server must also run the version of KiyaCodBots with this fix (#2368).
 - Live Activities show a link that an agent reply writes in angle brackets, such as
   `<https://example.com>`. Before, the Live Activity removed the link.
 - Agents and sections stay in the home list when you go back from a chat. Before, some or all
@@ -3263,7 +3263,7 @@ the [root changelog](../../CHANGELOG.md).
 - An open chat no longer renders again when another agent or server changes.
 - The server drawer, the chat header and the chat list no longer render again for workspace changes that they do not show, so the phone does less work while you use any screen.
 - The model list of an agent loads when the server has a provider that the app does not know. An
-  agent on that provider shows "Update OpenBot to use" and the provider name, and its provider
+  agent on that provider shows "Update KiyaCodBots to use" and the provider name, and its provider
   and model choices are disabled.
 - The phone screen stays on while voice mode listens, so the screen lock no longer stops the voice input when you do not touch the phone.
 - A task that has no messages yet, for example a task that waits for the provider usage limit to reset, now shows why it waits and its queued messages. Before, the task screen was empty. A new chat with no messages shows its starter card again.
@@ -3271,7 +3271,7 @@ the [root changelog](../../CHANGELOG.md).
 ### Security
 
 - Show the account service address on the Mobile Connect screen when a link uses a service that is
-  not the OpenBot account service. Before, the screen did not show where the phone connects.
+  not the KiyaCodBots account service. Before, the screen did not show where the phone connects.
 
 ## [1.3.2] - 2026-10-17
 
@@ -3287,15 +3287,15 @@ the [root changelog](../../CHANGELOG.md).
 - Hold the app icon to open a recent agent, Routines or Search. The recent agents are the chats that
   you opened last on this phone. Hidden chats do not show. The actions go away when you sign out, and
   a shortcut that you pinned on Android then opens only the sign-in screen.
-- Share a link, text, a photo or a file from another app to an agent. Choose OpenBot in the share
+- Share a link, text, a photo or a file from another app to an agent. Choose KiyaCodBots in the share
   sheet, then choose the agent. The agent that got your last share is selected first. The chat opens
   with the shared content in the message field, so you can add a message before you send it. This
-  works when OpenBot is closed and when it is open. A file that is too large or of a type that agents
+  works when KiyaCodBots is closed and when it is open. A file that is too large or of a type that agents
   cannot read shows an error with its name. An image that you share from a web page comes as an
   image, not as its link. iPhone photos in HEIC format are sent as JPEG.
 - Get agent notifications on Android: when an agent finishes, stops with an error, or needs your
   input, an approval, or a step in the browser. Choose them in Settings > Notifications, with a
-  sound and the events of each server. The server must run the newest OpenBot desktop app.
+  sound and the events of each server. The server must run the newest KiyaCodBots desktop app.
 - When you create an agent, you can select its provider, model and reasoning level. The choice shows when the server supports it. "Host default" keeps the provider that the server selects for new agents.
 
 ### Changed
@@ -3303,7 +3303,7 @@ the [root changelog](../../CHANGELOG.md).
 - Copy, React, Reply and the time are now in a row under each message. Before, they were in a sheet that opened only when you touched and held a message.
 - On iPhone, touch and hold a word in a message to select it, as in other apps. The formatting of the message stays while you select. Before, the text opened in a separate sheet as plain text. On Android, tap Select text under the message.
 - The home of a server with no agents now has the layout of the welcome: its group of characters, the text under it, and the Add agent button at the bottom. Before, smaller characters stood in a ring around the text and the button.
-- After you sign in, the OpenBot logo moves to the middle of the screen and turns into the loading animation, and your agents come in while it leaves. Before, the screen faded, the loader grew from a dot, and the list waited until the loader was gone.
+- After you sign in, the KiyaCodBots logo moves to the middle of the screen and turns into the loading animation, and your agents come in while it leaves. Before, the screen faded, the loader grew from a dot, and the list waited until the loader was gone.
 - When you open the app while signed in, the splash logo turns into the loading animation. Before, the loader showed on top of the splash logo.
 - Signing out now fades to the sign-in screen. Before, the sign-in screen slid in from the side.
 - While the app connects to a server, the home screen no longer shows the server, search and options buttons. They come in with your agents.
@@ -3326,7 +3326,7 @@ the [root changelog](../../CHANGELOG.md).
 - A long reply streams more smoothly. Before, the app read the full reply again for each new part of it.
 - While a server reconnects, the app does less work each second. Before, the countdown made all of the open screens draw again.
 - When the server supports it and you are an owner or an admin, an agent that you hide on the phone is hidden on each device that shows the server, and an agent that you hide on the computer is hidden on the phone. The server does not run the routines of a hidden agent and does not send new messages to it. Restore removes the hide on the phone and on the server. A member hides an agent on the phone only.
-- On Android, popup menus have the OpenBot design: rounded corners, app colors, and icons. Before, they used the default Android menu with the colors of the device wallpaper.
+- On Android, popup menus have the KiyaCodBots design: rounded corners, app colors, and icons. Before, they used the default Android menu with the colors of the device wallpaper.
 - The Android app is a smaller download.
 
 ### Fixed
@@ -3343,12 +3343,12 @@ the [root changelog](../../CHANGELOG.md).
 - On iPhone, agent avatars get their colors back when the server connects again. Before, some avatars stayed gray.
 - A hosted server no longer stops soon after it starts while you read it with the app in the foreground. Before, it stopped about 15 minutes after a wake when you did not type. The app in the foreground now keeps it on for at most 30 minutes after your last message, change or typing, or after you open the app again.
 - The app keeps starting a hosted server while the server starts. Before, it stopped after 5 minutes.
-  It now stops only when the machine runs and OpenBot on it does not connect in 15 minutes.
+  It now stops only when the machine runs and KiyaCodBots on it does not connect in 15 minutes.
 - On iPhone, a long agent reply shows word by word for one second. Then, if the full reply is available, all its text shows at once, with a strong, a light and a strong knock. Before, the words continued to show one by one for a long time after desktop showed the full reply.
 - On Android, a message that waits for the server stays at the right edge of the chat. Before, it moved to the left.
 - On Android, file names and code in a reply paragraph align with the text. Before, they were too high, and a long file path was cut at the edge of the message.
 - On Android, screens with animations scroll more smoothly. Before, scrolling could stutter after an animated item closed.
-- On Android, a share from another app that starts OpenBot shows the share sheet with its Close and Share buttons. Before, the sheet filled the screen and the status bar covered the buttons.
+- On Android, a share from another app that starts KiyaCodBots shows the share sheet with its Close and Share buttons. Before, the sheet filled the screen and the status bar covered the buttons.
 - When you swipe to close the server list, the agent list behind it does not respond. Before, the swipe could pin an agent, open a chat or press the server list button.
 
 ## [1.3.1] - 2026-10-14 (Android), 2026-10-15 (iOS)
@@ -3360,15 +3360,15 @@ the [root changelog](../../CHANGELOG.md).
 - Italian interface. Choose Italiano in Settings > App language, or keep System default on an
   iPhone that uses Italian.
 - Get a notification when an agent finishes, stops with an error, or needs your input, an approval,
-  or a step in the browser while OpenBot is not on screen. It shows the agent name and the start of
-  the reply, the question, or the action to approve, and a tap opens the chat. Apple and the OpenBot
+  or a step in the browser while KiyaCodBots is not on screen. It shows the agent name and the start of
+  the reply, the question, or the action to approve, and a tap opens the chat. Apple and the KiyaCodBots
   account service cannot read the text. An answer or an error does not come while you use the
   desktop app. While the Live Activity shows, no notification comes: the Live Activity shows the
   event, and with Play sound on it lights up the screen and plays the sound, also with notifications
-  off. The server must run an OpenBot version with this change.
+  off. The server must run an KiyaCodBots version with this change.
 - Settings > Notifications now has the notification and Live Activity settings on one screen. It
   turns notifications on or off, hides the reply preview, and sets the one sound of notifications
-  and the Live Activity: Play sound on or off, and the OpenBot sound of the desktop app, one of the
+  and the Live Activity: Play sound on or off, and the KiyaCodBots sound of the desktop app, one of the
   four sounds of the desktop sound themes, or the iOS sound. The app plays a sound when you choose
   it. For each server you can choose all activity, only the events that need you, or nothing, and
   mute the server for a time, as in the desktop app. Server settings have the same choices.
@@ -3384,7 +3384,7 @@ the [root changelog](../../CHANGELOG.md).
 
 ### Removed
 
-- The app no longer shows channels, with any version of OpenBot on your computer. You cannot make a new channel, and Settings no longer has Deleted channels. Search and the routine calendar show only agents. To make agents work together, put them in one sidebar section.
+- The app no longer shows channels, with any version of KiyaCodBots on your computer. You cannot make a new channel, and Settings no longer has Deleted channels. Search and the routine calendar show only agents. To make agents work together, put them in one sidebar section.
 
 ### Fixed
 
@@ -3421,26 +3421,26 @@ the [root changelog](../../CHANGELOG.md).
 - The arrows in the bottom bar of the browser go to the previous and the next page. Reload page is
   in the ··· menu. The tabs button shows the agent's tabs: select a tab to show it, or open a new
   tab or close the tab on screen.
-- The page in the browser keeps the same size on your phone when the window of OpenBot on the
-  server changes size. The server needs this version of OpenBot.
+- The page in the browser keeps the same size on your phone when the window of KiyaCodBots on the
+  server changes size. The server needs this version of KiyaCodBots.
 - When an agent asks you to take over its browser, the request has an Open browser button. In the
   browser, choose I'm done in the ··· menu to give control back to the agent.
 - You can allow or deny an agent's approval request in the chat. The card shows the command, files or permissions, and says what each answer does on the computer. Before, the chat only showed "Waiting for your input on desktop".
-- When a request is too long to show on the phone, the card lets you deny it and tells you to open OpenBot on the computer to allow it.
+- When a request is too long to show on the phone, the card lets you deny it and tells you to open KiyaCodBots on the computer to allow it.
 - Mark agents that wait for you in the agent list, with an icon for a question, an approval, or a browser takeover. A "Needs you" group shows them above the sections.
 - When an agent waits for you, the compact Dynamic Island shows an amber mark on the agent's photo, and the agent's name has the agent color.
 - Mark all agent chats and channels on a server as read from the home screen chat options menu. If a chat cannot be marked read, it stays unread and the app tells you.
 - Agent info groups the agent settings as the desktop app does: **Brain**, **Knows**, **Does**, and **Rules**. **Rules** has **Permissions**, **Notifications**, and **Advanced**.
 - **Advanced** shows the workspace folder of the agent and can start a **New chat**. A new chat shows a "New chat started" divider in the chat.
-- Owners and admins can turn **Computer Use** and **Local scripts** on or off for an agent, and select what a message does while the agent works (**Queue** or **Steer**). A change made on the computer or on another device shows at once. The computer that runs the agent must have the newest OpenBot desktop version.
-- Owners and admins can see and delete the **Tables** that the agents share, and **Publish** an agent as a link template. The link preview of a template that you publish from the phone shows the general OpenBot image, not an agent card.
+- Owners and admins can turn **Computer Use** and **Local scripts** on or off for an agent, and select what a message does while the agent works (**Queue** or **Steer**). A change made on the computer or on another device shows at once. The computer that runs the agent must have the newest KiyaCodBots desktop version.
+- Owners and admins can see and delete the **Tables** that the agents share, and **Publish** an agent as a link template. The link preview of a template that you publish from the phone shows the general KiyaCodBots image, not an agent card.
 - Support Pi and Muse agents on hosts with Team API v7.
 - Add provider session settings and reset on hosts that support this feature.
 - Choose which agent memories enter every prompt on updated hosts. Keep other memories saved for search, and let the agent manage the selection when needed.
 - Polish interface. Choose Polski in Settings > App language, or keep System default on an iPhone
   that uses Polish.
 - Write and send messages while your server is offline. Waiting messages are drawn lighter, one line under them says they send when the server is online, and you touch and hold a message to edit it or not send it. They send on their own when the server is back. The phone keeps waiting messages and their files when you close the app.
-- Search finds the same kinds of results as the desktop search: agents, channels, messages, files and routines. It also finds the settings pages of the app and of the server. The filter button next to the search field shows one kind of result. Files show when the computer has the latest OpenBot.
+- Search finds the same kinds of results as the desktop search: agents, channels, messages, files and routines. It also finds the settings pages of the app and of the server. The filter button next to the search field shows one kind of result. Files show when the computer has the latest KiyaCodBots.
 - A search result opens what it names. A message or a file opens the chat at its message. A channel opens the channel, a routine opens its settings, and a settings result opens its page.
 - Settings > Animations has "Animate search results". It turns off the blur when search results change.
 
@@ -3450,7 +3450,7 @@ the [root changelog](../../CHANGELOG.md).
 - The screen that creates an agent now has a soft glow in the color of the agent. When you select a different color, the glow and the avatar change to the new color smoothly.
 - Settings has no General page. Appearance, Animations, Language, Haptics, Live Activities and
   Privacy each have their own page. Hidden chats and deleted channels are on the Settings page.
-- Show what a hosted server gives at the top of the plans sheet: it runs OpenBot 24/7 on an external
+- Show what a hosted server gives at the top of the plans sheet: it runs KiyaCodBots 24/7 on an external
   server, keeps agents and routines running when the computer is off, and needs no technical setup.
 - Like on desktop, consecutive messages between agents show as one line in the chat, such as "3 messages with 2 agents". Tap it to see each message.
 - A message to several agents shows their avatars and the number of agents. Tap it to see their names.
@@ -3484,7 +3484,7 @@ the [root changelog](../../CHANGELOG.md).
 - The agent's browser follows the light or dark appearance of the app.
 - Live Activity answer buttons show as one capsule each and share the full width.
 - The owner of a server can now remove it from the account in server settings, also when its computer is offline or gone. Before, an owner could not remove such a server. The removal applies to all members and all devices. Members lose access, and connected Slack, Discord, Telegram and webhook routes stop. If you add the server again, invite its members again and set up its connections again. Old webhook URLs do not work again.
-- Open a chat of an agent on a connected server that is not the active one, for example from a Live Activity, and OpenBot now loads the messages, loads older messages and marks them read on the agent's own server. Before, it asked the active server.
+- Open a chat of an agent on a connected server that is not the active one, for example from a Live Activity, and KiyaCodBots now loads the messages, loads older messages and marks them read on the agent's own server. Before, it asked the active server.
 - Report failed browser Live View connections and input as failures instead of normal view termination. Release failed sessions so the view can be opened again.
 - Tasks card. The step in progress shows all its lines at each text size. Before, a larger text
   size cut off the bottom of the step, and the next step touched it.
@@ -3496,7 +3496,7 @@ the [root changelog](../../CHANGELOG.md).
 - A browser request in a chat stays visible, with the typed value, while Notification Center or another system overlay is open.
 - In Settings > Support, the recent log scrolls in its own box, so a long log does not make the page very long.
 - After 45 minutes on one server connection, and on each return to the app after that, the app asked the signalling service for new relay credentials many times a second, until the service closed the socket for a minute. A lost connection could not recover in that minute. The app now asks once every 45 minutes.
-- A remote connection that Signal refuses for a reason other than a rate limit, such as an invalid ticket, reconnects at once. Before, OpenBot waited 60 seconds as if Signal had limited its rate.
+- A remote connection that Signal refuses for a reason other than a rate limit, such as an invalid ticket, reconnects at once. Before, KiyaCodBots waited 60 seconds as if Signal had limited its rate.
 - A server is usable sooner after you return to the app. Before, "Reconnecting" stayed until every chat that you had opened before had loaded again, one after another. Now it ends when the agents and the unread counts load, and the chats load after it, the open chat first.
 - After more than 30 seconds away, the app waited 3 seconds for a dead connection before it connected again. Now it repairs the connection at once, or replaces it at once when the server has already dropped it. After more than about 3 minutes away, it shows at once that it connects, instead of a server that looked online but did not answer.
 - On a return to the app, the selected server connects first, and your other servers follow when it is online.
@@ -3513,7 +3513,7 @@ the [root changelog](../../CHANGELOG.md).
 - Routines for a server. Touch and hold a server in the server list, then select Routines. The week view shows the runs of each day with the agents that do them. Swipe the days to change the week. Select Day in the header to see one day; today also shows the next runs. Select a run to open its routine.
 - Buy a cloud server from the iPhone app. Tap + in the server list, choose a plan, and pay on a secure Stripe page. The app shows the setup until the server is ready, and the server shows on your computer too.
 - Usage for a server. Touch and hold a server in the server list, then select Usage. The report shows the processed tokens and the estimated cost of all agents on the server, with the share of each agent. Select an agent in the list, or in the Agent row at the top, to see the usage of one agent.
-- Settings → Support. It shows how to get help: report a problem on GitHub or message us on X. It also shows a support log of recent app events, connection steps, requests and errors. Select Save log file to save the log or attach it to a message. The log stays on your phone and OpenBot never sends it. It does not record messages or files, and it masks passwords and tokens. Select Clear log to remove it.
+- Settings → Support. It shows how to get help: report a problem on GitHub or message us on X. It also shows a support log of recent app events, connection steps, requests and errors. Select Save log file to save the log or attach it to a message. The log stays on your phone and KiyaCodBots never sends it. It does not record messages or files, and it masks passwords and tokens. Select Clear log to remove it.
 - Cursor and Cline agents on a server now show in the app. Before, the server kept them hidden.
 - HTML pages and Mermaid diagrams in a reply. A code block marked `html` or `mermaid` shows as a
   card with a header and a small picture of the page or the diagram. Tap the card to open it on its
@@ -3528,7 +3528,7 @@ the [root changelog](../../CHANGELOG.md).
 - A routine run in a chat shows as one short line with the routine name and its state. The chat no
   longer shows the routine instruction as your message.
 - The routine schedule is easier to set. Select how often it repeats (hourly, daily, weekly, monthly or yearly), then the days and the time, as on desktop. A cron expression is now the last choice, for advanced schedules only.
-- The OpenBot logo no longer turns when you turn your phone, and the app no longer uses motion access.
+- The KiyaCodBots logo no longer turns when you turn your phone, and the app no longer uses motion access.
 - Settings → About shows the build number after the version, such as "1.1.0 (17)".
 - The agent Usage page has a clearer period control. Select 7 days, 30 days, 90 days, 1 year or Custom. For Custom, set the start and end dates with the date pickers. The report changes at once. The daily chart is now the chart of the desktop app: one area for each provider, in its color, with the values on a grid. Touch or drag across the chart to see a day, with the value of each provider under it. When you change the period or the agent, the report stays on screen and its numbers and chart move to the new values.
 - On Android, the app no longer asks for access to all photos and videos. You still choose photos and files with the system picker, and you can still save images from a chat.
@@ -3624,10 +3624,10 @@ the [root changelog](../../CHANGELOG.md).
 - When you open a hosted server that stopped after it was not in use, the app starts it again and connects when it is ready.
 - The Lock Screen and the Dynamic Island show what your agents do, as the desktop Dynamic Island
   does: work, new replies, questions, approvals, browser steps, and failed tasks. You can answer an
-  approval or a short question from the Lock Screen. OpenBot asks again before it approves a command.
+  approval or a short question from the Lock Screen. KiyaCodBots asks again before it approves a command.
   When several agents have new replies, the activity lists them. Settings > General > Live Activities
-  turns this off. When iOS stops OpenBot in the background, the host keeps the activity current
-  through Apple. The update is encrypted for your phone, so Apple and OpenBot cannot read it.
+  turns this off. When iOS stops KiyaCodBots in the background, the host keeps the activity current
+  through Apple. The update is encrypted for your phone, so Apple and KiyaCodBots cannot read it.
 
 ### Changed
 

@@ -124,8 +124,8 @@ import {
   type ImportAttachmentsInput,
   IPC_ENDPOINTS,
   type IpcEndpointGroup,
+  type KiyaCodBotsDesktopApi,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type RequestEndpoint,
   type ServerScope,
   type ServerSummary,
@@ -907,7 +907,7 @@ function selectJoinedServer(server: ServerSummary): ServerSummary {
   return server;
 }
 
-const openbotApi: OpenBotDesktopApi = {
+const openbotApi: KiyaCodBotsDesktopApi = {
   ...bridgeGroup(IPC_ENDPOINTS.app, {
     getAppInfo: decodeAppInfo,
     getSetupState: decodeAppSetupState,
@@ -1749,7 +1749,7 @@ const openbotApi: OpenBotDesktopApi = {
       listChannelRoutineRuns: decodeChannelRoutineRuns,
     }),
     ...bridgeGroup(IPC_ENDPOINTS.mcpServers, {
-      manageOpenBotMcp: decodeMcpManagementState,
+      manageKiyaCodBotsMcp: decodeMcpManagementState,
       listMcpServers: decodeMcpServerConfigs,
       saveMcpServer: decodeMcpServerConfigs,
       removeMcpServer: decodeMcpServerConfigs,

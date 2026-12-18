@@ -8,7 +8,7 @@ import type {
   BrowserTab,
   BrowserWindowEvent,
   BrowserWindowModel,
-  OpenBotDesktopApi,
+  KiyaCodBotsDesktopApi,
 } from "@openbot/contracts/ipc";
 import { browserElementNotes } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
@@ -52,7 +52,7 @@ export function createMockBrowser(
     emitAgentEvent({ type: "browser-changed", tabs: browserTabs, activeTabId: activeBrowserTabId });
   };
 
-  const browser: OpenBotDesktopApi["browser"] = {
+  const browser: KiyaCodBotsDesktopApi["browser"] = {
     open: async (input: BrowserOpenInput) => {
       const tab: BrowserTab = {
         id: `browser-tab-${browserTabs.length + 1}`,

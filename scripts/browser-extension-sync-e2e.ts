@@ -11,7 +11,7 @@ import {
   CHANNEL_PAGE_META_SYNC_COLLECTION,
 } from "@openbot/contracts/team-protocol/sync-logs";
 import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { type RemoteRequestRecord, routeTemplate } from "@openbot/team-client/sync-profile";
 import { chromium, type Locator, type Page } from "playwright-core";
 import { argument, connectChannelE2e, WAIT_MS, writeReport } from "./channel-e2e-support";
@@ -28,7 +28,7 @@ const NAME = "browser-extension-sync-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createKiyaCodBotsLogger(NAME);
 const authApi = argument("auth-api")?.replace(/\/$/, "");
 assert.ok(authApi, "Pass --auth-api=<url> from the dev stack log.");
 const browserExecutable = argument("browser-executable");

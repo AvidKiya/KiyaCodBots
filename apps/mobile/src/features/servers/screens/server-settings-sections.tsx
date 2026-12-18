@@ -60,8 +60,8 @@ import {
   Fingerprint,
   HardDrive,
   KeyRound,
+  type KiyaCodBotsIcon,
   LayoutGrid,
-  type OpenBotIcon,
   RadioTower,
   RefreshCcw,
   RefreshCw,
@@ -109,7 +109,7 @@ function LinkRow({ label, icon, pathname, serverId, trailing, availableOffline =
 
 interface LinkRowProps {
   label: string;
-  icon: OpenBotIcon;
+  icon: KiyaCodBotsIcon;
   pathname:
     | "/server-settings/members"
     | "/server-settings/roles"
@@ -126,7 +126,7 @@ interface LinkRowProps {
 
 export function ServerPeopleSection({ server }: { server: MobileServer }) {
   const { t } = useText();
-  const incoming = useServerRowShown(server.id, "canManageOpenBotMcp");
+  const incoming = useServerRowShown(server.id, "canManageKiyaCodBotsMcp");
   const memberCount = useMobileWorkspaceSelector((workspace) => workspace.memberCountByServer[server.id]);
   return (
     <SettingsSection title={t("mobile.server.settings.peopleSection")}>

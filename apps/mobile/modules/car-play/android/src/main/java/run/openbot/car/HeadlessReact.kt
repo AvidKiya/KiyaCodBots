@@ -13,7 +13,7 @@ import com.facebook.react.jstasks.HeadlessJsTaskEventListener
 import java.lang.ref.WeakReference
 
 private const val MAIN_COMPONENT = "main"
-internal const val CAR_SESSION_TASK = "OpenBotCarSession"
+internal const val CAR_SESSION_TASK = "KiyaCodBotsCarSession"
 
 internal object HeadlessReact {
   private val main = Handler(Looper.getMainLooper())

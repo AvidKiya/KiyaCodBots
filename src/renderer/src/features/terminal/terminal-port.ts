@@ -1,7 +1,7 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface TerminalPort {
-  terminal: OpenBotDesktopApi["terminal"];
+  terminal: KiyaCodBotsDesktopApi["terminal"];
 }
 
 export function terminalPort(): TerminalPort {

@@ -23,7 +23,8 @@ export const messages = {
   "mobile.workspace.error.leaveOwnServer": "فقط سرورهای راه‌دور پیوسته‌شده را می‌توان ترک کرد.",
   "mobile.workspace.error.removeOwnedServerOnly": "فقط مالک می‌تواند این سرور را حذف کند.",
   "mobile.workspace.error.agentNotOnHost": "عامل روی این میزبان نیست.",
-  "mobile.workspace.error.filesUnsupported": "این میزبان از مدیریت فایل پشتیبانی نمی‌کند. OpenBot میزبان را به‌روز کنید.",
+  "mobile.workspace.error.filesUnsupported":
+    "این میزبان از مدیریت فایل پشتیبانی نمی‌کند. KiyaCodBots میزبان را به‌روز کنید.",
   "mobile.workspace.error.agentUnavailableOnHost": "عامل روی این میزبان در دسترس نیست.",
   "mobile.workspace.error.agentUnavailable": "عامل در دسترس نیست.",
   "mobile.workspace.error.formUnavailable": "این فرم دیگر در دسترس نیست.",

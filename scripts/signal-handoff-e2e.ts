@@ -18,7 +18,7 @@ import {
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
 } from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 import { WebSocketServer } from "ws";
 
@@ -60,9 +60,9 @@ const HUNG_OLD_EXTRA_PAUSE_MS = 3_000;
 const SLOW_JOIN_ANSWER_MS = 8_000;
 const OLDER_PEER_REFUSED_PINGS = 4;
 const OLDER_PEER_ANSWERED_PINGS = 2;
-const HANDOFF_TOKEN_HEADER = "OpenBot-Handoff-Token";
-const TARGET_HEADER = "OpenBot-Handoff-Target";
-const HANDOFF_NOT_HELD_HEADER = "OpenBot-Handoff";
+const HANDOFF_TOKEN_HEADER = "KiyaCodBots-Handoff-Token";
+const TARGET_HEADER = "KiyaCodBots-Handoff-Target";
+const HANDOFF_NOT_HELD_HEADER = "KiyaCodBots-Handoff";
 const HANDOFF_NOT_HELD = "not-held";
 const SIGNAL_ID = "a";
 const HOSTS = 3;
@@ -72,7 +72,7 @@ const REVOKED_HOST_ID = "host-handoff-revoked";
 const DISCORD_APPLICATION_ID = "123456789012345678";
 const DISCORD_SESSION_ID = `discord-session-${randomBytes(6).toString("hex")}`;
 
-const logger = createOpenBotLogger("signal-handoff-e2e");
+const logger = createKiyaCodBotsLogger("signal-handoff-e2e");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const HANDOFF_TOKEN = randomBytes(32).toString("base64url");
@@ -824,8 +824,8 @@ async function postAuthEvent(event: RemoteAuthEvent) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+      "KiyaCodBots-Timestamp": timestamp,
+      "KiyaCodBots-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
     },
     body,
   });

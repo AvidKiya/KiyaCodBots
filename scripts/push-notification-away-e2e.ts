@@ -12,7 +12,7 @@ import {
   PUSH_NOTIFICATION_VOICE_CALL_QUIET_MS,
   PUSH_NOTIFICATION_VOICE_CALL_ROUTES,
 } from "@openbot/contracts/team-protocol/push-notification-voice-call-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createKiyaCodBotsLogger } from "@openbot/logging";
 import { encodeLiveActivityBytes, LIVE_ACTIVITY_SECRET_BYTES } from "@openbot/team-client/live-activity-seal";
 import { openPushNotification, pushNotificationKeys } from "@openbot/team-client/push-notification-seal";
 import { Effect } from "effect";
@@ -33,7 +33,7 @@ const ANDROID = "android-session";
 const IPHONE = "iphone-session";
 const AGENT_A = "agent-a";
 const AGENT_B = "agent-b";
-const logger = createOpenBotLogger("push-notification-away-e2e");
+const logger = createKiyaCodBotsLogger("push-notification-away-e2e");
 const readOptions = {
   excludeRoutineEvents: true,
   excludeRoutineRunEvents: true,
@@ -632,7 +632,7 @@ try {
       .map(openedContent)
       .find((item) => item.kind === "failed");
     assert.equal(content?.title, "ChatGPT account reached its limit");
-    assert.equal(content?.body, "2 agents wait. OpenBot will try again later.");
+    assert.equal(content?.body, "2 agents wait. KiyaCodBots will try again later.");
     assert.equal(content?.threadId, AGENT_B);
     return { said, iphone, content };
   });

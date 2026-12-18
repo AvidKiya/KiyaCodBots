@@ -1,8 +1,8 @@
-import type { IdleRestartTarget, OpenBotDesktopApi, UpdateStatus } from "@openbot/contracts/ipc";
+import type { IdleRestartTarget, KiyaCodBotsDesktopApi, UpdateStatus } from "@openbot/contracts/ipc";
 
 export interface UpdatesPort {
   update: Pick<
-    OpenBotDesktopApi["update"],
+    KiyaCodBotsDesktopApi["update"],
     | "check"
     | "download"
     | "getStatus"

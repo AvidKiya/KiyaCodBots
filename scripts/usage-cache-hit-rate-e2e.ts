@@ -10,7 +10,7 @@ import {
   type UsageTokens,
 } from "@openbot/contracts/ipc";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { KiyaCodBotsDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/usage-cache-hit-rate");
 const DAY_MS = 86_400_000;
@@ -80,7 +80,7 @@ function day(offset: number): string {
   return new Date(Date.now() + offset * DAY_MS).toISOString().slice(0, 10);
 }
 
-function seed(database: OpenBotDatabase): number {
+function seed(database: KiyaCodBotsDatabase): number {
   const start = Math.floor(Date.now() / DAY_MS) * DAY_MS - (DAYS - 1) * DAY_MS + 3_600_000;
   const step = Math.floor(((DAYS - 1) * DAY_MS) / SAMPLES_PER_MODEL);
   let samples = 0;
@@ -133,7 +133,7 @@ function close(actual: number | null | undefined, wanted: number, label: string)
 async function main(): Promise<Report> {
   mkdirSync(OUT, { recursive: true });
   const root = await mkdtemp(join(tmpdir(), "openbot-usage-cache-hit-rate-"));
-  const database = new OpenBotDatabase(join(root, "profile"));
+  const database = new KiyaCodBotsDatabase(join(root, "profile"));
   const report: Report = {
     phase: PHASE,
     samples: 0,

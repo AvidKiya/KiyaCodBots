@@ -2,22 +2,22 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "اتصال OpenBot برقرار نشد. دوباره تلاش کنید.",
+  "mobile.link.connectFailed": "اتصال KiyaCodBots برقرار نشد. دوباره تلاش کنید.",
   "mobile.link.invite.signInTitle": "برای پیوستن به این سرور وارد شوید",
-  "mobile.link.invite.signInDescription": "کد QR را در OpenBot رایانه خود اسکن کنید تا دعوت‌نامه را ببینید.",
+  "mobile.link.invite.signInDescription": "کد QR را در KiyaCodBots رایانه خود اسکن کنید تا دعوت‌نامه را ببینید.",
   "mobile.link.invite.cancel": "لغو دعوت‌نامه",
   "mobile.link.pairing.title": "اتصال این گوشی",
   "mobile.link.pairing.alreadySignedIn": "از قبل وارد شده‌اید. پیش از اتصال حساب دیگر از تنظیمات خارج شوید.",
   "mobile.link.pairing.description": "تنها در صورتی ادامه دهید که این لینک اتصال موبایل را از دسکتاپ درخواست کرده‌اید.",
-  "mobile.link.pairing.accountService": "این لینک به سرویس حساب {origin} متصل می‌شود نه سرویس اصلی OpenBot.",
+  "mobile.link.pairing.accountService": "این لینک به سرویس حساب {origin} متصل می‌شود نه سرویس اصلی KiyaCodBots.",
   "mobile.link.pairing.connect": "اتصال",
   "mobile.link.plugin.title": "باز کردن صفحه افزونه",
-  "mobile.link.plugin.description": "مشاهده این افزونه در وب‌سایت OpenBot.",
+  "mobile.link.plugin.description": "مشاهده این افزونه در وب‌سایت KiyaCodBots.",
   "mobile.link.plugin.openFailed": "باز کردن صفحه افزونه ممکن نشد.",
   "mobile.link.plugin.view": "مشاهده افزونه",
   "mobile.link.email.title": "باز کردن این ایمیل روی رایانه",
   "mobile.link.email.description":
-    "صفحهٔ ایمیل در OpenBot روی رایانهٔ شماست. همچنین می‌توانید ایمیل را در مرورگر باز کنید.",
+    "صفحهٔ ایمیل در KiyaCodBots روی رایانهٔ شماست. همچنین می‌توانید ایمیل را در مرورگر باز کنید.",
   "mobile.link.email.browser": "باز کردن در مرورگر",
   "mobile.link.email.openFailed": "باز کردن ایمیل در مرورگر ممکن نشد.",
   "mobile.link.unavailable.title": "لینک در دسترس نیست",
@@ -25,7 +25,7 @@ export const messages = {
   "mobile.link.unavailable.home": "بازگشت به خانه",
   "mobile.link.template.signInTitle": "برای افزودن این عامل وارد شوید",
   "mobile.link.template.signInDescription":
-    "کد QR را در OpenBot رایانه اسکن کنید تا پیش از افزودن، عامل را بررسی نمایید.",
+    "کد QR را در KiyaCodBots رایانه اسکن کنید تا پیش از افزودن، عامل را بررسی نمایید.",
   "mobile.link.template.loading": "در حال بارگذاری عامل…",
   "mobile.link.template.creator": "توسط {name}",
   "mobile.link.template.section.instructions": "دستورالعمل‌ها",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "مهارت مارکت‌پلیس، نسخه {version}",
   "mobile.link.template.server.title": "افزودن به سرور",
   "mobile.link.template.server.footer": "فقط سرورهایی که در آن‌ها مالک یا مدیر هستید نمایش داده می‌شوند.",
-  "mobile.link.template.server.updateRequired": "برای افزودن عامل‌های مشترک، OpenBot این سرور را به‌روز کنید.",
+  "mobile.link.template.server.updateRequired": "برای افزودن عامل‌های مشترک، KiyaCodBots این سرور را به‌روز کنید.",
   "mobile.link.template.server.none": "برای افزودن عامل مشترک باید مالک یا مدیر یک سرور باشید.",
   "mobile.link.template.install.action": "افزودن عامل",
   "mobile.link.template.install.pending": "در حال افزودن…",
@@ -47,5 +47,5 @@ export const messages = {
   "mobile.link.template.error.title": "بارگذاری عامل ممکن نشد",
   "mobile.link.template.error.loadFailed": "خواندن عامل مشترک ممکن نشد. دوباره تلاش کنید.",
   "mobile.link.template.error.unsupported":
-    "این سرور امکان افزودن عامل‌های مشترک را ندارد. OpenBot رایانه سرور را به‌روز کنید.",
+    "این سرور امکان افزودن عامل‌های مشترک را ندارد. KiyaCodBots رایانه سرور را به‌روز کنید.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,9 +1,9 @@
 import { createRequire } from "node:module";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createKiyaCodBotsLogger, toLogValue } from "@openbot/logging";
 import type { BrowserWindow, Rectangle } from "electron";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("linux-x11-input-shape");
+const logger = createKiyaCodBotsLogger("linux-x11-input-shape");
 const requireModule = createRequire(import.meta.url);
 
 const SHAPE_INPUT = 2;
@@ -35,7 +35,7 @@ function loadXShapeOnce(): XShape | null {
     const koffi: typeof Koffi = requireModule("koffi");
     const x11 = koffi.load("libX11.so.6");
     const xext = koffi.load("libXext.so.6");
-    const rectangle = koffi.struct("OpenBotXShapeRectangle", {
+    const rectangle = koffi.struct("KiyaCodBotsXShapeRectangle", {
       x: "short",
       y: "short",
       width: "unsigned short",

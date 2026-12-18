@@ -1,4 +1,4 @@
-import type { InstanceTransferResult, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { InstanceTransferResult, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import type {
   CopyAgentsAgent,
   CopyAgentsPhase,
@@ -9,8 +9,8 @@ import { currentText } from "@openbot/ui/text";
 import { createEffect, createStore, onCleanup, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 
-export type ServerCopyCalls = Pick<OpenBotDesktopApi["instanceTransfer"], "summary" | "copy"> &
-  Partial<Pick<OpenBotDesktopApi["instanceTransfer"], "onUploadProgress">>;
+export type ServerCopyCalls = Pick<KiyaCodBotsDesktopApi["instanceTransfer"], "summary" | "copy"> &
+  Partial<Pick<KiyaCodBotsDesktopApi["instanceTransfer"], "onUploadProgress">>;
 
 interface ServerCopyState {
   fromId: string;

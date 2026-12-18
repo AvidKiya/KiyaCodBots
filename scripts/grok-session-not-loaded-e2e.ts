@@ -59,10 +59,10 @@ try {
   assert.deepEqual(
     reloadedEvents,
     ["prompt", "close", "resume", "prompt"],
-    "OpenBot must reload once and send once more.",
+    "KiyaCodBots must reload once and send once more.",
   );
   const neverPrompts = report.log.filter((entry) => entry.sessionId === neverThread && entry.event === "prompt");
-  assert.equal(neverPrompts.length, 2, "OpenBot must send the prompt again only one time.");
+  assert.equal(neverPrompts.length, 2, "KiyaCodBots must send the prompt again only one time.");
 
   report.passed = true;
 } catch (error) {

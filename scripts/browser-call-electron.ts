@@ -139,11 +139,11 @@ async function open(host: BrowserHost, origin: string, listener?: TestChat) {
 let speechHost: Electron.UtilityProcess | undefined;
 async function transcribe(raw: unknown) {
   assert(raw instanceof ArrayBuffer && raw.byteLength > 0 && raw.byteLength < 400000);
-  const runtime = "/Applications/OpenBot.app/Contents/Resources/voice/runtime";
+  const runtime = "/Applications/KiyaCodBots.app/Contents/Resources/voice/runtime";
   const request: VoiceTranscriptionRequest = {
     id: 1,
     engine: "nemo-transducer",
-    modelDirectory: join(homedir(), "Library/Application Support/OpenBot/runtimes/parakeet-tdt-0.6b-v3-int8"),
+    modelDirectory: join(homedir(), "Library/Application Support/KiyaCodBots/runtimes/parakeet-tdt-0.6b-v3-int8"),
     addonPath: join(runtime, "sherpa-onnx.node"),
     speechDetector: join(runtime, "silero_vad_v5.onnx"),
     sessionConfig: "no-arena.cfg",
@@ -286,7 +286,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
         yield* initial.chat("Sam", "@Chiefly skip this", "other");
         yield* initial.chat("Sam", "@Chief tell us about the launch", "first");
         yield* Deferred.await(started);
-        yield* initial.chat("Sam", "@OpenBot where is the retreat?", "second");
+        yield* initial.chat("Sam", "@KiyaCodBots where is the retreat?", "second");
         assert.equal(discussion.pending.length, 1);
       }),
     ).pipe(Effect.timeout(3000)),
@@ -321,7 +321,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
         yield* restored.resume();
         yield* Deferred.await(resumed);
         assert.deepEqual(completed, ["Lisbon", "Ten"]);
-        yield* restored.chat("Sam", "@OpenBot where is the retreat?", "second");
+        yield* restored.chat("Sam", "@KiyaCodBots where is the retreat?", "second");
         yield* restored.retry(id);
         yield* Deferred.await(retried);
         assert(yield* Effect.isFailure(restored.retry(id)));
@@ -504,7 +504,7 @@ async function checkCall(chat: TestChat, organizer: WebContents, guest: WebConte
     await checkSpokenRequest(chat, organizer, "Hey Open Bot, what day did we agree to launch the project?", /friday/iu);
     phase("verify a typed mention and a reply about earlier shared chat");
     const start = chat.statuses.length;
-    await postFixture(organizer, guest, "@OpenBot which city did we choose for the retreat in the chat?");
+    await postFixture(organizer, guest, "@KiyaCodBots which city did we choose for the retreat in the chat?");
     const reply = await waitFor(
       async () =>
         chat.statuses
@@ -1379,7 +1379,7 @@ async function main() {
     pagePreload: join(root, "browser.cjs"),
   });
   try {
-    phase("open the OpenBot organizer tab");
+    phase("open the KiyaCodBots organizer tab");
     const a = await open(host, origin);
     const instance = process.argv
       .find((arg) => arg.startsWith("--desktop-instance="))

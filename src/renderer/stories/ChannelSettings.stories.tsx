@@ -15,7 +15,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { saveSidePanelWidth } from "../src/components/side-panel-width";
 import AgentSettingsPanel from "../src/features/conversation/AgentSettingsPanel";
 import { STORY_AGENT, STORY_AGENT_STATUS, STORY_AGENTS, STORY_MODELS, storyRuntimeSettings } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockKiyaCodBots } from "./mock-openbot";
 
 const members = STORY_AGENTS.slice(0, 4);
 
@@ -94,7 +94,7 @@ function ChannelPanelStory(props: { title: string; body: () => ReturnType<typeof
 
 function AgentPanelStory() {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({});
+  const mock = createMockKiyaCodBots({});
   window.openbot = mock.api;
   onCleanup(() => {
     mock.dispose();

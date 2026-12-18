@@ -1,12 +1,12 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 
 export interface OnboardingPort {
-  getSetupState: OpenBotDesktopApi["getSetupState"];
-  saveSetup: OpenBotDesktopApi["saveSetup"];
-  onSetupState: OpenBotDesktopApi["onSetupState"];
-  servers: Pick<OpenBotDesktopApi["servers"], "previewInvite">;
-  openUrl: OpenBotDesktopApi["openUrl"];
-  getAnalyticsDefault: OpenBotDesktopApi["getAnalyticsDefault"];
+  getSetupState: KiyaCodBotsDesktopApi["getSetupState"];
+  saveSetup: KiyaCodBotsDesktopApi["saveSetup"];
+  onSetupState: KiyaCodBotsDesktopApi["onSetupState"];
+  servers: Pick<KiyaCodBotsDesktopApi["servers"], "previewInvite">;
+  openUrl: KiyaCodBotsDesktopApi["openUrl"];
+  getAnalyticsDefault: KiyaCodBotsDesktopApi["getAnalyticsDefault"];
 }
 
 export function onboardingPort(): OnboardingPort {

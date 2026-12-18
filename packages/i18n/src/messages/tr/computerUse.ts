@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Ekran Kaydı",
-  "computerUse.permission.screenRecording.description": "OpenBot'a uygulama pencerelerini görme imkânı verir.",
+  "computerUse.permission.screenRecording.description": "KiyaCodBots'a uygulama pencerelerini görme imkânı verir.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Anahtar zaten açıksa OpenBot'u − ile Ekran ve Sistem Ses Kaydı'ndan kaldırıp yeniden ekleyin. Ardından OpenBot'u yeniden başlatın.",
+    "Anahtar zaten açıksa KiyaCodBots'u − ile Ekran ve Sistem Ses Kaydı'ndan kaldırıp yeniden ekleyin. Ardından KiyaCodBots'u yeniden başlatın.",
   "computerUse.permission.screenRecording.pane": "Ekran ve Sistem Ses Kaydı",
   "computerUse.permission.accessibility.title": "Erişilebilirlik",
-  "computerUse.permission.accessibility.description": "OpenBot'a tıklama ve yazma imkânı verir.",
+  "computerUse.permission.accessibility.description": "KiyaCodBots'a tıklama ve yazma imkânı verir.",
   "computerUse.permission.accessibility.stillMissing":
-    "Anahtar zaten açıksa OpenBot'u − ile Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
+    "Anahtar zaten açıksa KiyaCodBots'u − ile Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
   "computerUse.permission.accessibility.pane": "Erişilebilirlik",
-  "computerUse.error.check": "OpenBot, Bilgisayar Kullanımı'nı kontrol edemedi.",
-  "computerUse.error.openSettings": "OpenBot, Sistem Ayarları'nı açamadı.",
-  "computerUse.error.startDriver": "Bilgisayar Kullanımı sürücüsü OpenBot tarafından başlatılamadı.",
+  "computerUse.error.check": "KiyaCodBots, Bilgisayar Kullanımı'nı kontrol edemedi.",
+  "computerUse.error.openSettings": "KiyaCodBots, Sistem Ayarları'nı açamadı.",
+  "computerUse.error.startDriver": "Bilgisayar Kullanımı sürücüsü KiyaCodBots tarafından başlatılamadı.",
   "computerUse.checkAgain": "Yeniden kontrol et",
   "computerUse.checking": "Bilgisayar Kullanımı kontrol ediliyor",
   "computerUse.unavailable.title": "Bilgisayar Kullanımı henüz kullanılamıyor",
@@ -22,16 +22,16 @@ export const messages = {
   "computerUse.permissions.description": "İzinleri macOS yönetir.",
   "computerUse.ready.title": "Bilgisayar Kullanımı kullanıma hazır",
   "computerUse.ready.description":
-    "OpenBot bu bilgisayardaki uygulamaları görebilir ve onlarla etkileşebilir. Bu sistem ek izin istemez.",
+    "KiyaCodBots bu bilgisayardaki uygulamaları görebilir ve onlarla etkileşebilir. Bu sistem ek izin istemez.",
   "computerUse.limited.title": "Bilgisayar Kullanımı bu masaüstünde sınırlı",
   "computerUse.openSettingsFailed.title": "Sistem Ayarları açılamıyor",
   "computerUse.restartRequired.title": "Yeniden başlatma gerekli",
   "computerUse.restartRequired.description":
-    "macOS hâlâ tıklamayı ve yazmayı engelliyor. Yeniden başlattıktan sonra yine olursa OpenBot'u Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
-  "computerUse.restartRequired.action": "OpenBot'u yeniden başlat",
+    "macOS hâlâ tıklamayı ve yazmayı engelliyor. Yeniden başlattıktan sonra yine olursa KiyaCodBots'u Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
+  "computerUse.restartRequired.action": "KiyaCodBots'u yeniden başlat",
   "computerUse.compact.title": "Bilgisayar Kullanımını etkinleştir",
   "computerUse.compact.description":
-    "OpenBot'un bu bilgisayardaki uygulamaları görmesine ve onlarla etkileşmesine izin verin.",
+    "KiyaCodBots'un bu bilgisayardaki uygulamaları görmesine ve onlarla etkileşmesine izin verin.",
   "computerUse.granted": "İzin verildi",
   "computerUse.opening": "Açılıyor…",
   "computerUse.manage": "Yönet",
@@ -48,5 +48,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Finder'da göster",
   "computerUse.help.revealFailed": "Finder'da uygulama gösterilemedi.",
   "computerUse.help.dragFailed": "Uygulamayı sürükleme başarısız oldu.",
-  "computerUse.highlight.working": "OpenBot şu anda {title} üzerinde çalışıyor",
+  "computerUse.highlight.working": "KiyaCodBots şu anda {title} üzerinde çalışıyor",
 } as const satisfies PartialTranslation<typeof source>;

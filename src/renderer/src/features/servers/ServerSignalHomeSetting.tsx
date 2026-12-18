@@ -1,4 +1,4 @@
-import type { HostSignalHome, HostSignalHomeSettings, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { HostSignalHome, HostSignalHomeSettings, KiyaCodBotsDesktopApi } from "@openbot/contracts/ipc";
 import type { AppTextKey } from "@openbot/i18n";
 import {
   Item,
@@ -17,7 +17,7 @@ import {
 import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
-export type HostSignalHomeCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getSignalHome" | "setSignalHome">;
+export type HostSignalHomeCalls = Pick<KiyaCodBotsDesktopApi["hostAdmin"], "getSignalHome" | "setSignalHome">;
 
 export interface ServerSignalHomeOptions {
   calls?: HostSignalHomeCalls;
