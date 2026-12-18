@@ -292,6 +292,8 @@ export const messages = {
   "provider.settings.removeCredentials": "اطلاعات ورود این حساب از رایانه حذف می‌شود.",
   "provider.settings.disconnectTitle": "اتصال {name} قطع شود؟",
   "provider.settings.disconnectOthers": "سایر حساب‌های {provider} تا اتصال مجدد منتظر می‌مانند.",
+  "provider.settings.disconnectBackup":
+    "{agents} در صورت موجود بودن از مدل پشتیبان استفاده می‌کنند؛ در غیر این صورت تا زمان ورود دوبارهٔ شما اجرا نمی‌شوند.",
   "provider.settings.disconnectLocal": "OpenBot از حساب {provider} روی این رایانه خارج می‌شود.",
   "provider.settings.disconnectHost": "OpenBot از حساب {provider} روی سرور خارج می‌شود.",
   "provider.settings.usageLow": "{percent} باقیمانده · {window}",

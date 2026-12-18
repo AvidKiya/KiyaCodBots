@@ -109,6 +109,8 @@ export const messages = {
   "mobile.marketplace.app.connecting": "در حال اتصال",
   "mobile.marketplace.app.connected": "متصل شد",
   "mobile.marketplace.app.connectedHint": "عامل‌ها اکنون می‌توانند استفاده کنند. مدیریت در تنظیمات MCP سرور.",
+  "mobile.marketplace.app.connectAgainHint":
+    "سرور ورود را نگه می‌دارد. برای افزودن برنامه، همان مرحله را دوباره انجام دهید.",
   "mobile.marketplace.app.connectFailed": "برنامه متصل نشد.",
   "mobile.marketplace.app.linkInvalid": "از یک لینک https روی {hostname} استفاده کنید.",
   "mobile.marketplace.app.docs": "دریافت کلید",

@@ -15,6 +15,11 @@ export const messages = {
   "mobile.link.plugin.description": "مشاهده این افزونه در وب‌سایت OpenBot.",
   "mobile.link.plugin.openFailed": "باز کردن صفحه افزونه ممکن نشد.",
   "mobile.link.plugin.view": "مشاهده افزونه",
+  "mobile.link.email.title": "باز کردن این ایمیل روی رایانه",
+  "mobile.link.email.description":
+    "صفحهٔ ایمیل در OpenBot روی رایانهٔ شماست. همچنین می‌توانید ایمیل را در مرورگر باز کنید.",
+  "mobile.link.email.browser": "باز کردن در مرورگر",
+  "mobile.link.email.openFailed": "باز کردن ایمیل در مرورگر ممکن نشد.",
   "mobile.link.unavailable.title": "لینک در دسترس نیست",
   "mobile.link.unavailable.description": "این لینک نامعتبر است، دیگر موجود نیست یا در موبایل پشتیبانی نمی‌شود.",
   "mobile.link.unavailable.home": "بازگشت به خانه",

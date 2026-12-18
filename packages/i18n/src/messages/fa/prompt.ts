@@ -25,6 +25,7 @@ export const messages = {
   "prompt.approval.agentWorkspace": "فضای کاری عامل",
   "prompt.approval.allow": "اجازه دادن",
   "prompt.approval.alwaysAllow": "همیشه اجازه بده",
+  "prompt.approval.allowForRequest": "اجازه برای این درخواست",
   "prompt.approval.deny": "رد کردن",
   "prompt.approval.cut":
     "این کارت فقط ابتدای درخواست را نشان می‌دهد. اگر گزینه اجازه ظاهر نشد، OpenBot سرور را به‌روزرسانی کنید.",

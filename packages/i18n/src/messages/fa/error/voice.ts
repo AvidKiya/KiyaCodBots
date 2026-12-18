@@ -14,6 +14,8 @@ export const messages = {
   "error.voice.modelUnavailable": "مدل صوتی در دسترس نیست.",
   "error.voice.transcriptionTimedOut": "زمان رونویسی صوتی به پایان رسید.",
   "error.voice.prepareRequired": "رونویسی محلی آماده نیست؛ دستور `bun run voice:prepare` را اجرا کنید.",
+  "error.voice.runtimeLoadFailed":
+    "رونویسی صوتی محلی شروع نشد. OpenBot را به‌روزرسانی کنید، یا در تنظیمات ← صوت یک مدل ابری دیکته یا یک سرور صوتی انتخاب کنید.",
   "error.voice.transcriptionFailed": "رونویسی این ضبط ممکن نشد.",
   "error.voice.notUnderstood": "صدای ضبط‌شده قابل تشخیص نبود؛ دوباره صحبت کنید یا مدل را بررسی نمایید.",
   "error.voice.videoModelMissing": "مدل تشخیص گفتار در تنظیمات ← صدا انتخاب نشده است.",

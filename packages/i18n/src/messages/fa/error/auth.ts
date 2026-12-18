@@ -21,6 +21,7 @@ export const messages = {
   "error.auth.invalidAccountDeletion": "سرویس حساب وضعیت حذف حساب نامعتبر برگرداند.",
   "error.auth.codeNotSent": "ارسال کد ورود ممکن نشد.",
   "error.auth.emailUndeliverable": "ایمیل به این نشانی برگشت خورد؛ نشانی را بررسی کنید.",
+  "error.auth.hostedServerSessionProtected": "نشست این سرور قابل قطع نیست. برای حذف سرور، صورتحساب را باز کنید.",
   "error.auth.deliveryTimeout": "تایید تحویل در زمان مقرر انجام نشد؛ ممکن است کد همچنان برسد.",
   "error.auth.deliveryInterrupted": "اتصال پیش از تایید تحویل قطع شد.",
   "error.auth.deliveryUnknown": "وضعیت ارسال کد ورود مشخص نیست.",

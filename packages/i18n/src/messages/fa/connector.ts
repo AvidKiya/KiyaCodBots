@@ -56,6 +56,19 @@ export const messages = {
   "connector.github.disconnectEffectKeptHost": "گفتگوها و فایل‌ها روی {host} باقی می‌مانند.",
   "connector.github.keepConnected": "متصل بماند",
   "connector.github.close": "بستن",
+  "connector.github.accountsTitle": "حساب‌ها",
+  "connector.github.accountsDescription":
+    "عامل‌ها از حسابی استفاده می‌کنند که به هر مخزن دسترسی دارد. حساب اول پیش‌فرض است.",
+  "connector.github.addAccount": "افزودن حساب",
+  "connector.github.addAccountHint":
+    "GitHub در مرورگر شما باز شد. با حسابی که می‌خواهید اضافه کنید وارد شوید و سپس کد را وارد کنید.",
+  "connector.github.removeAccount": "حذف",
+  "connector.github.removeAccountLabel": "حذف @{login}",
+  "connector.github.removeAccountConfirmTitle": "حذف @{login}؟",
+  "connector.github.removeAccountConfirmDescription":
+    "عامل‌ها به مخزن‌هایی که فقط @{login} به آن‌ها دسترسی دارد، دسترسی از دست می‌دهند. حساب‌های GitHub دیگر متصل می‌مانند.",
+  "connector.github.disconnectAllDescription": "قطع اتصال، همهٔ حساب‌های GitHub را از این رایانه حذف می‌کند.",
+  "connector.github.disconnectAllDescriptionHost": "قطع اتصال، همهٔ حساب‌های GitHub را از {host} حذف می‌کند.",
   "connector.dangerZone": "منطقه خطر",
   "connector.statusUnknown": "نامشخص",
   "connector.readFailed": "خواندن وضعیت اتصال ممکن نشد.",

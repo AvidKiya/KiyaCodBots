@@ -38,6 +38,13 @@ export const messages = {
   "sitePage.connect.failure.failed": "اتصال {name} تکمیل نشد.",
   "sitePage.connect.restartHint": "در OpenBot از مسیر {marketplace} ← {apps} ← {name} روی {connect} بزنید.",
   "sitePage.connect.notOpened": "OpenBot را اجرا کنید و دوباره {name} را متصل نمایید.",
+  "sitePage.mcpReturn.sending": "در حال ارسال ورود به OpenBot…",
+  "sitePage.mcpReturn.sent": "زبانهٔ OpenBot شما ورود را کامل می‌کند. می‌توانید این زبانه را ببندید.",
+  "sitePage.mcpReturn.pasteTitle": "ورود را در OpenBot کامل کنید",
+  "sitePage.mcpReturn.pasteBody":
+    "هیچ زبانهٔ OpenBot در این مرورگر این ورود را نگرفت. این نشانی را کپی کنید و در پنجرهٔ ورود OpenBot بچسبانید.",
+  "sitePage.mcpReturn.copy": "کپی نشانی",
+  "sitePage.mcpReturn.copied": "نشانی کپی شد",
   "sitePage.openApp.title": "برنامه باز نشد؟",
   "sitePage.openApp.dismiss": "فعلاً نه",
   "sitePage.billing.pageTitle": "صورت‌حساب OpenBot",
