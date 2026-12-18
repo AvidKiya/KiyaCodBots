@@ -49,6 +49,7 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.billing.noChangesInApp": "You can't change plans or buy credits in the app. We know it's not ideal.",
   "mobile.settings.offers.serverTitle": "Cloud server plans",
   "mobile.settings.offers.creditsTitle": "Sponsors",
+  "mobile.settings.sponsors.status": "Infrastructure under development",
   "mobile.settings.sponsors.heroTitle": "Advertise on KiyaCodBots",
   "mobile.settings.sponsors.heroBody":
     "Show your service to thousands of Iranian users. They buy from this page in dollars or rials, and you reach them directly.",

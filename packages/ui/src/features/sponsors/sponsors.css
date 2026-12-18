@@ -16,6 +16,13 @@
     radial-gradient(120% 140% at 100% 0%, var(--openbot-accent-soft), transparent 55%), var(--openbot-bg-surface-raised);
 }
 
+.sponsors-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--openbot-space-3);
+}
+
 .sponsors-hero-title {
   margin: 0;
   color: var(--openbot-text-primary);

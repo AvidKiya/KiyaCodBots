@@ -47,6 +47,7 @@ export const messages = {
   "mobile.settings.billing.noChangesInApp": "تغییر طرح یا خرید اعتبار در برنامه ممکن نیست.",
   "mobile.settings.offers.serverTitle": "طرح‌های سرور ابری",
   "mobile.settings.offers.creditsTitle": "اسپانسرها",
+  "mobile.settings.sponsors.status": "درحال توسعه زیرساخت",
   "mobile.settings.sponsors.heroTitle": "تبلیغات در KiyaCodBots",
   "mobile.settings.sponsors.heroBody":
     "برند خود را مقابل هزاران کاربر ایرانی نمایش دهید؛ کاربران از همین صفحه با دلار یا ریال خرید می‌کنند و شما مستقیم به آن‌ها می‌رسید.",

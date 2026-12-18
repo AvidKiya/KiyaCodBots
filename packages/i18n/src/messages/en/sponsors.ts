@@ -2,6 +2,7 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("sponsors", {
   "sponsors.title": "Sponsors",
+  "sponsors.status": "Infrastructure under development",
   "sponsors.open": "Sponsors",
   "sponsors.openFor": "Sponsors for {name}",
   "sponsors.heroTitle": "Advertise on KiyaCodBots",

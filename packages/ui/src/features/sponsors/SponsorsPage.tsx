@@ -35,7 +35,10 @@ export function SponsorsPage(props: SponsorsPageProps) {
       />
       <div class="hosted-pricing-scroll sponsors-page-body">
         <section class="sponsors-hero">
-          <h2 class="sponsors-hero-title">{t("sponsors.heroTitle")}</h2>
+          <div class="sponsors-hero-head">
+            <h2 class="sponsors-hero-title">{t("sponsors.heroTitle")}</h2>
+            <Badge variant="secondary">{t("sponsors.status")}</Badge>
+          </div>
           <Text variant="body" tone="muted">
             {t("sponsors.heroBody")}
           </Text>

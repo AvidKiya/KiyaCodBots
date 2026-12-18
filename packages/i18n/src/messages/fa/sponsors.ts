@@ -3,6 +3,7 @@ import type { messages as source } from "../en/sponsors";
 
 export const messages = {
   "sponsors.title": "اسپانسرها",
+  "sponsors.status": "درحال توسعه زیرساخت",
   "sponsors.open": "اسپانسرها",
   "sponsors.openFor": "اسپانسرها برای {name}",
   "sponsors.heroTitle": "تبلیغات در KiyaCodBots",
