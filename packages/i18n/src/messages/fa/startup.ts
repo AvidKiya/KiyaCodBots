@@ -26,6 +26,11 @@ export const messages = {
   "startup.newerDataLoopBody":
     "نسخه جدیدتری از OpenBot داده‌های شما را ذخیره کرده است و نسخه ({version}) آن را نمی‌خواند. نسخه {loopVersion} چند بار پیاپی پیش از باز شدن متوقف شد و دوباره نصب نمی‌شود.\n\nپس از انتشار نسخه جدیدتر از {loopVersion} آن را نصب کنید. داده‌های محلی شما محفوظ است.",
   "startup.newerDataReleases": "نمایش نسخه‌ها",
+  "startup.windowBlockedTitle": "OpenBot نتوانست پنجرهٔ خود را باز کند",
+  "startup.windowBlockedBody":
+    "احتمالاً نرم‌افزار امنیتی روی این رایانه پنجرهٔ OpenBot را متوقف کرده است. آخرین نسخهٔ OpenBot را نصب کنید و دوباره اجرا کنید. اگر OpenBot همچنان باز نشد، OpenBot.exe را به‌عنوان برنامهٔ مورد اعتماد در نرم‌افزار امنیتی خود اضافه کنید. Smart App Control در Windows Security گزینه‌ای برای این کار ندارد.\n\nداده‌های محلی شما بازنشانی یا بازنویسی نشده‌اند.",
+  "startup.windowBlockedUpdatingBody":
+    "احتمالاً نرم‌افزار امنیتی روی این رایانه پنجرهٔ OpenBot را متوقف کرده است. OpenBot آخرین نسخه را نصب می‌کند و دوباره باز می‌شود.\n\nداده‌های محلی شما بازنشانی یا بازنویسی نشده‌اند.",
   "startup.recoveryWindowTitle": "بازیابی OpenBot",
   "startup.recoveryTitle": "OpenBot باز نشد",
   "startup.recoveryBody": {

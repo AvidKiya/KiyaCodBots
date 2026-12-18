@@ -146,11 +146,16 @@ export const messages = {
   "customProvider.iran.badge.iranDatacenter": "Iran Datacenter",
   "customProvider.iran.badge.popular": "Popular",
   "customProvider.iran.badge.codexReady": "Codex / Claude",
-  "customProvider.iran.avalaiDescription": "440+ models (GPT, Claude, Gemini, DeepSeek) at official USD rates in Toman, Shaparak payment, up to 200,000 Toman signup credit.",
-  "customProvider.iran.hooshvanaDescription": "99 active models with transparent Toman pricing, Iran datacenter (no VPN), 50,000 Toman min top-up, 20,000 Toman credit, official invoice.",
-  "customProvider.iran.liaraDescription": "Trusted Iranian cloud with Price/Throughput/Latency routing. Replace WORKSPACE_ID with your Liara workspace ID.",
-  "customProvider.iran.metisDescription": "Works during international outages with Responses API support (tpsg- key; DeepSeek endpoint: api.metisai.ir/deepseek/v1).",
-  "customProvider.iran.gapgptDescription": "Popular Iranian API with Persian docs and support, no VPN needed, GPT/Claude/Gemini/DeepSeek (external CDN: api.gapapi.com/v1).",
+  "customProvider.iran.avalaiDescription":
+    "440+ models (GPT, Claude, Gemini, DeepSeek) at official USD rates in Toman, Shaparak payment, up to 200,000 Toman signup credit.",
+  "customProvider.iran.hooshvanaDescription":
+    "99 active models with transparent Toman pricing, Iran datacenter (no VPN), 50,000 Toman min top-up, 20,000 Toman credit, official invoice.",
+  "customProvider.iran.liaraDescription":
+    "Trusted Iranian cloud with Price/Throughput/Latency routing. Replace WORKSPACE_ID with your Liara workspace ID.",
+  "customProvider.iran.metisDescription":
+    "Works during international outages with Responses API support (tpsg- key; DeepSeek endpoint: api.metisai.ir/deepseek/v1).",
+  "customProvider.iran.gapgptDescription":
+    "Popular Iranian API with Persian docs and support, no VPN needed, GPT/Claude/Gemini/DeepSeek (external CDN: api.gapapi.com/v1).",
   "customProvider.probe.checking": "確認中",
   "customProvider.probe.running": { other: "実行中 · モデル {count} 個" },
   "customProvider.detected.title": "このコンピューターで見つかったもの",

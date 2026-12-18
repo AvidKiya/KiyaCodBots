@@ -11,6 +11,8 @@ export const messages = {
   "error.connector.githubUnreachable": "دسترسی به GitHub ممکن نشد: {detail}",
   "error.connector.githubOffline": "دسترسی به GitHub ممکن نشد؛ اینترنت و DNS را بررسی کنید.",
   "error.connector.githubExpired": "اتصال GitHub منقضی شد؛ دوباره متصل شوید.",
+  "error.connector.githubTooManyAccounts":
+    "OpenBot حداکثر می‌تواند {limit} حساب GitHub متصل کند. ابتدا یک حساب حذف کنید.",
   "error.connector.githubFileUnreadable": "فایل اتصال GitHub خواندنی نیست.",
   "error.connector.githubFileTooLarge": "فایل اتصال GitHub بیش از حد بزرگ است.",
   "error.connector.linkDenied": "ورود به Link رد شد.",

@@ -306,6 +306,12 @@ export const messages = {
   "error.backend.mcpOAuthSignInNeeded": "ورود به این سرور MCP پایان یافته است؛ دوباره وارد شوید.",
   "error.backend.mcpOAuthRequestRefused": "سرور MCP درخواست را رد کرد؛ دسترسی حساب را بررسی کنید.",
   "error.backend.mcpOAuthScopeNeeded": "مجوزهای بیشتری لازم است؛ دوباره وارد شوید.",
+  "error.backend.mcpApprovalDeclined":
+    "کاربر این عمل را در OpenBot تأیید نکرد و برنامه آن را انجام نداد. مگر اینکه کاربر بخواهد، دوباره تلاش نکنید.",
+  "error.backend.mcpApprovalClosed":
+    "پیش از پاسخ کاربر، پنجرهٔ تأیید این عمل بسته شد و برنامه آن را انجام نداد. پیش از تلاش دوباره از کاربر بپرسید.",
+  "error.backend.mcpApprovalNobodyAnswers":
+    "این برنامه برای این عمل از کاربر تأیید می‌خواهد، اما در این گفتگو کسی نمی‌تواند به تأیید پاسخ دهد؛ برای نمونه در گفتگوهای برنامه‌های پیام‌رسان، یا وقتی OpenBot نمی‌تواند بفهمد کدام گفتگو درخواست را فرستاده است. برنامه آن را انجام نداد. از کاربر بخواهید در یک گفتگوی OpenBot یا خود برنامه آن را انجام دهد.",
   "error.backend.mcpApprovalUnavailable": "نمایش تاییدیه این برنامه در این عامل پشتیبانی نمی‌شود.",
   "error.backend.mcpServerUnreachable": "دسترسی به سرور ممکن نشد؛ URL و شبکه را بررسی کنید.",
   "error.backend.mcpServerCertificateUntrusted": "گواهی امنیتی این سرور مورد اعتماد نیست.",

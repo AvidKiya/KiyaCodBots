@@ -2,6 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/agent";
 
 export const messages = {
+  "error.agent.followUpsChange": "تغییر پیگیری ممکن نشد. دسترسی خود را بررسی و دوباره تلاش کنید.",
+  "error.agent.followUpsStale": "پیگیری در دستگاه دیگری تغییر کرد. دوباره بارگذاری کنید.",
+  "error.agent.followUpsRead": "بارگذاری پیگیری ممکن نشد.",
   "error.agent.historyUnavailable": "تاریخچه برای این درخواست در دسترس نیست؛ دوباره بخوانید.",
   "error.agent.historyArgumentsInvalid":
     "آرگومان‌های تاریخچه نادرستند: {detail} از openbot.tool_describe برای اسکیما استفاده کنید.",

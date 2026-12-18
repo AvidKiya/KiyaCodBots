@@ -72,6 +72,8 @@ import { Route as HealthLiveRouteImport } from './routes/health/live'
 import { Route as HealthReadyRouteImport } from './routes/health/ready'
 import { Route as MarketplaceIndexRouteImport } from './routes/marketplace/index'
 import { Route as MarketplaceAppsRouteImport } from './routes/marketplace/apps'
+import { Route as McpSignInAppRouteImport } from './routes/mcp-sign-in/app'
+import { Route as McpSignInWebRouteImport } from './routes/mcp-sign-in/web'
 import { Route as NearSignRouteImport } from './routes/near/sign'
 import { Route as NearSignedRouteImport } from './routes/near/signed'
 import { Route as NewsIndexRouteImport } from './routes/news/index'
@@ -167,6 +169,7 @@ import { Route as V1MeAnalyticsRouteImport } from './routes/v1/me/analytics'
 import { Route as V1MeAvatarRouteImport } from './routes/v1/me/avatar'
 import { Route as V1MeChatColorRouteImport } from './routes/v1/me/chat-color'
 import { Route as V1MeDeletionRouteImport } from './routes/v1/me/deletion'
+import { Route as V1MeFollowUpsRouteImport } from './routes/v1/me/follow-ups'
 import { Route as V1MeProfileRouteImport } from './routes/v1/me/profile'
 import { Route as V1MeReferralsRouteImport } from './routes/v1/me/referrals'
 import { Route as V1MeServerUsageRouteImport } from './routes/v1/me/server-usage'
@@ -653,6 +656,16 @@ const MarketplaceAppsRoute = MarketplaceAppsRouteImport.update({
   path: '/marketplace/apps',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpSignInAppRoute = McpSignInAppRouteImport.update({
+  id: '/mcp-sign-in/app',
+  path: '/mcp-sign-in/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpSignInWebRoute = McpSignInWebRouteImport.update({
+  id: '/mcp-sign-in/web',
+  path: '/mcp-sign-in/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NearSignRoute = NearSignRouteImport.update({
   id: '/near/sign',
   path: '/near/sign',
@@ -1132,6 +1145,11 @@ const V1MeChatColorRoute = V1MeChatColorRouteImport.update({
 const V1MeDeletionRoute = V1MeDeletionRouteImport.update({
   id: '/deletion',
   path: '/deletion',
+  getParentRoute: () => V1MeRoute,
+} as any)
+const V1MeFollowUpsRoute = V1MeFollowUpsRouteImport.update({
+  id: '/follow-ups',
+  path: '/follow-ups',
   getParentRoute: () => V1MeRoute,
 } as any)
 const V1MeProfileRoute = V1MeProfileRouteImport.update({
@@ -2141,6 +2159,8 @@ export interface FileRoutesByFullPath {
   '/health/live': typeof HealthLiveRoute
   '/health/ready': typeof HealthReadyRoute
   '/marketplace/apps': typeof MarketplaceAppsRoute
+  '/mcp-sign-in/app': typeof McpSignInAppRoute
+  '/mcp-sign-in/web': typeof McpSignInWebRoute
   '/near/sign': typeof NearSignRoute
   '/near/signed': typeof NearSignedRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -2239,6 +2259,7 @@ export interface FileRoutesByFullPath {
   '/v1/me/avatar': typeof V1MeAvatarRoute
   '/v1/me/chat-color': typeof V1MeChatColorRoute
   '/v1/me/deletion': typeof V1MeDeletionRoute
+  '/v1/me/follow-ups': typeof V1MeFollowUpsRoute
   '/v1/me/profile': typeof V1MeProfileRoute
   '/v1/me/referrals': typeof V1MeReferralsRoute
   '/v1/me/server-usage': typeof V1MeServerUsageRoute
@@ -2470,6 +2491,8 @@ export interface FileRoutesByTo {
   '/health/live': typeof HealthLiveRoute
   '/health/ready': typeof HealthReadyRoute
   '/marketplace/apps': typeof MarketplaceAppsRoute
+  '/mcp-sign-in/app': typeof McpSignInAppRoute
+  '/mcp-sign-in/web': typeof McpSignInWebRoute
   '/near/sign': typeof NearSignRoute
   '/near/signed': typeof NearSignedRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -2568,6 +2591,7 @@ export interface FileRoutesByTo {
   '/v1/me/avatar': typeof V1MeAvatarRoute
   '/v1/me/chat-color': typeof V1MeChatColorRoute
   '/v1/me/deletion': typeof V1MeDeletionRoute
+  '/v1/me/follow-ups': typeof V1MeFollowUpsRoute
   '/v1/me/profile': typeof V1MeProfileRoute
   '/v1/me/referrals': typeof V1MeReferralsRoute
   '/v1/me/server-usage': typeof V1MeServerUsageRoute
@@ -2803,6 +2827,8 @@ export interface FileRoutesById {
   '/health/live': typeof HealthLiveRoute
   '/health/ready': typeof HealthReadyRoute
   '/marketplace/apps': typeof MarketplaceAppsRoute
+  '/mcp-sign-in/app': typeof McpSignInAppRoute
+  '/mcp-sign-in/web': typeof McpSignInWebRoute
   '/near/sign': typeof NearSignRoute
   '/near/signed': typeof NearSignedRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -2902,6 +2928,7 @@ export interface FileRoutesById {
   '/v1/me/avatar': typeof V1MeAvatarRoute
   '/v1/me/chat-color': typeof V1MeChatColorRoute
   '/v1/me/deletion': typeof V1MeDeletionRoute
+  '/v1/me/follow-ups': typeof V1MeFollowUpsRoute
   '/v1/me/profile': typeof V1MeProfileRoute
   '/v1/me/referrals': typeof V1MeReferralsRoute
   '/v1/me/server-usage': typeof V1MeServerUsageRoute
@@ -3135,6 +3162,8 @@ export interface FileRouteTypes {
     | '/health/live'
     | '/health/ready'
     | '/marketplace/apps'
+    | '/mcp-sign-in/app'
+    | '/mcp-sign-in/web'
     | '/near/sign'
     | '/near/signed'
     | '/news/$slug'
@@ -3233,6 +3262,7 @@ export interface FileRouteTypes {
     | '/v1/me/avatar'
     | '/v1/me/chat-color'
     | '/v1/me/deletion'
+    | '/v1/me/follow-ups'
     | '/v1/me/profile'
     | '/v1/me/referrals'
     | '/v1/me/server-usage'
@@ -3464,6 +3494,8 @@ export interface FileRouteTypes {
     | '/health/live'
     | '/health/ready'
     | '/marketplace/apps'
+    | '/mcp-sign-in/app'
+    | '/mcp-sign-in/web'
     | '/near/sign'
     | '/near/signed'
     | '/news/$slug'
@@ -3562,6 +3594,7 @@ export interface FileRouteTypes {
     | '/v1/me/avatar'
     | '/v1/me/chat-color'
     | '/v1/me/deletion'
+    | '/v1/me/follow-ups'
     | '/v1/me/profile'
     | '/v1/me/referrals'
     | '/v1/me/server-usage'
@@ -3796,6 +3829,8 @@ export interface FileRouteTypes {
     | '/health/live'
     | '/health/ready'
     | '/marketplace/apps'
+    | '/mcp-sign-in/app'
+    | '/mcp-sign-in/web'
     | '/near/sign'
     | '/near/signed'
     | '/news/$slug'
@@ -3895,6 +3930,7 @@ export interface FileRouteTypes {
     | '/v1/me/avatar'
     | '/v1/me/chat-color'
     | '/v1/me/deletion'
+    | '/v1/me/follow-ups'
     | '/v1/me/profile'
     | '/v1/me/referrals'
     | '/v1/me/server-usage'
@@ -4111,6 +4147,8 @@ export interface RootRouteChildren {
   HealthLiveRoute: typeof HealthLiveRoute
   HealthReadyRoute: typeof HealthReadyRoute
   MarketplaceAppsRoute: typeof MarketplaceAppsRoute
+  McpSignInAppRoute: typeof McpSignInAppRoute
+  McpSignInWebRoute: typeof McpSignInWebRoute
   NearSignRoute: typeof NearSignRoute
   NearSignedRoute: typeof NearSignedRoute
   NewsSlugRoute: typeof NewsSlugRoute
@@ -4736,6 +4774,20 @@ declare module '@tanstack/solid-router' {
       path: '/marketplace/apps'
       fullPath: '/marketplace/apps'
       preLoaderRoute: typeof MarketplaceAppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp-sign-in/app': {
+      id: '/mcp-sign-in/app'
+      path: '/mcp-sign-in/app'
+      fullPath: '/mcp-sign-in/app'
+      preLoaderRoute: typeof McpSignInAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp-sign-in/web': {
+      id: '/mcp-sign-in/web'
+      path: '/mcp-sign-in/web'
+      fullPath: '/mcp-sign-in/web'
+      preLoaderRoute: typeof McpSignInWebRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/near/sign': {
@@ -5401,6 +5453,13 @@ declare module '@tanstack/solid-router' {
       path: '/deletion'
       fullPath: '/v1/me/deletion'
       preLoaderRoute: typeof V1MeDeletionRouteImport
+      parentRoute: typeof V1MeRoute
+    }
+    '/v1/me/follow-ups': {
+      id: '/v1/me/follow-ups'
+      path: '/follow-ups'
+      fullPath: '/v1/me/follow-ups'
+      preLoaderRoute: typeof V1MeFollowUpsRouteImport
       parentRoute: typeof V1MeRoute
     }
     '/v1/me/profile': {
@@ -6809,6 +6868,7 @@ interface V1MeRouteChildren {
   V1MeAvatarRoute: typeof V1MeAvatarRoute
   V1MeChatColorRoute: typeof V1MeChatColorRoute
   V1MeDeletionRoute: typeof V1MeDeletionRoute
+  V1MeFollowUpsRoute: typeof V1MeFollowUpsRoute
   V1MeProfileRoute: typeof V1MeProfileRoute
   V1MeReferralsRoute: typeof V1MeReferralsRoute
   V1MeServerUsageRoute: typeof V1MeServerUsageRoute
@@ -6837,6 +6897,7 @@ const V1MeRouteChildren: V1MeRouteChildren = {
   V1MeAvatarRoute: V1MeAvatarRoute,
   V1MeChatColorRoute: V1MeChatColorRoute,
   V1MeDeletionRoute: V1MeDeletionRoute,
+  V1MeFollowUpsRoute: V1MeFollowUpsRoute,
   V1MeProfileRoute: V1MeProfileRoute,
   V1MeReferralsRoute: V1MeReferralsRoute,
   V1MeServerUsageRoute: V1MeServerUsageRoute,
@@ -7018,6 +7079,8 @@ const rootRouteChildren: RootRouteChildren = {
   HealthLiveRoute: HealthLiveRoute,
   HealthReadyRoute: HealthReadyRoute,
   MarketplaceAppsRoute: MarketplaceAppsRoute,
+  McpSignInAppRoute: McpSignInAppRoute,
+  McpSignInWebRoute: McpSignInWebRoute,
   NearSignRoute: NearSignRoute,
   NearSignedRoute: NearSignedRoute,
   NewsSlugRoute: NewsSlugRoute,

@@ -109,6 +109,7 @@ export const messages = {
   "conversation.threads.branch.from": "انشعاب از {title}",
   "conversation.threads.branch.fromDeleted": "انشعاب از یک رشته حذف‌شده",
   "conversation.threads.view.newPlaceholder": "رشته جدید با {name}",
+  "conversation.threads.view.restorePlaceholder": "برای بازیابی این رشته پیامی بفرستید",
   "conversation.threads.view.placeholder": "پیام به {name} در این رشته",
   "conversation.threads.view.queued": "پیام‌های در انتظار این رشته",
   "conversation.threads.view.failed": "رشته با خطا متوقف شد",
