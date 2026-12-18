@@ -322,7 +322,6 @@ export const messages = {
   "billing.referral.unavailable": "ลิงก์เชิญไม่พร้อมใช้งานบนเซิร์ฟเวอร์บัญชีนี้",
   "billing.credits.title": "เครดิต",
   "billing.credits.buy": "ซื้อเครดิต",
-  "billing.credits.buyFor": "ซื้อเครดิตให้ {name}",
   "billing.credits.get": "รับ",
   "billing.credits.for": "สำหรับ",
   "billing.credits.forLabel": "ซื้อเครดิตให้",

@@ -237,7 +237,6 @@ import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
 import { unloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
 import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
 import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { BuyCreditsPage } from "@openbot/ui/features/credits/BuyCreditsPage";
 import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
 import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
 import {
@@ -273,6 +272,7 @@ import {
   sidebarAgentWaits,
   sidebarChannelWaits,
 } from "@openbot/ui/features/sidebar/sidebar-agent-states";
+import { SponsorsPage } from "@openbot/ui/features/sponsors/SponsorsPage";
 import { PageRail, type PageRailPage } from "@openbot/ui/features/window/PageRail";
 import { WrappedPromoCard } from "@openbot/ui/features/wrapped/WrappedEntry";
 import { useText } from "@openbot/ui/text";
@@ -3882,14 +3882,11 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             />
                           }
                         >
-                          {(request) => (
-                            <BuyCreditsPage
-                              store={credits}
-                              initialServerId={request.serverId}
+                          {(_request) => (
+                            <SponsorsPage
                               headerFrame="window"
-                              billingDetails={billingCalls}
-                              models={creditModels()}
                               onClose={showAgents}
+                              onOpenLink={(url) => void openWebLink(url)}
                             />
                           )}
                         </Show>

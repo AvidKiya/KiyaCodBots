@@ -46,6 +46,7 @@ import { messages as sidebar } from "./sidebar";
 import { messages as sitePage } from "./sitePage";
 import { messages as skill } from "./skill";
 import { source } from "./source";
+import { messages as sponsors } from "./sponsors";
 import { messages as startup } from "./startup";
 import { messages as team } from "./team";
 import { messages as uiBlock } from "./uiBlock";
@@ -67,6 +68,7 @@ export const fa = {
   ...window,
   ...settings,
   ...billing,
+  ...sponsors,
   ...provider,
   ...app,
   ...composer,

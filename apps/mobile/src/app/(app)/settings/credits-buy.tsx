@@ -1,1 +1,1 @@
-export { CreditsBuyScreen as default } from "@/features/settings/screens/credits-buy-screen";
+export { SponsorsScreen as default } from "@/features/settings/screens/sponsors-screen";

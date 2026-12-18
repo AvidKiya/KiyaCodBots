@@ -320,7 +320,6 @@ export const messages = {
   "billing.referral.unavailable": "لینک دعوت روی این سرور در دسترس نیست.",
   "billing.credits.title": "اعتبارها",
   "billing.credits.buy": "خرید اعتبار",
-  "billing.credits.buyFor": "خرید اعتبار برای {name}",
   "billing.credits.get": "دریافت",
   "billing.credits.for": "برای",
   "billing.credits.forLabel": "خرید اعتبار برای",

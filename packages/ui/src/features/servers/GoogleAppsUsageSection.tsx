@@ -307,7 +307,7 @@ function BalanceRow(props: { plan: UsagePlan; balances: ServerCreditBalances; on
           <Show when={props.onBuy}>
             {(buy) => (
               <Button type="button" size="sm" variant={low() ? "default" : "outline"} onClick={() => buy()()}>
-                {text.t("billing.credits.buy")}
+                {text.t("sponsors.open")}
               </Button>
             )}
           </Show>
