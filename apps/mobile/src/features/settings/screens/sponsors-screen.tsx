@@ -3,8 +3,7 @@ import { Linking, View } from "react-native";
 import { SettingsContent } from "@/features/settings/components/settings-content";
 import { useText } from "@/shared/lib/text";
 
-// TODO: replace with the real Telegram handle before the public release.
-const SPONSOR_TELEGRAM_URL = "https://t.me/kiyacodbots";
+const SPONSOR_TELEGRAM_URL = "https://t.me/Avid_Kiya";
 
 const SPONSORS = [
   { name: "AvalAI", url: "https://docs.avalai.ir/en/" },
@@ -20,7 +19,14 @@ export function SponsorsScreen() {
   return (
     <SettingsContent>
       <View className="gap-3 rounded-xl border border-border bg-grouped p-4">
-        <Typography.Heading type="h3">{t("mobile.settings.sponsors.heroTitle")}</Typography.Heading>
+        <View className="flex-row flex-wrap items-center gap-2">
+          <Typography.Heading type="h3">{t("mobile.settings.sponsors.heroTitle")}</Typography.Heading>
+          <View className="rounded-full bg-control px-2 py-0.5">
+            <Typography.Paragraph className="text-text-secondary">
+              {t("mobile.settings.sponsors.status")}
+            </Typography.Paragraph>
+          </View>
+        </View>
         <Typography.Paragraph className="text-text-secondary">
           {t("mobile.settings.sponsors.heroBody")}
         </Typography.Paragraph>
