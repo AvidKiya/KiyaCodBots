@@ -248,57 +248,40 @@ export function avatarDefaultSeed(agentId: string, style: AvatarStyle): string {
   return avatarSeedForFace(agentId, { shape: face.shape, expression: face.expression }, style);
 }
 
-const EMOJI_SEED_PREFIX = "emoji:";
-const EMOJI_SEED_PATTERN = /^emoji:([0-9a-f]+(?:-[0-9a-f]+)*)$/;
-
-export const AVATAR_EMOJI_CHOICES = [
-  "🤖",
-  "😎",
-  "🤓",
-  "🥸",
-  "😇",
-  "🤠",
-  "😈",
-  "🧙",
-  "🦊",
-  "🐱",
-  "🐼",
-  "🐸",
-  "🦁",
-  "🐰",
-  "🦄",
-  "🐳",
-  "🌟",
-  "⚡",
-  "🔥",
-  "💎",
-  "🎯",
-  "🧠",
-  "🎭",
-  "👾",
-] as const;
-
-export type AvatarEmojiChoice = (typeof AVATAR_EMOJI_CHOICES)[number];
-
-export function avatarSeedForEmoji(emoji: string): string {
-  const codes = Array.from(emoji, (char) => char.codePointAt(0)?.toString(16) ?? "")
-    .filter(Boolean)
-    .join("-");
-  if (!codes) throw new Error("Cannot encode an empty emoji as an avatar seed.");
-  return `${EMOJI_SEED_PREFIX}${codes}`;
+interface AvatarCharacterFace {
+  id: string;
+  shape: SupportedAvatarSilhouetteId;
+  expression: ExpressionId;
+  hue: AvatarHue;
 }
 
-export function avatarEmojiForSeed(seed: string): string | null {
-  const match = EMOJI_SEED_PATTERN.exec(seed);
-  const codes = match?.[1];
-  if (!codes) return null;
-  let emoji = "";
-  for (const code of codes.split("-")) {
-    const point = Number.parseInt(code, 16);
-    if (!Number.isFinite(point) || point < 0x20 || point > 0x10ffff) return null;
-    emoji += String.fromCodePoint(point);
-  }
-  return emoji || null;
+const AVATAR_CHARACTER_FACES: readonly AvatarCharacterFace[] = [
+  { id: "octopus", shape: "poulpe", expression: "heureux", hue: 280 },
+  { id: "capsule", shape: "capsule", expression: "heureux", hue: 320 },
+  { id: "triangle", shape: "triangle", expression: "fier", hue: 320 },
+  { id: "ball", shape: "cercle", expression: "excite", hue: 30 },
+  { id: "pebble", shape: "galet", expression: "curieux", hue: 150 },
+  { id: "squircle", shape: "squircle", expression: "surpris", hue: 215 },
+  { id: "cloud", shape: "nuage", expression: "hilare", hue: 55 },
+  { id: "ghost", shape: "fantome", expression: "timide", hue: 245 },
+  { id: "jellyfish", shape: "meduse", expression: "curieux", hue: 185 },
+  { id: "hexagon", shape: "hexagone", expression: "fier", hue: 0 },
+  { id: "square", shape: "carre", expression: "confus", hue: 100 },
+  { id: "diamond", shape: "losange", expression: "hilare", hue: 280 },
+];
+
+export interface AvatarCharacterPreset extends AvatarCharacterFace {
+  seed: string;
+}
+
+let avatarCharacterPresetCache: readonly AvatarCharacterPreset[] | null = null;
+
+export function avatarCharacterPresets(): readonly AvatarCharacterPreset[] {
+  avatarCharacterPresetCache ??= AVATAR_CHARACTER_FACES.map((face) => ({
+    ...face,
+    seed: avatarSeedForFace(`character-${face.id}`, { shape: face.shape, expression: face.expression }, "plush"),
+  }));
+  return avatarCharacterPresetCache;
 }
 
 export function avatarSeedForFace(

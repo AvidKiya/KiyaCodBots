@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing release tag to build and upload downloadable files to (e.g. fa-v0.94.0)
+        description: Existing release tag to build and upload downloadable files to (e.g. fa-v0.94.1)
         required: true
         type: string
-        default: fa-v0.94.0
+        default: fa-v0.94.1
 
 permissions: {}
 

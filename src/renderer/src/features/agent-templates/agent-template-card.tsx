@@ -1,6 +1,6 @@
 import { AppLogo } from "@openbot/brand";
 import { AGENT_TEMPLATE_CARD, type AgentTemplatePreview } from "@openbot/contracts/ipc";
-import { avatarEmojiForSeed, bloubAvatarProfile } from "@openbot/ui/bloub-avatar";
+import { bloubAvatarProfile } from "@openbot/ui/bloub-avatar";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { loadImage, loadSvg } from "../../avatar-canvas";
@@ -34,16 +34,8 @@ export async function renderAgentTemplateCard(preview: AgentTemplatePreview): Pr
   context.fillStyle = "#000000";
   context.fillRect(0, 0, WIDTH, HEIGHT);
   drawCover(context, art.world);
-  const emoji = avatarEmojiForSeed(preview.avatarSeed);
   if (preview.avatarImage) {
     await drawPhoto(context, preview.avatarImage);
-  } else if (emoji) {
-    context.save();
-    context.font = `800 ${Math.round(BODY.size * 0.62)}px ${FONT}`;
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillText(emoji, art.placement.bodyX + BODY.size / 2, BODY.y + BODY.size / 2);
-    context.restore();
   } else {
     drawContactShadow(context, art);
     context.drawImage(art.body, art.placement.bodyX, BODY.y, BODY.size, BODY.size);

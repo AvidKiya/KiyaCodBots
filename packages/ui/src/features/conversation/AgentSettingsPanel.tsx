@@ -73,15 +73,14 @@ import {
 import { normalizeAvatarFile } from "@openbot/ui/avatar-image";
 import {
   AVATAR_COLOR_CHOICES,
-  AVATAR_EMOJI_CHOICES,
   AVATAR_EXPRESSIONS,
   AVATAR_STYLES,
+  type AvatarCharacterPreset,
   type AvatarColorChoice,
   type AvatarStyle,
+  avatarCharacterPresets,
   avatarDefaultSeed,
-  avatarEmojiForSeed,
   avatarHueForColor,
-  avatarSeedForEmoji,
   avatarSeedForFace,
   avatarStyleForSeed,
   bloubAvatarProfile,
@@ -426,7 +425,6 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
   const agentForeignProvider = () => foreignProvider(props.agent.provider);
   const knownProvider = () => (agentForeignProvider() === undefined ? draft.runtime.provider : undefined);
   const avatarFace = createMemo(() => bloubAvatarProfile(draft.avatar.seed, null));
-  const emojiActive = createMemo(() => avatarEmojiForSeed(draft.avatar.seed) !== null);
   const avatarStyle = createMemo(() => avatarStyleForSeed(draft.avatar.seed));
   const avatarResetSeed = createMemo(() => avatarDefaultSeed(props.agent.id, avatarStyle()));
   const avatarColorSelected = (choice: AvatarColorChoice) =>
@@ -793,6 +791,14 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
     await saveAvatarLook(
       hue === undefined ? { seed } : { seed, hue },
       hue === undefined ? { avatarSeed: seed } : { avatarSeed: seed, avatarHue: hue },
+    );
+  }
+
+  async function selectCharacter(preset: AvatarCharacterPreset): Promise<void> {
+    if (avatarUrl() && !(await setCustomAvatar(null))) return;
+    await saveAvatarLook(
+      { seed: preset.seed, hue: preset.hue, color: null },
+      { avatarSeed: preset.seed, avatarHue: preset.hue, avatarColor: null },
     );
   }
 
@@ -1185,32 +1191,28 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                       </Button>
                       <div class="avatar-editor-divider" />
                       <div class="avatar-editor-heading">
-                        <span>{t("agentSettings.avatar.emoji")}</span>
+                        <span>{t("agentSettings.avatar.characters")}</span>
                       </div>
                       <fieldset
-                        class="avatar-face-grid avatar-emoji-grid"
-                        aria-label={t("agentSettings.avatar.emojiGrid")}
+                        class="avatar-face-grid avatar-character-grid"
+                        aria-label={t("agentSettings.avatar.characters")}
                       >
-                        <For each={AVATAR_EMOJI_CHOICES}>
-                          {(glyph) => (
-                            <Button
-                              variant="ghost"
-                              type="button"
-                              class={[
-                                "avatar-face-choice",
-                                { "avatar-choice-selected": draft.avatar.seed === avatarSeedForEmoji(glyph) },
-                              ]}
-                              aria-label={t("agentSettings.avatar.emojiOption", { emoji: glyph })}
-                              aria-pressed={draft.avatar.seed === avatarSeedForEmoji(glyph) ? "true" : "false"}
-                              data-cuelume-tap="select"
-                              onClick={() => void selectGeneratedAvatar(avatarSeedForEmoji(glyph), avatarFace().color)}
-                            >
-                              <span class="avatar-emoji-choice-glyph" aria-hidden="true">
-                                {glyph}
-                              </span>
-                            </Button>
-                          )}
-                        </For>
+                        {avatarCharacterPresets().map((preset, index) => (
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            class={[
+                              "avatar-face-choice",
+                              { "avatar-choice-selected": !avatarUrl() && draft.avatar.seed === preset.seed },
+                            ]}
+                            aria-label={t("agentSettings.avatar.characterOption", { number: index + 1 })}
+                            aria-pressed={!avatarUrl() && draft.avatar.seed === preset.seed ? "true" : "false"}
+                            data-cuelume-tap="select"
+                            onClick={() => void selectCharacter(preset)}
+                          >
+                            <AgentAvatar seed={preset.seed} hue={preset.hue} color={null} transition="cut" />
+                          </Button>
+                        ))}
                       </fieldset>
                       <div class="avatar-editor-divider" />
                       <div class="avatar-editor-heading">
@@ -1271,14 +1273,11 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                               class={[
                                 "avatar-face-choice",
                                 {
-                                  "avatar-choice-selected":
-                                    !avatarUrl() && !emojiActive() && avatarFace().shape === shape,
+                                  "avatar-choice-selected": !avatarUrl() && avatarFace().shape === shape,
                                 },
                               ]}
                               aria-label={t("agentSettings.avatar.shapeOption", { number: index() + 1 })}
-                              aria-pressed={
-                                !avatarUrl() && !emojiActive() && avatarFace().shape === shape ? "true" : "false"
-                              }
+                              aria-pressed={!avatarUrl() && avatarFace().shape === shape ? "true" : "false"}
                               data-cuelume-tap="select"
                               onClick={() => void selectAvatarFace({ shape })}
                             >
@@ -1309,16 +1308,11 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                               class={[
                                 "avatar-face-choice",
                                 {
-                                  "avatar-choice-selected":
-                                    !avatarUrl() && !emojiActive() && avatarFace().expression === expression,
+                                  "avatar-choice-selected": !avatarUrl() && avatarFace().expression === expression,
                                 },
                               ]}
                               aria-label={t("agentSettings.avatar.eyesOption", { number: index() + 1 })}
-                              aria-pressed={
-                                !avatarUrl() && !emojiActive() && avatarFace().expression === expression
-                                  ? "true"
-                                  : "false"
-                              }
+                              aria-pressed={!avatarUrl() && avatarFace().expression === expression ? "true" : "false"}
                               data-cuelume-tap="select"
                               onClick={() => void selectAvatarFace({ expression })}
                             >
