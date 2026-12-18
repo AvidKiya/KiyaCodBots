@@ -48,7 +48,6 @@ export const messages = {
   "mobile.settings.billing.noChangesInApp": "คุณเปลี่ยนแพ็กเกจหรือซื้อเครดิตในแอปไม่ได้ เราทราบดีว่าไม่สะดวกนัก",
   "mobile.settings.offers.serverTitle": "แพ็กเกจเซิร์ฟเวอร์คลาวด์",
   "mobile.settings.offers.creditsTitle": "แพ็กเครดิต",
-  "mobile.settings.offers.creditPacks": "ดูแพ็กเครดิต",
   "mobile.settings.offers.yourPlan": "แพ็กเกจของคุณ",
   "mobile.settings.offers.save": "ประหยัด {percent}",
   "mobile.settings.offers.popular": "ยอดนิยม",
@@ -63,7 +62,6 @@ export const messages = {
     other: "วิดีโอ {amount} รายการ {model} ({seconds} วินาที, {resolution})",
   },
   "mobile.settings.offers.chooseAmount": "เลือกจำนวน",
-  "mobile.settings.offers.packsTitle": "แพ็กเครดิต",
   "mobile.settings.offers.currency": "สกุลเงิน",
   "mobile.settings.offers.balanceAfter": "หลังชำระเงิน: {from} → {to} เครดิต",
   "mobile.settings.offers.packLabel": "{credits} ในราคา {price}",
@@ -82,7 +80,6 @@ export const messages = {
   "mobile.settings.credits.unavailable": "เครดิตไม่มีให้ใช้บนเซิร์ฟเวอร์บัญชีนี้",
   "mobile.settings.credits.you": "คุณ",
   "mobile.settings.credits.yours": "บัญชีส่วนตัว",
-  "mobile.settings.credits.packsHint": "เริ่มต้นที่ {price} แพ็กที่ใหญ่กว่าประหยัดได้ถึง {percent}",
   "mobile.settings.credits.none": "คุณยังไม่มีเครดิต",
   "mobile.settings.credits.amount": { other: "{amount} เครดิต" },
   "mobile.settings.credits.expiring": {

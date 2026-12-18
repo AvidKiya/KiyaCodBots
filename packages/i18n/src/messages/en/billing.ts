@@ -344,7 +344,6 @@ export const messages = defineMessages("billing", {
   "billing.referral.unavailable": "Invite links are not available on this account server.",
   "billing.credits.title": "Credits",
   "billing.credits.buy": "Buy credits",
-  "billing.credits.buyFor": "Buy credits for {name}",
   "billing.credits.get": "Get",
   "billing.credits.for": "For",
   "billing.credits.forLabel": "Buy credits for",

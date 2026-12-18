@@ -105,7 +105,7 @@ function CreditsCard(props: { label: string; buyLabel: string; balance: number; 
       <div class="server-menu-credits-buy">
         <CreditIcon class="server-menu-credits-buy-icon" tile />
         <span class="server-menu-credits-buy-label" aria-hidden="true">
-          {t("billing.credits.buy")}
+          {t("sponsors.open")}
         </span>
         <DropdownMenu.Item class="server-menu-credits-get" aria-label={props.buyLabel} onSelect={props.onOpen}>
           {t("billing.credits.get")}
@@ -139,7 +139,7 @@ export function ServerMenu(props: ServerMenuProps) {
     if (server && !wallet) return null;
     return singleServerCreditSummary(state) ?? wallet ?? { balance: state.balance, serverId: null, name: null };
   };
-  const buyLabel = (name: string | null) => (name ? t("billing.credits.buyFor", { name }) : t("billing.credits.buy"));
+  const buyLabel = (name: string | null) => (name ? t("sponsors.openFor", { name }) : t("sponsors.open"));
   const creditLabel = (serverId: string | null) => {
     const state = props.credits?.state;
     if (state && hasSingleCreditBalance(state)) return t("billing.credits.title");

@@ -1,11 +1,4 @@
-import {
-  CREDIT_PACK_INDEXES,
-  type CreditsState,
-  creditStopAt,
-  creditStopPrice,
-  creditsMovable,
-  primaryCreditServer,
-} from "@openbot/contracts/credits";
+import { type CreditsState, creditsMovable, primaryCreditServer } from "@openbot/contracts/credits";
 import { router, useFocusEffect } from "expo-router";
 import { Typography } from "heroui-native";
 import { useCallback } from "react";
@@ -20,9 +13,7 @@ import { CreditStar } from "@/features/settings/components/credit-star";
 import { CreditUseSwitches } from "@/features/settings/components/credit-use-switches";
 import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { type CreditMoveHighlight, useCreditMoveHighlight } from "@/features/settings/model/credit-move-highlight";
-import { formatMinorMoney } from "@/features/settings/model/credit-pack-look";
 import { useCreditsState } from "@/features/settings/model/credits";
-import { localCurrency } from "@/features/settings/model/local-currency";
 import { LoadFailedView } from "@/shared/components/states/state-views";
 import { useRefreshedMobileFeature } from "@/shared/lib/mobile-features";
 import { distinctDetail } from "@/shared/lib/save-failure";
@@ -156,10 +147,7 @@ function BalanceHero({ state, highlight, onHighlightDone }: { state: CreditsStat
 }
 
 function CreditActions({ state }: { state: CreditsState }) {
-  const { t, format } = useText();
-  const currency = localCurrency(state.currencies, state.currency);
-  const first = creditStopAt(CREDIT_PACK_INDEXES[0] ?? 0, currency);
-  const best = Math.max(...CREDIT_PACK_INDEXES.map((index) => creditStopAt(index, currency).discount));
+  const { t } = useText();
   const billing = useRefreshedMobileFeature(useMobileSession().session?.apiUrl ?? "", "billing");
   const movable = creditsMovable(state);
   const owned = state.servers.filter((server) => server.role === "owner" && (server.balance > 0 || movable > 0));
@@ -169,13 +157,10 @@ function CreditActions({ state }: { state: CreditsState }) {
       {billing ? (
         <SettingsRow
           leading={<CreditRowIcon icon={Sparkles} />}
-          supportingText={t("mobile.settings.credits.packsHint", {
-            price: formatMinorMoney(format, creditStopPrice(first, currency), currency),
-            percent: format.number(best / 100, { style: "percent" }),
-          })}
+          supportingText={t("mobile.settings.sponsors.forUsers")}
           onPress={() => router.push("/settings/credits-buy")}
         >
-          <Typography.Paragraph>{t("mobile.settings.offers.creditPacks")}</Typography.Paragraph>
+          <Typography.Paragraph>{t("mobile.settings.offers.creditsTitle")}</Typography.Paragraph>
         </SettingsRow>
       ) : null}
       {owned.length > 0 ? (

@@ -107,10 +107,10 @@ function ServerCreditsRow(props: {
         <Button
           variant="outline"
           size="sm"
-          aria-label={t("billing.credits.buyFor", { name: props.server.name })}
+          aria-label={t("sponsors.openFor", { name: props.server.name })}
           onClick={() => props.onBuy(props.server.serverId)}
         >
-          {t("billing.credits.buy")}
+          {t("sponsors.open")}
         </Button>
         <MoveCreditsButton server={props.server} store={props.store} onMove={props.onMove} />
       </ItemActions>
@@ -169,7 +169,7 @@ export function CreditsSection(props: CreditsSectionProps): JSX.Element {
                     {(server) => <MoveCreditsButton server={server()} store={props.store} onMove={setMoving} />}
                   </Show>
                   <Button size="sm" onClick={() => props.onBuy(primaryCreditServer(state())?.serverId ?? null)}>
-                    {t("billing.credits.buy")}
+                    {t("sponsors.open")}
                   </Button>
                 </ItemActions>
               </Item>
