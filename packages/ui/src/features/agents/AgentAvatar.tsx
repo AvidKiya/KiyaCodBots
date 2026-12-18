@@ -9,6 +9,8 @@ import { useAmbientMotion } from "../../ambient-motion";
 import {
   AVATAR_EXPRESSIONS,
   type AvatarMotion,
+  avatarEmojiForSeed,
+  avatarHeadColor,
   avatarStyleForSeed,
   bloubAvatarProfile,
   type SupportedAvatarSilhouetteId,
@@ -149,24 +151,46 @@ export function AgentAvatar(props: AgentAvatarProps) {
     <Show
       when={url() && !imageFailed()}
       fallback={
-        <GeneratedAvatar
-          seed={seed()}
-          hue={hue()}
-          color={color()}
-          motion={motion()}
-          mood={mood()}
-          animationOffset={props.animationOffset}
-          shape={props.shape}
-          expression={props.expression}
-          transition={props.transition ?? "pop"}
-          followPointer={props.followPointer === true}
-          workingFaces={props.workingFaces === true}
-          activity={props.activity ?? null}
-          eyeScale={props.eyeScale}
-          paused={props.paused === true}
-          class={className()}
-          style={props.style}
-        />
+        <Show
+          when={avatarEmojiForSeed(seed())}
+          fallback={
+            <GeneratedAvatar
+              seed={seed()}
+              hue={hue()}
+              color={color()}
+              motion={motion()}
+              mood={mood()}
+              animationOffset={props.animationOffset}
+              shape={props.shape}
+              expression={props.expression}
+              transition={props.transition ?? "pop"}
+              followPointer={props.followPointer === true}
+              workingFaces={props.workingFaces === true}
+              activity={props.activity ?? null}
+              eyeScale={props.eyeScale}
+              paused={props.paused === true}
+              class={className()}
+              style={props.style}
+            />
+          }
+        >
+          {(glyph) => (
+            <span
+              class={`${className()} agent-avatar-emoji`}
+              style={props.style}
+              data-avatar="emoji"
+              data-mood={mood()}
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 128 128" aria-hidden="true">
+                <circle cx="64" cy="64" r="50" fill={avatarHeadColor(seed(), hue(), color() ?? null)} />
+                <text x="64" y="66" text-anchor="middle" dominant-baseline="central" font-size="46">
+                  {glyph()}
+                </text>
+              </svg>
+            </span>
+          )}
+        </Show>
       }
     >
       <span

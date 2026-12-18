@@ -248,6 +248,59 @@ export function avatarDefaultSeed(agentId: string, style: AvatarStyle): string {
   return avatarSeedForFace(agentId, { shape: face.shape, expression: face.expression }, style);
 }
 
+const EMOJI_SEED_PREFIX = "emoji:";
+const EMOJI_SEED_PATTERN = /^emoji:([0-9a-f]+(?:-[0-9a-f]+)*)$/;
+
+export const AVATAR_EMOJI_CHOICES = [
+  "🤖",
+  "😎",
+  "🤓",
+  "🥸",
+  "😇",
+  "🤠",
+  "😈",
+  "🧙",
+  "🦊",
+  "🐱",
+  "🐼",
+  "🐸",
+  "🦁",
+  "🐰",
+  "🦄",
+  "🐳",
+  "🌟",
+  "⚡",
+  "🔥",
+  "💎",
+  "🎯",
+  "🧠",
+  "🎭",
+  "👾",
+] as const;
+
+export type AvatarEmojiChoice = (typeof AVATAR_EMOJI_CHOICES)[number];
+
+export function avatarSeedForEmoji(emoji: string): string {
+  const codes = Array.from(emoji, (char) => char.codePointAt(0)?.toString(16) ?? "")
+    .filter(Boolean)
+    .join("-");
+  if (!codes) throw new Error("Cannot encode an empty emoji as an avatar seed.");
+  return `${EMOJI_SEED_PREFIX}${codes}`;
+}
+
+export function avatarEmojiForSeed(seed: string): string | null {
+  const match = EMOJI_SEED_PATTERN.exec(seed);
+  const codes = match?.[1];
+  if (!codes) return null;
+  let emoji = "";
+  for (const code of codes.split("-")) {
+    const point = Number.parseInt(code, 16);
+    if (!Number.isFinite(point) || point < 0x20 || point > 0x10ffff) return null;
+    emoji += String.fromCodePoint(point);
+  }
+  return emoji || null;
+}
+
 export function avatarSeedForFace(
   agentId: string,
   face: { shape: SupportedAvatarSilhouetteId; expression: ExpressionId },
