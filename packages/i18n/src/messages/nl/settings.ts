@@ -467,8 +467,6 @@ export const messages = {
   "settings.tab.agentDock.description": "Kies waar het dock verschijnt en welke agents erin staan.",
   "settings.tab.updates.title": "Updates",
   "settings.tab.updates.description": "Houd KiyaCodBots op deze computer up-to-date.",
-  "settings.tab.billing.title": "Facturering",
-  "settings.tab.billing.description": "Licentie, serverabonnementen, betaalmethode en facturen.",
   "settings.tab.hostedServers.title": "Gehoste servers",
   "settings.tab.hostedServers.description": "Maak KiyaCodBots-servers die draaien wanneer deze computer uit staat.",
   "settings.tab.appearance.description": "Kies het thema, de kleuren, de taal en de lettertypen.",

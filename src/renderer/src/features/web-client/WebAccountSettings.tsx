@@ -3,8 +3,6 @@ import type { AppLanguage } from "@openbot/contracts/app-language";
 import type { AvatarColor, CentralAuthUser, ServerSummary } from "@openbot/contracts/ipc";
 import type { AppTextKey } from "@openbot/i18n";
 import {
-  Button,
-  CreditCard,
   Gift,
   Item,
   ItemActions,
@@ -112,7 +110,6 @@ export interface WebAccountSettingsProps {
   onChangeLanguage: (language: AppLanguage) => void;
   appearance: AppAppearance;
   onChangeAppearance: (appearance: AppAppearance) => void;
-  onOpenBilling: () => void;
   referral: ReferralCalls;
   onSignOut: () => Promise<void>;
   notifications: WebNotificationSettings;
@@ -256,20 +253,6 @@ export default function WebAccountSettings(props: WebAccountSettingsProps) {
                 );
               })}
             </Tabs.List>
-            <div class="settings-modal-nav">
-              <Button
-                variant="ghost"
-                type="button"
-                class="settings-modal-nav-item"
-                onClick={() => {
-                  props.onOpenChange(false);
-                  props.onOpenBilling();
-                }}
-              >
-                <CreditCard aria-hidden="true" />
-                <span>{t("account.menu.billing")}</span>
-              </Button>
-            </div>
           </>
         }
       >

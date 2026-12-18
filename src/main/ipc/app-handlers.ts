@@ -82,6 +82,7 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: A
   feedback: "https://t.me/Avid_Kiya",
   "report-problem": () => bugReportFormUrl(feedbackFacts()),
   message: "https://t.me/Avid_Kiya",
+  telegram: "https://t.me/Avid_Kiya",
   changelog: "https://openbot.run/changelog",
   guides: "https://openbot.run/guides",
   discord: "https://t.me/Avid_Kiya",

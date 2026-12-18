@@ -21,13 +21,7 @@ const STATS_READ_INTERVAL_MS = 10 * 60 * 1000;
 const FOLLOWED_CLOSE_MS = 4000;
 
 const POST_DESTINATIONS = {
-  x: "x-post",
-  threads: "threads-post",
-  linkedin: "linkedin-post",
-  reddit: "reddit-post",
-  instagram: "instagram-post",
-  tiktok: "tiktok-post",
-  facebook: "facebook-post",
+  telegram: "message",
 } as const satisfies Record<SocialNetworkId, string>;
 
 const SocialFollowState = Schema.Struct({

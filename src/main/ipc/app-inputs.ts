@@ -476,6 +476,7 @@ export function parseExternalDestination(input: unknown): ExternalDestination {
     input !== "feedback" &&
     input !== "report-problem" &&
     input !== "message" &&
+    input !== "telegram" &&
     input !== "changelog" &&
     input !== "guides" &&
     input !== "discord" &&

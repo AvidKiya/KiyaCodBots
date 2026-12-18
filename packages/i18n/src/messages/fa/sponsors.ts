@@ -3,20 +3,19 @@ import type { messages as source } from "../en/sponsors";
 
 export const messages = {
   "sponsors.title": "اسپانسرها",
-  "sponsors.status": "درحال توسعه زیرساخت",
   "sponsors.open": "اسپانسرها",
   "sponsors.openFor": "اسپانسرها برای {name}",
-  "sponsors.heroTitle": "تبلیغات در KiyaCodBots",
+  "sponsors.heroTitle": "اسپانسر این برنامه شوید",
   "sponsors.heroBody":
-    "برند خود را مقابل هزاران کاربر ایرانی نمایش دهید؛ کاربران از همین صفحه با دلار یا ریال خرید می‌کنند و شما مستقیم به آن‌ها می‌رسید.",
-  "sponsors.telegramCta": "مذاکره در تلگرام",
+    "ارائه‌دهندگان سرویس‌های هوش مصنوعی و API می‌توانند اسپانسر KiyaCodBots شوند و در این صفحه در معرض دید کاربران قرار بگیرند؛ کاربران از آن‌ها API می‌خرند یا به API رایگان‌شان متصل می‌شوند.",
+  "sponsors.telegramCta": "پیام با تلگرام",
   "sponsors.telegramForProviders": "مدیر ارائه‌دهنده هستید؟ برای اسپانسر شدن در تلگرام پیام دهید.",
-  "sponsors.forUsers": "کاربران: از اسپانسرهای زیر با دلار یا ریال خرید کنید.",
+  "sponsors.forUsers": "کاربران: از ارائه‌دهندگان زیر API بخرید یا به API رایگان آن‌ها متصل شوید.",
   "sponsors.sponsorChip": "اسپانسر",
-  "sponsors.buyUsd": "خرید دلاری",
-  "sponsors.buyIrr": "خرید ریالی",
+  "sponsors.getApi": "دریافت API",
+  "sponsors.githubCta": "گیت‌هاب",
   "sponsors.whyTitle": "چرا اسپانسر شوید؟",
-  "sponsors.why1": "برند شما داخل برنامه، مقابل کاربران فعال ایرانی.",
-  "sponsors.why2": "مشتریانتان هم دلاری هم ریالی پرداخت می‌کنند.",
+  "sponsors.why1": "برند شما داخل برنامه، مقابل کاربران فعال.",
+  "sponsors.why2": "کاربران مستقیم به شما می‌رسند — خرید API یا اتصال به نسخه رایگان.",
   "sponsors.why3": "مذاکره مستقیم — بدون واسطه، توافق مستقیم با ما.",
 } as const satisfies PartialTranslation<typeof source>;

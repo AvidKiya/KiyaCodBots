@@ -42,15 +42,12 @@ import {
 } from "@/features/onboarding/model/onboarding-roles";
 import { hostedServerCalls } from "@/features/servers/api/hosted-servers";
 import { useAppDrawer } from "@/features/servers/components/app-drawer-shell";
-import {
-  refreshHostedServerAvailability,
-  useHostedServerAvailability,
-} from "@/features/servers/model/hosted-server-availability";
+import { refreshHostedServerAvailability } from "@/features/servers/model/hosted-server-availability";
 import { useMobileWorkspace } from "@/features/workspace/context/mobile-workspace-context";
 import { SaveError } from "@/shared/components/save-error";
 import { devFeatureOverride } from "@/shared/lib/dev-feature-overrides";
 import { haptics } from "@/shared/lib/haptics";
-import { refreshMobileFeatures, useMobileFeature } from "@/shared/lib/mobile-features";
+import { refreshMobileFeatures } from "@/shared/lib/mobile-features";
 import { useSaveFailure } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
 
@@ -254,11 +251,7 @@ export function OnboardingFlow({ onFinish }: { onFinish: (welcome?: WelcomeHandO
     : (servers.find((server) => server.state === "connecting" || server.state === "unknown") ?? null);
   const needsServer = !online;
 
-  const accountHasPlans = useHostedServerAvailability(
-    (state) => session !== null && state.userId === session.user.id && state.available,
-  );
-  const cloudServersOn = useMobileFeature(session?.apiUrl ?? "", "cloudServers");
-  const showsPlans = devFeatureOverride("cloudServers") ?? (accountHasPlans && cloudServersOn);
+  const showsPlans = devFeatureOverride("cloudServers") ?? false;
   useEffect(() => {
     if (!session || step !== "server") return;
     void refreshHostedServerAvailability(session.user.id, hostedServerCalls(session));

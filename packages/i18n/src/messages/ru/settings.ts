@@ -465,8 +465,6 @@ export const messages = {
   "settings.tab.agentDock.description": "Выберите, где показывается док и какие агенты в нём.",
   "settings.tab.updates.title": "Обновления",
   "settings.tab.updates.description": "Поддерживайте KiyaCodBots на этом компьютере актуальным.",
-  "settings.tab.billing.title": "Платежи",
-  "settings.tab.billing.description": "Лицензия, тарифы серверов, способ оплаты и счета.",
   "settings.tab.hostedServers.title": "Серверы в облаке",
   "settings.tab.hostedServers.description":
     "Создавайте серверы KiyaCodBots, которые работают при выключенном компьютере.",

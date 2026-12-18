@@ -49,11 +49,9 @@ export default function SettingsLayout() {
       <Stack.Screen name="app-lock" options={{ title: t("mobile.appLock.title") }} />
       <Stack.Screen name="app-lock-pin" options={{ title: t("mobile.appLock.pinSetup.title") }} />
       <Stack.Screen name="sessions" options={{ title: t("mobile.app.route.accountSessions") }} />
-      <Stack.Screen name="billing" options={{ title: t("mobile.settings.billing.title") }} />
-      <Stack.Screen name="server-plans" options={{ title: t("mobile.settings.offers.serverTitle") }} />
+      <Stack.Screen name="sponsors" options={{ title: t("mobile.settings.sponsors.title") }} />
       <Stack.Screen name="credits" options={{ title: t("mobile.settings.credits.title") }} />
       <Stack.Screen name="credits-balances" options={{ title: t("mobile.settings.credits.balances") }} />
-      <Stack.Screen name="credits-buy" options={{ title: t("mobile.settings.offers.creditsTitle") }} />
       <Stack.Screen name="credits-move" options={{ title: t("mobile.settings.credits.move.title") }} />
       <Stack.Screen name="credits-activity" options={{ title: t("mobile.settings.credits.history") }} />
       <Stack.Screen name="invite" options={{ title: t("mobile.settings.invite.title") }} />

@@ -460,8 +460,6 @@ export const messages = {
   "settings.tab.agentDock.description": "Yuvanın nerede görüneceğini ve hangi ajanların yuvada olacağını seçin.",
   "settings.tab.updates.title": "Güncelleme",
   "settings.tab.updates.description": "Bu bilgisayarda KiyaCodBots'u son sürümde tutun.",
-  "settings.tab.billing.title": "Faturalama",
-  "settings.tab.billing.description": "Lisans, sunucu planları, ödeme yöntemi ve faturalar.",
   "settings.tab.hostedServers.title": "Bulut sunucuları",
   "settings.tab.hostedServers.description": "Bu bilgisayar kapalıyken de çalışan KiyaCodBots sunucuları oluşturun.",
   "settings.tab.appearance.description": "Temayı, renkleri, dili ve yazı tiplerini seçin.",

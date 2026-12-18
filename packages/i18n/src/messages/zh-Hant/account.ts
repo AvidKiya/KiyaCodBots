@@ -3,7 +3,6 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/account";
 
 export const messages = {
-  "account.menu.billing": "帳單",
   "account.menu.sendFeedback": "提交回饋",
   "account.menu.signOut": "登出",
   "account.menu.signingOut": "正在登出…",

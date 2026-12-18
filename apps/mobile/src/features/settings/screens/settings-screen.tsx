@@ -8,23 +8,21 @@ import { useFollowUpServers } from "@/features/servers/model/use-follow-ups";
 import { CreditStar } from "@/features/settings/components/credit-star";
 import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { RowIcon } from "@/features/settings/components/settings-row-icon";
-import { useBillingState } from "@/features/settings/model/billing";
 import { serverCreditHint, useCreditsState } from "@/features/settings/model/credits";
 import { shortcutsSupported } from "@/features/shortcuts/shortcuts-native";
 import { useSavedCustomWidgets } from "@/features/widgets/model/custom-widget-cache";
 import { useMobileWorkspaceSelector } from "@/features/workspace/context/mobile-workspace-context";
 import { ProfileAvatar } from "@/shared/components/profile-avatar";
-import { useRefreshedMobileFeature } from "@/shared/lib/mobile-features";
 import { useText } from "@/shared/lib/text";
 import {
   Bell,
-  CreditCard,
   Gift,
   Info,
   Languages,
   Layers2,
   LayoutGrid,
   Lock,
+  Megaphone,
   MessageCircleQuestionMark,
   MessagesSquare,
   Mic,
@@ -44,11 +42,6 @@ export function SettingsScreen() {
   const text = useText();
   const { t, format } = text;
   const displayName = session ? mobileUserName(session.user) : t("mobile.settings.home.profile");
-  const apiUrl = session?.apiUrl ?? "";
-  const cloudServersOn = useRefreshedMobileFeature(apiUrl, "cloudServers");
-  const billing = useBillingState(cloudServersOn);
-  const showsBilling = cloudServersOn && billing.data?.available !== false;
-  const planCount = billing.data?.servers.length;
   const credits = useCreditsState();
   const creditHint = serverCreditHint(credits.data, text);
   const { refetch: refetchCredits, dataUpdatedAt: creditsUpdatedAt } = credits;
@@ -80,44 +73,30 @@ export function SettingsScreen() {
           <Typography.Paragraph>{displayName}</Typography.Paragraph>
         </SettingsRow>
       </SettingsSection>
-      {showsBilling || session ? (
-        <SettingsSection title={t("mobile.settings.home.account")}>
-          {showsBilling ? (
-            <SettingsRow
-              leading={<RowIcon icon={CreditCard} />}
-              onPress={() => router.push("/settings/billing")}
-              supportingText={
-                planCount === undefined
-                  ? undefined
-                  : planCount === 0
-                    ? t("mobile.settings.billing.noPlans")
-                    : t("mobile.settings.billing.planCount", { count: planCount })
-              }
-            >
-              <Typography.Paragraph>{t("mobile.settings.billing.title")}</Typography.Paragraph>
-            </SettingsRow>
-          ) : null}
-          {session && credits.data?.available !== false ? (
-            <SettingsRow
-              leading={<CreditStar />}
-              onPress={() => router.push("/settings/credits")}
-              supportingText={creditHint}
-              value={
-                credits.data?.available && !creditHint
-                  ? format.number(primaryCreditServer(credits.data)?.balance ?? credits.data.balance)
-                  : undefined
-              }
-            >
-              <Typography.Paragraph>{t("mobile.settings.credits.title")}</Typography.Paragraph>
-            </SettingsRow>
-          ) : null}
-          {session ? (
-            <SettingsRow leading={<RowIcon icon={Gift} />} onPress={() => router.push("/settings/invite")}>
-              <Typography.Paragraph>{t("mobile.settings.invite.title")}</Typography.Paragraph>
-            </SettingsRow>
-          ) : null}
-        </SettingsSection>
-      ) : null}
+      <SettingsSection title={t("mobile.settings.home.account")}>
+        <SettingsRow leading={<RowIcon icon={Megaphone} />} onPress={() => router.push("/settings/sponsors")}>
+          <Typography.Paragraph>{t("mobile.settings.sponsors.title")}</Typography.Paragraph>
+        </SettingsRow>
+        {session && credits.data?.available !== false ? (
+          <SettingsRow
+            leading={<CreditStar />}
+            onPress={() => router.push("/settings/credits")}
+            supportingText={creditHint}
+            value={
+              credits.data?.available && !creditHint
+                ? format.number(primaryCreditServer(credits.data)?.balance ?? credits.data.balance)
+                : undefined
+            }
+          >
+            <Typography.Paragraph>{t("mobile.settings.credits.title")}</Typography.Paragraph>
+          </SettingsRow>
+        ) : null}
+        {session ? (
+          <SettingsRow leading={<RowIcon icon={Gift} />} onPress={() => router.push("/settings/invite")}>
+            <Typography.Paragraph>{t("mobile.settings.invite.title")}</Typography.Paragraph>
+          </SettingsRow>
+        ) : null}
+      </SettingsSection>
       <SettingsSection title={t("mobile.settings.home.preferences")}>
         <SettingsRow leading={<RowIcon icon={Palette} />} onPress={() => router.push("/settings/appearance")}>
           <Typography.Paragraph>{t("mobile.settings.appearance.title")}</Typography.Paragraph>

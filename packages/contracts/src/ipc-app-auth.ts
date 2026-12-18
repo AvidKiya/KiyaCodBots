@@ -433,6 +433,7 @@ export type ExternalDestination =
   | "feedback"
   | "report-problem"
   | "message"
+  | "telegram"
   | "changelog"
   | "guides"
   | "discord"
