@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="کیابات — تیم هوش مصنوعی زندهٔ تو. Codex، Claude، Gemini، Grok و مدل‌های محلی در یک اتاق فرمان. رایگان برای استفادهٔ شخصی." />
+    <title>KiyaBot — کیابات v0.96.0 | تیم هوش مصنوعی زندهٔ کیاهاب</title>
+    <link rel="icon" href="assets/agents/kiya.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="کیابات">
+        <img src="assets/agents/kiya.svg" alt="" width="30" height="30" />
+        <span>کیابات</span>
+      </a>
+      <nav class="site-nav" aria-label="ناوبری اصلی">
+        <a href="#studio">استودیوی رنگ</a>
+        <a href="#server">سرور کلادفلر</a>
+        <a href="#providers">درگاه‌ها</a>
+        <a href="#download">دانلود</a>
+        <a href="#faq">سؤالات</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noreferrer">دانلود</a>
+    </header>
+
+    <main id="top">
+      <!-- ================================================================ hero -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            نسخهٔ ۰.۹۶.۰ · موجود روی Windows · Linux · macOS · Android · Web
+          </p>
+          <h1>با کیابات آشنا شو.<br /><span class="grad">تیم هوش مصنوعی خودت.</span></h1>
+          <p class="lead">
+            <strong>Codex، Claude، Gemini، Grok</strong>، مدل‌های محلی
+            <strong>Unsloth × Hugging Face</strong> و <strong>درگاه‌های ایرانی</strong> را در یک
+            اتاق فرمان زنده اجرا کن. هر شخصیت را به هر رنگی که دوست داری شخصی‌سازی کن و با
+            <strong>سرور اختصاصی کلادفلر</strong> گوشی و کامپیوترت را مستقیم به هم وصل کن. رایگان
+            برای استفادهٔ شخصی.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noreferrer">دانلود دسکتاپ (v0.96.0)</a>
+            <a class="btn btn-ghost" href="#studio">رنگ‌بندی ۳D</a>
+            <a class="btn btn-ghost" href="#server">ساخت سرور کلادفلر</a>
+          </div>
+          <ul class="chips" aria-label="ویژگی‌های کلیدی">
+            <li>$0 رایگان برای استفادهٔ شخصی</li>
+            <li>فارسی RTL و انگلیسی</li>
+            <li>کاملاً Local-First</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" id="hero-stage">
+          <div class="stage-badge">Live 3D · 60 FPS<span>موس را حرکت بده یا روی ربات کلیک کن!</span></div>
+          <div class="robot-wrap" id="robot-wrap">
+            <!-- ربات تعاملی: رنگ‌ها از استودیو می‌آید (CSS variables) -->
+            <svg class="robot" viewBox="0 0 340 340" role="img" aria-label="ربات کیا">
+              <defs>
+                <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--body-light)" />
+                  <stop offset="1" stop-color="var(--body)" />
+                </linearGradient>
+                <radialGradient id="haloGrad" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="var(--body)" stop-opacity="0.45" />
+                  <stop offset="1" stop-color="var(--body)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle class="robot-halo" cx="170" cy="170" r="150" fill="url(#haloGrad)" />
+              <g class="robot-ring" data-depth="6">
+                <ellipse cx="170" cy="212" rx="128" ry="40" fill="none" stroke="var(--ring)" stroke-width="4" opacity="0.85" />
+                <ellipse cx="170" cy="212" rx="128" ry="40" fill="none" stroke="var(--ring)" stroke-width="10" opacity="0.18" />
+                <circle cx="298" cy="212" r="7" fill="var(--ring)" class="ring-node" />
+              </g>
+              <g class="robot-head" data-depth="14">
+                <rect x="92" y="74" width="156" height="140" rx="46" fill="url(#bodyGrad)" />
+                <rect x="92" y="74" width="156" height="140" rx="46" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+                <rect x="106" y="96" width="128" height="70" rx="30" fill="#0a0b0e" />
+                <g class="robot-eyes">
+                  <rect class="eye" x="130" y="116" width="30" height="34" rx="15" fill="#eaf2ff" />
+                  <rect class="eye" x="180" y="116" width="30" height="34" rx="15" fill="#eaf2ff" />
+                </g>
+                <rect x="150" y="186" width="40" height="8" rx="4" fill="rgba(10,11,14,0.55)" />
+                <g class="robot-antenna" data-depth="20">
+                  <rect x="166" y="44" width="8" height="32" rx="4" fill="rgba(255,255,255,0.35)" />
+                  <circle cx="170" cy="40" r="12" fill="var(--ring)" />
+                  <circle cx="170" cy="40" r="12" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+                </g>
+                <rect x="72" y="120" width="24" height="52" rx="12" fill="var(--body)" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+                <rect x="244" y="120" width="24" height="52" rx="12" fill="var(--body)" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+              </g>
+              <ellipse cx="170" cy="286" rx="90" ry="14" fill="rgba(0,0,0,0.45)" />
+            </svg>
+          </div>
+          <p class="stage-caption">پیش‌نمایش تعاملی اپلیکیشن</p>
+        </div>
+      </section>
+
+      <!-- ========================================================= command room -->
+      <section class="command" aria-label="اتاق فرمان">
+        <div class="section-head">
+          <p class="kicker">اتاق فرمان هوشمند کیابات</p>
+          <h2>با یک کلیک بین ارائه‌دهنده، مدل محلی، درگاه ایرانی و سرور ریموت کلادفلر جابه‌جا شو — همهٔ زمینه و حافظهٔ ایجنت حفظ می‌شود.</h2>
+        </div>
+        <div class="chat-mock">
+          <div class="chat-meta">Live 3D · Local-First</div>
+          <div class="bubble you">
+            <span class="who">شما:</span>
+            رنگ «کیا» رو دلخواه کن، سرور ریموت کلادفلر رو راه بنداز و گوشی‌مو وصل کن!
+          </div>
+          <div class="bubble bot">
+            <span class="who">کیا:</span>
+            انجام شد! رنگ شخصی روی دسکتاپ، وب و موبایل ذخیره شد و سرور رله‌ی کلادفلر آمادهٔ اتصال
+            <code>wss://</code> است.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== studio -->
+      <section id="studio" class="studio">
+        <div class="section-head">
+          <p class="kicker">استودیوی رنگ‌بندی نامحدود ۳D</p>
+          <h2>هر شخصیت را به هر رنگی که می‌خواهی دربیاور</h2>
+          <p class="section-sub">
+            رنگ بدنه و حلقهٔ مداری را با پالت آزاد، اسلایدر HSL، کد Hex یا ۱۸ تم آماده تغییر بده —
+            با کلیک روی «اعمال روی شخصیت»، تغییر روی تمام بخش‌های سایت ذخیره می‌شود!
+          </p>
+        </div>
+
+        <div class="studio-board">
+          <div class="studio-panel">
+            <div class="field-row">
+              <label class="field">
+                <span>رنگ بدنه (آزاد)</span>
+                <span class="color-line">
+                  <input type="color" id="body-color" value="#13c5f1" />
+                  <input type="text" id="body-hex" value="#13c5f1" spellcheck="false" maxlength="7" aria-label="کد رنگ بدنه" />
+                </span>
+              </label>
+              <label class="field">
+                <span>رنگ حلقهٔ مداری (آزاد)</span>
+                <span class="color-line">
+                  <input type="color" id="ring-color" value="#2f7cf6" />
+                  <input type="text" id="ring-hex" value="#2f7cf6" spellcheck="false" maxlength="7" aria-label="کد رنگ حلقه" />
+                </span>
+              </label>
+            </div>
+
+            <fieldset class="hsl-box">
+              <legend>تنظیم دقیق رنگ (HSL — هر طیف رنگی)</legend>
+              <label class="slider-line">
+                <span>Hue <output id="hue-out">168°</output></span>
+                <input type="range" id="hue" min="0" max="360" value="168" />
+              </label>
+              <label class="slider-line">
+                <span>Sat <output id="sat-out">89%</output></span>
+                <input type="range" id="sat" min="0" max="100" value="89" />
+              </label>
+              <label class="slider-line">
+                <span>Light <output id="light-out">51%</output></span>
+                <input type="range" id="light" min="0" max="100" value="51" />
+              </label>
+            </fieldset>
+
+            <div class="field">
+              <span>۱۸ پالت جواهری آماده</span>
+              <div class="palette-grid" id="palette-grid" role="listbox" aria-label="پالت‌های آماده"></div>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>فرم بدنهٔ سه‌بعدی</span>
+                <select id="shape-select">
+                  <option value="round">گرد</option>
+                  <option value="soft">نرم</option>
+                  <option value="tall">کشیده</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>نوع حلقهٔ مداری</span>
+                <select id="ring-select">
+                  <option value="orbit">مداری</option>
+                  <option value="double">دوگانه</option>
+                  <option value="none">بدون حلقه</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>حالت چهره</span>
+                <select id="face-select">
+                  <option value="calm">آرام</option>
+                  <option value="focus">متمرکز</option>
+                  <option value="happy">خندان</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>نام دلخواه</span>
+              <input type="text" id="name-input" value="کیا" maxlength="24" />
+            </label>
+
+            <button class="btn btn-primary btn-block" id="apply-btn" type="button">اعمال روی شخصیت</button>
+            <p class="apply-note" id="apply-note" aria-live="polite">روی یک شخصیت کلیک کن تا تنظیماتش بار شود.</p>
+          </div>
+
+          <div class="studio-preview">
+            <div class="preview-stage" id="preview-stage"></div>
+            <p class="preview-caption">پیش‌نمایش زنده — تغییرات همین‌جا اعمال می‌شود</p>
+          </div>
+        </div>
+
+        <div class="agents-grid" id="agents-grid"></div>
+      </section>
+
+      <!-- ============================================================ features -->
+      <section class="features" aria-label="امکانات">
+        <div class="section-head">
+          <p class="kicker">کیابات چه کاری انجام می‌دهد؟</p>
+          <h2>یک اپلیکیشن برای تیم ایجنت‌های هوش مصنوعی تو</h2>
+          <p class="section-sub">روی کامپیوتر، گوشی یا سرور شخصی کلادفلر خودت اجرا می‌شود — بدون قفل اشتراک اضافه.</p>
+        </div>
+        <div class="cards-6" id="features-grid"></div>
+      </section>
+
+      <!-- ============================================================== server -->
+      <section id="server" class="server">
+        <div class="section-head">
+          <p class="kicker">سرور اختصاصی کلادفلر (گوشی ↔ دسکتاپ)</p>
+          <h2>سرور ریموت خودت را در ۲ دقیقه روی Cloudflare بساز</h2>
+          <p class="section-sub">
+            پوشهٔ <code>apps/relay-server</code> یک رلهٔ واقعی WebSocket با Cloudflare Workers و
+            Durable Objects است. بدون هیچ دیتابیس و بدون ذخیرهٔ پیام‌ها، گوشی و دسکتاپ تو را از هر
+            جای دنیا به هم متصل می‌کند.
+          </p>
+        </div>
+
+        <div class="server-board">
+          <label class="field">
+            <span>نام Worker کلادفلر تو</span>
+            <input type="text" id="worker-name" value="my-kiyabot-relay" spellcheck="false" />
+          </label>
+          <ol class="steps">
+            <li><strong>۱</strong> وارد حساب کلادفلر شو: <code>npx wrangler login</code></li>
+            <li><strong>۲</strong> سرور رله را در ۳ ثانیه منتشر کن (دستور آمادهٔ کنار)</li>
+            <li><strong>۳</strong> در دسکتاپ «ساخت کد جفت‌سازی» را بزن و در موبایل وارد کن</li>
+          </ol>
+          <div class="cmd-box">
+            <code id="deploy-cmd">npx wrangler deploy --config apps/relay-server/wrangler.jsonc --name my-kiyabot-relay</code>
+            <button class="btn btn-ghost btn-sm" id="copy-cmd" type="button">کپی</button>
+          </div>
+          <a class="text-link" href="https://github.com/AvidKiya/KiyaHub/blob/main/docs/cloudflare-remote-server.md" target="_blank" rel="noreferrer">راهنمای کامل ↗</a>
+
+          <div class="health-box">
+            <p class="health-title">تست زندهٔ سرور رله‌ی کلادفلر (<code>/health</code>)</p>
+            <div class="health-line">
+              <input type="url" id="health-url" placeholder="https://my-kiyabot-relay.<subdomain>.workers.dev" spellcheck="false" />
+              <button class="btn btn-primary btn-sm" id="health-test" type="button">تست</button>
+            </div>
+            <p class="health-result" id="health-result" aria-live="polite">GET /health → waiting...</p>
+          </div>
+          <p class="privacy-note">
+            حریم خصوصی: سرور رله فقط توکن SHA-256 اتاق را نگه می‌دارد و پیام‌ها را لحظه‌ای بین گوشی
+            و دسکتاپ عبور می‌دهد (Ephemeral Relay · $0 Free Tier).
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================= pricing -->
+      <section class="pricing" aria-label="قیمت">
+        <div class="price-card">
+          <p class="kicker">رایگان برای استفادهٔ شخصی</p>
+          <p class="price">$0</p>
+          <ul>
+            <li>تمام امکانات باز و بدون قفل</li>
+            <li>اجرا روی سیستم و گوشی خودت</li>
+            <li>استفاده از کلید API یا مدل‌های محلی Unsloth</li>
+            <li>سرور رلهٔ کلادفلر شخصی بدون هزینهٔ اضافه</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">دانلود</a>
+            <a class="btn btn-ghost" href="https://github.com/AvidKiya/KiyaHub/blob/main/LICENSE" target="_blank" rel="noreferrer">مشاهده مجوز</a>
+          </div>
+        </div>
+
+        <div class="teams">
+          <div class="section-head right">
+            <p class="kicker">کیابات برای تیم‌ها و سرور شخصی</p>
+            <h2>همکاران هوش مصنوعی برای کل تیم تو</h2>
+          </div>
+          <div class="steps-4">
+            <div class="step-card"><span>۱</span><h3>سرور همیشه روشن</h3><p>Cloudflare Workers + Docker بدون نیاز به لپ‌تاپ روشن</p></div>
+            <div class="step-card"><span>۲</span><h3>اتاق مشترک یا شخصی</h3><p>هر کاربر یا تیم، اتاق ایزوله با توکن اختصاصی</p></div>
+            <div class="step-card"><span>۳</span><h3>اتصال ابزارهای تو</h3><p>APIهای ایرانی، مدل‌های داخلی، MCP و وب‌هوک‌ها</p></div>
+            <div class="step-card"><span>۴</span><h3>مالکیت کامل سورس</h3><p>تمام کدها روی GitHub، قابل بررسی و سفارشی‌سازی</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== models -->
+      <section class="models" aria-label="مدل‌های محلی">
+        <div class="section-head">
+          <p class="kicker">Hugging Face × Unsloth</p>
+          <h2>انتخاب هوشمند مدل محلی متناسب با سخت‌افزار</h2>
+          <p class="section-sub">رم و حافظهٔ گرافیک (VRAM) را انتخاب کن تا بهترین مدل‌های Dynamic 2.0 GGUF از Unsloth پیشنهاد شوند.</p>
+        </div>
+        <div class="model-filters">
+          <label class="field">
+            <span>رم سیستم (RAM)</span>
+            <select id="ram-select">
+              <option value="8">8 GB</option>
+              <option value="16" selected>16 GB</option>
+              <option value="32">32 GB</option>
+              <option value="64">64 GB</option>
+              <option value="128">128 GB</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>کارت گرافیک (VRAM)</span>
+            <select id="vram-select">
+              <option value="0" selected>بدون کارت گرافیک</option>
+              <option value="8">8 GB</option>
+              <option value="12">12 GB</option>
+              <option value="16">16 GB</option>
+              <option value="24">24 GB+</option>
+            </select>
+          </label>
+        </div>
+        <div class="models-grid" id="models-grid"></div>
+      </section>
+
+      <!-- =========================================================== providers -->
+      <section id="providers" class="providers" aria-label="درگاه‌ها">
+        <div class="section-head">
+          <p class="kicker">ارائه‌دهندگان ایرانی و بین‌المللی</p>
+          <h2>آماده با پرداخت ریالی و سازگار با OpenAI</h2>
+          <p class="section-sub">Base URL رسمی هر سرویس را با یک کلیک کپی کن و در دسکتاپ یا اندروید استفاده کن.</p>
+        </div>
+        <div class="providers-grid" id="providers-grid"></div>
+      </section>
+
+      <!-- ============================================================ download -->
+      <section id="download" class="download" aria-label="دانلود">
+        <div class="section-head">
+          <p class="kicker">دریافت کیابات</p>
+          <h2>پلتفرم خودت را انتخاب کن</h2>
+          <p class="section-sub">دسکتاپ، موبایل مستقل اندروید، سرور رلهٔ کلادفلر و وب‌سایت — همه در یک مخزن واحد.</p>
+        </div>
+        <div class="download-grid">
+          <a class="dl-card" href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noreferrer">
+            <span class="dl-tag">آماده دانلود</span>
+            <h3>Windows</h3>
+            <p>Windows 10 / 11 · x64 (NSIS .exe · v0.96)</p>
+            <span class="dl-cta">دانلود ویندوز ↙</span>
+          </a>
+          <a class="dl-card" href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noreferrer">
+            <span class="dl-tag">آماده دانلود</span>
+            <h3>Linux</h3>
+            <p>x86_64 · AppImage (v0.96)</p>
+            <span class="dl-cta">دانلود لینوکس ↙</span>
+          </a>
+          <a class="dl-card" href="https://github.com/AvidKiya/KiyaHub/blob/main/apps/mobile/ANDROID_BUILD.md" target="_blank" rel="noreferrer">
+            <span class="dl-tag alt">آماده بیلد APK</span>
+            <h3>Android (v2.2)</h3>
+            <p>مستقل + رنگ شخصی + GGUF + ریموت کلادفلر</p>
+            <span class="dl-cta">راهنمای اندروید ↗</span>
+          </a>
+          <a class="dl-card" href="#server">
+            <span class="dl-tag">Cloudflare Edge</span>
+            <h3>Relay Server</h3>
+            <p>سرور رله اختصاصی برای اتصال گوشی و دسکتاپ</p>
+            <span class="dl-cta">ساخت سرور رله ↙</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================================================================ faq -->
+      <section id="faq" class="faq" aria-label="سؤالات پرتکرار">
+        <div class="section-head">
+          <p class="kicker">پرسش‌های پرتکرار</p>
+          <h2>پاسخ‌های کوتاه و شفاف</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>آیا کیابات رایگان است؟</summary>
+            <p>بله! برای استفادهٔ شخصی و غیرتجاری $0 است و هیچ ویژگی قفل‌شده‌ای ندارد. تنها هزینهٔ API یا اشتراک خودت را پرداخت می‌کنی (یا رایگان با مدل محلی Unsloth).</p>
+          </details>
+          <details>
+            <summary>آیا سورس‌کد کیابات باز است؟</summary>
+            <p>بله، تمام سورس‌کد در مخزن GitHub قرار دارد (مجوز PolyForm Noncommercial 1.0.0) و می‌توانی دقیقاً بررسی یا سفارشی‌سازی‌اش کنی.</p>
+          </details>
+          <details>
+            <summary>چطور هر شخصیت را رنگ‌بندی شخصی کنم؟</summary>
+            <p>در وب از استودیوی رنگ بالا (پالت آزاد، HSL، کد Hex یا ۱۸ تم)، در دسکتاپ از تنظیمات KiyaBot Hub و در اندروید از تب شخصیت‌ها می‌توانید رنگ بدنه، حلقه، فرم و نوع مدار هر شخصیت را کاملاً دلخواه ذخیره کنید.</p>
+          </details>
+          <details>
+            <summary>چطور با کلادفلر گوشی و دسکتاپ را ریموت وصل کنم؟</summary>
+            <p>پوشهٔ apps/relay-server را با یک دستور npx wrangler deploy روی پلن رایگان Cloudflare Workers منتشر کنید، در دسکتاپ کد جفت‌سازی بسازید و در موبایل وارد کنید.</p>
+          </details>
+          <details>
+            <summary>اگر سقف مصرف یک مدل یا سرویس تمام شود چه می‌شود؟</summary>
+            <p>ایجنت می‌تواند بدون از دست رفتن تاریخچه و فایل‌ها روی مدل پشتیبان (مثلاً درگاه ایرانی یا مدل محلی Unsloth) سوییچ کند.</p>
+          </details>
+          <details>
+            <summary>اطلاعات و کلیدهای API من کجا می‌روند؟</summary>
+            <p>تمام تاریخچه و کلیدها به‌صورت محلی روی دستگاه خودت ذخیره می‌شوند (در موبایل داخل SecureStore رمزنگاری‌شده). سرور رلهٔ کلادفلر هیچ پیامی را در دیتابیس ذخیره نمی‌کند.</p>
+          </details>
+          <details>
+            <summary>چه سیستم‌عامل‌هایی پشتیبانی می‌شوند؟</summary>
+            <p>Windows 10/11 (x64)، Linux (x86_64 AppImage)، macOS 13+ (ساخت از سورس)، Android (اپ مستقل v2.2) و مرورگر وب.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================= cta -->
+      <section class="final-cta">
+        <h2>اولین هم‌تیمی هوشمندت را همین حالا بساز</h2>
+        <p>رایگان، محلی، کاملاً شخصی‌سازی‌شده و آماده برای اتصال امن بین کامپیوتر و گوشی با کلادفلر.</p>
+        <div class="hero-actions center">
+          <a class="btn btn-primary" href="https://github.com/AvidKiya/KiyaHub/releases/latest" target="_blank" rel="noreferrer">دانلود دسکتاپ (v0.96.0)</a>
+          <a class="btn btn-ghost" href="#server">ساخت سرور کلادفلر</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <img src="assets/agents/kiya.svg" alt="" width="26" height="26" />
+        <span>کیابات — کیاهاب</span>
+      </div>
+      <p>رایگان برای استفادهٔ شخصی · فارسی RTL و انگلیسی · کاملاً Local-First</p>
+      <div class="footer-links">
+        <a href="https://github.com/AvidKiya/KiyaHub" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/AvidKiya/KiyaHub/blob/main/LICENSE" target="_blank" rel="noreferrer">مجوز</a>
+        <a href="#faq">سؤالات</a>
+        <a href="#top">بالا ↑</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
