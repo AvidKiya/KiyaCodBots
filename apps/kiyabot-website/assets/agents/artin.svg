@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="آرتین">
+    <defs>
+      <linearGradient id="ag4" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f388bd"/>
+        <stop offset="1" stop-color="#ec4899"/>
+      </linearGradient>
+    </defs>
+    <circle cx="60" cy="58" r="52" fill="#ec4899" opacity="0.12"/>
+    <ellipse cx="60" cy="102" rx="57" ry="10" fill="none" stroke="#f9a8d4" stroke-width="4" opacity="0.9"/><ellipse cx="60" cy="102" rx="57" ry="15" fill="none" stroke="#f9a8d4" stroke-width="3.5" opacity="0.4"/>
+    <rect x="57.5" y="15" width="5" height="15" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+        <path d="M60 3 L63.5 9.5 L70 12 L63.5 14.5 L60 21 L56.5 14.5 L50 12 L56.5 9.5 Z" fill="#f9a8d4"/>
+    <rect x="9" y="46" width="11" height="24" rx="5.5" fill="#ec4899" stroke="rgba(255,255,255,0.25)" stroke-width="1.6"/>
+    <rect x="100" y="46" width="11" height="24" rx="5.5" fill="#ec4899" stroke="rgba(255,255,255,0.25)" stroke-width="1.6"/>
+    <rect x="18" y="28" width="84" height="66" rx="26" fill="url(#ag4)"/>
+    <rect x="18" y="28" width="84" height="66" rx="26" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>
+    <path d="M60 30 L62 33.5 L65.5 35 L62 36.5 L60 40 L58 36.5 L54.5 35 L58 33.5 Z" fill="rgba(255,255,255,0.8)"/>
+    <rect x="29" y="42" width="62" height="32" rx="15" fill="#0a0b0e"/>
+    <path d="M43 62 q7 -11 14 0" fill="none" stroke="#eaf2ff" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M63 62 q7 -11 14 0" fill="none" stroke="#eaf2ff" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="51" y="81" width="18" height="5" rx="2.5" fill="rgba(10,11,14,0.5)"/>
+  </svg>

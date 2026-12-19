@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="رادار">
+    <defs>
+      <linearGradient id="ag5" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f9c060"/>
+        <stop offset="1" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <circle cx="60" cy="58" r="52" fill="#f59e0b" opacity="0.12"/>
+    <ellipse cx="60" cy="110" rx="48" ry="11" fill="none" stroke="#fcd34d" stroke-width="4.5" opacity="0.9"/><ellipse cx="60" cy="110" rx="48" ry="11" fill="none" stroke="#fcd34d" stroke-width="9" opacity="0.18"/>
+    <rect x="57.5" y="6" width="5" height="14" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+        <path d="M46 4 a14 9 0 0 1 28 0 Z" fill="#fcd34d"/>
+        <path d="M46 4 a14 9 0 0 1 28 0" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.6"/>
+    <rect x="18" y="45" width="11" height="24" rx="5.5" fill="#f59e0b" stroke="rgba(255,255,255,0.25)" stroke-width="1.6"/>
+    <rect x="91" y="45" width="11" height="24" rx="5.5" fill="#f59e0b" stroke="rgba(255,255,255,0.25)" stroke-width="1.6"/>
+    <rect x="27" y="18" width="66" height="84" rx="30" fill="url(#ag5)"/>
+    <rect x="27" y="18" width="66" height="84" rx="30" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>
+    <circle cx="51" cy="25" r="2.2" fill="rgba(255,255,255,0.7)"/>
+        <circle cx="60" cy="25" r="2.2" fill="rgba(255,255,255,0.7)"/>
+        <circle cx="69" cy="25" r="2.2" fill="rgba(255,255,255,0.7)"/>
+    <rect x="38" y="32" width="44" height="50" rx="15" fill="#0a0b0e"/>
+    <rect x="45" y="52.5" width="13" height="9" rx="4.5" fill="#eaf2ff"/>
+    <rect x="62" y="52.5" width="13" height="9" rx="4.5" fill="#eaf2ff"/>
+    <rect x="51" y="89" width="18" height="5" rx="2.5" fill="rgba(10,11,14,0.5)"/>
+  </svg>
