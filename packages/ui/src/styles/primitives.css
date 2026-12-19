@@ -190,6 +190,7 @@
 :where(.ui-button-variant-default) {
   background: var(--openbot-surface-light);
   color: var(--openbot-text-on-light);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 
 :where(.ui-button-variant-outline) {
@@ -269,6 +270,7 @@
 
 :where(.ui-button-variant-destructive):focus-visible {
   border-color: var(--openbot-danger-focus);
+  box-shadow: 0 0 0 2px var(--openbot-danger-focus);
 }
 
 :where(.ui-button)[aria-invalid="true"] {
@@ -657,6 +659,7 @@ html.ui-textarea-resizing {
 
 :where(.ui-input, .ui-textarea, .ui-native-select):focus-visible {
   border-color: var(--openbot-border-focus);
+  box-shadow: 0 0 0 2px var(--openbot-accent-soft);
 }
 
 :where(.ui-input, .ui-textarea, .ui-native-select)[aria-invalid="true"] {
@@ -716,6 +719,7 @@ html.ui-textarea-resizing {
 .ui-select .ui-select-trigger:focus-visible {
   border-color: var(--openbot-border-focus);
   outline: 0;
+  box-shadow: 0 0 0 2px var(--openbot-accent-soft);
 }
 
 .ui-select-trigger[data-disabled] {
@@ -1008,7 +1012,7 @@ html.ui-textarea-resizing {
 }
 
 .ui-switch[data-checked] {
-  background: var(--openbot-surface-light);
+  background: var(--openbot-accent);
 }
 
 .ui-switch[data-invalid] {
@@ -1103,7 +1107,7 @@ html.ui-textarea-resizing {
 }
 
 .ui-switch-thumb[data-checked] {
-  background: var(--openbot-text-on-light);
+  background: #ffffff;
 }
 
 .ui-slider-field {
@@ -2973,4 +2977,35 @@ button.ui-bubble-content {
 .ui-toaster [data-sonner-toast],
 .ui-toaster [data-sonner-toast]::after {
   -webkit-app-region: no-drag;
+}
+
+/* Modern global defaults: slim token-driven scrollbars and accent selection. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--openbot-text-dim) 70%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--openbot-text-dim) 55%, transparent);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--openbot-text-dim) 80%, transparent);
+  background-clip: padding-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--openbot-accent) 32%, transparent);
 }

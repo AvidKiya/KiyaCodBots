@@ -198,7 +198,7 @@
   left: 0;
   height: var(--openbot-control-xs);
   border-radius: var(--openbot-radius-sm);
-  background: var(--openbot-bg-control-active);
+  background: color-mix(in srgb, var(--openbot-accent) 16%, var(--openbot-bg-control-active));
   pointer-events: none;
   transition:
     transform var(--openbot-duration-normal) var(--openbot-ease-out),
@@ -286,7 +286,7 @@
   right: var(--openbot-space-1-5);
   left: var(--openbot-space-1-5);
   border-radius: var(--openbot-radius-sm);
-  background: var(--openbot-bg-control-active);
+  background: color-mix(in srgb, var(--openbot-accent) 16%, var(--openbot-bg-control-active));
   pointer-events: none;
   transition:
     transform var(--openbot-duration-fast) var(--openbot-ease-out),
@@ -706,7 +706,7 @@
   border-start-end-radius: var(--openbot-radius-xs);
   border-end-end-radius: var(--openbot-radius-xs);
   border-end-start-radius: 0;
-  background: var(--openbot-text-primary);
+  background: var(--openbot-accent);
   opacity: 0;
   transform: translateY(-50%);
   transition:
